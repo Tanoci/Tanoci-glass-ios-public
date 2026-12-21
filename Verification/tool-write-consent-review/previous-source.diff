@@ -1,0 +1,771 @@
+--- text-chat/App/Features/ToolWriteConsentCard.swift
+
++++ write-consent/App/Features/ToolWriteConsentCard.swift
+
+@@ -0,0 +1,30 @@
+
++import SwiftUI
++import TanosiCore
++
++@MainActor struct ToolWriteConsentCard:View {
++    @ObservedObject var model:PhoneToolWriteConsent
++    @State private var pending:MainToolWriteConsent.Capability?
++    private func label(_ capability:MainToolWriteConsent.Capability)->String {capability == .calendarWrite ? "캘린더 일정 등록" : "앱 메모 저장"}
++    var body:some View {
++        VStack(alignment:.leading,spacing:12) {
++            Text("일정·메모 등록 확인").font(.system(size:17,weight:.semibold))
++            Text("기본은 꺼짐입니다. 켜면 현재 앱 대화에서 직접 요청하고 내용이 확인된 등록만 반복 확인 없이 실행합니다. 모호한 요청은 계속 확인하며, iOS 권한은 별도로 필요합니다.")
++                .font(.system(size:14)).foregroundStyle(TanosiTheme.muted)
++            ForEach(MainToolWriteConsent.Capability.allCases,id:\.self) {capability in
++                Toggle(label(capability),isOn:Binding(get:{model.allowed(capability)},set:{ enabled in
++                    if enabled {pending=capability} else {model.choose(capability,allow:false)}
++                })).font(.system(size:14))
++            }
++            Text("조회·연락처·전화·문자에는 적용되지 않습니다. 백그라운드 자동 등록을 허용하지 않으며, 언제든 끌 수 있습니다.")
++                .font(.system(size:12)).foregroundStyle(TanosiTheme.muted)
++            if model.saveFailed {Text("설정을 저장하지 못했어요. 다시 확인해 주세요.").font(.system(size:12))}
++        }.padding(16).background(TanosiTheme.surface,in:RoundedRectangle(cornerRadius:16))
++        .alert(pending == .calendarWrite ? "일정 등록 확인을 줄일까요?" : "메모 저장 확인을 줄일까요?",
++            isPresented:Binding(get:{pending != nil},set:{if !$0 {pending=nil}}),presenting:pending) {capability in
++                Button("이 등록 기능만 허용") {model.choose(capability,allow:true);pending=nil}
++                Button("취소",role:.cancel) {pending=nil}
++            } message: {capability in
++                Text(capability == .calendarWrite ? "현재 요청에서 제목·날짜·시각·길이가 확인된 일정만 실제 캘린더에 등록합니다. OS 캘린더 권한은 그대로 필요하고, 조회·전화·문자나 백그라운드 등록은 허용하지 않습니다. 빠진 조건은 기존 확인 화면에서 확인합니다. 설정을 끄면 즉시 철회됩니다." : "현재 직접 말한 내용과 일치하는 메모만 앱 저장소에 저장합니다. 개인 기록 조회·전화·문자나 백그라운드 저장은 허용하지 않습니다. 설정을 끄면 즉시 철회됩니다.")
++            }
++    }
++}
+--- text-chat/App/RootView.swift
+
++++ write-consent/App/RootView.swift
+
+@@ -16,7 +16,7 @@
+
+                 switch workspace.navigation.current {
+                 case .home: HomeView(model: model, workspace: workspace, openSettings: { workspace.open(.settings) }, openFeature: workspace.open)
+                 case .conversation: ConversationView(model: model, voice: voice, openSettings: { workspace.open(.settings) }, openFeature: { workspace.notice = "\($0) 기능은 준비 중입니다." })
+-                case .settings: SettingsView(model: model, gemmaModels: workspace.gemmaModels, personalization: workspace.personalization)
++                case .settings: SettingsView(model: model, gemmaModels: workspace.gemmaModels, personalization: workspace.personalization,writeConsent:voice.deviceConfirmation.writeConsent)
+                 default: FeatureDetailView(workspace: workspace, translation: translation)
+                 }
+             }.frame(maxWidth: .infinity, maxHeight: .infinity)
+@@ -364,6 +364,7 @@
+
+     @ObservedObject var model: AppModel
+     let gemmaModels: GemmaModelController
+     let personalization: PhoneHermesPersonalization
++    let writeConsent: PhoneToolWriteConsent
+     @Environment(\.openURL) private var openURL
+     var body: some View {
+         ScrollView {
+@@ -387,6 +388,7 @@
+
+                     Text("정보 이용 안내").font(.system(size: 17, weight: .semibold))
+                     preparation("사진 사본과 읽은 글자·사진 분석 답변은 이 기기에 저장합니다. 오늘 일정 보기를 누르면 캘린더 권한을 요청하고 기기 일정만 표시하며 저장하거나 전송하지 않습니다. AI 대화 음성은 Alibaba 싱가포르로 전송하며 파일로 보관하지 않고 자막은 메모리에만 둡니다. 회의 기록 질문에는 기기에 저장된 최근 5개 회의의 날짜·제목·요약을 AI에 전달할 수 있습니다. 연락처 검색을 휴대폰에서 확인하면 이름·전화번호 종류를 AI에 전달하며, 여러 후보를 고를 때 번호 끝 4자리도 전달합니다. 전체 번호는 세션 메모리에만 보관하고 최종 확인한 전화·문자 요청에 사용합니다. 전화 요청은 iOS에서 다시 확인하며 문자는 작성 화면에서 직접 전송합니다. 메모는 기기에 암호화해 보관하며 최근 메모 조회를 휴대폰에서 확인하면 최대 5개의 내용을 AI에 전달합니다. 오늘 일정은 휴대폰 확인 후 최대 10개의 제목·시간을 AI에 전달합니다. 회의는 별도 동의 후 음성·기록을 전송하고, 원본 보관 선택과 관계없이 미분석 원음은 복구를 위해 기기에 남습니다. 목적지 검색에 동의하면 검색어를 타노시 서버를 통해 카카오에 보냅니다. 경로 연결에 별도로 동의하면 경로 요청 때 목적지 이름과 정확한 출발·목적지 좌표도 같은 서버를 통해 카카오에 보냅니다. 로컬 사진 분석은 기기에서 처리합니다. AI 대화에서 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문을 Alibaba 싱가포르 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다. 서버 개인화는 아래에서 별도로 동의한 경우에만 사용합니다.")
+                     HermesPersonalizationCard(model:personalization)
++                    DisclosureGroup("일정·메모 등록 승인") {ToolWriteConsentCard(model:writeConsent)}
+                 }
+                 CustomerSettingsSection(title: "권한과 연결 유지", summary: "위치 · 앱 권한 · 배터리") {
+                     preparation("안경 검색 시 Bluetooth 권한을 요청합니다.")
+--- text-chat/App/Services/DeviceConfirmationModel.swift
+
++++ write-consent/App/Services/DeviceConfirmationModel.swift
+
+@@ -4,6 +4,7 @@
+
+ @MainActor final class DeviceConfirmationModel: ObservableObject {
+     @Published private(set) var state: DeviceConfirmationState?
+     let controller: DeviceActionConfirmation
++    let writeConsent = PhoneToolWriteConsent()
+     init(available: @escaping @MainActor () -> Bool = { false }) {
+         controller = DeviceActionConfirmation(available:available)
+         controller.onChange = { [weak self] in self?.state = $0 }
+--- text-chat/App/Services/PhoneToolWriteConsent.swift
+
++++ write-consent/App/Services/PhoneToolWriteConsent.swift
+
+@@ -0,0 +1,33 @@
+
++import Foundation
++import Combine
++import TanosiCore
++
++/// Only preference bits/revisions are stored; no request text or calendar data.
++@MainActor final class PhoneToolWriteConsent:ObservableObject {
++    @Published private(set) var revision = 0
++    @Published private(set) var saveFailed = false
++    private let defaults:UserDefaults
++    private let persist:(UserDefaults)->Bool
++    init(defaults:UserDefaults = .standard,persist:@escaping (UserDefaults)->Bool = {$0.synchronize()}) {self.defaults=defaults;self.persist=persist}
++    private func key(_ capability:MainToolWriteConsent.Capability)->String {"tanoci.tool-write-consent.v1."+capability.rawValue}
++    private func read(_ capability:MainToolWriteConsent.Capability)->(Bool,UInt64) {
++        guard let row=defaults.dictionary(forKey:key(capability)),let allowed=row["allowed"] as? Bool,
++              let text=row["revision"] as? String,let revision=UInt64(text) else {return (false,0)}
++        return (allowed,revision)
++    }
++    lazy var state=MainToolWriteConsent(readAllowed:{[weak self] in self?.read($0).0 ?? false},
++        readRevision:{[weak self] in self?.read($0).1 ?? 0},writeChoice:{[weak self] capability,allowed,revision in
++            guard let self else{return false}
++            self.defaults.set(["allowed":allowed,"revision":String(revision)],forKey:self.key(capability))
++            let saved=self.persist(self.defaults)
++            if !saved {
++                self.defaults.set(["allowed":false,"revision":String(revision)],forKey:self.key(capability))
++                _ = self.persist(self.defaults)
++            }
++            return saved && self.read(capability).0 == allowed && self.read(capability).1 == revision
++        })
++    func allowed(_ capability:MainToolWriteConsent.Capability)->Bool {state.allowed(capability)}
++    func choose(_ capability:MainToolWriteConsent.Capability,allow:Bool) {
++        saveFailed = !state.choose(capability,allow:allow);revision += 1
++    }
++}
+--- text-chat/App/TanosiApp.swift
+
++++ write-consent/App/TanosiApp.swift
+
+@@ -106,14 +106,14 @@
+
+         }
+         if let calendarCreateTools=try? MainCalendarCreateTools(confirmation:deviceConfirmation.controller,
+             available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation },
+-            prepareAccess:{ try await calendarReader.prepareAccess() },save:{ try await calendarReader.saveEvent($0) }) {
++            prepareAccess:{ try await calendarReader.prepareAccess() },save:{ try await calendarReader.saveEvent($0) },writeConsent:deviceConfirmation.writeConsent.state) {
+             connectedTools.append(calendarCreateTools);singleCallTools.insert("create_calendar_event")
+         }
+         let support=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
+         let memoStore=PersonalMemoStore(root:support.appendingPathComponent("Tanosi/PersonalContext",isDirectory:true),
+             seal:{ try PersonalMemoCrypto.seal($0,creating:$1) },open:{ try PersonalMemoCrypto.open($0) })
+         if let memoTools=try? MainMemoTools(confirmation:deviceConfirmation.controller,store:memoStore,
+-            available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation }) {
++            available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation },writeConsent:deviceConfirmation.writeConsent.state) {
+             connectedTools.append(memoTools);singleCallTools.formUnion(["save_note","read_recent_notes"])
+         }
+         let contactReferences=ContactReferenceStore()
+--- text-chat/Sources/TanosiCore/CalendarEventRequest.swift
+
++++ write-consent/Sources/TanosiCore/CalendarEventRequest.swift
+
+@@ -52,12 +52,15 @@
+
+     private let prepareAccess:@MainActor () async throws -> Void
+     private let save:@MainActor (CalendarEventRequest) async throws -> CalendarEventSaveOutcome
+     private let timeZone:@MainActor () -> TimeZone
++    private let writeConsent:MainToolWriteConsent?
++    private let now:@MainActor () -> Date
+     private var epoch=UUID(),busy=false,calls=Set<String>(),fingerprints=Set<String>()
+     public init(confirmation:DeviceActionConfirmation,available:@escaping @MainActor () -> Bool,
+                 prepareAccess:@escaping @MainActor () async throws -> Void,
+                 save:@escaping @MainActor (CalendarEventRequest) async throws -> CalendarEventSaveOutcome,
+-                timeZone:@escaping @MainActor () -> TimeZone={.current}) throws {
++                timeZone:@escaping @MainActor () -> TimeZone={.current},now:@escaping @MainActor () -> Date={Date()},writeConsent:MainToolWriteConsent?=nil) throws {
+         self.confirmation=confirmation;self.available=available;self.prepareAccess=prepareAccess;self.save=save;self.timeZone=timeZone
++        self.now=now;self.writeConsent=writeConsent
+         let descriptions=["title":"일정 제목","date":"YYYY-MM-DD, 기기 현지 날짜","time":"HH:mm, 기기 현지 시각","duration_minutes":"1~1440분, 숫자 문자열"]
+         let declaration:[String:Any]=["type":"function","function":["name":"create_calendar_event","description":"휴대폰에서 제목·날짜·시간 확인 후 실제 캘린더에 저장합니다. 없는 항목은 먼저 물어보세요.",
+             "parameters":["type":"object","properties":descriptions.mapValues{["type":"string","description":$0]},"required":["title","date","time","duration_minutes"],"additionalProperties":false]]]
+@@ -79,11 +82,16 @@
+
+         guard calls.count<256 else {return try output(.init("session_limit","기기 작업 한도에 도달했어요. 앱을 다시 열어 주세요."))}
+         calls.insert(call.callID);fingerprints.insert(fingerprint);busy=true;let ticket=epoch;defer{busy=false}
+         func current() throws {try Task.checkCancellation();guard epoch==ticket else {throw CancellationError()}}
++        let grant=writeConsent?.capture(tool:call.name,arguments:StrictToolStringObject.parse(call.arguments,maximumUTF16:6_000) ?? [:],spoken:input.transcript,today:now(),timeZone:timeZone())
++        let authorization:(@MainActor ()->Bool)?
++        if let grant,let writeConsent {authorization={writeConsent.isCurrent(grant)}} else {authorization=nil}
+         do {
+             guard available() else {throw TodayScheduleFailure.foregroundRequired}
+             try await prepareAccess();try current()
+             guard available() else {throw TodayScheduleFailure.foregroundRequired}
+-            let result=try await confirmation.run(title:"일정 등록",spoken:input.transcript,sharesPrivateData:false,details:request.details) { [save,available] in
++            if let authorization,!authorization() {return try output(.init("consent_changed","등록 허용 설정이 바뀌어 실행하지 않았어요. 다시 확인해 주세요."))}
++            let operation: @MainActor () async throws -> DeviceActionResult = { [self] in
++            try await confirmation.run(title:"일정 등록",spoken:input.transcript,sharesPrivateData:false,details:request.details,authorization:authorization) { [save,available] in
+                 try current();guard available() else {return Self.failure(.foregroundRequired)}
+                 do {
+                     let outcome=try await save(request);try current()
+@@ -92,6 +100,10 @@
+
+                 catch let error as TodayScheduleFailure {return Self.failure(error)}
+                 catch {return Self.unknown}
+             }
++            }
++            let result:DeviceActionResult
++            if let grant,let writeConsent {result=try await writeConsent.perform(grant,operation:operation)}
++            else {result=try await operation()}
+             try current();return try output(result)
+         } catch is CancellationError {throw CancellationError()}
+         catch let error as TodayScheduleFailure {try current();return try output(Self.failure(error))}
+--- text-chat/Sources/TanosiCore/DeviceActionConfirmation.swift
+
++++ write-consent/Sources/TanosiCore/DeviceActionConfirmation.swift
+
+@@ -61,6 +61,7 @@
+
+         timedOut = true; cancel(id: id)
+     }
+     public func run(title: String, spoken: String, sharesPrivateData: Bool, details: [DeviceActionDetail],
++                    authorization: (@MainActor () -> Bool)? = nil,
+                     execute: @escaping @MainActor () async throws -> DeviceActionResult) async throws -> DeviceActionResult {
+         try Task.checkCancellation()
+         guard owner == nil else { return .init("busy", "다른 기기 요청을 처리하고 있어요.") }
+@@ -72,7 +73,11 @@
+
+             if owner == id { timeout?.cancel(); timeout = nil; decision = nil; state = nil; deadline = nil; owner = nil }
+         }
+         return try await withTaskCancellationHandler(operation: {
+-            let confirmed = await withCheckedContinuation { continuation in
++            let confirmed: Bool
++            if let authorization {
++                guard authorization() else { return .init("consent_changed", "등록 허용 설정이 바뀌어 실행하지 않았어요. 다시 확인해 주세요.") }
++                confirmed = true
++            } else { confirmed = await withCheckedContinuation { continuation in
+                 if Task.isCancelled { continuation.resume(returning:false); return }
+                 decision = continuation
+                 state = .init(id:id, title:title + " 내용을 확인해 주세요",
+@@ -83,11 +88,12 @@
+
+                     do { try await wait() } catch { return }
+                     guard !Task.isCancelled else { return }; self?.expire(id:id)
+                 }
+-            }
++            } }
+             try Task.checkCancellation()
+             guard epoch == ticket else { throw CancellationError() }
+             guard confirmed else { return .init(timedOut ? "confirmation_timeout" : "cancelled", timedOut ? "확인 시간이 지나 실행하지 않았어요." : "사용자가 취소해 실행하지 않았어요.") }
+             guard available() else { return .init("foreground_required", "앱의 AI 대화 화면을 열고 다시 요청해 주세요.") }
++            if let authorization, !authorization() { return .init("consent_changed", "등록 허용 설정이 바뀌어 실행하지 않았어요. 다시 확인해 주세요.") }
+             let result: DeviceActionResult
+             do { result = try await execute() }
+             catch is CancellationError { throw CancellationError() }
+--- text-chat/Sources/TanosiCore/MainMemoTools.swift
+
++++ write-consent/Sources/TanosiCore/MainMemoTools.swift
+
+@@ -6,11 +6,13 @@
+
+     private let store:any PersonalMemoStoring
+     private let available:@MainActor () -> Bool
+     private let now:@MainActor () -> Date
++    private let writeConsent:MainToolWriteConsent?
+     private var epoch=UUID(),busy=false
+     private var calls=Set<String>(),fingerprints=Set<String>()
+     public init(confirmation:DeviceActionConfirmation,store:any PersonalMemoStoring,available:@escaping @MainActor () -> Bool,
+-                now:@escaping @MainActor () -> Date={Date()}) throws {
++                now:@escaping @MainActor () -> Date={Date()},writeConsent:MainToolWriteConsent?=nil) throws {
+         self.confirmation=confirmation;self.store=store;self.available=available;self.now=now
++        self.writeConsent=writeConsent
+         let declarations:[[String:Any]]=[
+             ["type":"function","function":["name":"save_note","description":"확인 후 기존 앱 메모에 저장합니다. 사용자가 말하지 않은 사실은 넣지 마세요.",
+                 "parameters":["type":"object","properties":["text":["type":"string","description":"저장할 메모 원문"]],"required":["text"],"additionalProperties":false]]],
+@@ -40,8 +42,12 @@
+
+         defer {busy=false}
+         func current() throws {try Task.checkCancellation();guard ticket==epoch else {throw CancellationError()}}
+         var notes:[String]?
+-        let result=try await confirmation.run(title:saving ? "메모 저장" : "최근 메모 조회",spoken:input.transcript,sharesPrivateData:!saving,
+-            details:saving ? [.init("내용",text,sensitive:true)] : []) { [store,available,now] in
++        let grant=saving ? writeConsent?.capture(tool:call.name,arguments:args,spoken:input.transcript,today:now()) : nil
++        let authorization:(@MainActor ()->Bool)?
++        if let grant,let writeConsent {authorization={writeConsent.isCurrent(grant)}} else {authorization=nil}
++        let operation: @MainActor () async throws -> DeviceActionResult = { [self] in
++        try await confirmation.run(title:saving ? "메모 저장" : "최근 메모 조회",spoken:input.transcript,sharesPrivateData:!saving,
++            details:saving ? [.init("내용",text,sensitive:true)] : [],authorization:authorization) { [store,available,now] in
+             try current()
+             guard available() else {return .init("foreground_required","앱의 AI 대화 화면을 열고 다시 요청해 주세요.")}
+             do {
+@@ -58,6 +64,10 @@
+
+             } catch is CancellationError {throw CancellationError()}
+             catch {return .init("failed",saving ? "메모를 저장하지 못했어요." : "메모를 조회하지 못했어요. 저장소 상태를 확인해 주세요.")}
+         }
++        }
++        let result:DeviceActionResult
++        if let grant,let writeConsent {result=try await writeConsent.perform(grant,operation:operation)}
++        else {result=try await operation()}
+         try current()
+         if result.status=="completed",let notes {
+             return [.init(callID:call.callID,json:try OmniProtocol.json(["ok":true,"status":result.status,"message":result.message,"result":["notes":notes]]))]
+--- text-chat/Sources/TanosiCore/MainToolWriteConsent.swift
+
++++ write-consent/Sources/TanosiCore/MainToolWriteConsent.swift
+
+@@ -0,0 +1,135 @@
+
++import Foundation
++
++/// Optional, scoped local authorization for literal current-turn writes only.
++/// It grants neither operating-system permissions nor background execution.
++public enum MainToolWriteConsentPolicy {
++    public enum Capability: String, CaseIterable, Sendable { case calendarWrite = "calendar_write", memoWrite = "memo_write" }
++    public struct Lease: Equatable, Sendable {
++        public let capability: Capability
++        public let revision: UInt64
++    }
++    public static func capability(tool: String) -> Capability? {
++        switch tool { case "save_note": return .memoWrite; case "create_calendar_event": return .calendarWrite; default: return nil }
++    }
++    public static func matches(tool: String, arguments: [String:String], spoken: String,
++                               today: Date = Date(), timeZone: TimeZone = .current) -> Bool {
++        let spoken = spoken.trimmingCharacters(in:.whitespacesAndNewlines)
++        guard !spoken.isEmpty, spoken.utf16.count <= 4_000,
++              !has(#"하지\s*마|말고|취소|등록하지|저장하지|기록하지|하지\s*않|(?:^|\s)안\s*(?:등록|저장|기록)|방법|어떻게|예문|번역|만약|라고\s*(?:했|하면|말)|또는|혹은|아니면|매일|매주|매월|매년|반복"#,spoken),
++              has(#"(?:해\s*(?:줘|주세요)|해주세요|해|줘|주세요|넣어\s*(?:줘|주세요)|적어\s*(?:줘|주세요))[.!?\s]*$"#,spoken) else { return false }
++        switch capability(tool:tool) {
++        case .memoWrite: return memo(arguments,spoken)
++        case .calendarWrite: return calendar(arguments,spoken,today,timeZone)
++        case nil: return false
++        }
++    }
++    private static func memo(_ args: [String:String],_ spoken: String) -> Bool {
++        guard Set(args.keys) == ["text"], let text = args["text"], !text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
++              text.utf16.count <= 2_000, text.unicodeScalars.contains(where:{CharacterSet.alphanumerics.contains($0)}) else { return false }
++        let ending = #"(?:해\s*(?:줘|주세요)|해주세요|해|줘|주세요)[.!?\s]*$"#
++        let patterns = [#"^(.+?)\s+(?:메모|노트|기록)(?:에|로|으로)?\s*(?:저장)?\s*"#+ending,
++                        #"^(?:메모|노트)(?:에|로)?\s+(.+?)\s+(?:저장|기록)\s*"#+ending]
++        let payloads = Set(patterns.compactMap { match($0,spoken).map { literal(group($0,1,spoken)) } })
++        return payloads.count == 1 && payloads.first == literal(text)
++    }
++    private static let dateExpression = #"(?:오늘|내일|모레|20[0-9]{2}[-./년]\s*[0-9]{1,2}[-./월]\s*[0-9]{1,2}(?:일)?)"#
++    private static let timeExpression = #"(?:(?:[01]?[0-9]|2[0-3]):[0-5][0-9]|(?:오전|오후)\s*(?:1[0-2]|[1-9])\s*시(?:\s*[0-5]?[0-9]\s*분|\s*반)?)"#
++    private static let durationExpression = #"(?:[0-9]{1,2}\s*시간(?:\s*[0-5]?[0-9]\s*분)?|[0-9]{1,4}\s*분)"#
++    private static func calendar(_ args: [String:String],_ spoken: String,_ today: Date,_ zone: TimeZone) -> Bool {
++        guard Set(args.keys) == ["title","date","time","duration_minutes"],
++              !spoken.unicodeScalars.contains(where:{CharacterSet.decimalDigits.contains($0) && !(48...57).contains($0.value)}),
++              let title=args["title"], !title.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty, title.utf16.count <= 160,
++              title.unicodeScalars.contains(where:{CharacterSet.alphanumerics.contains($0)}),
++              let duration=Int(args["duration_minutes"] ?? ""), (1...1440).contains(duration),
++              let expectedDate=args["date"], let expectedTime=args["time"],
++              let argDate=match(#"^(20[0-9]{2})-([0-9]{2})-([0-9]{2})$"#,expectedDate),
++              let argTime=match(#"^([01][0-9]|2[0-3]):([0-5][0-9])(?::00(?:\.0{1,9})?)?$"#,expectedTime) else { return false }
++        let pattern = "^("+dateExpression+#")\s+("#+timeExpression+#")\s+(.+?)\s+(?:일정|캘린더|스케줄)\s*("#+durationExpression+#")\s*(?:동안|짜리|길이)\s*(?:등록|추가|저장)\s*(?:해\s*(?:줘|주세요)|해주세요|해|줘|주세요)[.!?\s]*$"#
++        guard let m=match(pattern,spoken), literal(group(m,3,spoken)) == literal(title),
++              !has(#"(?:이번|다음|지난|저번)\s*(?:주|달|월|해|년|날)|오늘|내일|모레|어제|그제|요일|오전|오후|저녁|밤|아침|새벽|정오|자정|언제|몇\s*(?:시|분|초|시간)"#,group(m,3,spoken)) else { return false }
++        var cal=Calendar(identifier:.gregorian);cal.timeZone=zone
++        let requestedParts=(1...3).map { Int(group(argDate,$0,expectedDate))! }
++        guard let requested=cal.date(from:DateComponents(year:requestedParts[0],month:requestedParts[1],day:requestedParts[2])),
++              cal.component(.year,from:requested)==requestedParts[0], cal.component(.month,from:requested)==requestedParts[1],cal.component(.day,from:requested)==requestedParts[2] else { return false }
++        let saidDate=group(m,1,spoken), saidTime=group(m,2,spoken), saidDuration=group(m,4,spoken)
++        if let offset=["오늘":0,"내일":1,"모레":2][saidDate] {
++            guard let day=cal.date(byAdding:.day,value:offset,to:today), cal.isDate(day,inSameDayAs:requested) else { return false }
++        } else {
++            guard let parsed=match(#"^(20[0-9]{2})[-./년]\s*([0-9]{1,2})[-./월]\s*([0-9]{1,2})(?:일)?$"#,saidDate),
++                  (1...3).map({Int(group(parsed,$0,saidDate))!}) == requestedParts else { return false }
++        }
++        let hour:Int, minute:Int
++        if let clock=match(#"^([01]?[0-9]|2[0-3]):([0-5][0-9])$"#,saidTime) {
++            hour=Int(group(clock,1,saidTime))!;minute=Int(group(clock,2,saidTime))!
++        } else {
++            guard let clock=match(#"^(오전|오후)\s*(1[0-2]|[1-9])\s*시(?:\s*([0-5]?[0-9])\s*분|\s*(반))?$"#,saidTime) else { return false }
++            hour=Int(group(clock,2,saidTime))! % 12 + (group(clock,1,saidTime)=="오후" ? 12 : 0)
++            minute=Int(group(clock,3,saidTime)) ?? (group(clock,4,saidTime).isEmpty ? 0 : 30)
++        }
++        guard hour==Int(group(argTime,1,expectedTime)),minute==Int(group(argTime,2,expectedTime)),
++              matches(dateExpression,spoken).map(\.range) == [m.range(at:1)],
++              matches(timeExpression,spoken).map(\.range) == [m.range(at:2)] else { return false }
++        let minutes:Int
++        if let value=match(#"^([0-9]{1,2})\s*시간(?:\s*([0-5]?[0-9])\s*분)?$"#,saidDuration) {
++            minutes=Int(group(value,1,saidDuration))!*60+(Int(group(value,2,saidDuration)) ?? 0)
++        } else {
++            guard let value=match(#"^([0-9]{1,4})\s*분$"#,saidDuration) else { return false };minutes=Int(group(value,1,saidDuration))!
++        }
++        guard minutes==duration else { return false }
++        return matches(#"[+\-]?[0-9]+(?:[.,][0-9]+)?\s*(개월|시간|시|분|초|년|월|일|주)"#,spoken).allSatisfy { unit in
++            let groups:[Int]
++            switch group(unit,1,spoken) {
++            case "년","월","일","주","개월":groups=[1]
++            case "시","초":groups=[2]
++            case "시간":groups=[4]
++            case "분":groups=[2,4]
++            default:groups=[]
++            }
++            return groups.contains { index in let range=m.range(at:index);return range.location <= unit.range.location && NSMaxRange(unit.range) <= NSMaxRange(range) }
++        }
++    }
++    private static func literal(_ s:String)->String { s.trimmingCharacters(in:.whitespacesAndNewlines).replacingOccurrences(of:#"\s+"#,with:" ",options:.regularExpression) }
++    private static func has(_ p:String,_ s:String)->Bool { !matches(p,s).isEmpty }
++    private static func matches(_ p:String,_ s:String)->[NSTextCheckingResult] { (try? NSRegularExpression(pattern:p).matches(in:s,range:NSRange(s.startIndex...,in:s))) ?? [] }
++    private static func match(_ p:String,_ s:String)->NSTextCheckingResult? { matches(p,s).first.flatMap { $0.range == NSRange(s.startIndex...,in:s) ? $0 : nil } }
++    private static func group(_ m:NSTextCheckingResult,_ i:Int,_ s:String)->String { Range(m.range(at:i),in:s).map { String(s[$0]) } ?? "" }
++}
++
++@MainActor public final class MainToolWriteConsent {
++    public typealias Capability = MainToolWriteConsentPolicy.Capability
++    public typealias Lease = MainToolWriteConsentPolicy.Lease
++    private let readAllowed: (Capability)->Bool, readRevision: (Capability)->UInt64
++    private let writeChoice: (Capability,Bool,UInt64)->Bool
++    private var failed = Set<Capability>()
++    private var pending: [UUID:(Capability,()->Void)] = [:]
++    public init(readAllowed:@escaping (Capability)->Bool,readRevision:@escaping (Capability)->UInt64,
++                writeChoice:@escaping (Capability,Bool,UInt64)->Bool) {
++        self.readAllowed=readAllowed;self.readRevision=readRevision;self.writeChoice=writeChoice
++    }
++    public func allowed(_ capability:Capability)->Bool { !failed.contains(capability) && readAllowed(capability) }
++    @discardableResult public func choose(_ capability:Capability,allow:Bool)->Bool {
++        // Cancel owned work even for ON -> ON or failed persistence. Never let
++        // a suspended storage actor inherit an obsolete grant after revocation.
++        for entry in pending.values where entry.0 == capability { entry.1() }
++        let revision=readRevision(capability)
++        guard revision < UInt64.max,writeChoice(capability,allow,revision+1) else { failed.insert(capability);return false }
++        failed.remove(capability);return true
++    }
++    public func capture(tool:String,arguments:[String:String],spoken:String,today:Date=Date(),timeZone:TimeZone = .current)->Lease? {
++        guard let capability=MainToolWriteConsentPolicy.capability(tool:tool),allowed(capability),
++              MainToolWriteConsentPolicy.matches(tool:tool,arguments:arguments,spoken:spoken,today:today,timeZone:timeZone) else { return nil }
++        return .init(capability:capability,revision:readRevision(capability))
++    }
++    public func isCurrent(_ lease:Lease)->Bool { allowed(lease.capability) && readRevision(lease.capability)==lease.revision }
++    public func perform<T:Sendable>(_ lease:Lease,operation:@escaping @MainActor () async throws -> T) async throws -> T {
++        try Task.checkCancellation();guard isCurrent(lease) else { throw CancellationError() }
++        let id=UUID()
++        let task=Task { @MainActor [self] in
++            try Task.checkCancellation();guard isCurrent(lease) else { throw CancellationError() }
++            return try await operation()
++        }
++        pending[id]=(lease.capability,{task.cancel()})
++        defer { pending.removeValue(forKey:id) }
++        return try await withTaskCancellationHandler(operation:{try await task.value},onCancel:{task.cancel()})
++    }
++}
+--- text-chat/Tanosi.xcodeproj/project.pbxproj
+
++++ write-consent/Tanosi.xcodeproj/project.pbxproj
+
+@@ -255,6 +255,16 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "0F67029AA3BF6AD37D45959C";
+ 		};
++		"90AAE1F2F11BCCB031B7033C" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Features/ToolWriteConsentCard.swift";
++			"sourceTree" = "<group>";
++		};
++		"30CD1F10BB082A475972ADD8" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "90AAE1F2F11BCCB031B7033C";
++		};
+ 		"8C5D97969C74FAB0ED1175DD" = {
+ 			"isa" = "PBXFileReference";
+ 			"lastKnownFileType" = "sourcecode.swift";
+@@ -1104,6 +1114,16 @@
+
+ 		"66391E211EA5700678712D71" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "F326A85FDFEA6C42D85CA863";
++		};
++		"B90C1204A4BB8691FE5C0BF0" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Services/PhoneToolWriteConsent.swift";
++			"sourceTree" = "<group>";
++		};
++		"D0813FD72EE802D852CE78FC" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "B90C1204A4BB8691FE5C0BF0";
+ 		};
+ 		"18B734FA51830975627D4853" = {
+ 			"isa" = "PBXFileReference";
+@@ -1295,7 +1315,7 @@
+
+ 		};
+ 		"FC233BDA2344D97687F5A251" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
++			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
+ 			"path" = "App";
+ 			"sourceTree" = "<group>";
+ 		};
+@@ -1381,7 +1401,7 @@
+
+ 		"878A52FC5FF6A57D50B7B870" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
++			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"E2AA269EB967A8853A258BFA" = {
+@@ -1717,6 +1737,10 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "0F67029AA3BF6AD37D45959C";
+ 		};
++		"8D12A21084394261E80B57AD" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "90AAE1F2F11BCCB031B7033C";
++		};
+ 		"E73D6CA34E6F015E8A865F3A" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "8C5D97969C74FAB0ED1175DD";
+@@ -2056,6 +2080,10 @@
+
+ 		"D5DE9E550F904B24DD088A97" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "F326A85FDFEA6C42D85CA863";
++		};
++		"CFC63BB3D6D77B08831F3749" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "B90C1204A4BB8691FE5C0BF0";
+ 		};
+ 		"E78E2B46F61AA0C747722DEC" = {
+ 			"isa" = "PBXBuildFile";
+@@ -2128,7 +2156,7 @@
+
+ 		"8CAACECCEBCEC40D7B76C839" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
++			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"8452107819A961804D047ECC" = {
+--- text-chat/Tests/TanosiCoreTests/MainToolWriteConsentTests.swift
+
++++ write-consent/Tests/TanosiCoreTests/MainToolWriteConsentTests.swift
+
+@@ -0,0 +1,207 @@
+
++import Foundation
++import XCTest
++@testable import TanosiCore
++
++@MainActor final class MainToolWriteConsentTests:XCTestCase {
++    private let today=Date(timeIntervalSince1970:1791417600) // 2026-10-08 UTC
++    private let zone=TimeZone(secondsFromGMT:0)!
++    private func memo(_ text:String="우유 사기",_ spoken:String="우유 사기 메모해줘")->Bool {
++        MainToolWriteConsentPolicy.matches(tool:"save_note",arguments:["text":text],spoken:spoken)
++    }
++    private func calendar(_ spoken:String="내일 오후 3시 병원 일정 1시간 동안 등록해줘",title:String="병원",date:String="2026-10-09",time:String="15:00",duration:String="60",extra:[String:String]=[:])->Bool {
++        MainToolWriteConsentPolicy.matches(tool:"create_calendar_event",arguments:["title":title,"date":date,"time":time,"duration_minutes":duration].merging(extra){_,b in b},spoken:spoken,today:today,timeZone:zone)
++    }
++    @MainActor private final class Preferences {
++        var choices:[MainToolWriteConsent.Capability:Bool]=[:],revisions:[MainToolWriteConsent.Capability:UInt64]=[:],fail=false
++        lazy var state=MainToolWriteConsent(readAllowed:{[self] in choices[$0] ?? false},readRevision:{[self] in revisions[$0] ?? 0},writeChoice:{[self] c,a,r in
++            guard !fail else{return false};choices[c]=a;revisions[c]=r;return true
++        })
++        func grant()->MainToolWriteConsent.Lease? {state.capture(tool:"save_note",arguments:["text":"우유 사기"],spoken:"우유 사기 메모해줘")}
++    }
++    func testDefaultOffExplicitChoiceAndIndependentScopes() async {
++        let p=Preferences();XCTAssertFalse(p.state.allowed(.memoWrite));XCTAssertNil(p.grant())
++        XCTAssertTrue(p.state.choose(.memoWrite,allow:true));XCTAssertNotNil(p.grant());XCTAssertFalse(p.state.allowed(.calendarWrite))
++    }
++    func testOffOnAndRepeatedOnInvalidatePreviousLease() async throws {
++        let p=Preferences();p.state.choose(.memoWrite,allow:true);let old=try XCTUnwrap(p.grant())
++        p.state.choose(.calendarWrite,allow:true);XCTAssertTrue(p.state.isCurrent(old))
++        p.state.choose(.memoWrite,allow:false);p.state.choose(.memoWrite,allow:true);XCTAssertFalse(p.state.isCurrent(old))
++        let next=try XCTUnwrap(p.grant());p.state.choose(.memoWrite,allow:true);XCTAssertFalse(p.state.isCurrent(next))
++    }
++    func testFailedPersistenceAndRevisionOverflowNeverGrant() async {
++        let p=Preferences();p.state.choose(.memoWrite,allow:true);p.fail=true
++        XCTAssertFalse(p.state.choose(.memoWrite,allow:false));XCTAssertFalse(p.state.allowed(.memoWrite));XCTAssertNil(p.grant())
++        p.fail=false;p.revisions[.memoWrite]=UInt64.max;XCTAssertFalse(p.state.choose(.memoWrite,allow:true))
++    }
++    func testOtherToolsReadPhoneAndOSPermissionsNeverReceiveCapability() async {
++        for tool in ["phone_action","find_contacts","read_today_schedule","read_recent_notes","read_memory","set_clock","control_glasses"] {
++            XCTAssertNil(MainToolWriteConsentPolicy.capability(tool:tool))
++        }
++    }
++    func testMemoExactPayloadAndThreeSupportedGrammars() async {
++        XCTAssertTrue(memo());XCTAssertTrue(memo("우유 사기","메모에 우유 사기 저장해줘"));XCTAssertTrue(memo("우유 사기","우유 사기 메모로 저장해줘"))
++        XCTAssertFalse(memo("우유"));XCTAssertFalse(memo("돈 보내기"));XCTAssertFalse(memo("우유 사기","우유 사기"))
++    }
++    func testMemoPreservesSymbolsCaseDecimalsAndParticles() async {
++        XCTAssertTrue(memo("1.5%","1.5% 메모해줘"));XCTAssertFalse(memo("15","1.5% 메모해줘"))
++        XCTAssertFalse(memo("api","API 메모해줘"));XCTAssertFalse(memo("5C","-5°C 메모해줘"))
++        XCTAssertTrue(memo("가을","가을 메모해줘"));XCTAssertFalse(memo("가","가을 메모해줘"))
++        XCTAssertFalse(memo("가을","가을을 메모해줘"));XCTAssertTrue(memo("가을을","가을을 메모해줘"))
++    }
++    func testMemoBoundariesAmbiguousParsesAndRepeatedNounsRemainLiteral() async {
++        XCTAssertFalse(memo("장","메모장 저장해줘"));XCTAssertFalse(memo("가을","가을메모해줘"))
++        XCTAssertFalse(memo("우유","메모에 우유 기록해줘"));XCTAssertFalse(memo("메모에 우유","메모에 우유 기록해줘"))
++        XCTAssertFalse(memo("우유","우유 기록 기록해줘"));XCTAssertTrue(memo("우유 기록","우유 기록 기록해줘"))
++    }
++    func testNegatedQuotedAlternativeRepeatedOrHypotheticalRequestNeverMatches() async {
++        for text in ["우유 사기 메모하지 마","우유 사기 메모해줘를 번역해줘","만약 우유 사기 메모해줘","우유 사기 또는 빵 사기 메모해줘","매일 우유 사기 메모해줘","우유 사기 메모에 안 저장해줘"] {
++            XCTAssertFalse(memo("우유 사기",text))
++        }
++    }
++    func testCalendarRequiresEveryExactFieldAndExplicitDuration() async {
++        XCTAssertTrue(calendar());XCTAssertFalse(calendar(title:"은행"));XCTAssertFalse(calendar(date:"2026-10-10"))
++        XCTAssertFalse(calendar(time:"03:00"));XCTAssertFalse(calendar(duration:"120"))
++        XCTAssertFalse(calendar("내일 오후 3시 병원 일정 등록해줘"));XCTAssertFalse(calendar("내일 3시 병원 일정 1시간 동안 등록해줘"))
++    }
++    func testCalendarExplicitDateHalfHourAndCompoundDuration() async {
++        XCTAssertTrue(calendar("2026년 10월 9일 오후 3시 반 병원 일정 30분 동안 등록해줘",time:"15:30",duration:"30"))
++        XCTAssertTrue(calendar("2026-10-09 15:00 병원 일정 1시간 동안 등록해줘"))
++        XCTAssertTrue(calendar("내일 오후 3시 30분 병원 일정 1시간 30분 동안 등록해줘",time:"15:30",duration:"90"))
++    }
++    func testCalendarAdditionalDatesTimeHintsAndNumbersInTitleCannotHide() async {
++        for hint in ["4시","30분","2시간","3초","2027년","3월","9일","2주","4개월","다음 주","이번 주","월요일","밤","오전","４시","٤시"] {
++            XCTAssertFalse(calendar("내일 오후 3시 \(hint) 병원 일정 1시간 동안 등록해줘",title:"\(hint) 병원"),hint)
++        }
++        XCTAssertFalse(calendar("내일 모레 오후 3시 병원 일정 1시간 동안 등록해줘"))
++    }
++    func testCalendarSignedFractionalAndPartialDurationsRejected() async {
++        for (text,value) in [("1.5시간","300"),("-1시간","60"),("+1시간","60"),("101시간","60"),("1시간 90분","150")] {
++            XCTAssertFalse(calendar("내일 오후 3시 병원 일정 \(text) 동안 등록해줘",duration:value))
++        }
++        XCTAssertFalse(calendar("내일 오후 3시 병원 일정 1시간 동안 2시간 동안 등록해줘"))
++    }
++    func testCalendarAMPMAndTwentyFourHourClockWithoutGuessing() async {
++        for (clock,time) in [("오전 12시","00:00"),("오후 12시","12:00"),("12:00","12:00")] {
++            XCTAssertTrue(calendar("내일 \(clock) 병원 일정 1시간 동안 등록해줘",time:time))
++        }
++        XCTAssertFalse(calendar("내일 밤 12시 병원 일정 1시간 동안 등록해줘",time:"12:00"))
++    }
++    func testCalendarTitleLiteralExtraReminderAndInvalidValues() async {
++        let spoken="내일 오후 3시 API 1.5% 점검 일정 1시간 동안 등록해줘"
++        XCTAssertTrue(calendar(spoken,title:"API 1.5% 점검"));XCTAssertFalse(calendar(spoken,title:"API 15 점검"))
++        XCTAssertFalse(calendar(extra:["reminder_minutes":"30"]));XCTAssertFalse(calendar(date:"2026-02-30"))
++        XCTAssertFalse(calendar(time:"99:99"));XCTAssertFalse(calendar(duration:"0"));XCTAssertFalse(calendar(duration:"1441"))
++    }
++    func testConsentCancellationReachesSuspendedOwnedOperation() async throws {
++        let p=Preferences();p.state.choose(.memoWrite,allow:true);let lease=try XCTUnwrap(p.grant())
++        var release:CheckedContinuation<Void,Never>?,writes=0
++        let task=Task {try await p.state.perform(lease) {await withCheckedContinuation{release=$0};try Task.checkCancellation();writes+=1;return true}}
++        for _ in 0..<1000 where release==nil {await Task.yield()}
++        XCTAssertNotNil(release);p.state.choose(.memoWrite,allow:false);p.state.choose(.memoWrite,allow:true)
++        release?.resume();do {_ = try await task.value;XCTFail("revoked work")} catch is CancellationError {} catch {XCTFail("\(error)")}
++        XCTAssertEqual(writes,0)
++    }
++    func testPreauthorizedConfirmationRetainsForegroundAndAvailabilityChecks() async throws {
++        var available=false,called=false
++        let confirmation=DeviceActionConfirmation(available:{available})
++        let result=try await confirmation.run(title:"메모",spoken:"원문",sharesPrivateData:false,details:[],authorization:{true}) {called=true;return .init("completed","완료")}
++        XCTAssertEqual(result.status,"foreground_required");XCTAssertFalse(called)
++        available=true
++        let denied=try await confirmation.run(title:"메모",spoken:"원문",sharesPrivateData:false,details:[],authorization:{false}) {called=true;return .init("completed","완료")}
++        XCTAssertEqual(denied.status,"consent_changed");XCTAssertFalse(called)
++    }
++    func testPreauthorizedConfirmationRetainsBusyOwnerUntilActualExecutionEnds() async throws {
++        let confirmation=DeviceActionConfirmation(available:{true});var release:CheckedContinuation<Void,Never>?
++        let first=Task {try await confirmation.run(title:"메모",spoken:"원문",sharesPrivateData:false,details:[],authorization:{true}) {
++            await withCheckedContinuation{release=$0};return .init("completed","완료")
++        }}
++        for _ in 0..<1000 where release==nil {await Task.yield()}
++        confirmation.cancelSession()
++        let second=try await confirmation.run(title:"다음",spoken:"원문",sharesPrivateData:false,details:[],authorization:{true}) {.init("completed","잘못된 중복")}
++        XCTAssertEqual(second.status,"busy");release?.resume()
++        do {_ = try await first.value;XCTFail("old session")} catch {}
++        XCTAssertNil(confirmation.state)
++    }
++    @MainActor private final class Memos:PersonalMemoStoring {
++        var saves=0
++        var beforeSave:(() async->Void)?
++        func save(_ text:String,at:Date) async throws {await beforeSave?();try Task.checkCancellation();saves+=1}
++        func recent() async throws->[String] {[]}
++    }
++    private func noteCall(_ name:String="save_note") throws->OmniToolCall {
++        .init(responseID:"r",callID:"c",name:name,arguments:try OmniProtocol.json(name=="save_note" ? ["text":"우유 사기"] : [:]))
++    }
++    private func eventCall() throws->OmniToolCall {
++        .init(responseID:"r",callID:"c",name:"create_calendar_event",arguments:try OmniProtocol.json(["title":"병원","date":"2026-10-09","time":"15:00","duration_minutes":"60"]))
++    }
++    private func status(_ values:[OmniToolOutput]) throws->String? {(try JSONSerialization.jsonObject(with:Data(values[0].json.utf8)) as? [String:Any])?["status"] as? String}
++    func testMatchingMemoOptInSavesOnceWithoutShowingConfirmation() async throws {
++        let p=Preferences(),store=Memos(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.memoWrite,allow:true)
++        var shown=0;confirmation.onChange={if $0 != nil {shown+=1}}
++        let tools=try MainMemoTools(confirmation:confirmation,store:store,available:{true},writeConsent:p.state)
++        let result=try await tools.execute(calls:[noteCall()],input:.init(itemID:"u",transcript:"우유 사기 메모해줘"))
++        XCTAssertEqual(try status(result),"completed");XCTAssertEqual(store.saves,1);XCTAssertEqual(shown,0)
++        let duplicate=try await tools.execute(calls:[noteCall()],input:.init(itemID:"u",transcript:"우유 사기 메모해줘"))
++        XCTAssertEqual(try status(duplicate),"duplicate");XCTAssertEqual(store.saves,1)
++    }
++    func testMismatchingMemoKeepsManualConfirmationDespiteOptIn() async throws {
++        let p=Preferences(),store=Memos(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.memoWrite,allow:true)
++        let tools=try MainMemoTools(confirmation:confirmation,store:store,available:{true},writeConsent:p.state)
++        let task=Task {try await tools.execute(calls:[noteCall()],input:.init(itemID:"u",transcript:"빵 사기 메모해줘"))}
++        for _ in 0..<1000 where confirmation.state==nil {await Task.yield()}
++        XCTAssertEqual(store.saves,0);confirmation.cancel(id:try XCTUnwrap(confirmation.state).id)
++        let result=try await task.value;XCTAssertEqual(try status(result),"cancelled")
++    }
++    func testMemoRevocationCancelsSaveWaitingBeforeCommit() async throws {
++        let p=Preferences(),store=Memos(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.memoWrite,allow:true)
++        var release:CheckedContinuation<Void,Never>?;store.beforeSave={await withCheckedContinuation{release=$0}}
++        let tools=try MainMemoTools(confirmation:confirmation,store:store,available:{true},writeConsent:p.state)
++        let task=Task {try await tools.execute(calls:[noteCall()],input:.init(itemID:"u",transcript:"우유 사기 메모해줘"))}
++        for _ in 0..<1000 where release==nil {await Task.yield()}
++        XCTAssertNotNil(release);p.state.choose(.memoWrite,allow:false);release?.resume()
++        do {_ = try await task.value;XCTFail("revoked save")} catch {}
++        XCTAssertEqual(store.saves,0);XCTAssertNil(confirmation.state)
++    }
++    func testMemoReadAlwaysRequiresItsOwnPrivateDataConfirmation() async throws {
++        let p=Preferences(),store=Memos(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.memoWrite,allow:true)
++        let tools=try MainMemoTools(confirmation:confirmation,store:store,available:{true},writeConsent:p.state)
++        let task=Task {try await tools.execute(calls:[noteCall("read_recent_notes")],input:.init(itemID:"u",transcript:"최근 메모 알려줘"))}
++        for _ in 0..<1000 where confirmation.state==nil {await Task.yield()}
++        confirmation.cancel(id:try XCTUnwrap(confirmation.state).id);let result=try await task.value
++        XCTAssertEqual(try status(result),"cancelled");XCTAssertEqual(store.saves,0)
++    }
++    func testCalendarRevokedDuringOSPermissionWaitCannotUseReenabledGrant() async throws {
++        let p=Preferences(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.calendarWrite,allow:true)
++        var release:CheckedContinuation<Void,Never>?,writes=0
++        let tools=try MainCalendarCreateTools(confirmation:confirmation,available:{true},prepareAccess:{await withCheckedContinuation{release=$0}},
++            save:{_ in writes+=1;return .saved},timeZone:{self.zone},now:{self.today},writeConsent:p.state)
++        let task=Task {try await tools.execute(calls:[eventCall()],input:.init(itemID:"u",transcript:"내일 오후 3시 병원 일정 1시간 동안 등록해줘"))}
++        for _ in 0..<1000 where release==nil {await Task.yield()}
++        XCTAssertNotNil(release);p.state.choose(.calendarWrite,allow:false);p.state.choose(.calendarWrite,allow:true);release?.resume()
++        let result=try await task.value;XCTAssertEqual(try status(result),"consent_changed");XCTAssertEqual(writes,0);XCTAssertNil(confirmation.state)
++    }
++    func testCalendarOptInStillRequiresOSPermissionAndForeground() async throws {
++        let p=Preferences(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.calendarWrite,allow:true)
++        var writes=0
++        let tools=try MainCalendarCreateTools(confirmation:confirmation,available:{true},prepareAccess:{throw TodayScheduleFailure.permissionDenied},
++            save:{_ in writes+=1;return .saved},timeZone:{self.zone},now:{self.today},writeConsent:p.state)
++        let result=try await tools.execute(calls:[eventCall()],input:.init(itemID:"u",transcript:"내일 오후 3시 병원 일정 1시간 동안 등록해줘"))
++        XCTAssertEqual(try status(result),"permission_denied");XCTAssertEqual(writes,0);XCTAssertNil(confirmation.state)
++    }
++    func testMatchingCalendarOptInPreparesOSAccessAndSavesExactEventOnce() async throws {
++        let p=Preferences(),confirmation=DeviceActionConfirmation(available:{true});p.state.choose(.calendarWrite,allow:true)
++        var permissions=0,writes=0,shown=0
++        confirmation.onChange={if $0 != nil {shown+=1}}
++        let tools=try MainCalendarCreateTools(confirmation:confirmation,available:{true},prepareAccess:{permissions+=1},
++            save:{event in
++                XCTAssertEqual(event.title,"병원");XCTAssertEqual(event.dateText,"2026-10-09")
++                XCTAssertEqual(event.timeText,"15:00");XCTAssertEqual(event.durationMinutes,60)
++                writes+=1;return .saved
++            },timeZone:{self.zone},now:{self.today},writeConsent:p.state)
++        let input=OmniToolInput(itemID:"u",transcript:"내일 오후 3시 병원 일정 1시간 동안 등록해줘")
++        let result=try await tools.execute(calls:[eventCall()],input:input)
++        XCTAssertEqual(try status(result),"completed");XCTAssertEqual(permissions,1);XCTAssertEqual(writes,1);XCTAssertEqual(shown,0)
++        let duplicate=try await tools.execute(calls:[eventCall()],input:input)
++        XCTAssertEqual(try status(duplicate),"duplicate");XCTAssertEqual(writes,1)
++    }
++}
+--- text-chat/Verification/hermes-voice-harness/Tests.swift
+
++++ write-consent/Verification/hermes-voice-harness/Tests.swift
+
+@@ -1101,3 +1101,32 @@
+
+         XCTAssertFalse(voice.textPending);await stop(voice,rig)
+     }
+ }
++
++extension MainVoiceAudioTests {
++    func testWriteConsentAppDefaultsPersistPerScopeAndReopenWithRevision() async throws {
++        let suite="tanoci-consent-tests-"+UUID().uuidString,defaults=try XCTUnwrap(UserDefaults(suiteName:suite))
++        defer{defaults.removePersistentDomain(forName:suite)}
++        let model=PhoneToolWriteConsent(defaults:defaults)
++        XCTAssertFalse(model.allowed(.memoWrite));XCTAssertFalse(model.allowed(.calendarWrite))
++        model.choose(.memoWrite,allow:true);XCTAssertFalse(model.saveFailed);XCTAssertTrue(model.allowed(.memoWrite))
++        let lease=try XCTUnwrap(model.state.capture(tool:"save_note",arguments:["text":"우유 사기"],spoken:"우유 사기 메모해줘"))
++        let reopened=PhoneToolWriteConsent(defaults:defaults)
++        XCTAssertTrue(reopened.allowed(.memoWrite));XCTAssertFalse(reopened.allowed(.calendarWrite))
++        model.choose(.memoWrite,allow:false);model.choose(.memoWrite,allow:true)
++        XCTAssertFalse(model.state.isCurrent(lease));XCTAssertFalse(reopened.state.isCurrent(lease))
++    }
++    func testWriteConsentAppCorruptStoredRevisionNeverGrantsPermission() async throws {
++        let suite="tanoci-consent-tests-"+UUID().uuidString,defaults=try XCTUnwrap(UserDefaults(suiteName:suite))
++        defer{defaults.removePersistentDomain(forName:suite)}
++        defaults.set(["allowed":true,"revision":"-1"],forKey:"tanoci.tool-write-consent.v1.memo_write")
++        let model=PhoneToolWriteConsent(defaults:defaults)
++        XCTAssertFalse(model.allowed(.memoWrite));XCTAssertNil(model.state.capture(tool:"save_note",arguments:["text":"우유 사기"],spoken:"우유 사기 메모해줘"))
++    }
++    func testWriteConsentAppFailedPersistenceDoesNotLeaveEnabledChoice() async throws {
++        let suite="tanoci-consent-tests-"+UUID().uuidString,defaults=try XCTUnwrap(UserDefaults(suiteName:suite))
++        defer{defaults.removePersistentDomain(forName:suite)}
++        let model=PhoneToolWriteConsent(defaults:defaults,persist:{_ in false})
++        model.choose(.memoWrite,allow:true);XCTAssertTrue(model.saveFailed);XCTAssertFalse(model.allowed(.memoWrite))
++        let reopened=PhoneToolWriteConsent(defaults:defaults);XCTAssertFalse(reopened.allowed(.memoWrite))
++    }
++}

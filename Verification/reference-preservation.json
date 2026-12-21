@@ -1,0 +1,52 @@
+{
+  "checkedAtUTC": "2026-10-07T22:12:54.125484+00:00",
+  "scope": "Hashes compared across final verification only; not a pre-development snapshot or whole-repository diff.",
+  "sourceMutationCommandsIssued": false,
+  "unchangedAcrossFinalVerification": true,
+  "files": [
+    {
+      "path": "E:\\project\\workspace\\AGENTS.md",
+      "sha256": "8b7ef1ec5d4ca616c5f3c17aaf78579d118c0c1f287e48dc84f19a9c994371b1"
+    },
+    {
+      "path": "E:\\project\\workspace\\docs\\glasses-sdk.md",
+      "sha256": "0d23b464d7ec04e9c12c16e196f20b4e01d9f6ce0660e6ec97ccf2abe6312eb3"
+    },
+    {
+      "path": "E:\\project\\workspace\\docs\\glasses-vendor-questions.md",
+      "sha256": "f1ff788bfc9825c9333f38fa3c845facbe580f9942172431f66b748350d846f9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\TestAccessBroker.kt",
+      "sha256": "a9f83effaf14f9161c5938347db1ebeaba3581678736b5aeb941571d583519c0"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\ChinaOmniRealtimeClient.kt",
+      "sha256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\CorpusSearchClient.kt",
+      "sha256": "1794cc7faff57e3b28e44a27885866d98d8c7d19127cd5f52ffe5f618c9205f0"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\hermes\\HermesSessionReadiness.kt",
+      "sha256": "780b3605b23b3b0fa6be399fab8bed9ebb47b9f13da012b91166687b295de597"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-08-21\\new-chat\\navigation-play28-20261006\\completion.json",
+      "sha256": "325574e31b64104a76a789c33e20bc32d9fe32ef38834e7e111ec966a69f535c"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-08-21\\new-chat\\hermes-runtime-fix-20261006\\COMPLETION.txt",
+      "sha256": "a6f6647179f89945f7f8669f8289780d2b4df98dd5f9a1785878e6b14b6bc35f"
+    }
+  ]
+}

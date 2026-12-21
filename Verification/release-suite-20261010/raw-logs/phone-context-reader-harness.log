@@ -1,0 +1,60 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-reader-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.26s)
+Test Suite 'All tests' started at 2026-10-09 20:58:16.237
+Test Suite 'debug.xctest' started at 2026-10-09 20:58:16.239
+Test Suite 'PhoneContextReaderTests' started at 2026-10-09 20:58:16.239
+Test Case 'PhoneContextReaderTests.testBackgroundCannotStartRead' started at 2026-10-09 20:58:16.239
+Test Case 'PhoneContextReaderTests.testBackgroundCannotStartRead' passed (0.003 seconds)
+Test Case 'PhoneContextReaderTests.testBackgroundNotificationDuringReadInvalidatesLease' started at 2026-10-09 20:58:16.241
+Test Case 'PhoneContextReaderTests.testBackgroundNotificationDuringReadInvalidatesLease' passed (0.001 seconds)
+Test Case 'PhoneContextReaderTests.testBackgroundStateRecheckedAfterWorkerEvenWithoutNotification' started at 2026-10-09 20:58:16.242
+Test Case 'PhoneContextReaderTests.testBackgroundStateRecheckedAfterWorkerEvenWithoutNotification' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testBlankAndOversizeFieldsAreExcluded' started at 2026-10-09 20:58:16.243
+Test Case 'PhoneContextReaderTests.testBlankAndOversizeFieldsAreExcluded' passed (0.001 seconds)
+Test Case 'PhoneContextReaderTests.testCalendarChangeInvalidatesEntireSnapshot' started at 2026-10-09 20:58:16.243
+Test Case 'PhoneContextReaderTests.testCalendarChangeInvalidatesEntireSnapshot' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testCalendarRevocationBeforeEnumerationCompletesIsRejected' started at 2026-10-09 20:58:16.244
+Test Case 'PhoneContextReaderTests.testCalendarRevocationBeforeEnumerationCompletesIsRejected' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testCanceledAndOutOfWindowEventsDoNotEnterSamples' started at 2026-10-09 20:58:16.244
+Test Case 'PhoneContextReaderTests.testCanceledAndOutOfWindowEventsDoNotEnterSamples' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testCancellationDuringNativeEnumerationDropsSnapshot' started at 2026-10-09 20:58:16.244
+Test Case 'PhoneContextReaderTests.testCancellationDuringNativeEnumerationDropsSnapshot' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testContactEnumerationStopsAt500AcceptedNames' started at 2026-10-09 20:58:16.244
+Test Case 'PhoneContextReaderTests.testContactEnumerationStopsAt500AcceptedNames' passed (0.001 seconds)
+Test Case 'PhoneContextReaderTests.testContactIOFailureKeepsSuccessfulCalendarAndGenericReason' started at 2026-10-09 20:58:16.246
+Test Case 'PhoneContextReaderTests.testContactIOFailureKeepsSuccessfulCalendarAndGenericReason' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testContactRevocationBeforeReturnIsRejected' started at 2026-10-09 20:58:16.246
+Test Case 'PhoneContextReaderTests.testContactRevocationBeforeReturnIsRejected' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testContactsChangeInvalidatesEntireSnapshot' started at 2026-10-09 20:58:16.246
+Test Case 'PhoneContextReaderTests.testContactsChangeInvalidatesEntireSnapshot' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testDeniedSourcesNeverFetchOrPrompt' started at 2026-10-09 20:58:16.246
+Test Case 'PhoneContextReaderTests.testDeniedSourcesNeverFetchOrPrompt' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testEqualEventTimesPreserveEncounterOrder' started at 2026-10-09 20:58:16.246
+Test Case 'PhoneContextReaderTests.testEqualEventTimesPreserveEncounterOrder' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testExcessiveBlankContactsStopWithoutPartialImport' started at 2026-10-09 20:58:16.247
+Test Case 'PhoneContextReaderTests.testExcessiveBlankContactsStopWithoutPartialImport' passed (0.006 seconds)
+Test Case 'PhoneContextReaderTests.testExcessiveEventEnumerationStopsAndDropsPartialCalendar' started at 2026-10-09 20:58:16.253
+Test Case 'PhoneContextReaderTests.testExcessiveEventEnumerationStopsAndDropsPartialCalendar' passed (0.04 seconds)
+Test Case 'PhoneContextReaderTests.testInvalidClockCannotRead' started at 2026-10-09 20:58:16.293
+Test Case 'PhoneContextReaderTests.testInvalidClockCannotRead' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testLimitedContactsAreMarkedWithoutFullAccessClaim' started at 2026-10-09 20:58:16.293
+Test Case 'PhoneContextReaderTests.testLimitedContactsAreMarkedWithoutFullAccessClaim' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testPreCancelledTaskCannotRead' started at 2026-10-09 20:58:16.293
+Test Case 'PhoneContextReaderTests.testPreCancelledTaskCannotRead' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testReadUses56DayPast14DayFutureAndOnlyMinimalFields' started at 2026-10-09 20:58:16.294
+Test Case 'PhoneContextReaderTests.testReadUses56DayPast14DayFutureAndOnlyMinimalFields' passed (0.0 seconds)
+Test Case 'PhoneContextReaderTests.testUnsortedCalendarKeepsEarliest1000RatherThanFirst1000' started at 2026-10-09 20:58:16.294
+Test Case 'PhoneContextReaderTests.testUnsortedCalendarKeepsEarliest1000RatherThanFirst1000' passed (0.004 seconds)
+Test Case 'PhoneContextReaderTests.testWriteOnlyCalendarAndUndecidedContactsAreSkipped' started at 2026-10-09 20:58:16.298
+Test Case 'PhoneContextReaderTests.testWriteOnlyCalendarAndUndecidedContactsAreSkipped' passed (0.0 seconds)
+Test Suite 'PhoneContextReaderTests' passed at 2026-10-09 20:58:16.298
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.059 (0.059) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:58:16.298
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.059 (0.059) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:58:16.298
+	 Executed 22 tests, with 0 failures (0 unexpected) in 0.059 (0.059) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

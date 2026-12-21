@@ -1,0 +1,150 @@
+{
+  "recordedAtUTC": "2026-10-09T17:43:06.791454+00:00",
+  "fullCoreTests": 2446,
+  "additionalCoreTests": 8,
+  "locationTests": 16,
+  "weatherTests": 36,
+  "searchTests": 41,
+  "additionalAppTests": 20,
+  "failures": 0,
+  "existingVoiceOwnerRequired": true,
+  "backgroundConsentPrompt": false,
+  "backgroundGPSRequiresExistingAlways": true,
+  "boundedLocationOnly": true,
+  "staleWeatherCacheCommitBlocked": true,
+  "nativeBuildVerified": false,
+  "physicalBackgroundVerified": false,
+  "liveSearchVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/Onboarding/FirstUseGuideView.swift",
+      "sha256": "a588c0cf4720b29983d96fb3d1cc26be0ff8acfe32798773afd94d96de74640e"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741",
+      "previousCheckpointSHA256": [
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ]
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneSearchLocation.swift",
+      "sha256": "d24d45bb7cbb76bb137c6bcab30125d017c4ae4419aa9d5692637f957b6b4228"
+    },
+    {
+      "path": "App/Services/PhoneWeatherCityAlias.swift",
+      "sha256": "86e4ffa567ce25818d0e539a311c48bf421e24293f8c41f6a845f8d949c03009"
+    },
+    {
+      "path": "App/Services/PhoneWeatherLocation.swift",
+      "sha256": "a2aeee054f6c98fc38c302c41ab21830ddbf1c39043dbfa008b76691d40a41b6"
+    },
+    {
+      "path": "App/Services/PhoneWeatherService.swift",
+      "sha256": "8db6ff1b9b8d463a2b24445b796bff0e13ee4cc862b8cd1ad2f093404bbc9e3e"
+    },
+    {
+      "path": "App/Services/PhoneWeatherWebSearch.swift",
+      "sha256": "846b3a8ecfff4907bf4ccab0a5f736387f01779afea24e2a47c43097b6f49de6"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationReadAccess.swift",
+      "sha256": "6a4cd17a0cd2b68958c2b68be50525e5262549be00e15185501ab8489e54312c"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/ConversationReadAccessTests.swift",
+      "sha256": "d4861bcb70174c5d41ebbdd0fb949201055407957f7052aa6e97588211505713"
+    },
+    {
+      "path": "Verification/background-search-review/previous-source.diff",
+      "sha256": "edfd0c39d1afc9a6c5e1c1d3491ce796063a234dbc9a0aea6d7838c28cc9eba7"
+    },
+    {
+      "path": "Verification/main-public-search-harness/CoreLocation.swift",
+      "sha256": "70b4704164e2af868dc15ac934fac9ae327aa3c6021c6c20344b588552f3f6df"
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd",
+      "previousCheckpointSHA256": [
+        "31f6ca7c14fff15f752c7fa334eb3e844121ddf1b55e6f3fd65338929672b99e"
+      ]
+    },
+    {
+      "path": "Verification/search-location-harness/CoreLocation.swift",
+      "sha256": "70b4704164e2af868dc15ac934fac9ae327aa3c6021c6c20344b588552f3f6df"
+    },
+    {
+      "path": "Verification/search-location-harness/Tests.swift",
+      "sha256": "7df5f597f789b98d0dadd3778ac5aafdaff60ec0f1c2eb70ace2fc718a757014"
+    },
+    {
+      "path": "Verification/weather-harness/CoreLocation.swift",
+      "sha256": "ebfa9f4e67175cafcf63a3c9f38dc8e98553573953d0771956fc7c90395c8229"
+    },
+    {
+      "path": "Verification/weather-harness/Tests.swift",
+      "sha256": "7f998339cbb94191cbc28665c8c9092f20cd5972bdc9acbaafcc38c57be5f1d0"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniLocationService.kt",
+      "sha256": "3eafb0b2ce5651306b8657d617032c37d120ffc7ebbaf3b4903664fa6cfec5a3"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniLocationState.kt",
+      "sha256": "607b4a90b26a499164ba05f1572a8101ddc543a2e125827a75f7b1a5deec31f2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "sha256": "226fdd1a3e4d0bac47abfe8b404ca772532ab84942b61c822a0c151d2830c5d1"
+    }
+  ],
+  "appleDocumentation": [
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/allowsbackgroundlocationupdates",
+    "https://developer.apple.com/documentation/corelocation/requesting-authorization-to-use-location-services"
+  ],
+  "review": [
+    "Only public_search/current_weather use the existing established ordinary voice owner in background. No new background start, write/contact/calendar/navigation consent or personal-memory permission is granted. Pending work captures owner before permission probes; replacement/stopped owners cannot publish even after foreground return.",
+    "Search and weather native adapters perform one bounded fix, require existing Always authorization in background, set allowsBackgroundLocationUpdates only for an owned Always request, then clear it and retire delegates. No continuous location warmup, no location permission prompt, no invented sessionReady. Named weather needs no phone location. Android foreground-started location-session behavior is an intentional remaining platform difference.",
+    "Weather repository is created per physical read with original owner/epoch retained in the fetch closure; permission is rechecked before HTTP and after HTTP before cache commit. Old cancelled operations cannot adopt a replacement owner. Named resolver and regional fallback retain original owner too.",
+    "Paid optional-provider consent presentation is independent from public-read permission. Prior allowed choice works in background; undecided choice stays undecided without UI. Main tool scope/cancellation and confirmed conversation IDs remain active.",
+    "Root locked-search menu now opens a permission explanation and Settings; settings AI status follows actual bundle configuration without enabling the broker. Onboarding obsolete preparing text now describes actual controls. App remains unbuilt/unrendered on Apple.",
+    "Core2446 + location16 + weather36 + search41 execute current source hashes. Four frontend parses are syntax only. Other historical suites were not all rerun; any source hash follow-up below denotes reviewed current snapshots, not re-execution. Original Android drift remains retained."
+  ],
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

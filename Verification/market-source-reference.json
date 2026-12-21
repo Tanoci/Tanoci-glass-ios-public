@@ -1,0 +1,101 @@
+{
+  "recordedAtUTC": "2026-10-09T15:25:50.155453+00:00",
+  "coreTests": 10,
+  "fullCoreTests": 2328,
+  "searchAppTests": 27,
+  "additionalAppTests": 1,
+  "failures": 0,
+  "domainSelectorsConnected": true,
+  "domesticNewsBounded": true,
+  "priceSearchNotPublisherRestricted": true,
+  "foreignMarketNotDomesticRestricted": true,
+  "quoteCapabilityDisclosed": true,
+  "metadataNotEvidence": true,
+  "nativeRuntimeVerified": false,
+  "liveHTTPVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "15943f7ced8f89cdf197893fe9ea846058b1f5da94a2a40e60aae6f14508e25b",
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainMarketSourceDirectory.swift",
+      "sha256": "5bc7ff65d91b3dc8ef022e5b359f5e3a0ef4f875b79a3af5a39d1b5ee509f331"
+    },
+    {
+      "path": "Sources/TanosiCore/MainParallelSearch.swift",
+      "sha256": "829f6c39710e99f2343a2f00068d41f081cc48911753a4e17a8b1542b963e827",
+      "previousCheckpointSHA256": [
+        "4b88dee5c7c472e594dded2eeca5ce4649051729998aee5f5b6da6d9454ed965"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchCoordinator.swift",
+      "sha256": "15e57404d5a144b45369b6cec34ffca71f009306737eeb2839e916bfee5b53c9"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainMarketSourceDirectoryTests.swift",
+      "sha256": "b557dd83949e74593166cbbe7cd59b60d5a9a0c33c74525dae9dc3b1e5152322"
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd",
+      "previousCheckpointSHA256": [
+        "0135a2000fd9cd751939a6396877ffb63108b299e249d3f34bebe62ee59156ca",
+        "02e9c123bf0b95535696497e8422f371a0661c32651f39dae57ade85f5560173",
+        "cc818720b25caa8af6c94fad155814ab0a6e894f2d6b9894d6bee5c707814e58",
+        "31f6ca7c14fff15f752c7fa334eb3e844121ddf1b55e6f3fd65338929672b99e"
+      ]
+    },
+    {
+      "path": "Verification/market-source-review/previous-source.diff",
+      "sha256": "3cbce0145d0051659992f8cc5e320385b67d69eb281c95f194c7126360107cd4"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainMarketSourceDirectory.kt",
+      "sha256": "86aeb70615f4102233a1c0d717cacb1d68bc60d24acd25169aa283e9d96e3d5e"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchMarketCapability.kt",
+      "sha256": "09657dd68052a10d7c6f00df194cca09db86e3894a3c3cf863d5f56a38e265a9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainMarketNewsSearch.kt",
+      "sha256": "c0f9606965bd0e14cbfe4031436bd92ac191de90de9bac6f0aa48a8f023aa496"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "sha256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2"
+    }
+  ],
+  "review": [
+    "Domestic market news uses five Android publisher selectors with a matching prior publisher first. Price questions are not narrowed to newspapers unless explicitly requesting the prior source. Foreign and mixed-market questions preserve prior domains without domestic narrowing. Query and domain privacy validation remains upstream and repeated here.",
+    "Deliberate correction: include English foreign-index/country aliases accepted by the market router. Android scopes currently miss English NIKKEI/HANG SENG and can default those to domestic publishers. iOS tests ensure those remain unrestricted rather than copying that narrowing bug.",
+    "Directory is candidate metadata, never source evidence, search success, direct-crawl permission, publisher AI permission or quote-feed contract. Excerpt-only host policy includes subdomains and rejects lookalike suffixes. It is a policy for the upcoming page reader, not a newly enabled crawler.",
+    "Both legacy and parallel coordinator outputs expose realtime_quote_available=false, quote_capability=not_connected, search_reference_only coverage and source-attributed as-of price requirements. Provider failure and unknown execution receipts remain unchanged. App initial and repair requests use the domain selectors.",
+    "Exact Core2328 and searchApp27 rerun, frontend4 configurations rerun. Historical shared-source records retain suite counts and original hashes with explicit reviewed diff; other App/HTTP harnesses were not rerun this step. Original21 Android reference drift failures retained. No native build/render, live endpoints, hardware or complete Android parity claim."
+  ],
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "normalizationFollowupReference": "search-normalization-reference.json",
+  "normalizationFollowupReview": "Saved source diff reviewed with fullCore2412 and actualAppsearch35. Historical scope/counts retained; remaining harnesses not all rerun; prior hashes retained. App/frontend source unchanged; original Android references unchanged.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

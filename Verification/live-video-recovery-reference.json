@@ -1,0 +1,52 @@
+{
+  "recordedAtUTC": "2026-10-07T05:55:46.499783+00:00",
+  "nativeRuntimeVerified": false,
+  "modelMockTests": 55,
+  "maximumReplacementAttempts": 3,
+  "incidentDeadlineSeconds": 120,
+  "retryDelaysSeconds": [
+    0.25,
+    2,
+    5
+  ],
+  "resetOn": "Actually decoded first frame from replacement source start contract; never SDK ACK, URL or RTSP PLAY",
+  "sourceFiles": [
+    {
+      "path": "App/Services/LiveBroadcastModel.swift",
+      "sha256": "d02e45f6a6ee6d3e9277f489a05572f4ddba17c037b343734134f93e620e2005"
+    },
+    {
+      "path": "App/Services/GlassesProtectedLiveSource.swift",
+      "sha256": "d571ef9be0805c38e4587ae863eb0549cb42c6d22e9a2857e21bf399dc1ae2e2"
+    },
+    {
+      "path": "App/Services/GlassesLiveVideoSource.swift",
+      "sha256": "2f7afa9620732741736bb19f9222cab57f99f5b9a9bf8e4d053227ca23ff0d3a"
+    },
+    {
+      "path": "App/Services/GlassesLiveConnection.swift",
+      "sha256": "a9cac4b86810114b9bc3ba1fe78396a98726d02c358d6c8ae8f259c344a3c18a"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08LiveRecoveryPolicy.kt",
+      "sha256": "76fffccea2bfb569ac0e36e2dc4b3281fb599adeca39e8c9cc185bbfbb6070f0"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08EConnection.kt",
+      "sha256": "078acdce18d6d66c92f0ebf190f89fce648d7ea70f86e9c6d849b875e7fd1c3e"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\LiveStreamController.kt",
+      "sha256": "2da9d51631ac9a5855709ebc3985f07bfb46e3449b6a6bb496f65b4a023c8200"
+    }
+  ],
+  "limitations": [
+    "Current iOS stops after one exhausted 3-attempt/120-second incident; Android LiveStreamController additionally supports guarded task shutdown, device restart and extended incidents after a 15-second cooldown. Those escalations and BLE recovery are not implemented here.",
+    "Input adapters may autonomously start teardown on failure before model notification. The model guarantees HFP and video close barriers before replacement LIVE enable, not HFP-before-every-SDK-exit ordering.",
+    "Apple Wi-Fi physical teardown observation differs from Android Wi-Fi Direct group/interface barrier; unconfirmed close cannot be bypassed.",
+    "No iOS native build, physical glasses/Wi-Fi/HFP, actual RTMPS black/silence continuity, presenter pixels or background runtime verified; TCP-only RTSP remains.",
+    "New tracker requires explicit center presenter reselection; all-faces can resume on a fresh protected frame."
+  ]
+}

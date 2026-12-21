@@ -1,0 +1,399 @@
+[0/1] Planning build
+Building for debugging...
+[0/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Emitting module TanosiCore
+[4/33] Compiling TanosiCore CalendarEventRequest.swift
+[5/33] Compiling TanosiCore ConversationReadAccess.swift
+[6/33] Compiling TanosiCore ConversationTextInput.swift
+[7/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[8/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[9/33] Compiling TanosiCore GlassesVoiceWake.swift
+[10/33] Compiling TanosiCore LiveTranslationSession.swift
+[11/33] Compiling TanosiCore MainConversationCapture.swift
+[12/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[13/33] Compiling TanosiCore MainMemoTools.swift
+[14/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[15/33] Compiling TanosiCore MainParallelSearch.swift
+[16/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[17/33] Compiling TanosiCore MainSearchCoordinator.swift
+[18/33] Compiling TanosiCore MainSearchEvidence.swift
+[19/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[20/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[21/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[22/33] Compiling TanosiCore MainSearchObservation.swift
+[23/33] Compiling TanosiCore MainSearchPageReader.swift
+[24/33] Compiling TanosiCore MainSearchPolicy.swift
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/94] Compiling TanosiCore MainNavigationTools.swift
+[58/94] Compiling TanosiCore MainPersonalizationTools.swift
+[59/94] Compiling TanosiCore MainPublicGithubSearch.swift
+[60/94] Compiling TanosiCore MainPublicSearchTools.swift
+[61/94] Compiling TanosiCore MainToolFailureMessage.swift
+[62/94] Compiling TanosiCore MainWeatherTools.swift
+[63/94] Compiling TanosiCore MeetingJournal.swift
+[64/94] Compiling TanosiCore MeetingProtocol.swift
+[65/94] Compiling TanosiCore OmniToolBatchRunner.swift
+[66/94] Compiling TanosiCore OmniToolExchange.swift
+[67/94] Compiling TanosiCore PublicResearchProtocol.swift
+[68/94] Compiling TanosiCore PublicSearchEvidence.swift
+[69/94] Compiling TanosiCore VisualAnalysisProtocol.swift
+[70/94] Compiling TanosiCore WeatherConversationContext.swift
+[71/94] Compiling TanosiCore ConversationMemory.swift
+[72/94] Compiling TanosiCore ConversationToolRouter.swift
+[73/94] Compiling TanosiCore CorpusSearchClient.swift
+[74/94] Compiling TanosiCore HermesConversationSession.swift
+[75/94] Compiling TanosiCore HermesProtocol.swift
+[76/94] Compiling TanosiCore LiveTranslateProtocol.swift
+[77/94] Compiling TanosiCore LiveTranslationRun.swift
+[78/94] Compiling TanosiCore MainCommunicationRouter.swift
+[79/94] Compiling TanosiCore MainContextTools.swift
+[80/94] Compiling TanosiCore MainCurrentLocation.swift
+[81/94] Compiling TanosiCore MainDeviceClarificationTools.swift
+[82/94] Compiling TanosiCore MainFeatureTools.swift
+[83/94] Compiling TanosiCore MainInspectViewTools.swift
+[84/94] Compiling TanosiCore MainLocationState.swift
+[85/94] Compiling TanosiCore MainNavigatePlaceTools.swift
+[86/95] Wrapping AST for TanosiCore for debugging
+[88/97] Compiling PhoneLocationStateHarness PhoneLocationState.swift
+[89/97] Emitting module PhoneLocationStateHarness
+[91/99] Compiling PhoneLocationStateTests Tests.swift
+[92/99] Emitting module PhoneLocationStateTests
+[93/95] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\.build\x86_64-unknown-windows-msvc\debug\PhoneLocationStateCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC57testAlreadyCancelledRequestDoesNotReadSystemOrInvokeOwneryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC57testAlreadyCancelledRequestDoesNotReadSystemOrInvokeOwneryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC56testAlwaysPreciseReportsPermissionWithoutCoordinateClaimyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC56testAlwaysPreciseReportsPermissionWithoutCoordinateClaimyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC54testDeniedWithServicesEnabledDoesNotOfferAnotherPromptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC54testDeniedWithServicesEnabledDoesNotOfferAnotherPromptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC52testForegroundAndCurrentSessionAreReadForEachRequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC52testForegroundAndCurrentSessionAreReadForEachRequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC53testGloballyDisabledCannotBeReadAsAppPermissionDenialyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC53testGloballyDisabledCannotBeReadAsAppPermissionDenialyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC51testReducedWhenInUseDoesNotClaimPreciseOrBackgroundyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC51testReducedWhenInUseDoesNotClaimPreciseOrBackgroundyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC37testRestrictedHasNoPromptAvailabilityyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC37testRestrictedHasNoPromptAvailabilityyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC57testUndeterminedReportsPromptAvailabilityWithoutPromptingyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAAC57testUndeterminedReportsPromptAvailabilityWithoutPromptingyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\PhoneLocationStateTests.swift.o: locally defined symbol imported: $s23PhoneLocationStateTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s45PhoneLocationStateCheckPackageDiscoveredTests05__allfG0Say6XCTest0I4CaseCm04testJ5Class_SaySS_yAEKctG0hG0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC19authorizationStatusAA015CLAuthorizationF0Ovg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC21accuracyAuthorizationAA010CLAccuracyF0Ovg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s12CoreLocation21CLAuthorizationStatusO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10permission15servicesEnabled10foreground17backgroundGranted12sessionReady20canRequestPermissionA2C0P0O_SbSgS4btcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC23locationServicesEnabledSbyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC9configureyySb_AA21CLAuthorizationStatusOAA23CLAccuracyAuthorizationOtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneLocationStateHarness0abC0O4read12sessionReady10TanosiCore04MainbC0VSbyScMYcc_tYaKFZTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneLocationStateHarness0abC0O4read12sessionReady10TanosiCore04MainbC0VSbyScMYcc_tYaKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateHarness.build\\PhoneLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV11accessIssueSSSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV4jsonSSyKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC5readsSi_SitvgZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneLocationStateTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-location-state-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+[94/95] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-location-state-check\.build\x86_64-unknown-windows-msvc\debug\PhoneLocationStateCheckPackageTests.xctest
+Build complete! (69.17s)
+Test Suite 'All tests' started at 2026-10-09 21:00:23.639
+Test Suite 'debug.xctest' started at 2026-10-09 21:00:23.642
+Test Suite 'PhoneLocationStateTests' started at 2026-10-09 21:00:23.642
+Test Case 'PhoneLocationStateTests.testAlreadyCancelledRequestDoesNotReadSystemOrInvokeOwner' started at 2026-10-09 21:00:23.642
+Test Case 'PhoneLocationStateTests.testAlreadyCancelledRequestDoesNotReadSystemOrInvokeOwner' passed (0.003 seconds)
+Test Case 'PhoneLocationStateTests.testAlwaysPreciseReportsPermissionWithoutCoordinateClaim' started at 2026-10-09 21:00:23.644
+Test Case 'PhoneLocationStateTests.testAlwaysPreciseReportsPermissionWithoutCoordinateClaim' passed (0.002 seconds)
+Test Case 'PhoneLocationStateTests.testDeniedWithServicesEnabledDoesNotOfferAnotherPrompt' started at 2026-10-09 21:00:23.646
+Test Case 'PhoneLocationStateTests.testDeniedWithServicesEnabledDoesNotOfferAnotherPrompt' passed (0.0 seconds)
+Test Case 'PhoneLocationStateTests.testForegroundAndCurrentSessionAreReadForEachRequest' started at 2026-10-09 21:00:23.646
+Test Case 'PhoneLocationStateTests.testForegroundAndCurrentSessionAreReadForEachRequest' passed (0.0 seconds)
+Test Case 'PhoneLocationStateTests.testGloballyDisabledCannotBeReadAsAppPermissionDenial' started at 2026-10-09 21:00:23.647
+Test Case 'PhoneLocationStateTests.testGloballyDisabledCannotBeReadAsAppPermissionDenial' passed (0.0 seconds)
+Test Case 'PhoneLocationStateTests.testReducedWhenInUseDoesNotClaimPreciseOrBackground' started at 2026-10-09 21:00:23.647
+Test Case 'PhoneLocationStateTests.testReducedWhenInUseDoesNotClaimPreciseOrBackground' passed (0.0 seconds)
+Test Case 'PhoneLocationStateTests.testRestrictedHasNoPromptAvailability' started at 2026-10-09 21:00:23.647
+Test Case 'PhoneLocationStateTests.testRestrictedHasNoPromptAvailability' passed (0.0 seconds)
+Test Case 'PhoneLocationStateTests.testUndeterminedReportsPromptAvailabilityWithoutPrompting' started at 2026-10-09 21:00:23.647
+Test Case 'PhoneLocationStateTests.testUndeterminedReportsPromptAvailabilityWithoutPrompting' passed (0.0 seconds)
+Test Suite 'PhoneLocationStateTests' passed at 2026-10-09 21:00:23.647
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 21:00:23.647
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'All tests' passed at 2026-10-09 21:00:23.647
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

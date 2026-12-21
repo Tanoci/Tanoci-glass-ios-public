@@ -1,0 +1,15 @@
+{
+  "recordedAtUTC": "2026-10-07T03:50:55.142844+00:00",
+  "corePolicyAndStoreTests": 14,
+  "customerSettingsSourceConnected": true,
+  "appleKeychainRuntimeVerified": false,
+  "livePublisherConnected": true,
+  "scope": "Android stream settings policy and iOS Keychain/UI source. Exact Core tested on Windows; no Apple Security/UserDefaults/UI runtime test.",
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\StreamTargetStore.kt",
+      "sha256": "96486406d3d5d4379f94ba0f3ac4faf37979c629c5faf28aa54b0e2748de5742"
+    }
+  ],
+  "customerWiringNote": "Source wired through LiveBroadcastModel; 40 mock orchestration tests including initial and later RTMPS recovery plus HFP recovery. Native runtime not verified."
+}

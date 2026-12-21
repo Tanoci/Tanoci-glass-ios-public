@@ -1,0 +1,828 @@
+--- source-pages/App/Platform/ConversationSearchNoticeAssets.swift
+
++++ search-progress/App/Platform/ConversationSearchNoticeAssets.swift
+
+@@ -0,0 +1,24 @@
+
++import CryptoKit
++import Foundation
++import UIKit
++import TanosiCore
++
++enum ConversationSearchNoticeAssets {
++    static func load(_ notice:MainSearchProgressPolicy.Notice) throws->Data {
++        guard let asset=NSDataAsset(name:"conversation_search_"+notice.rawValue) else{throw VoiceFailure.audioUnavailable}
++        let expectedBytes:Int,expected:String
++        switch notice {
++        case .apiCostStart:expectedBytes=157440;expected="d4c4ea2b9cd542b518a743a5d1f552222899968e680f066715e1a3e4dfb03064"
++        case .newsStart:expectedBytes=126720;expected="e9f316d4ee3609a5a6261183fb49bfa527963c6dda155358e27216765e752455"
++        case .priceStart:expectedBytes=126720;expected="63358dc36261f015551d5db75ad0dabce08ef5c6c71664a9677801554e05d9e9"
++        case .generalStart:expectedBytes=134400;expected="701cda4ed93f02d993c7a0f67e2b05dc501fcc9ecbcbde571d4250bca9966a27"
++        case .searchWait:expectedBytes=165120;expected="b1fb62236f6cd15390578cdc3bf2175073a3291ada2b0ca8e4d1daaac5c43c85"
++        case .searchContinues:expectedBytes=207360;expected="c3f7e56b16d0e35657d5154edca22ff3161c704eeaec41be4b0b87e9a6d8ba42"
++        case .readingSources:expectedBytes=145920;expected="cc0163699aa8fa83bea0a90438e2ce1aee24d4e5a097f265d27348cd77869c93"
++        case .checkingDetails:expectedBytes=145920;expected="fbd6964c3c2fd54b2c000750cc13e358ae5b06ef57fba9a619cf3a5414d343c3"
++        case .preparingAnswer:expectedBytes=126720;expected="e93ff85d4c2f541e3c7aaad6cda509495c3537524fb3f7c0b54f77aadb6b8aa6"
++        }
++        guard asset.data.count==expectedBytes,SHA256.hash(data:asset.data).map({String(format:"%02x",$0)}).joined()==expected else{throw VoiceFailure.audioUnavailable}
++        return asset.data
++    }
++}
+--- source-pages/App/Platform/ConversationSearchProgress.swift
+
++++ search-progress/App/Platform/ConversationSearchProgress.swift
+
+@@ -0,0 +1,88 @@
+
++import Foundation
++import TanosiCore
++
++/// Progress uses the already selected response output. It never opens capture,
++/// chooses a new route, synthesizes speech or interrupts another audio owner.
++@MainActor final class ConversationSearchProgress {
++    typealias Policy=MainSearchProgressPolicy
++    private let audio:ConversationAudioRouter,read:@MainActor(Policy.Notice)throws->Data
++    private let gateProvider:@MainActor(Bool)->Policy.AudioGate
++    private var policy:Policy?,owner:Policy.Owner?,pending=false,requestID:UUID?
++    private var task:Task<Void,Never>?,timerID:UUID?,playingID:UUID?
++    private(set) var preparingAnswer=false
++    init(audio:ConversationAudioRouter,read:@escaping @MainActor(Policy.Notice)throws->Data={try ConversationSearchNoticeAssets.load($0)},
++         gate:@escaping @MainActor(Bool)->Policy.AudioGate) {self.audio=audio;self.read=read;gateProvider=gate}
++    func begin(owner:Policy.Owner,question:String,localOrWeather:Bool) {
++        if self.owner != owner {
++            reset();self.owner=owner
++            policy=try? Policy(owner:owner,startNotice:Policy.selectStart(question:question,publicQueryAllowed:PublicSearchQueryPolicy.allowed(question),localOrWeather:localOrWeather),startedAtMS:WalkingClock.milliseconds)
++        }
++        preparingAnswer=false;requestID=nil;policy?.resumeSearch(owner:owner);pending=true;startTimer()
++    }
++    func observe(owner:Policy.Owner,progress:MainSearchCoordinator.Progress) {
++        guard self.owner==owner,pending,policy != nil else{return}
++        if progress.stage == .searching,requestID==nil {requestID=progress.requestID}
++        guard progress.requestID==requestID else{return}
++        switch progress.stage {
++        case .readingSources:policy?.observe(owner:owner,stage:.readingSources)
++        case .repairingCoverage:policy?.observe(owner:owner,stage:.checkingDetails)
++        case .searching,.completed:break // Completion alone never invents an audible stage.
++        }
++    }
++    func prepareAnswer() {
++        guard let owner,policy != nil else{return}
++        policy?.observe(owner:owner,stage:.preparingAnswer);preparingAnswer=true;pending=true;startTimer()
++    }
++    func pauseAndDrain() async {
++        let old=task;cancelPending();await old?.value
++    }
++    func finish() async {
++        await pauseAndDrain();if let owner {policy?.finish(owner:owner)};preparingAnswer=false
++    }
++    func reset() {
++        cancelPending();if let owner {policy?.finish(owner:owner)}
++        policy=nil;owner=nil;requestID=nil;preparingAnswer=false
++    }
++    private func cancelPending() {
++        pending=false;timerID=nil;task?.cancel();task=nil
++        if playingID != nil {audio.interruptOutput();playingID=nil}
++    }
++    private func gate()->Policy.AudioGate {
++        let current=gateProvider(playingID != nil)
++        return .init(owner:current.owner,active:current.active,workPending:pending && current.workPending,voiceEnabled:current.voiceEnabled,
++            muted:current.muted,audioBusy:current.audioBusy,answerPlaying:current.answerPlaying)
++    }
++    private func startTimer() {
++        guard task==nil,policy != nil,pending else{return}
++        let id=UUID();timerID=id
++        task=Task { [weak self] in
++            guard let self else{return}
++            while !Task.isCancelled,self.timerID==id,self.pending {
++                let gate=self.gate()
++                if let cue=self.policy?.next(nowMS:WalkingClock.milliseconds,gate:gate) {await self.play(cue,timer:id)}
++                do{try await Task.sleep(nanoseconds:100_000_000)}catch{return}
++            }
++        }
++    }
++    private func play(_ cue:Policy.Cue,timer:UUID) async {
++        guard timerID==timer,!Task.isCancelled,policy?.canPlay(cue,gate:gate())==true,
++              let pcm=try? read(cue.notice),!pcm.isEmpty,pcm.count.isMultiple(of:2),pcm.count<=336_000,
++              timerID==timer,!Task.isCancelled,policy?.canPlay(cue,gate:gate())==true else{return}
++        let playback=UUID();playingID=playback
++        defer {if playingID==playback {audio.interruptOutput();playingID=nil}}
++        let deadline=ProcessInfo.processInfo.systemUptime+7
++        var offset=0
++        do {
++            while offset<pcm.count || audio.isPlaying {
++                try Task.checkCancellation()
++                guard timerID==timer,playingID==playback,policy?.canPlay(cue,gate:gate())==true,
++                      ProcessInfo.processInfo.systemUptime<deadline else{return}
++                if offset<pcm.count {
++                    let end=min(offset+9_600,pcm.count)
++                    if audio.availablePlaybackBytes>=end-offset {try audio.play(pcm.subdata(in:offset..<end));offset=end;continue}
++                }
++                try await Task.sleep(nanoseconds:5_000_000)
++            }
++        } catch {return} // Optional local progress failure cannot turn retrieval into success/failure.
++    }
++}
+--- source-pages/App/Services/LiveVoiceConversation.swift
+
++++ search-progress/App/Services/LiveVoiceConversation.swift
+
+@@ -26,6 +26,14 @@
+
+     @Published private(set) var audioRouteLabel = "폰 마이크 · 폰 스피커"
+     var isRunning: Bool { phase == .preparing || phase == .active || phase == .reconnecting }
+     private let audio: ConversationAudioRouter
++    private lazy var searchProgress=ConversationSearchProgress(audio:audio,gate:{[weak self] ownPlayback in
++        guard let self else{return .init(owner:.init(session:"",turn:""),active:false)}
++        return .init(owner:self.searchProgressOwner,active:self.phase == .active && !self.personalizationPreview(),
++            voiceEnabled:!self.textInput || self.speakTextReplies,
++            audioBusy:self.navigationHeld || self.walkingAudio.busy || self.choosingOutput || self.receiptPlayback != nil,
++            answerPlaying:self.audio.isPlaying && !ownPlayback)
++    })
++    private var searchProgressOwner:MainSearchProgressPolicy.Owner {.init(session:generation.uuidString,turn:machine.currentTurnItemID ?? "")}
+     private var captureWork: Task<Void,Never>?
+     private var captureRecheckAfter: Int64 = 0
+     private var glassesInputAfter: Double = 0
+@@ -149,6 +157,7 @@
+
+             let actions = try machine.submitText(value,itemID:"typed-"+UUID().uuidString.lowercased())
+             let messages = actions.compactMap { if case .send(let value) = $0 { return value }; return nil }
+             try outbound.appendBatch(messages)
++            searchProgress.reset()
+             featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession()
+             textPending = true; searchSources = []
+             for action in actions {
+@@ -414,22 +423,35 @@
+
+                         attachWalkingAudio(ticket: ticket)
+                         deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                     case .audio(_, let pcm):
++                        await searchProgress.finish()
++                        guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                         if !textInput || speakTextReplies { try audio.play(pcm) }
+-                    case .interruptOutput: receiptPlayback?.cancel(); receiptPlayback=nil; audio.interruptOutput()
++                    case .interruptOutput:
++                        await searchProgress.pauseAndDrain()
++                        guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
++                        receiptPlayback?.cancel(); receiptPlayback=nil; audio.interruptOutput()
+                     case .responseProgress: break
+                     case .verifiedReceiptAudio(_, let packets):
++                        await searchProgress.finish()
++                        guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                         if !textInput || speakTextReplies { beginReceiptPlayback(packets,ticket:ticket,transportID:transportID) }
+                     case .receiptRejected(let text): featureTools?.cancelPending();message=text
+                     case .inputText(let id, let text): updateLine(id: transportID.uuidString + "-user-" + id, user: true, text: text)
+                     case .outputText(let id, let text): updateLine(id: transportID.uuidString + "-assistant-" + id, user: false, text: text)
+                     case .responseEnded:
++                        if !actions.contains(where:{if case .toolCalls = $0 {return true};return false}) {
++                            await searchProgress.finish()
++                            guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
++                        }
+                         if audio.requiresEchoSuppression { glassesInputAfter = WalkingClock.seconds + 0.2 }
+                         message = receiptPlayback == nil ? (audio.inputSuspended ? "안경 작업이 끝나면 다시 들을게요." : "편하게 말씀해 주세요.") : "기능 결과를 안내하고 있어요."
+                         if !machine.turnInProgress, receiptPlayback == nil { featureTools?.answerEnded(input: machine.completedTurnInput, now: WalkingClock.seconds) }
+-                    case .speechStarted: searchSources = []; toolWork?.cancel(); toolWork = nil; featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession(); message = "말씀을 듣고 있어요."
++                    case .speechStarted: searchProgress.reset();searchSources = []; toolWork?.cancel(); toolWork = nil; featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession(); message = "말씀을 듣고 있어요."
+                     case .responseStarted:
++                        let continueProgress=searchProgress.preparingAnswer
++                        await searchProgress.pauseAndDrain()
+                         await buttonWork?.value
+                         guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+@@ -444,6 +466,7 @@
+
+                             }
+                         } else { try await audio.beginResponse() }
+                         guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
++                        if continueProgress {searchProgress.prepareAnswer()}
+                         message = "답변 준비 중이에요."
+                     case .speechStopped: message = "답변 준비 중이에요."
+                     case .toolCalls(let responseID, let calls):
+@@ -525,6 +548,12 @@
+
+             guard let self else { return }
+             do {
+                 try await self.audio.suspendForTools(calls)
++                guard self.generation==ticket,self.transport==transportID,!Task.isCancelled,self.machine.toolResponseIsCurrent(responseID) else{throw CancellationError()}
++                let progressEligible=calls.contains{["public_search","current_weather","navigate_place"].contains($0.name)}
++                if progressEligible,let input=self.machine.confirmedToolInput(responseID:responseID) {
++                    self.searchProgress.begin(owner:self.searchProgressOwner,question:input.transcript,
++                        localOrWeather:calls.contains{$0.name=="current_weather" || $0.name=="navigate_place"} || MainSearchPolicy.route(input.transcript) == .local)
++                }
+                 let outputs = try await OmniToolBatchRunner.run(calls: calls, executor: toolExecutor,
+                     current: { [weak self] in
+                         guard let self else { return false }
+@@ -533,6 +562,8 @@
+
+                     }, input: { [weak self] in self?.machine.confirmedToolInput(responseID: responseID) })
+                 guard self.generation == ticket, self.transport == transportID, !Task.isCancelled, self.checkPersonalizationConsent(),
+                       let socket = self.socket else { return }
++                if progressEligible {await self.searchProgress.pauseAndDrain()}
++                guard self.generation==ticket,self.transport==transportID,!Task.isCancelled,self.machine.toolResponseIsCurrent(responseID) else{return}
+                 if let request = self.communicationActions?.takeConfirmed() {
+                     self.completeCommunicationHandoff(request)
+                     return
+@@ -546,6 +577,10 @@
+
+                 try self.outbound.appendBatch(messages)
+                 self.startWriter(socket: socket, ticket: ticket)
+                 self.toolWork = nil; self.message = "답변 준비 중이에요."
++                if progressEligible,outputs.contains(where:{output in
++                    guard let result=try? JSONSerialization.jsonObject(with:Data(output.json.utf8)) as? [String:Any] else{return false}
++                    return result["ok"] as? Bool==true && !(result["evidence"] as? String ?? "").isEmpty && !MainSearchEvidence.sources(result).isEmpty
++                }) {self.searchProgress.prepareAnswer()}
+             } catch is CancellationError {
+                 // A new utterance/stop retires this task. Never clear its replacement.
+                 if self.generation == ticket, self.transport == transportID,
+@@ -554,6 +589,10 @@
+
+                 if self.generation == ticket, self.transport == transportID { self.terminate(failure: .invalidProtocol) }
+             }
+         }
++    }
++    func observeSearchProgress(request:MainPublicSearchRequest,progress:MainSearchCoordinator.Progress) {
++        guard phase == .active,searchConversation?.sessionID==request.sessionID,machine.currentTurnItemID==request.input.itemID else{return}
++        searchProgress.observe(owner:searchProgressOwner,progress:progress)
+     }
+     private func startCapture(ticket: UUID) async throws {
+         guard generation == ticket, let lease, activities.owns(lease),
+@@ -792,6 +831,7 @@
+
+         if !textPending, phase == .active { message = "메시지를 입력해 주세요." }
+     }
+     private func terminate(failure: VoiceFailure?) {
++        searchProgress.reset()
+         let usedGlasses = audio.fromGlasses
+         buttonUpload?.cancel(); buttonUpload = nil
+         if let pending = buttonWork {
+--- source-pages/App/Services/PhoneMainPublicSearch.swift
+
++++ search-progress/App/Services/PhoneMainPublicSearch.swift
+
+@@ -12,6 +12,8 @@
+
+     private let publicSearchConsent:PhonePerplexityConsent?,perplexity:PerplexitySearchClient?
+     private let pageReader:MainSearchPageReader?
+     private var job: Task<String, Error>?, epoch = UUID()
++    private var progressInvocation:UUID?
++    var onProgress:(@MainActor(MainPublicSearchRequest,MainSearchCoordinator.Progress)->Void)?
+     private var sourceContext=MainSearchSourceContext(),sourceContextSession:String?
+     private(set) var sources: [MainSearchSource] = []
+     private(set) var places: [RegisteredPlaceEvidence] = []
+@@ -62,6 +64,7 @@
+
+         let previousSeed=rereadPrevious ? try OmniProtocol.json(["ok":true,"provider":"previous_public_sources","evidence":"",
+             "sources":knownSources.map(\.json),"search_executed":false,"search_count":0]) : nil
+         let ticket = epoch
++        let invocation=UUID();progressInvocation=invocation
+         // This grant belongs only to the confirmed public lookup. It neither
+         // changes the manual navigation opt-in nor grants OS location access.
+         let queryGrant = NavigationConsentGate(granted:true)
+@@ -85,7 +88,11 @@
+
+             }
+         } else{parallel=nil;repair=nil}
+         let run = PhonePublicSearchRun(request:request,location:location,
+-            transport:transport(queryGrant,coordinateGrant),research:research,corpus:corpus,specialist:specialist,parallel:parallel,repair:repair,pageReader:pageReader)
++            transport:transport(queryGrant,coordinateGrant),research:research,corpus:corpus,specialist:specialist,parallel:parallel,repair:repair,pageReader:pageReader,
++            progress:{[weak self] progress in Task {@MainActor in
++                guard let self,self.epoch==ticket,self.progressInvocation==invocation,current() else{return}
++                self.onProgress?(request,progress)
++            }})
+         sources = []; places = []; completedSessionID = nil; completedTurnID = nil
+         let task = Task {
+             let lookup:Provider={[personalization] _ in
+@@ -98,7 +105,7 @@
+
+             }
+             return try await lookup(request.query)
+         }; job = task
+-        defer { queryGrant.revoke(); coordinateGrant.revoke(); job = nil }
++        defer { queryGrant.revoke(); coordinateGrant.revoke(); job = nil;if progressInvocation==invocation {progressInvocation=nil} }
+         return try await withTaskCancellationHandler {
+             let raw = try await task.value
+             try Task.checkCancellation()
+@@ -120,6 +127,7 @@
+
+ 
+     func cancel() {
+         epoch = UUID(); job?.cancel(); location.cancel()
++        progressInvocation=nil
+         sourceContext.clear();sourceContextSession=nil
+         sources = []; places = []; completedSessionID = nil; completedTurnID = nil
+     }
+@@ -131,13 +139,15 @@
+
+     let research: MainSearchCoordinator.Provider, corpus: MainSearchCoordinator.Provider?, specialist: MainSearchCoordinator.Provider?
+     let parallel:MainSearchCoordinator.Provider?,repair:MainSearchCoordinator.Provider?
+     let pageReader:MainSearchPageReader?
++    let progress:@Sendable(MainSearchCoordinator.Progress)->Void
+     var snapshot: PhoneSearchLocation.Snapshot?, places: [RegisteredPlaceEvidence] = []
+     init(request: MainPublicSearchRequest, location: PhoneSearchLocation, transport: any KakaoEvidenceTransport,
+-         research: @escaping MainSearchCoordinator.Provider, corpus: MainSearchCoordinator.Provider?, specialist: MainSearchCoordinator.Provider?,parallel:MainSearchCoordinator.Provider?=nil,repair:MainSearchCoordinator.Provider?=nil,pageReader:MainSearchPageReader?=nil) {
++         research: @escaping MainSearchCoordinator.Provider, corpus: MainSearchCoordinator.Provider?, specialist: MainSearchCoordinator.Provider?,parallel:MainSearchCoordinator.Provider?=nil,repair:MainSearchCoordinator.Provider?=nil,pageReader:MainSearchPageReader?=nil,progress:@escaping @Sendable(MainSearchCoordinator.Progress)->Void={_ in}) {
+         self.request = request; self.location = location; local = .init(transport:transport); web = .init(transport:transport)
+         self.research = research; self.corpus = corpus; self.specialist = specialist
+         self.parallel=parallel;self.repair=repair
+         self.pageReader=pageReader
++        self.progress=progress
+     }
+     func search() async throws -> String {
+         let regional = try MainRegionalSearch(localConfigured:{ true },localSearch:{ try await self.localPlaces($0) },
+@@ -147,7 +157,7 @@
+
+             return try await self.documents(query)
+         },research:research,readPages:{[pageReader] query,raw in
+             guard let pageReader else{return raw};return try await pageReader.enrich(query:query,raw:raw)
+-        },corpusSearch:corpus,specialistSearch:specialist,parallelSearch:parallel,parallelRepairSearch:repair)
++        },corpusSearch:corpus,specialistSearch:specialist,parallelSearch:parallel,parallelRepairSearch:repair,onProgress:progress)
+         return try await coordinator.search(request.query)
+     }
+     func clearPlaces() { places = [] }
+--- source-pages/App/TanosiApp.swift
+
++++ search-progress/App/TanosiApp.swift
+
+@@ -169,7 +169,7 @@
+
+         let tools: (any ConversationToolExecuting)?
+         if let baseTools, let communicationTools { tools = MainCommunicationRouter(base:baseTools,communication:communicationTools) }
+         else { tools = baseTools }
+-        _voice = StateObject(wrappedValue: LiveVoiceConversation(activities: workspace.activities,
++        let mainVoice = LiveVoiceConversation(activities: workspace.activities,
+             walkingAudio: workspace.walkingAudio, tools: tools, featureTools: featureTools, deviceConfirmation:deviceConfirmation,
+             communicationActions:communicationActions,communicationUI:communicationUI,
+             communicationPending:{ communicationTools?.hasPending ?? false }, weatherConversation: weatherConversation,
+@@ -181,7 +181,9 @@
+
+                 let combined = try ConversationToolRouter(base:baseTools,personalization:personal,singleCallToolNames:singleCallTools)
+                 if let communicationTools { return try personalization.tracking(MainCommunicationRouter(base:combined,communication:communicationTools)) }
+                 return try personalization.tracking(combined)
+-            }))
++            })
++        publicSearch?.onProgress={ [weak mainVoice] request,progress in mainVoice?.observeSearchProgress(request:request,progress:progress) }
++        _voice = StateObject(wrappedValue:mainVoice)
+         _translation = StateObject(wrappedValue: LiveTranslationModel(activities: workspace.activities,
+             currentGlasses: { !model.demoEnabled && model.live.phase == .connected ? model.live.selected : nil },
+             makeCapture: { model.makeTranslationCapture() }))
+--- source-pages/Sources/TanosiCore/MainSearchProgressPolicy.swift
+
++++ search-progress/Sources/TanosiCore/MainSearchProgressPolicy.swift
+
+@@ -0,0 +1,84 @@
+
++import Foundation
++
++/// Fixed local progress clips only. No query, source or profile is stored here.
++public struct MainSearchProgressPolicy:Sendable {
++    public struct Owner:Equatable,Sendable {
++        public let session:String,turn:String
++        public init(session:String,turn:String){self.session=session;self.turn=turn}
++    }
++    public enum Notice:String,CaseIterable,Sendable {
++        case apiCostStart="api_cost_start",newsStart="news_start",priceStart="price_start",generalStart="general_start",searchWait="search_wait"
++        case searchContinues="search_continues",readingSources="reading_sources",checkingDetails="checking_details",preparingAnswer="preparing_answer"
++        public var text:String {
++            switch self {
++            case .apiCostStart:return "GPT API 비용을 확인해 보겠습니다."
++            case .newsStart:return "요청하신 뉴스를 찾아보겠습니다."
++            case .priceStart:return "가격과 기준 시점을 확인해 보겠습니다."
++            case .generalStart:return "질문에 맞는 자료를 찾아보겠습니다."
++            case .searchWait:return "잠시만요. 지금 찾아보고 있어요."
++            case .searchContinues:return "검색을 계속하고 있습니다. 조금만 기다려 주세요."
++            case .readingSources:return "관련 자료의 내용을 확인하고 있습니다."
++            case .checkingDetails:return "부족한 정보를 추가로 확인하고 있습니다."
++            case .preparingAnswer:return "찾은 자료를 정리하고 있습니다."
++            }
++        }
++    }
++    public enum Stage:Sendable {case searching,readingSources,checkingDetails,preparingAnswer}
++    public struct AudioGate:Sendable {
++        public let owner:Owner,active:Bool,workPending:Bool,voiceEnabled:Bool,muted:Bool,audioBusy:Bool,answerPlaying:Bool
++        public init(owner:Owner,active:Bool=true,workPending:Bool=true,voiceEnabled:Bool=true,muted:Bool=false,audioBusy:Bool=false,answerPlaying:Bool=false) {
++            self.owner=owner;self.active=active;self.workPending=workPending;self.voiceEnabled=voiceEnabled;self.muted=muted;self.audioBusy=audioBusy;self.answerPlaying=answerPlaying
++        }
++        fileprivate var audible:Bool {voiceEnabled && !muted && !audioBusy && !answerPlaying}
++    }
++    public final class Cue:Sendable {
++        public let owner:Owner,notice:Notice,stage:Stage,sequence:Int,issuedAtMS:Int64
++        fileprivate init(owner:Owner,notice:Notice,stage:Stage,sequence:Int,issuedAtMS:Int64) {
++            self.owner=owner;self.notice=notice;self.stage=stage;self.sequence=sequence;self.issuedAtMS=issuedAtMS
++        }
++    }
++    private let owner:Owner,startNotice:Notice,startedAtMS:Int64,initialDelayMS:Int64,intervalMS:Int64,maxFollowups:Int
++    private var stage=Stage.searching,ended=false,lastCueAtMS:Int64?,sequence=0,followups=0,latestCue:Cue?,announced=Set<Notice>()
++    public init(owner:Owner,startNotice:Notice,startedAtMS:Int64,initialDelayMS:Int64=700,intervalMS:Int64=10_000,maxFollowups:Int=3) throws {
++        guard initialDelayMS>=0,intervalMS>0,(0...3).contains(maxFollowups),Self.starts.contains(startNotice) else{throw PublicSearchFailure.invalidResponse}
++        self.owner=owner;self.startNotice=startNotice;self.startedAtMS=startedAtMS;self.initialDelayMS=initialDelayMS;self.intervalMS=intervalMS;self.maxFollowups=maxFollowups
++    }
++    public mutating func observe(owner:Owner,stage:Stage) {
++        guard !ended,owner==self.owner,self.stage != .preparingAnswer else{return};self.stage=stage
++    }
++    public mutating func finish(owner:Owner){if owner==self.owner {ended=true}}
++    public mutating func resumeSearch(owner:Owner){if !ended,owner==self.owner {stage = .searching}}
++    public mutating func next(nowMS:Int64,gate:AudioGate)->Cue? {
++        guard gate.owner==owner,!ended else{return nil}
++        guard gate.active,gate.workPending else{ended=true;return nil}
++        guard gate.audible,nowMS>=startedAtMS else{return nil}
++        let delta=nowMS.subtractingReportingOverflow(lastCueAtMS ?? startedAtMS)
++        guard !delta.overflow,delta.partialValue >= (lastCueAtMS==nil ? initialDelayMS:intervalMS),lastCueAtMS==nil || followups<maxFollowups else{return nil}
++        let selected:Notice
++        switch stage {
++        case .searching:selected=lastCueAtMS==nil ? startNotice:.searchContinues
++        case .readingSources:selected = .readingSources
++        case .checkingDetails:selected = .checkingDetails
++        case .preparingAnswer:selected = .preparingAnswer
++        }
++        let notice=announced.contains(selected) && [.readingSources,.checkingDetails].contains(selected) ? Notice.searchContinues:selected
++        announced.insert(notice);if lastCueAtMS != nil {followups+=1};lastCueAtMS=nowMS;sequence+=1
++        let cue=Cue(owner:owner,notice:notice,stage:stage,sequence:sequence,issuedAtMS:nowMS);latestCue=cue;return cue
++    }
++    /// Recheck after loading the fixed asset and before every appended PCM chunk.
++    public func canPlay(_ cue:Cue,gate:AudioGate)->Bool {
++        !ended && cue===latestCue && gate.owner==owner && cue.owner==owner && cue.sequence==sequence && cue.stage==stage
++            && gate.active && gate.workPending && gate.audible
++    }
++    private static let starts:Set<Notice>=[.apiCostStart,.newsStart,.priceStart,.generalStart,.searchWait]
++    public static func selectStart(question:String,publicQueryAllowed:Bool,localOrWeather:Bool=false)->Notice {
++        guard publicQueryAllowed else{return .generalStart}
++        if localOrWeather{return .searchWait}
++        let cost=SearchPattern.has(question,"비용|요금|가격|과금|얼마|pricing|price|cost|charges?")
++        if cost,SearchPattern.has(question,#"GPT|OpenAI|오픈\s*AI|오픈에이아이"#),SearchPattern.has(question,"API|에이피아이|토큰|tokens?") {return .apiCostStart}
++        if SearchPattern.has(question,"뉴스|소식|news|headlines"){return .newsStart}
++        if cost,SearchPattern.has(question,#"\bAPI\b|에이피아이"#){return .generalStart}
++        if SearchPattern.has(question,#"가격|시세|주가|환율|얼마|price|pricing|quote|exchange\s+rate"#){return .priceStart}
++        return .generalStart
++    }
++}
+--- source-pages/Tanosi.xcodeproj/project.pbxproj
+
++++ search-progress/Tanosi.xcodeproj/project.pbxproj
+
+@@ -375,6 +375,26 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "9CCCA8FA983B26CAB99F475B";
+ 		};
++		"6369238A2DCCBCCBB1B7AC16" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Platform/ConversationSearchNoticeAssets.swift";
++			"sourceTree" = "<group>";
++		};
++		"A02891098140B5AAFE571897" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "6369238A2DCCBCCBB1B7AC16";
++		};
++		"783486B2635F51829A9F394E" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Platform/ConversationSearchProgress.swift";
++			"sourceTree" = "<group>";
++		};
++		"E11EDB99BB73A2B68676E529" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "783486B2635F51829A9F394E";
++		};
+ 		"B1C124645EC238FEBA076AAA" = {
+ 			"isa" = "PBXFileReference";
+ 			"lastKnownFileType" = "sourcecode.swift";
+@@ -1355,7 +1375,7 @@
+
+ 		};
+ 		"FC233BDA2344D97687F5A251" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
++			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "6369238A2DCCBCCBB1B7AC16", "783486B2635F51829A9F394E", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
+ 			"path" = "App";
+ 			"sourceTree" = "<group>";
+ 		};
+@@ -1441,7 +1461,7 @@
+
+ 		"878A52FC5FF6A57D50B7B870" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
++			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "A02891098140B5AAFE571897", "E11EDB99BB73A2B68676E529", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"E2AA269EB967A8853A258BFA" = {
+@@ -1825,6 +1845,14 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "9CCCA8FA983B26CAB99F475B";
+ 		};
++		"FD809F136546053022FFD3C7" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "6369238A2DCCBCCBB1B7AC16";
++		};
++		"A13A3EFEE2DC0FB6B0819B63" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "783486B2635F51829A9F394E";
++		};
+ 		"07621B7A187F1668BA52287B" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "B1C124645EC238FEBA076AAA";
+@@ -2212,7 +2240,7 @@
+
+ 		"8CAACECCEBCEC40D7B76C839" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
++			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "FD809F136546053022FFD3C7", "A13A3EFEE2DC0FB6B0819B63", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"8452107819A961804D047ECC" = {
+--- source-pages/Tests/TanosiCoreTests/MainSearchProgressPolicyTests.swift
+
++++ search-progress/Tests/TanosiCoreTests/MainSearchProgressPolicyTests.swift
+
+@@ -0,0 +1,80 @@
+
++import XCTest
++@testable import TanosiCore
++
++final class MainSearchProgressPolicyTests:XCTestCase {
++    private let owner=MainSearchProgressPolicy.Owner(session:"session",turn:"turn"),other=MainSearchProgressPolicy.Owner(session:"other",turn:"turn")
++    private func policy() throws->MainSearchProgressPolicy {try .init(owner:owner,startNotice:.generalStart,startedAtMS:100)}
++    private var gate:MainSearchProgressPolicy.AudioGate {.init(owner:owner)}
++    func testQuickSearchHasNoCueAndFirstDelayIsExactlySevenHundredMS() throws {
++        var p=try policy();XCTAssertNil(p.next(nowMS:799,gate:gate));XCTAssertEqual(p.next(nowMS:800,gate:gate)?.notice,.generalStart)
++    }
++    func testFixedStartCategoriesMatchAndroidWithoutKeepingQuestion() {
++        for (q,n):(String,MainSearchProgressPolicy.Notice) in [("GPT API 토큰 비용",.apiCostStart),("오늘 뉴스",.newsStart),("삼성전자 주가",.priceStart),("대한민국 수도",.generalStart),("Claude API 비용",.generalStart),("OpenAI 구독 가격",.priceStart),("API 뉴스 가격",.newsStart)] {XCTAssertEqual(MainSearchProgressPolicy.selectStart(question:q,publicQueryAllowed:true),n,q)}
++    }
++    func testPrivateAndLocalWeatherQuestionsUseOnlyGenericRecordings() {
++        XCTAssertEqual(MainSearchProgressPolicy.selectStart(question:"내 계좌 GPT API 비용",publicQueryAllowed:false),.generalStart)
++        XCTAssertEqual(MainSearchProgressPolicy.selectStart(question:"근처 가격",publicQueryAllowed:true,localOrWeather:true),.searchWait)
++    }
++    func testFollowupsWaitWholeIntervalWithoutClockCatchupBurst() throws {
++        var p=try policy();_=p.next(nowMS:800,gate:gate);XCTAssertNil(p.next(nowMS:10_799,gate:gate));XCTAssertEqual(p.next(nowMS:40_800,gate:gate)?.sequence,2);XCTAssertNil(p.next(nowMS:40_800,gate:gate));XCTAssertNil(p.next(nowMS:40_801,gate:gate))
++    }
++    func testAtMostFourClipsPerTurn() throws {
++        var p=try policy();for n in 0..<4 {XCTAssertEqual(p.next(nowMS:800+Int64(n)*10_000,gate:gate)?.sequence,n+1)}
++        XCTAssertNil(p.next(nowMS:100_000,gate:gate))
++    }
++    func testMuteVoiceOffAudioBusyAndAnswerPlayingDoNotConsumeCue() throws {
++        for blocked in [MainSearchProgressPolicy.AudioGate(owner:owner,voiceEnabled:false),.init(owner:owner,muted:true),.init(owner:owner,audioBusy:true),.init(owner:owner,answerPlaying:true)] {
++            var p=try policy();XCTAssertNil(p.next(nowMS:20_000,gate:blocked));XCTAssertEqual(p.next(nowMS:20_001,gate:gate)?.sequence,1)
++        }
++    }
++    func testInactiveOrNoPendingWorkPermanentlyEndsPolicy() throws {
++        for blocked in [MainSearchProgressPolicy.AudioGate(owner:owner,active:false),.init(owner:owner,workPending:false)] {
++            var p=try policy();XCTAssertNil(p.next(nowMS:800,gate:blocked));XCTAssertNil(p.next(nowMS:20_000,gate:gate))
++        }
++    }
++    func testStaleOwnerCannotConsumeOrFinishCurrentPolicy() throws {
++        var p=try policy();p.finish(owner:other);XCTAssertNil(p.next(nowMS:800,gate:.init(owner:other,active:false)));XCTAssertEqual(p.next(nowMS:801,gate:gate)?.sequence,1)
++    }
++    func testStagesComeFromObservedWorkNotElapsedTime() throws {
++        var p=try policy();XCTAssertEqual(p.next(nowMS:100_000,gate:gate)?.notice,.generalStart);XCTAssertEqual(p.next(nowMS:110_000,gate:gate)?.notice,.searchContinues)
++    }
++    func testObservedReadingAndRepairAnnouncedOnceEachThenLiveness() throws {
++        var p=try policy();p.observe(owner:owner,stage:.readingSources);XCTAssertEqual(p.next(nowMS:800,gate:gate)?.notice,.readingSources);XCTAssertEqual(p.next(nowMS:10_800,gate:gate)?.notice,.searchContinues)
++        p.observe(owner:owner,stage:.checkingDetails);XCTAssertEqual(p.next(nowMS:20_800,gate:gate)?.notice,.checkingDetails);XCTAssertEqual(p.next(nowMS:30_800,gate:gate)?.notice,.searchContinues)
++    }
++    func testStaleStageCallbacksCannotChangeNotice() throws {
++        var p=try policy();p.observe(owner:other,stage:.readingSources);XCTAssertEqual(p.next(nowMS:800,gate:gate)?.notice,.generalStart)
++    }
++    func testPreparingStageIsTerminalUntilAnActualNewToolRound() throws {
++        var p=try policy();p.observe(owner:owner,stage:.preparingAnswer);p.observe(owner:owner,stage:.readingSources);XCTAssertEqual(p.next(nowMS:800,gate:gate)?.notice,.preparingAnswer)
++        p.resumeSearch(owner:owner);XCTAssertEqual(p.next(nowMS:10_800,gate:gate)?.notice,.searchContinues)
++    }
++    func testAssetLoadCompletionRequiresSameStageAndExactCue() throws {
++        var p=try policy();let first=try XCTUnwrap(p.next(nowMS:800,gate:gate));XCTAssertTrue(p.canPlay(first,gate:gate))
++        p.observe(owner:owner,stage:.readingSources);XCTAssertFalse(p.canPlay(first,gate:gate));let second=try XCTUnwrap(p.next(nowMS:10_800,gate:gate));XCTAssertTrue(p.canPlay(second,gate:gate));XCTAssertFalse(p.canPlay(first,gate:gate))
++    }
++    func testCueFromAnotherPolicyCannotPlayEvenWithMatchingOwnerAndSequence() throws {
++        var p=try policy(),otherPolicy=try policy();let cue=try XCTUnwrap(p.next(nowMS:800,gate:gate));_=otherPolicy.next(nowMS:800,gate:gate);XCTAssertFalse(otherPolicy.canPlay(cue,gate:gate))
++    }
++    func testPlaybackRecheckHonorsAllAudioGatesAfterAssetRead() throws {
++        var p=try policy();let cue=try XCTUnwrap(p.next(nowMS:800,gate:gate))
++        for denied in [MainSearchProgressPolicy.AudioGate(owner:other),.init(owner:owner,active:false),.init(owner:owner,workPending:false),.init(owner:owner,voiceEnabled:false),.init(owner:owner,muted:true),.init(owner:owner,audioBusy:true),.init(owner:owner,answerPlaying:true)] {XCTAssertFalse(p.canPlay(cue,gate:denied))}
++        p.finish(owner:owner);XCTAssertFalse(p.canPlay(cue,gate:gate));p.resumeSearch(owner:owner);XCTAssertNil(p.next(nowMS:20_000,gate:gate))
++    }
++    func testClockRollbackAndOverflowDoNotEmit() throws {
++        var p=try policy();XCTAssertNil(p.next(nowMS:99,gate:gate));_=p.next(nowMS:800,gate:gate);XCTAssertNil(p.next(nowMS:799,gate:gate))
++        var huge=try MainSearchProgressPolicy(owner:owner,startNotice:.generalStart,startedAtMS:Int64.min);XCTAssertNil(huge.next(nowMS:Int64.max,gate:gate))
++    }
++    func testInvalidConfigurationAndNonStartCategoryRejected() {
++        for notice in [MainSearchProgressPolicy.Notice.readingSources,.checkingDetails,.preparingAnswer,.searchContinues] {XCTAssertThrowsError(try MainSearchProgressPolicy(owner:owner,startNotice:notice,startedAtMS:0))}
++        XCTAssertThrowsError(try MainSearchProgressPolicy(owner:owner,startNotice:.generalStart,startedAtMS:0,initialDelayMS:-1));XCTAssertThrowsError(try MainSearchProgressPolicy(owner:owner,startNotice:.generalStart,startedAtMS:0,intervalMS:0));XCTAssertThrowsError(try MainSearchProgressPolicy(owner:owner,startNotice:.generalStart,startedAtMS:0,maxFollowups:4))
++    }
++    func testResumingToolRoundKeepsTimingAndTotalCap() throws {
++        var p=try policy();for n in 0..<4 {p.resumeSearch(owner:owner);_=p.next(nowMS:800+Int64(n)*10_000,gate:gate)}
++        p.resumeSearch(owner:owner);XCTAssertNil(p.next(nowMS:80_000,gate:gate))
++    }
++    func testZeroDelayAndNoFollowupsAllowsOnlyOneClip() throws {
++        var p=try MainSearchProgressPolicy(owner:owner,startNotice:.searchWait,startedAtMS:0,initialDelayMS:0,maxFollowups:0)
++        XCTAssertEqual(p.next(nowMS:0,gate:gate)?.notice,.searchWait);XCTAssertNil(p.next(nowMS:10_000,gate:gate))
++    }
++}
+--- source-pages/Verification/hermes-voice-harness/Stubs.swift
+
++++ search-progress/Verification/hermes-voice-harness/Stubs.swift
+
+@@ -140,3 +140,10 @@
+
+         return Data(repeating:0,count:kind == .preparing ? 88_320 : 218_880)
+     }
+ }
++@MainActor enum ConversationSearchNoticeAssets {
++    static var loads:[MainSearchProgressPolicy.Notice]=[]
++    static var onLoad:((MainSearchProgressPolicy.Notice)->Void)?
++    static func load(_ notice:MainSearchProgressPolicy.Notice) throws->Data {
++        loads.append(notice);onLoad?(notice);return Data(repeating:0,count:9_600)
++    }
++}
+--- source-pages/Verification/hermes-voice-harness/Tests.swift
+
++++ search-progress/Verification/hermes-voice-harness/Tests.swift
+
+@@ -284,7 +284,7 @@
+
+     }
+ }
+ @MainActor final class MainVoiceAudioTests: XCTestCase {
+-    private func setup() { VoiceProbe.reset(); VoiceProbe.socketEnabled = true }
++    private func setup() { VoiceProbe.reset(); VoiceProbe.socketEnabled = true;ConversationSearchNoticeAssets.loads=[];ConversationSearchNoticeAssets.onLoad=nil }
+     private func wait(_ ready: ()->Bool,file: StaticString = #filePath,line: UInt = #line) async {
+         for _ in 0..<2000 { if ready() { return }; try? await Task.sleep(nanoseconds:1_000_000) }
+         XCTFail("Missing checkpoint",file:file,line:line)
+@@ -1166,3 +1166,132 @@
+
+         model.present();XCTAssertTrue(model.showingChoice);model.dismiss();XCTAssertEqual(model.choice,.denied);XCTAssertFalse(model.showingChoice)
+     }
+ }
++
++@MainActor private final class SearchProgressTools:ConversationToolExecuting {
++    let configuration:OmniToolConfiguration
++    var executions=0,executeBody:(@MainActor()async throws->Void)?
++    init() throws {configuration=try OmniToolConfiguration(declarations:Data(#"[{"type":"function","function":{"name":"public_search","parameters":{"type":"object","properties":{"query":{"type":"string"}},"required":["query"]}}}]"#.utf8),instructions:"검색 근거를 확인하세요.")}
++    func reset(){}
++    func execute(calls:[OmniToolCall],input:OmniToolInput) async throws->[OmniToolOutput] {
++        executions+=1;try await executeBody?()
++        return calls.map{.init(callID:$0.callID,json:#"{"ok":true,"provider":"kakao","search_count":1,"search_executed":true,"evidence":"대한민국 수도 서울","sources":[{"title":"공개 자료","url":"https://example.org/capital"}]}"#)}
++    }
++}
++extension MainVoiceAudioTests {
++    private var progressOwner:MainSearchProgressPolicy.Owner {.init(session:"progress-session",turn:"progress-turn")}
++    private func progressAudio() async throws->ConversationAudioRouter {
++        let audio=ConversationAudioRouter();try await audio.prepare();try await audio.start(onPCM:{_ in},onFailure:{_ in});return audio
++    }
++    private func progressTool(_ socket:HermesVoiceHarness.URLSessionWebSocketTask) throws {
++        try socket.emit("response.created",["response":["id":"progress-tool"]])
++        try socket.emit("response.function_call_arguments.done",["response_id":"progress-tool","call_id":"progress-call","name":"public_search","arguments":#"{"query":"대한민국 수도 검색해줘"}"#])
++        try socket.emit("response.done",["response":["id":"progress-tool","status":"completed","output":[]]])
++    }
++    func testProgressControllerWaitsAndUsesFixedCategoryOnExistingPhoneOutput() async throws {
++        setup();let audio=try await progressAudio(),owner=progressOwner
++        let progress=ConversationSearchProgress(audio:audio,gate:{_ in .init(owner:owner)})
++        progress.begin(owner:owner,question:"GPT API 비용",localOrWeather:false);await ticks();XCTAssertTrue(ConversationSearchNoticeAssets.loads.isEmpty)
++        VoiceProbe.offset+=1;await wait{!VoiceProbe.phonePlayed.isEmpty};XCTAssertEqual(ConversationSearchNoticeAssets.loads,[.apiCostStart]);XCTAssertEqual(VoiceProbe.phoneStarts,1)
++        await progress.pauseAndDrain();XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerDoesNotLoadWhileMutedAndDoesNotReplayMissedIntervals() async throws {
++        setup();let audio=try await progressAudio(),owner=progressOwner;var muted=true
++        let progress=ConversationSearchProgress(audio:audio,gate:{_ in .init(owner:owner,muted:muted)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false);VoiceProbe.offset+=40;try await Task.sleep(nanoseconds:150_000_000);XCTAssertTrue(ConversationSearchNoticeAssets.loads.isEmpty)
++        muted=false;await wait{ConversationSearchNoticeAssets.loads.count==1};try await Task.sleep(nanoseconds:150_000_000);XCTAssertEqual(ConversationSearchNoticeAssets.loads.count,1)
++        await progress.pauseAndDrain();XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerRechecksOwnerAfterAssetLoad() async throws {
++        setup();let audio=try await progressAudio(),owner=progressOwner;var current=owner
++        let progress=ConversationSearchProgress(audio:audio,read:{notice in current = .init(session:"new",turn:"new");return try ConversationSearchNoticeAssets.load(notice)},gate:{_ in .init(owner:current)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false);VoiceProbe.offset+=1;await wait{ConversationSearchNoticeAssets.loads.count==1}
++        XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);await progress.pauseAndDrain();XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerRechecksStageAfterAssetLoadAndUsesObservedRepair() async throws {
++        setup();let audio=try await progressAudio(),owner=progressOwner,id=UUID();var progress:ConversationSearchProgress!
++        progress=ConversationSearchProgress(audio:audio,read:{notice in
++            if notice == .generalStart {progress.observe(owner:owner,progress:.init(stage:.repairingCoverage,goal:"general",missingFieldCount:1,hasEvidence:true,requestID:id))}
++            return try ConversationSearchNoticeAssets.load(notice)
++        },gate:{_ in .init(owner:owner)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false)
++        progress.observe(owner:owner,progress:.init(stage:.searching,goal:"general",missingFieldCount:0,hasEvidence:false,requestID:id))
++        VoiceProbe.offset+=1;await wait{ConversationSearchNoticeAssets.loads.count==1};XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty)
++        VoiceProbe.offset+=11;await wait{!VoiceProbe.phonePlayed.isEmpty};XCTAssertEqual(ConversationSearchNoticeAssets.loads.last,.checkingDetails)
++        await progress.pauseAndDrain();XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerIgnoresUnownedRequestMetadataAndCompletedStage() async throws {
++        setup();let audio=try await progressAudio(),owner=progressOwner,id=UUID()
++        let progress=ConversationSearchProgress(audio:audio,gate:{_ in .init(owner:owner)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false)
++        progress.observe(owner:owner,progress:.init(stage:.searching,goal:"general",missingFieldCount:0,hasEvidence:false,requestID:id))
++        progress.observe(owner:owner,progress:.init(stage:.readingSources,goal:"general",missingFieldCount:1,hasEvidence:true,requestID:UUID()))
++        progress.observe(owner:owner,progress:.init(stage:.completed,goal:"general",missingFieldCount:0,hasEvidence:true,requestID:id))
++        VoiceProbe.offset+=1;await wait{!VoiceProbe.phonePlayed.isEmpty};XCTAssertEqual(ConversationSearchNoticeAssets.loads,[.generalStart]);await progress.finish();XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerCancellationDrainsRealOutputBeforeNextAnswer() async throws {
++        setup();let audio=ConversationAudioRouter(),owner=progressOwner
++        try await audio.beginTextResponse(onFailure:{_ in})
++        let progress=ConversationSearchProgress(audio:audio,gate:{own in .init(owner:owner,answerPlaying:audio.isPlaying && !own)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false);VoiceProbe.offset+=1
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1};let player=try XCTUnwrap(AVAudioPlayerNode.created.last),stops=player.stops
++        await progress.pauseAndDrain();XCTAssertGreaterThan(player.stops,stops);XCTAssertFalse(audio.isPlaying)
++        try audio.play(Data(repeating:1,count:960));player.complete(0);await ticks();XCTAssertTrue(audio.isPlaying)
++        player.complete(1);await wait{!audio.isPlaying};XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerResetInsideAssetLoadCannotAppendOrCancelNewAnswer() async throws {
++        setup();let audio=try await progressAudio(),owner=progressOwner;var progress:ConversationSearchProgress!
++        progress=ConversationSearchProgress(audio:audio,read:{notice in progress.reset();try audio.play(Data(repeating:1,count:12));return try ConversationSearchNoticeAssets.load(notice)},gate:{_ in .init(owner:owner)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false);VoiceProbe.offset+=1;await wait{ConversationSearchNoticeAssets.loads.count==1}
++        XCTAssertEqual(VoiceProbe.phonePlayed.map{$0.1.count},[12]);await progress.pauseAndDrain();XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerStreamsLongOriginalSizedClipWithinOutputCapacity() async throws {
++        setup();let audio=ConversationAudioRouter(),owner=progressOwner
++        try await audio.beginTextResponse(onFailure:{_ in})
++        let progress=ConversationSearchProgress(audio:audio,read:{_ in Data(repeating:0,count:207_360)},gate:{own in .init(owner:owner,answerPlaying:audio.isPlaying && !own)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false);VoiceProbe.offset+=1
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==20};let player=try XCTUnwrap(AVAudioPlayerNode.created.last)
++        XCTAssertEqual(audio.availablePlaybackBytes,0);XCTAssertEqual(player.buffers.reduce(0){$0+Int($1.frameLength)*2},192_000)
++        player.complete(0);await wait{player.buffers.count==21};player.complete(1);await wait{player.buffers.count==22}
++        XCTAssertEqual(player.buffers.reduce(0){$0+Int($1.frameLength)*2},207_360);XCTAssertTrue(player.buffers.allSatisfy{Int($0.frameLength)*2<=9_600})
++        await progress.pauseAndDrain();XCTAssertFalse(audio.isPlaying);XCTAssertTrue(audio.stop())
++    }
++    func testProgressControllerStopsStalledPhysicalPlaybackAtSevenSecondDeadline() async throws {
++        setup();let audio=ConversationAudioRouter(),owner=progressOwner
++        try await audio.beginTextResponse(onFailure:{_ in})
++        let progress=ConversationSearchProgress(audio:audio,gate:{own in .init(owner:owner,answerPlaying:audio.isPlaying && !own)})
++        progress.begin(owner:owner,question:"대한민국 수도",localOrWeather:false);VoiceProbe.offset+=1
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1};let player=try XCTUnwrap(AVAudioPlayerNode.created.last),stops=player.stops
++        try await Task.sleep(nanoseconds:7_150_000_000);await wait{player.stops>stops}
++        XCTAssertFalse(audio.isPlaying);XCTAssertEqual(ConversationSearchNoticeAssets.loads.count,1)
++        // A failed optional clip does not destroy the already prepared output.
++        try audio.play(Data(repeating:1,count:960));XCTAssertTrue(audio.isPlaying)
++        await progress.pauseAndDrain();audio.interruptOutput();XCTAssertTrue(audio.stop())
++    }
++    func testMutedTextSearchNeverLoadsOrPlaysProgressAudio() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try SearchProgressTools(),voice=rig.voice(tools:tools);var release:CheckedContinuation<Void,Never>?
++        tools.executeBody={await withCheckedContinuation{release=$0}}
++        let socket=try await textReady(voice);XCTAssertTrue(voice.submitText("대한민국 수도 검색해줘"));try progressTool(socket);await wait{release != nil}
++        VoiceProbe.offset+=1;try await Task.sleep(nanoseconds:150_000_000);XCTAssertTrue(ConversationSearchNoticeAssets.loads.isEmpty);XCTAssertEqual(VoiceProbe.phonePermissions,0)
++        release?.resume();release=nil;await wait{socket.sent.contains{$0.contains("function_call_output")}};await stop(voice,rig)
++    }
++    func testSpokenTextSearchRetiresProgressBeforeToolReceiptAndAnswer() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try SearchProgressTools(),voice=rig.voice(tools:tools);var release:CheckedContinuation<Void,Never>?
++        tools.executeBody={await withCheckedContinuation{release=$0}}
++        let socket=try await textReady(voice,speak:true);XCTAssertTrue(voice.submitText("대한민국 수도 검색해줘"));try progressTool(socket);await wait{release != nil}
++        VoiceProbe.offset+=1;await wait{AVAudioPlayerNode.created.last?.buffers.count==1};let player=try XCTUnwrap(AVAudioPlayerNode.created.last),stops=player.stops
++        release?.resume();release=nil;await wait{socket.sent.contains{$0.contains("function_call_output")}};XCTAssertGreaterThan(player.stops,stops)
++        try textAnswer(socket,id:"progress-answer");await wait{AVAudioPlayerNode.created.last !== player && AVAudioPlayerNode.created.last?.buffers.count==1}
++        let answer=try XCTUnwrap(AVAudioPlayerNode.created.last);XCTAssertFalse(answer === player)
++        player.complete(0);await ticks();XCTAssertTrue(voice.textPending)
++        let completion=try XCTUnwrap(answer.callbacks.first);completion(.dataPlayedBack)
++        await wait{!voice.textPending};XCTAssertEqual(VoiceProbe.phonePermissions,0);await stop(voice,rig)
++    }
++    func testStoppingSearchCancelsNoticeAndLateToolCannotReviveIt() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try SearchProgressTools(),voice=rig.voice(tools:tools);var release:CheckedContinuation<Void,Never>?
++        tools.executeBody={await withCheckedContinuation{release=$0}}
++        let socket=try await textReady(voice,speak:true);XCTAssertTrue(voice.submitText("대한민국 수도 검색해줘"));try progressTool(socket);await wait{release != nil}
++        VoiceProbe.offset+=1;await wait{AVAudioPlayerNode.created.last?.buffers.count==1};voice.stop();release?.resume();release=nil;await wait{rig.allReleased()}
++        let count=ConversationSearchNoticeAssets.loads.count;VoiceProbe.offset+=11;try await Task.sleep(nanoseconds:150_000_000)
++        XCTAssertEqual(ConversationSearchNoticeAssets.loads.count,count);XCTAssertFalse(socket.sent.contains{$0.contains("function_call_output")});XCTAssertEqual(voice.phase,.idle)
++    }
++}
+--- source-pages/Verification/main-public-search-harness/Tests.swift
+
++++ search-progress/Verification/main-public-search-harness/Tests.swift
+
+@@ -28,6 +28,7 @@
+
+         return response
+     }
+     func release() { held = false; waiter?.resume(); waiter = nil }
++    func hold() {held=true}
+ }
+ private actor Research {
+     var queries: [String] = []
+@@ -264,6 +265,27 @@
+
+     func release(){held=nil}
+ }
+ extension MainPublicSearchTests {
++    func testProgressCallbackKeepsConfirmedRequestAndOneCoordinatorIdentity() async throws {
++        setup();let choice=consent(false),remote=OptionalSearchTransport(),kakao=Transport(200,capital,held:true),service=service(choice,remote,kakao)
++        let query=try await request("대한민국 수도");var events:[MainSearchCoordinator.Progress]=[]
++        service.onProgress={request,progress in XCTAssertEqual(request.sessionID,query.sessionID);XCTAssertEqual(request.input.itemID,query.input.itemID);events.append(progress)}
++        let task=Task{try await service.search(query,current:{true})};try await wait{let held=await kakao.waiter != nil;return !events.isEmpty && held}
++        XCTAssertEqual(events.first?.stage,.searching);await kakao.release();_=try await task.value
++        XCTAssertEqual(Set(events.map(\.requestID)).count,1)
++    }
++    func testCancellationRetiresProgressCallbacksBeforeNextInvocation() async throws {
++        setup();let choice=consent(false),remote=OptionalSearchTransport(),kakao=Transport(200,capital,held:true),service=service(choice,remote,kakao)
++        let query=try await request("대한민국 수도");var events:[MainSearchCoordinator.Progress]=[]
++        service.onProgress={_,progress in events.append(progress)}
++        let task=Task{try await service.search(query,current:{true})};try await wait{let held=await kakao.waiter != nil;return !events.isEmpty && held}
++        service.cancel();let oldCount=events.count,oldIDs=Set(events.map(\.requestID));await kakao.release()
++        do{_=try await task.value;XCTFail("cancelled progress result")}catch is CancellationError{}catch{XCTFail("wrong cancellation")}
++        try await Task.sleep(nanoseconds:20_000_000);XCTAssertEqual(events.count,oldCount)
++        await kakao.hold();let next=Task{try await service.search(query,current:{true})}
++        try await wait{let held=await kakao.waiter != nil;return events.count>oldCount && held}
++        await kakao.release();_=try await next.value
++        XCTAssertGreaterThan(events.count,oldCount);XCTAssertTrue(events.dropFirst(oldCount).allSatisfy{!oldIDs.contains($0.requestID)})
++    }
+     private func pageService(_ probe:SourcePageProbe,_ body:String?=nil)->PhoneMainPublicSearch {
+         let transport=Transport(200,body ?? capital)
+         return .init(location:.init(),research:{_ in "{\"ok\":false}"},pageReader:.init(fetch:{try await probe.read($0)}),transport:{_,_ in transport})

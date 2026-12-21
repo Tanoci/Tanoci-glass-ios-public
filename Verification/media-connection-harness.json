@@ -1,0 +1,21 @@
+{
+  "recordedAtUTC": "2026-10-09T20:54:12.167235+00:00",
+  "testsExecuted": 8,
+  "failures": 0,
+  "scope": "Exact App/Services/GlassesMediaConnection.swift compiled and executed on Windows against mock HTTP/hotspot and SDK ports. NOT an Apple SDK typecheck, iOS app build, or device test.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/GlassesMediaConnection.swift",
+      "sha256": "d8fa5321b2965585008338c0b779df9faeb40ee6b520b392c1f9a2ed80b891a6"
+    },
+    {
+      "path": "Verification/media-connection-harness/Stubs.swift",
+      "sha256": "0e80bf2aff53fab9614ba317b7fed4a9701884f94900050ddc712f289b366027"
+    },
+    {
+      "path": "Verification/media-connection-harness/Tests.swift",
+      "sha256": "4e0edd4665113e6176dd16c10eadd65c2005058482b9f9e86c21aac3391ba168"
+    }
+  ],
+  "coreSourceHashes": "See windows-core-tests.json; same unmodified copied Core sources reused."
+}

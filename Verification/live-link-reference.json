@@ -1,0 +1,38 @@
+{
+  "recordedAtUTC": "2026-10-07T03:24:56.477505+00:00",
+  "referenceFiles": [
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12",
+      "readScope": "LIVE enter/exit, Wi-Fi AP enum, livingMode and common URL callback declarations"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\sdk-review\\ios-guide.txt",
+      "sha256": "6736932700e1061f679ea699138f4791702a3b503744917045ebd32fe8a99d46",
+      "readScope": "section 4.9 LIVE activation result; URL behavior is not documented there"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08EConnection.kt",
+      "sha256": "078acdce18d6d66c92f0ebf190f89fce648d7ea70f86e9c6d849b875e7fd1c3e",
+      "readScope": "startTimeMachineLive, handleTimeMachineLiveUrl, /ch0/ mount fallback and Privacy Lock preflight"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\GlassesLiveStreamSource.kt",
+      "sha256": "7e7b8784ea37fa88ce77209aadf9c197c4cff6bf53b9138661fa0a2e784b98d9",
+      "readScope": "LIVE source lifecycle contract"
+    }
+  ],
+  "liveLinkPolicyTests": 14,
+  "connectionOwnerMockTests": 12,
+  "sdkSourceConnected": true,
+  "hotspotRTSPOwnerSourceImplemented": true,
+  "customerFlowConnected": false,
+  "vendorCallbackRuntimeVerified": false,
+  "appleBuildVerified": false,
+  "limitations": [
+    "Vendor callbacks have no request identity; actual RTSP URL through common URL callback remains a firmware assumption",
+    "Android Privacy Lock and UDP/recovery still pending",
+    "No rendered video, HFP microphone, privacy filtering, RTMPS, or public live UI connection"
+  ],
+  "androidEmptyMountFallbackSourceImplemented": true
+}

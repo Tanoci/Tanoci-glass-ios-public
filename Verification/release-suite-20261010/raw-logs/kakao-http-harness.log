@@ -1,0 +1,525 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Compiling TanosiCore CalendarEventRequest.swift
+[4/33] Compiling TanosiCore ConversationReadAccess.swift
+[5/33] Compiling TanosiCore ConversationTextInput.swift
+[6/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[7/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[8/33] Compiling TanosiCore GlassesVoiceWake.swift
+[9/33] Compiling TanosiCore LiveTranslationSession.swift
+[10/33] Compiling TanosiCore MainConversationCapture.swift
+[11/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[12/33] Compiling TanosiCore MainMemoTools.swift
+[13/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[14/33] Compiling TanosiCore MainParallelSearch.swift
+[15/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[16/33] Compiling TanosiCore MainSearchCoordinator.swift
+[17/33] Compiling TanosiCore MainSearchEvidence.swift
+[18/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[19/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[20/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[21/33] Compiling TanosiCore MainSearchObservation.swift
+[22/33] Compiling TanosiCore MainSearchPageReader.swift
+[23/33] Compiling TanosiCore MainSearchPolicy.swift
+[24/33] Emitting module TanosiCore
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/96] Compiling TanosiCore MainPersonalizationTools.swift
+[58/96] Compiling TanosiCore MainPublicGithubSearch.swift
+[59/96] Compiling TanosiCore MainPublicSearchTools.swift
+[60/96] Compiling TanosiCore MainToolFailureMessage.swift
+[61/96] Compiling TanosiCore MainWeatherTools.swift
+[62/96] Compiling TanosiCore MeetingJournal.swift
+[63/96] Compiling TanosiCore MeetingProtocol.swift
+[64/96] Compiling TanosiCore OmniToolBatchRunner.swift
+[65/96] Compiling TanosiCore OmniToolExchange.swift
+[66/96] Compiling TanosiCore PublicResearchProtocol.swift
+[67/96] Compiling TanosiCore PublicSearchEvidence.swift
+[68/96] Compiling TanosiCore ServiceContract.swift
+[69/96] Compiling TanosiCore VisualAnalysisProtocol.swift
+[70/96] Compiling TanosiCore Weather.swift
+[71/96] Compiling TanosiCore WeatherConversationContext.swift
+[72/96] Compiling TanosiCore ConversationMemory.swift
+[73/96] Compiling TanosiCore ConversationToolRouter.swift
+[74/96] Compiling TanosiCore CorpusSearchClient.swift
+[75/96] Compiling TanosiCore HermesConversationSession.swift
+[76/96] Compiling TanosiCore HermesProtocol.swift
+[77/96] Compiling TanosiCore LiveTranslateProtocol.swift
+[78/96] Compiling TanosiCore LiveTranslationRun.swift
+[79/96] Compiling TanosiCore MainCommunicationRouter.swift
+[80/96] Compiling TanosiCore MainContextTools.swift
+[81/96] Compiling TanosiCore MainCurrentLocation.swift
+[82/96] Compiling TanosiCore MainDeviceClarificationTools.swift
+[83/96] Compiling TanosiCore MainFeatureTools.swift
+[84/96] Compiling TanosiCore MainInspectViewTools.swift
+[85/96] Compiling TanosiCore MainLocationState.swift
+[86/96] Compiling TanosiCore MainNavigatePlaceTools.swift
+[87/96] Compiling TanosiCore MainNavigationTools.swift
+[88/97] Wrapping AST for TanosiCore for debugging
+[90/99] Compiling KakaoHTTPHarness PhoneKakaoEvidenceTransport.swift
+[91/99] Emitting module KakaoHTTPHarness
+[93/101] Compiling KakaoHTTPTests Tests.swift
+[94/101] Emitting module KakaoHTTPTests
+[95/97] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\.build\x86_64-unknown-windows-msvc\debug\KakaoHTTPCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC70testActualWebClientEvidenceOnlySuppliesMenuToMatchedRegisteredBusinessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC70testActualWebClientEvidenceOnlySuppliesMenuToMatchedRegisteredBusinessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC55testBrokerRequestHasExactPathQuerySchemaAndNoCredentialyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC55testBrokerRequestHasExactPathQuerySchemaAndNoCredentialyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC48testCancellationAndPrecancelTerminateOrPreventIOyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC48testCancellationAndPrecancelTerminateOrPreventIOyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC39testDeclaredAndStreamedBoundsMIMEAndURLyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC39testDeclaredAndStreamedBoundsMIMEAndURLyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC40testDeniedSearchConsentMakesZeroRequestsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC40testDeniedSearchConsentMakesZeroRequestsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC55testExactEvidenceClientAndBrokerAdapterPreserveMetadatayyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC55testExactEvidenceClientAndBrokerAdapterPreserveMetadatayyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC67testFoodEnricherUsesActualWebAndBlogClientWithoutSendingCoordinatesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC67testFoodEnricherUsesActualWebAndBlogClientWithoutSendingCoordinatesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC63testGenericAnchorContinuationCannotRelayCoordinatesWithoutGrantyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC63testGenericAnchorContinuationCannotRelayCoordinatesWithoutGrantyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC60testLocalClientThroughBrokerRetainsBranchAndComputedDistanceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC60testLocalClientThroughBrokerRetainsBranchAndComputedDistanceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC61testNamedAnchorTwoStageBrokerRequestsNeverUsePhoneCoordinatesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC61testNamedAnchorTwoStageBrokerRequestsNeverUsePhoneCoordinatesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC59testNamedNearbyWithoutCoordinateGrantStopsAfterAnchorLookupyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC59testNamedNearbyWithoutCoordinateGrantStopsAfterAnchorLookupyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC71testRestaurantClientUsesLargerLocalPoolAndRetainsOnlyActualRegistrationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC71testRestaurantClientUsesLargerLocalPoolAndRetainsOnlyActualRegistrationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC72testRestaurantDeferredAnchorContinuesThroughActualLocalClientAndFallbackyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC72testRestaurantDeferredAnchorContinuesThroughActualLocalClientAndFallbackyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC74testRestaurantPipelineMissingBrokerConnectionStopsBeforeFallbackAndReviewsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC74testRestaurantPipelineMissingBrokerConnectionStopsBeforeFallbackAndReviewsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC83testRestaurantPipelineUsesRealBrokerClientsFallbackFoodEvidenceAndTicketPublicationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC83testRestaurantPipelineUsesRealBrokerClientsFallbackFoodEvidenceAndTicketPublicationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC49testRevokedThenRegrantedConsentRejectsOldResponseyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC49testRevokedThenRegrantedConsentRejectsOldResponseyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC48testSearchConsentAloneNeverAdmitsCoordinateRelayyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC48testSearchConsentAloneNeverAdmitsCoordinateRelayyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC42testStatusBodiesAndRedirectAreNotForwardedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC42testStatusBodiesAndRedirectAreNotForwardedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC40testTotalDeadlineDisconnectsPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAAC40testTotalDeadlineDisconnectsPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\KakaoHTTPTests.swift.o: locally defined symbol imported: $s14KakaoHTTPTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s36KakaoHTTPCheckPackageDiscoveredTests05__alldE0Say6XCTest0G4CaseCm04testH5Class_SaySS_yAEKctG0fE0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore21NavigationConsentGateC6ticket20FoundationEssentials4UUIDVyKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore19KakaoSearchResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore21NavigationConsentGateC7requireyy20FoundationEssentials4UUIDVKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore15ServiceContractO8kakaoURL20FoundationEssentials0F0Vvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ServiceContract.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestV20maximumResponseBytesSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestV10brokerBody20FoundationEssentials4DataVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore19KakaoSearchResponseV6status4bodyACSi_20FoundationEssentials4DataVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore19KakaoSearchResponseVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore22KakaoEvidenceTransportMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o: locally defined symbol imported: $s10TanosiCore21NavigationConsentGateCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestV20maximumResponseBytesSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21NavigationConsentGateC7grantedACSb_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness05PhoneA17EvidenceTransportV13searchConsent010coordinateG013configurationAC10TanosiCore010NavigationG4GateC_AI20FoundationNetworking23URLSessionConfigurationCyYbctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestV11webEvidence5query14maximumResults4blog7recencyACSS_SiS2btKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness05PhoneA17EvidenceTransportV4send_9timeoutMS012totalTimeoutH010TanosiCore0A14SearchResponseVAG0aM7RequestV_S2itYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness05PhoneA17EvidenceTransportV4send_9timeoutMS012totalTimeoutH010TanosiCore0A14SearchResponseVAG0aM7RequestV_S2itYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15ServiceContractO8kakaoURL20FoundationEssentials0F0Vvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ServiceContract.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestV10brokerBody20FoundationEssentials4DataVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17KakaoSearchOriginV8latitude9longitude12radiusMetresACSd_SdSitKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestV5local5query6origin10resultSizeACSS_AA0cD6OriginVSgSitKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19KakaoSearchResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21NavigationConsentGateC6revokeyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21NavigationConsentGateC5grantyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness0A9HTTPQueryC13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness0A9HTTPQueryC10urlSession_4task26willPerformHTTPRedirection10newRequest17completionHandlery20FoundationNetworking10URLSessionC_AI0P4TaskCAI15HTTPURLResponseCAI10URLRequestVyAQSgctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness0A9HTTPQueryC6finishyys6ResultOy10TanosiCore0A14SearchResponseVs5Error_pGF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness0A9HTTPQueryC3run_9timeoutMS012totalTimeoutF010TanosiCore0A14SearchResponseVAG0aK7RequestV_S2itYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness0A9HTTPQueryC3run_9timeoutMS012totalTimeoutF010TanosiCore0A14SearchResponseVAG0aK7RequestV_S2itYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness05PhoneA17EvidenceTransportVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22KakaoWebEvidenceClientV9transport6broker3nowAcA0cE9Transport_p_Sbs5Int64VyYbctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoWebEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22KakaoWebEvidenceClientV6search5query14maximumResults9timeoutMS012totalTimeoutL04blog7recencyAA0cD5BatchVSS_S3iS2btYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoWebEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22KakaoWebEvidenceClientV6search5query14maximumResults9timeoutMS012totalTimeoutL04blog7recencyAA0cD5BatchVSS_S3iS2btYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoWebEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness05PhoneA17EvidenceTransportV10TanosiCore0adE0AAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore16KakaoWebDocumentVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoWebEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV9transport6broker9timeoutMS3now9onRequestAcA0cE9Transport_p_SbSis5Int64VyYbcyyYaYbctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV6search5query6originAA0cdE0VSS_AA0C12SearchOriginVSgtYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV6search5query6originAA0cdE0VSS_AA0C12SearchOriginVSgtYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24PlaceSearchEvidenceStoreCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PlaceSearchEvidenceStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore27PlaceSearchEvidenceSnapshotV9sessionID7request5query9turnToken8evidenceACSS_AA0cD6TicketVS2SSgAA010KakaoLocalE0VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PlaceSearchEvidenceStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23RegisteredPlaceEvidenceVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoLocalEvidenceVSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoLocalEvidenceVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV17searchNamedNearby6anchor6targetAA0cdE0VSS_SStYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV17searchNamedNearby6anchor6targetAA0cdE0VSS_SStYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20KakaoEvidenceFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20KakaoEvidenceFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV17searchRestaurants5query6origin14requiredRegion14candidateLimitAA24RestaurantCandidateBatchVSgSS_AA0C12SearchOriginVSgSSSitYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24KakaoLocalEvidenceClientV17searchRestaurants5query6origin14requiredRegion14candidateLimitAA24RestaurantCandidateBatchVSgSS_AA0C12SearchOriginVSgSSSitYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24RestaurantCandidateBatchVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29RestaurantCandidatePoolPolicyO7combine5naver5kakao13shortlistSize13excludedNames4rankAA0cD5BatchVSgAL_ALSiShySSGSaySSGSayAA0cD0VGXEtKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24RestaurantCandidateBatchV5namesSaySSGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24RestaurantCandidateBatchV6placesSayAA23RegisteredPlaceEvidenceVGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24RestaurantCandidateBatchV7sourcesSayAA16KakaoWebDocumentVGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29RegisteredPlaceEvidencePolicyO2id4name7addressS2S_SStFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23RegisteredPlaceEvidenceV2id4name8category7address11roadAddress14distanceMetres14informationURL13retrievedAtMS14menuHighlights8latitude9longitudeACSS_S4SSiSgSSSgs5Int64VSayAA0D13MenuHighlightVGSdSgAVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19RestaurantCandidateVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PlaceMenuHighlightVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19RestaurantCandidateV5admit5place8provider7reviews5phoneACSgAA23RegisteredPlaceEvidenceV_AC8ProviderOSayAA16KakaoWebDocumentVGSSSgtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PlaceMenuHighlightV4name5label9sourceURLACSS_S2StcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PlaceMenuHighlightVSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoRestaurantEnricherV6client8budgetMSAcA0C17WebEvidenceClientV_SitcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoRestaurantEnricherV6enrichyAA0cD12FoodEvidenceVAA0D14CandidateBatchVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoRestaurantEnricherV6enrichyAA0cD12FoodEvidenceVAA0D14CandidateBatchVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29RestaurantCandidatePoolPolicyO10parseKakao_5query6origin14requiredRegion13retrievedAtMS14candidateLimitAA0cD5BatchVSg20FoundationEssentials4DataV_SSAA0H12SearchOriginVSgSSs5Int64VSitKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore27KakaoRestaurantFoodEvidenceV5namesSaySSGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore27KakaoRestaurantFoodEvidenceV14supportedCountSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore27KakaoRestaurantFoodEvidenceV6placesSayAA015RegisteredPlaceF0VGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore27KakaoRestaurantFoodEvidenceV7sourcesSayAA0C11WebDocumentVGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantFoodEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21KakaoRestaurantLookupV5local3web10configuredAcA0C19LocalEvidenceClientV_AA0c3WebjK0VSbyYaYbctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore16SilentConstraintV4type6target5value6weight8strength16sourceRelationID5scope11expiresAtMS10disclosureAcA0D4TypeO_S2SSdAA0D8StrengthOSSSgAA0D13TemporalScopeOs5Int64VSgAA0D16DisclosurePolicyOtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PersonalConstraints.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore16SilentConstraintVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PersonalConstraints.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore28KakaoRestaurantLookupRequestV8question7history6origin11regionHints10conditions14recentEvidence9sessionID5nowMSACSS_SayAA21PlaceConversationTurnVGAA0C12SearchOriginVSgSaySSGSayAA16SilentConstraintVGAA06RecentsvN0VSgSSSgs5Int64VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21KakaoRestaurantLookupV6searchyAA0cdE6ResultVAA0cdE7RequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21KakaoRestaurantLookupV6searchyAA0cdE6ResultVAA0cdE7RequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21KakaoRestaurantLookupV7publish_2to6ticket9sessionID9turnToken10storedAtMSSbAA0cdE6ResultV_AA24PlaceSearchEvidenceStoreCAA0qR6TicketVS2SSgs5Int64VtYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21KakaoRestaurantLookupV7publish_2to6ticket9sessionID9turnToken10storedAtMSSbAA0cdE6ResultV_AA24PlaceSearchEvidenceStoreCAA0qR6TicketVS2SSgs5Int64VtYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21PlaceConversationTurnVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ConversationPlaceContext.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22ConversationPlaceScopeOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ConversationPlaceContext.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22ConversationPlaceScopeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ConversationPlaceContext.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore30ConversationPlaceSearchFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore30ConversationPlaceSearchFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoRestaurantLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoGenericPlaceLookupV6client10configuredAcA0C19LocalEvidenceClientV_SbyYaYbctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoGenericPlaceLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoGenericPlaceLookupV6search16originalQuestion9execution9placePlan10conditions5nowMSAA0cdeF6ResultVSS_AA013LocationAwareeL0VSgAA012Conversatione6SearchL0VSayAA16SilentConstraintVGs5Int64VtYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoGenericPlaceLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoGenericPlaceLookupV6search16originalQuestion9execution9placePlan10conditions5nowMSAA0cdeF6ResultVSS_AA013LocationAwareeL0VSgAA012Conversatione6SearchL0VSayAA16SilentConstraintVGs5Int64VtYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoGenericPlaceLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoGenericPlaceLookupV7publish_2to6ticket9sessionID9turnTokenSbAA0cdeF6ResultV_AA0E19SearchEvidenceStoreCAA0eO6TicketVS2SSgtYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoGenericPlaceLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23KakaoGenericPlaceLookupV7publish_2to6ticket9sessionID9turnTokenSbAA0cdeF6ResultV_AA0E19SearchEvidenceStoreCAA0eO6TicketVS2SSgtYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoGenericPlaceLookup.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s16KakaoHTTPHarness05PhoneA17EvidenceTransportVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPHarness.build\\PhoneKakaoEvidenceTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoSearchRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoLocalEvidenceVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoLocalEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20KakaoEvidenceFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoSearchRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PlaceMenuHighlightVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22ConversationPlaceScopeOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ConversationPlaceContext.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23RegisteredPlaceEvidenceVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RegisteredPlaceEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore16KakaoWebDocumentVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoWebEvidence.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\KakaoHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19RestaurantCandidateVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\kakao-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RestaurantCandidates.swift.o) [LNK4217]
+[96/97] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\kakao-http-check\.build\x86_64-unknown-windows-msvc\debug\KakaoHTTPCheckPackageTests.xctest
+Build complete! (65.02s)
+Test Suite 'All tests' started at 2026-10-09 20:49:14.446
+Test Suite 'debug.xctest' started at 2026-10-09 20:49:14.449
+Test Suite 'KakaoHTTPTests' started at 2026-10-09 20:49:14.449
+Test Case 'KakaoHTTPTests.testActualWebClientEvidenceOnlySuppliesMenuToMatchedRegisteredBusiness' started at 2026-10-09 20:49:14.449
+Test Case 'KakaoHTTPTests.testActualWebClientEvidenceOnlySuppliesMenuToMatchedRegisteredBusiness' passed (0.032 seconds)
+Test Case 'KakaoHTTPTests.testBrokerRequestHasExactPathQuerySchemaAndNoCredential' started at 2026-10-09 20:49:14.481
+Test Case 'KakaoHTTPTests.testBrokerRequestHasExactPathQuerySchemaAndNoCredential' passed (0.001 seconds)
+Test Case 'KakaoHTTPTests.testCancellationAndPrecancelTerminateOrPreventIO' started at 2026-10-09 20:49:14.482
+Test Case 'KakaoHTTPTests.testCancellationAndPrecancelTerminateOrPreventIO' passed (0.232 seconds)
+Test Case 'KakaoHTTPTests.testDeclaredAndStreamedBoundsMIMEAndURL' started at 2026-10-09 20:49:14.714
+Test Case 'KakaoHTTPTests.testDeclaredAndStreamedBoundsMIMEAndURL' passed (0.004 seconds)
+Test Case 'KakaoHTTPTests.testDeniedSearchConsentMakesZeroRequests' started at 2026-10-09 20:49:14.718
+Test Case 'KakaoHTTPTests.testDeniedSearchConsentMakesZeroRequests' passed (0.0 seconds)
+Test Case 'KakaoHTTPTests.testExactEvidenceClientAndBrokerAdapterPreserveMetadata' started at 2026-10-09 20:49:14.718
+Test Case 'KakaoHTTPTests.testExactEvidenceClientAndBrokerAdapterPreserveMetadata' passed (0.002 seconds)
+Test Case 'KakaoHTTPTests.testFoodEnricherUsesActualWebAndBlogClientWithoutSendingCoordinates' started at 2026-10-09 20:49:14.720
+Test Case 'KakaoHTTPTests.testFoodEnricherUsesActualWebAndBlogClientWithoutSendingCoordinates' passed (0.041 seconds)
+Test Case 'KakaoHTTPTests.testGenericAnchorContinuationCannotRelayCoordinatesWithoutGrant' started at 2026-10-09 20:49:14.761
+Test Case 'KakaoHTTPTests.testGenericAnchorContinuationCannotRelayCoordinatesWithoutGrant' passed (0.117 seconds)
+Test Case 'KakaoHTTPTests.testLocalClientThroughBrokerRetainsBranchAndComputedDistance' started at 2026-10-09 20:49:14.878
+Test Case 'KakaoHTTPTests.testLocalClientThroughBrokerRetainsBranchAndComputedDistance' passed (0.002 seconds)
+Test Case 'KakaoHTTPTests.testNamedAnchorTwoStageBrokerRequestsNeverUsePhoneCoordinates' started at 2026-10-09 20:49:14.880
+Test Case 'KakaoHTTPTests.testNamedAnchorTwoStageBrokerRequestsNeverUsePhoneCoordinates' passed (0.003 seconds)
+Test Case 'KakaoHTTPTests.testNamedNearbyWithoutCoordinateGrantStopsAfterAnchorLookup' started at 2026-10-09 20:49:14.883
+Test Case 'KakaoHTTPTests.testNamedNearbyWithoutCoordinateGrantStopsAfterAnchorLookup' passed (0.001 seconds)
+Test Case 'KakaoHTTPTests.testRestaurantClientUsesLargerLocalPoolAndRetainsOnlyActualRegistration' started at 2026-10-09 20:49:14.884
+Test Case 'KakaoHTTPTests.testRestaurantClientUsesLargerLocalPoolAndRetainsOnlyActualRegistration' passed (0.002 seconds)
+Test Case 'KakaoHTTPTests.testRestaurantDeferredAnchorContinuesThroughActualLocalClientAndFallback' started at 2026-10-09 20:49:14.886
+Test Case 'KakaoHTTPTests.testRestaurantDeferredAnchorContinuesThroughActualLocalClientAndFallback' passed (0.192 seconds)
+Test Case 'KakaoHTTPTests.testRestaurantPipelineMissingBrokerConnectionStopsBeforeFallbackAndReviews' started at 2026-10-09 20:49:15.078
+Test Case 'KakaoHTTPTests.testRestaurantPipelineMissingBrokerConnectionStopsBeforeFallbackAndReviews' passed (0.101 seconds)
+Test Case 'KakaoHTTPTests.testRestaurantPipelineUsesRealBrokerClientsFallbackFoodEvidenceAndTicketPublication' started at 2026-10-09 20:49:15.179
+Test Case 'KakaoHTTPTests.testRestaurantPipelineUsesRealBrokerClientsFallbackFoodEvidenceAndTicketPublication' passed (0.161 seconds)
+Test Case 'KakaoHTTPTests.testRevokedThenRegrantedConsentRejectsOldResponse' started at 2026-10-09 20:49:15.340
+Test Case 'KakaoHTTPTests.testRevokedThenRegrantedConsentRejectsOldResponse' passed (0.004 seconds)
+Test Case 'KakaoHTTPTests.testSearchConsentAloneNeverAdmitsCoordinateRelay' started at 2026-10-09 20:49:15.344
+Test Case 'KakaoHTTPTests.testSearchConsentAloneNeverAdmitsCoordinateRelay' passed (0.001 seconds)
+Test Case 'KakaoHTTPTests.testStatusBodiesAndRedirectAreNotForwarded' started at 2026-10-09 20:49:15.345
+Test Case 'KakaoHTTPTests.testStatusBodiesAndRedirectAreNotForwarded' passed (0.004 seconds)
+Test Case 'KakaoHTTPTests.testTotalDeadlineDisconnectsPhysicalLoad' started at 2026-10-09 20:49:15.349
+Test Case 'KakaoHTTPTests.testTotalDeadlineDisconnectsPhysicalLoad' passed (0.262 seconds)
+Test Suite 'KakaoHTTPTests' passed at 2026-10-09 20:49:15.611
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.162 (1.162) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:49:15.611
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.162 (1.162) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:49:15.611
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.162 (1.162) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

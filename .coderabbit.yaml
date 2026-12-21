@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - dev
+      - main
+  path_filters:
+    - "!Pods/**"
+    - "!Vendor/**"
+    - "!**/*.pbxproj"
+    - "!**/Assets.xcassets/**"
+    - "!output/**"
+    - "!sites/**"
+  path_instructions:
+    - path: "App/**/*.swift"
+      instructions: "SwiftUI 앱 코드입니다. 요청 범위 밖의 리팩터링 제안은 줄이고, 동작 변경·메모리·스레드(MainActor) 문제를 우선 봐 주세요."
+chat:
+  auto_reply: true

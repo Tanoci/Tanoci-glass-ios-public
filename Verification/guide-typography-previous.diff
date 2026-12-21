@@ -1,0 +1,124 @@
+--- previous/App/Features/Onboarding/FirstUseGuideView.swift
+
++++ current/App/Features/Onboarding/FirstUseGuideView.swift
+
+@@ -34,7 +34,13 @@
+
+     var busy = false
+     let onClose: () -> Void
+     @State private var progress = FirstUseGuideProgress()
+-    @ScaledMetric private var bodySize = 14.0
++    // Android KeiTypography sizes; retain iOS Dynamic Type scaling per role.
++    @ScaledMetric(relativeTo: .headline) private var headingSize = 26.0
++    @ScaledMetric(relativeTo: .title2) private var brandSize = 21.0
++    @ScaledMetric(relativeTo: .body) private var bodySize = 16.0
++    @ScaledMetric(relativeTo: .subheadline) private var detailSize = 14.0
++    @ScaledMetric(relativeTo: .callout) private var labelSize = 15.0
++    @ScaledMetric(relativeTo: .caption) private var captionSize = 12.0
+     private let ink = Color(red: 23 / 255, green: 60 / 255, blue: 57 / 255)
+     private let teal = Color(red: 8 / 255, green: 127 / 255, blue: 116 / 255)
+     private let mint = Color(red: 227 / 255, green: 244 / 255, blue: 238 / 255)
+@@ -45,27 +51,29 @@
+
+             Color(red: 16 / 255, green: 18 / 255, blue: 20 / 255).ignoresSafeArea()
+             VStack(spacing: 0) {
+                 HStack {
+-                    Text("TANOCI").font(.system(size: 22, weight: .black))
++                    Text("TANOCI").font(.system(size: brandSize, weight: .black))
+                     Spacer()
+                     Button("건너뛰기", action: onClose).foregroundStyle(teal)
++                        .font(.system(size: labelSize, weight: .semibold)).padding(.horizontal, 12)
+                         .frame(minHeight: 48).disabled(busy).accessibilityIdentifier("guide-skip")
+                 }.padding(.top, 10)
+                 ScrollView {
+                     VStack(alignment: .leading, spacing: 16) {
+                         Text("처음 만나는 타노시   /   0\(progress.page + 1)")
+-                            .font(.system(size: bodySize, weight: .medium)).foregroundStyle(teal)
+-                        Text(titles[progress.page]).font(.system(size: 28, weight: .bold))
++                            .font(.system(size: labelSize, weight: .semibold)).foregroundStyle(teal)
++                        Text(titles[progress.page]).font(.system(size: headingSize, weight: .bold))
+                             .accessibilityAddTraits(.isHeader)
+                         pageContent
+                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 16)
+                 }.id(progress.page)
+                 VStack(spacing: 12) {
+-                    HStack(spacing: 8) {
++                    HStack(spacing: 0) {
+                         ForEach(0..<FirstUseGuideProgress.pageCount, id: \.self) { index in
+                             Circle().fill(index == progress.page ? teal : Color(red: 198 / 255, green: 213 / 255, blue: 209 / 255))
+                                 .frame(width: index == progress.page ? 10 : 7, height: index == progress.page ? 10 : 7)
++                                .padding(4)
+                         }
+-                        Text("  \(progress.page + 1) / 4").font(.system(size: 12, weight: .medium))
++                        Text("  \(progress.page + 1) / 4").font(.system(size: captionSize, weight: .medium))
+                     }.accessibilityElement(children: .ignore).accessibilityLabel("4단계 중 \(progress.page + 1)단계")
+                     HStack(spacing: 12) {
+                         if progress.page > 0 {
+@@ -81,7 +89,7 @@
+
+                                 .frame(maxWidth: .infinity, minHeight: 52)
+                                 .background(teal, in: RoundedRectangle(cornerRadius: 18)).foregroundStyle(.white)
+                         }.disabled(busy).accessibilityIdentifier("guide-next")
+-                    }.buttonStyle(.plain)
++                    }.font(.system(size: labelSize, weight: .semibold)).buttonStyle(.plain)
+                 }.padding(.vertical, 12)
+             }.padding(.horizontal, 24)
+                 .background(Color(red: 247 / 255, green: 250 / 255, blue: 248 / 255))
+@@ -102,9 +110,9 @@
+
+             step("03", .charging, "충전하기", "안경의 USB-C 단자로 충전하세요. 충전 중에는 빨간 LED, 완료되면 파란 LED가 켜져요.")
+             note("앞쪽은 렌즈 가까운 쪽, 뒤쪽은 귀 가까운 쪽입니다. 버튼 위치는 동봉 설명서 그림도 확인해 주세요.")
+         case 1:
+-            HStack(spacing: 6) {
+-                flow(.power, "안경 켜기"); Text("›").foregroundStyle(teal)
+-                flow(.bluetooth, "Bluetooth"); Text("›").foregroundStyle(teal)
++            HStack(spacing: 0) {
++                flow(.power, "안경 켜기"); Text("›").font(.system(size: brandSize, weight: .bold)).foregroundStyle(teal)
++                flow(.bluetooth, "Bluetooth"); Text("›").font(.system(size: brandSize, weight: .bold)).foregroundStyle(teal)
+                 flow(.phone, "TANOCI 앱")
+             }.padding(.horizontal, 8).padding(.vertical, 24)
+                 .background(mint, in: RoundedRectangle(cornerRadius: 24))
+@@ -129,7 +137,7 @@
+
+             step("앱", .collections, "사진·영상 확인", "홈의 최근 영상·이미지 또는 갤러리에서 확인하세요. 파일 전송이 끝나야 폰에서 볼 수 있어요.")
+             step("설정", .tune, "내게 맞게 설정", "설정 → 영상·이미지 설정에서 지원되는 녹화 시간과 프레임을 조절하세요. 회의 내용은 홈 → 회의 기록에서 시작해요.")
+             note("촬영·녹음 전 주변 사람에게 알리고 동의를 받으세요. AI 대화·회의 분석에 필요한 음성·기록은 서버로 전송됩니다. 이 안내를 보는 것만으로 녹음이나 촬영이 시작되지는 않아요.")
+-            Text("다시 보기: 설정 → 앱 정보 → 처음 사용 안내").font(.system(size: 12)).foregroundStyle(teal)
++            Text("다시 보기: 설정 → 앱 정보 → 처음 사용 안내").font(.system(size: captionSize)).foregroundStyle(teal)
+         }
+     }
+ 
+@@ -138,13 +146,13 @@
+
+             MaterialIcon(icon: icon).foregroundStyle(teal).frame(width: 25, height: 25)
+                 .frame(width: 48, height: 48).background(mint, in: RoundedRectangle(cornerRadius: 16))
+             VStack(alignment: .leading, spacing: 5) {
+-                Text("\(number)  ·  \(title)").fontWeight(.bold)
+-                Text(detail).fixedSize(horizontal: false, vertical: true)
++                Text("\(number)  ·  \(title)").font(.system(size: detailSize, weight: .bold))
++                Text(detail).font(.system(size: detailSize)).fixedSize(horizontal: false, vertical: true)
+             }.frame(maxWidth: .infinity, alignment: .leading)
+         }
+     }
+     private func note(_ text: String) -> some View {
+-        Text(text).font(.system(size: 12)).fixedSize(horizontal: false, vertical: true)
++        Text(text).font(.system(size: captionSize)).fixedSize(horizontal: false, vertical: true)
+             .frame(maxWidth: .infinity, alignment: .leading).padding(16)
+             .foregroundStyle(Color(red: 69 / 255, green: 91 / 255, blue: 88 / 255))
+             .background(Color(red: 238 / 255, green: 241 / 255, blue: 240 / 255), in: RoundedRectangle(cornerRadius: 16))
+@@ -152,12 +160,12 @@
+
+     private func flow(_ icon: AndroidIcon, _ label: String) -> some View {
+         VStack(spacing: 8) {
+             MaterialIcon(icon: icon).foregroundStyle(teal).frame(width: 32, height: 32)
+-            Text(label).font(.system(size: 12, weight: .medium))
++            Text(label).font(.system(size: captionSize, weight: .medium))
+         }.frame(maxWidth: .infinity)
+     }
+     private func translationFlow(_ from: String, _ to: String) -> some View {
+         VStack(alignment: .leading, spacing: 3) {
+             Text(from); Text("↓  \(to)").fontWeight(.semibold).foregroundStyle(teal)
+-        }
++        }.font(.system(size: detailSize))
+     }
+ }

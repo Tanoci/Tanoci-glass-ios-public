@@ -1,0 +1,60 @@
+{
+  "recordedAtUTC": "2026-10-07T12:38:07.121323+00:00",
+  "coreTests": 16,
+  "coreFailures": 0,
+  "httpFixtureTests": 12,
+  "transportImplemented": true,
+  "leaseClientImplemented": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveCorpusVerified": false,
+  "scope": "Exact Core lease client tests and exact URLSession adapter on Windows FoundationNetworking URLProtocol fixtures. No live corpus call or Apple SDK execution; not yet composed into customer public_search.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/CorpusSearchClient.swift",
+      "sha256": "3bacef4d72feaa49cdc6f96f6bf8e53c704b6b462383563bbe729ff0e0a7f875"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/CorpusSearchClientTests.swift",
+      "sha256": "a1274b6f8417fd04da09fd905f40291451d2fc2bdfe29f2220c9e65a36edf6c8"
+    },
+    {
+      "path": "App/Services/PhoneCorpusSearchTransport.swift",
+      "sha256": "b3471d7dc48fbb3a825e1b9fce4ae9658a66172dbbf06c213223e11e72e7b26f"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusSearchClient.kt",
+      "sha256": "1794cc7faff57e3b28e44a27885866d98d8c7d19127cd5f52ffe5f618c9205f0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusQueryRelevance.kt",
+      "sha256": "94fe23be854f5226305941e44f36647a95c28f05a2686809433a0f7e359c0a83"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/HermesProtocol.kt",
+      "sha256": "64f4a4cc5cef2c4bd1bffddacd37638b7340b0bb9c5385580ac26a11fcba6d07"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/ReviewedPublicSources.kt",
+      "sha256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/CorpusSearchClientTest.kt",
+      "sha256": "2383e4990fc4d9f6fffa6f58775ff4f7c2c3b47c6ed5ec6ee3c579f913acb4a6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/CorpusQueryRelevanceTest.kt",
+      "sha256": "4c336d654df19d70464d5486fec9730f5c301351922277d2832b9b83e9dfc2f4"
+    }
+  ],
+  "differences": [
+    "URLSession has two-second request/resource plus explicit total physical deadline. Android separate one-second connection timeout is not asserted.",
+    "Explicit reset epoch fences late completion and retains physical acquisition gate ownership until draining."
+  ],
+  "remaining": [
+    "Search coordinator/providers and customer public_search composition, confirmed turn history, playback evidence guards and weather fallback.",
+    "Apple native build/runtime and live endpoint entitlement, network and physical cancellation validation."
+  ]
+}

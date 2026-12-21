@@ -1,0 +1,108 @@
+Swift version 6.0.2 (swift-6.0.2-RELEASE)
+Target: x86_64-unknown-windows-msvc
+version: exit 0
+Build complete! (26.79s)
+Test Suite 'All tests' started at 2026-10-09 21:15:01.882
+Test Suite 'All tests' passed at 2026-10-09 21:16:06.103
+est Case 'WeatherSearchFallbackTests.testThrownFallbackFailurePreservesPrimaryReason' passed (0.003 seconds)
+Test Case 'WeatherSearchFallbackTests.testUnsafeSourcesAndPrivateRegionRejected' started at 2026-10-09 21:16:06.038
+Test Case 'WeatherSearchFallbackTests.testUnsafeSourcesAndPrivateRegionRejected' passed (0.002 seconds)
+Test Case 'WeatherSearchFallbackTests.testValidatedWeatherEvidenceAllowsSynthesizedAnswerAudio' started at 2026-10-09 21:16:06.040
+Test Case 'WeatherSearchFallbackTests.testValidatedWeatherEvidenceAllowsSynthesizedAnswerAudio' passed (0.014 seconds)
+Test Case 'WeatherSearchFallbackTests.testWeatherDeadlineMatchesAndroidFiftySeconds' started at 2026-10-09 21:16:06.054
+Test Case 'WeatherSearchFallbackTests.testWeatherDeadlineMatchesAndroidFiftySeconds' passed (0.0 seconds)
+Test Suite 'WeatherSearchFallbackTests' passed at 2026-10-09 21:16:06.054
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.174 (0.174) seconds
+Test Suite 'WeatherTests' started at 2026-10-09 21:16:06.054
+Test Case 'WeatherTests.testWeatherCacheFreshStaleExpiredAndFutureBoundaries' started at 2026-10-09 21:16:06.054
+Test Case 'WeatherTests.testWeatherCacheFreshStaleExpiredAndFutureBoundaries' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherCacheOnlyStoresCoarsenedCoordinates' started at 2026-10-09 21:16:06.054
+Test Case 'WeatherTests.testWeatherCacheOnlyStoresCoarsenedCoordinates' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherCachedAccessHasExplicitAgeCapAndNoIO' started at 2026-10-09 21:16:06.055
+Test Case 'WeatherTests.testWeatherCachedAccessHasExplicitAgeCapAndNoIO' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherCancellationCannotUseStaleFallbackOrWrite' started at 2026-10-09 21:16:06.055
+Test Case 'WeatherTests.testWeatherCancellationCannotUseStaleFallbackOrWrite' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherClearDuringRequestFencesLateSaveAndRetainsOwner' started at 2026-10-09 21:16:06.055
+Test Case 'WeatherTests.testWeatherClearDuringRequestFencesLateSaveAndRetainsOwner' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherCoordinateRejectsInvalidValues' started at 2026-10-09 21:16:06.055
+Test Case 'WeatherTests.testWeatherCoordinateRejectsInvalidValues' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherCorruptCacheCannotProduceWeather' started at 2026-10-09 21:16:06.056
+Test Case 'WeatherTests.testWeatherCorruptCacheCannotProduceWeather' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherFallbackRechecksExpiryAfterNetwork' started at 2026-10-09 21:16:06.056
+Test Case 'WeatherTests.testWeatherFallbackRechecksExpiryAfterNetwork' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherFetchSuccessReplacesCacheWithReceiptTime' started at 2026-10-09 21:16:06.056
+Test Case 'WeatherTests.testWeatherFetchSuccessReplacesCacheWithReceiptTime' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherFreshRepositoryAvoidsNetwork' started at 2026-10-09 21:16:06.056
+Test Case 'WeatherTests.testWeatherFreshRepositoryAvoidsNetwork' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherIntentKeepsCurrentPlaceSeparateFromNamedDatesAndOtherActions' started at 2026-10-09 21:16:06.057
+Test Case 'WeatherTests.testWeatherIntentKeepsCurrentPlaceSeparateFromNamedDatesAndOtherActions' passed (0.011 seconds)
+Test Case 'WeatherTests.testWeatherInvalidDatesOrderAndProbabilityRejected' started at 2026-10-09 21:16:06.068
+Test Case 'WeatherTests.testWeatherInvalidDatesOrderAndProbabilityRejected' passed (0.003 seconds)
+Test Case 'WeatherTests.testWeatherMalformedNumbersAndArrayLengthsRejected' started at 2026-10-09 21:16:06.070
+Test Case 'WeatherTests.testWeatherMalformedNumbersAndArrayLengthsRejected' passed (0.001 seconds)
+Test Case 'WeatherTests.testWeatherMovingCityInvalidatesEvenFreshCache' started at 2026-10-09 21:16:06.072
+Test Case 'WeatherTests.testWeatherMovingCityInvalidatesEvenFreshCache' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherNamedLookupNeverWritesWearerCache' started at 2026-10-09 21:16:06.072
+Test Case 'WeatherTests.testWeatherNamedLookupNeverWritesWearerCache' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherNegativeRoundingMatchesKotlin' started at 2026-10-09 21:16:06.072
+Test Case 'WeatherTests.testWeatherNegativeRoundingMatchesKotlin' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherOptionalNullRainIsUnknownRatherThanZero' started at 2026-10-09 21:16:06.072
+Test Case 'WeatherTests.testWeatherOptionalNullRainIsUnknownRatherThanZero' passed (0.001 seconds)
+Test Case 'WeatherTests.testWeatherPayloadCapAndImpossibleBriefRejected' started at 2026-10-09 21:16:06.073
+Test Case 'WeatherTests.testWeatherPayloadCapAndImpossibleBriefRejected' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherPinnedQueryMatchesAndroidForecastContract' started at 2026-10-09 21:16:06.073
+Test Case 'WeatherTests.testWeatherPinnedQueryMatchesAndroidForecastContract' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherResponseAndSpokenTodayTomorrowMatchAndroid' started at 2026-10-09 21:16:06.074
+Test Case 'WeatherTests.testWeatherResponseAndSpokenTodayTomorrowMatchAndroid' passed (0.001 seconds)
+Test Case 'WeatherTests.testWeatherStaleAgeDisclosureBoundary' started at 2026-10-09 21:16:06.074
+Test Case 'WeatherTests.testWeatherStaleAgeDisclosureBoundary' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherStaleSameCityFallbackOnlyAfterFetchFailure' started at 2026-10-09 21:16:06.075
+Test Case 'WeatherTests.testWeatherStaleSameCityFallbackOnlyAfterFetchFailure' passed (0.0 seconds)
+Test Case 'WeatherTests.testWeatherToolDuplicateDoesNotReadAgain' started at 2026-10-09 21:16:06.075
+Test Case 'WeatherTests.testWeatherToolDuplicateDoesNotReadAgain' passed (0.004 seconds)
+Test Case 'WeatherTests.testWeatherToolFailureRetainsTypedReasonWithoutRawError' started at 2026-10-09 21:16:06.079
+Test Case 'WeatherTests.testWeatherToolFailureRetainsTypedReasonWithoutRawError' passed (0.003 seconds)
+Test Case 'WeatherTests.testWeatherToolHTTPStatusIsPreservedWithoutServerBody' started at 2026-10-09 21:16:06.082
+Test Case 'WeatherTests.testWeatherToolHTTPStatusIsPreservedWithoutServerBody' passed (0.003 seconds)
+Test Case 'WeatherTests.testWeatherToolNamedDateAndArgumentsNeverCollectWearerLocation' started at 2026-10-09 21:16:06.084
+Test Case 'WeatherTests.testWeatherToolNamedDateAndArgumentsNeverCollectWearerLocation' passed (0.005 seconds)
+Test Case 'WeatherTests.testWeatherToolNoPermissionNeverReadsCacheOrGPS' started at 2026-10-09 21:16:06.090
+Test Case 'WeatherTests.testWeatherToolNoPermissionNeverReadsCacheOrGPS' passed (0.002 seconds)
+Test Case 'WeatherTests.testWeatherToolRechecksPermissionAfterNetwork' started at 2026-10-09 21:16:06.092
+Test Case 'WeatherTests.testWeatherToolRechecksPermissionAfterNetwork' passed (0.002 seconds)
+Test Case 'WeatherTests.testWeatherToolResetDiscardsPendingResult' started at 2026-10-09 21:16:06.095
+Test Case 'WeatherTests.testWeatherToolResetDiscardsPendingResult' passed (0.004 seconds)
+Test Case 'WeatherTests.testWeatherToolReturnsVerifiedMessageWithoutCoordinates' started at 2026-10-09 21:16:06.099
+Test Case 'WeatherTests.testWeatherToolReturnsVerifiedMessageWithoutCoordinates' passed (0.003 seconds)
+Test Case 'WeatherTests.testWeatherWMOConditionsAndUnknownAreNotInvented' started at 2026-10-09 21:16:06.102
+Test Case 'WeatherTests.testWeatherWMOConditionsAndUnknownAreNotInvented' passed (0.0 seconds)
+Test Suite 'WeatherTests' passed at 2026-10-09 21:16:06.102
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.048 (0.048) seconds
+Test Suite 'WebSocketHeartbeatTests' started at 2026-10-09 21:16:06.102
+Test Case 'WebSocketHeartbeatTests.testHeartbeatCallbackFailureClosesExactlyOnce' started at 2026-10-09 21:16:06.102
+Test Case 'WebSocketHeartbeatTests.testHeartbeatCallbackFailureClosesExactlyOnce' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatCloseDropsOutstandingCallbackAndTimer' started at 2026-10-09 21:16:06.102
+Test Case 'WebSocketHeartbeatTests.testHeartbeatCloseDropsOutstandingCallbackAndTimer' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatDelayedTimerSendsOnePingWithoutCatchupFlood' started at 2026-10-09 21:16:06.102
+Test Case 'WebSocketHeartbeatTests.testHeartbeatDelayedTimerSendsOnePingWithoutCatchupFlood' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatFirstPingWaitsWholeTwentySeconds' started at 2026-10-09 21:16:06.102
+Test Case 'WebSocketHeartbeatTests.testHeartbeatFirstPingWaitsWholeTwentySeconds' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatLatePongCannotWinDelayedTimerRace' started at 2026-10-09 21:16:06.103
+Test Case 'WebSocketHeartbeatTests.testHeartbeatLatePongCannotWinDelayedTimerRace' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatMissingPongTerminatesInsteadOfStackingPings' started at 2026-10-09 21:16:06.103
+Test Case 'WebSocketHeartbeatTests.testHeartbeatMissingPongTerminatesInsteadOfStackingPings' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatOldOrUnknownPongCannotSatisfyNextPing' started at 2026-10-09 21:16:06.103
+Test Case 'WebSocketHeartbeatTests.testHeartbeatOldOrUnknownPongCannotSatisfyNextPing' passed (0.0 seconds)
+Test Case 'WebSocketHeartbeatTests.testHeartbeatPongAllowsNextPingAtFixedCadence' started at 2026-10-09 21:16:06.103
+Test Case 'WebSocketHeartbeatTests.testHeartbeatPongAllowsNextPingAtFixedCadence' passed (0.0 seconds)
+Test Suite 'WebSocketHeartbeatTests' passed at 2026-10-09 21:16:06.103
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 21:16:06.103
+	 Executed 2534 tests, with 0 failures (0 unexpected) in 64.173 (64.173) seconds
+Test Suite 'All tests' passed at 2026-10-09 21:16:06.103
+	 Executed 2534 tests, with 0 failures (0 unexpected) in 64.173 (64.173) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.
+tests: exit 0
+{'executed': 2534, 'failures': 0, 'sourceFilesHashMatched': 342}

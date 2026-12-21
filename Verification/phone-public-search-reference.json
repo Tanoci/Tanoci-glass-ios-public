@@ -1,0 +1,73 @@
+{
+  "recordedAtUTC": "2026-10-07T14:59:43.817297+00:00",
+  "locationMockTests": 10,
+  "compositionMockTests": 9,
+  "phoneLocationAdapterImplemented": true,
+  "phoneSearchProviderCompositionImplemented": true,
+  "requestScopedRelayGrants": true,
+  "confirmedTurnPublicationFence": true,
+  "customerToolConnected": true,
+  "nativeRuntimeVerified": false,
+  "liveSearchVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneSearchLocation.swift",
+      "sha256": "d24d45bb7cbb76bb137c6bcab30125d017c4ae4419aa9d5692637f957b6b4228",
+      "previousCheckpointSHA256": [
+        "75a5b91aa1f7158ee3d3616150e6f8ac1a34b0f5998c1a6f64f7021b3cf6231d"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "132cdce74328b4c3c53059d1b6142c5caaab9c095f2cd350e41fff8f1c795b23",
+        "c0284bc746d9102d58aadc249b3aea5521967ab6b5989aed7961287d8f6b9660",
+        "6d4a613ca780c150a37dc612f1d9cfe7e40fba3a930e1492c46382f80d072750",
+        "15943f7ced8f89cdf197893fe9ea846058b1f5da94a2a40e60aae6f14508e25b",
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    }
+  ],
+  "harnessRecords": [
+    "search-location-harness.json",
+    "main-public-search-harness.json"
+  ],
+  "scope": "PhoneSearchLocation and PhoneMainPublicSearch actual source with mock native location and injected provider responses. Live factory composes real Kakao, native research, corpus and anonymous GitHub providers. Four App syntax configurations. No customer tool registration, actual broker, Apple SDK build or rendered UI proof.",
+  "remaining": [
+    "Five Android tools remain unconnected: inspect_view, set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search still lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse. Typed current-session search places now feed navigate_place.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Native Apple build, Android/iOS screenshot comparison, actual provider/GPS/BLE/firmware/audio and iPhone acceptance remain unverified. Broker version/access configuration is unresolved; Windows tests are not native acceptance."
+  ],
+  "customerCompositionReference": "search-playback-reference.json",
+  "conversationNavigationFollowupReference": "conversation-navigation-reference.json",
+  "earlierNavigationStageRemaining": [
+    "Six Android tools remain unconnected: inspect_view, navigate_place, set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search is source-connected to domestic nearby Kakao, ordinary web/native research, Corpus/GitHub, confirmed local history and source UI. Page-body reading, overseas Google/Naver, market-specific lookup, stored personalization, recent-place fact reuse and voice navigation are incomplete.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Phone and glasses native actions remain subject to existing foreground/confirmation/state rules. Real Apple SDK build, native UI, BLE, firmware, location and provider acceptance remain unverified.",
+    "Search/device audio guards can stop remaining playback after late final ASR, but cannot retract audio already heard before that final arrived. Native provider timing/acoustic behavior remains unverified.",
+    "Broker access/version approval and actual service configuration, Apple signing/build, Android screenshot comparison and iPhone/glasses test are still required. Windows source/mocked tests are not native acceptance."
+  ],
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope.",
+  "weatherPrefetchFollowupReference": "weather-prefetch-reference.json",
+  "weatherPrefetchFollowupReview": "Nine existing source/plist changes reviewed against previous archive; diff retained. Forced prefetch, shared-cache compare-before-save, passive location handoff, launch registration, permitted identifier and permission disclosure updated. Core 2119 and prefetch App 23 plus affected mocks current. Historical per-stage counts and native-unverified flags retain their scope.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "sourceContextFollowupReference": "source-context-reference.json",
+  "sourceContextFollowupReview": "Historical scope/count retained, App source change reviewed in saved diff and current Core2318/searchApp26/frontend4. Not every historical harness rerun; prior changed source hash retained. Original Android reference hashes preserved.",
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

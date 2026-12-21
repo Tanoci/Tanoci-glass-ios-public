@@ -1,0 +1,60 @@
+{
+  "recordedAtUTC": "2026-10-09T18:29:59.369769+00:00",
+  "testsExecuted": 1,
+  "comparedCases": 175,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact Android Kotlin derivation/models/role lexicon executed with cached Kotlin2.3.21 JVM17, compared with exact Swift Core source on Windows.175 generated inputs/outputs cover category caps, repeats, tie order, role aliases/overlap, UTF16 and whitespace/NFD distinctions and all24 hours in3 time zones. No Apple APIs, phone data reader, encrypted graph storage, settings or conversation integration verified by this oracle.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PhoneContextDerivation.swift",
+      "sha256": "8cc1b34219fbc829dff71c8e2b2c671e4b26b31415bfb790b9edf9bf86ebbf87"
+    },
+    {
+      "path": "Verification/phone-context-oracle/Tests.swift",
+      "sha256": "3818d85e7599196d403460ec4cc48f8d36ab3d16db16fceb040c762bdc1ed951"
+    },
+    {
+      "path": "Verification/phone-context-oracle/cases.json",
+      "sha256": "6104e7cd6a0e41a472867a9e33922bfe1001349a5be882772ef1df1148d92e23"
+    },
+    {
+      "path": "Verification/phone-context-oracle/record.json",
+      "sha256": "9e91d66b06912384a162da39801639a227041acd4d9c5ffe36e4dc7efa370b0b"
+    },
+    {
+      "path": "Verification/phone-context-oracle/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Verification/phone-context-oracle/swift.log",
+      "sha256": "ec9ec1b37c2f79a1bab2e4a3ff5bae89da914c9d7f4dfa09c7b60691baae7232"
+    },
+    {
+      "path": "Verification/phone-context-oracle/PhoneContextOracle.kt",
+      "sha256": "4f08724ae95ce4b060ce82a04d816a0dc044094870c913bf78f4b780e0556987"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\model\\ContextModels.kt",
+      "sha256": "5d8cc53a95b9fa3929aad3924814db7257b8dd5dee262b4cb2bbd2f9bb44ade5"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextIngestionModels.kt",
+      "sha256": "b5e536cc508b8e8310b8265418414c74ed7f241ab3166f650dbdeefb0cc10f05"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextDerivation.kt",
+      "sha256": "48c4cf62415fdc9bff03249c0272ef55be8bce5debe3e2c913b576c7814e01c6"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\extraction\\KoreanRoleLexicon.kt",
+      "sha256": "4a9f998248cefc186264a704f5bf88e6ec0968e0c67b93f95d03c00319e98c7d"
+    },
+    {
+      "path": "work\\PhoneContextOracle.kt",
+      "sha256": "4f08724ae95ce4b060ce82a04d816a0dc044094870c913bf78f4b780e0556987"
+    }
+  ]
+}

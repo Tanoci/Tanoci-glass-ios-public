@@ -1,0 +1,30 @@
+{
+  "recordedAtUTC": "2026-10-07T05:15:31.156833+00:00",
+  "platform": "Windows x86_64 Swift 6.0.2 -O",
+  "width": 1280,
+  "height": 720,
+  "mask": "full frame",
+  "warmupFrames": 1,
+  "measuredFrames": 10,
+  "millisecondsPerFrame": 28.100000001722947,
+  "checksum": 1580,
+  "includesVision": false,
+  "includesCoreGraphics": false,
+  "includesEncoder": false,
+  "iPhonePerformanceVerified": false,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/AppFeatures.swift",
+      "sha256": "39b5cf5242fe69f2b562247f72d4382958f5e044d10f06e9683937a7aa32308f"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveFacePrivacy.swift",
+      "sha256": "8cae6d39c15a73b02ad8e8f8505a49c71f3c8706b4526bc86a18fa69521bd5e3"
+    },
+    {
+      "path": "Sources/TanosiCore/LivePrivacyRaster.swift",
+      "sha256": "155b0fec07ab3fe1d44a6e8d4f5246957bce75c4091bac487308e878dfc061fd"
+    }
+  ],
+  "fixtureSHA256": "b19653def16b5e7cb1a9a5b85b96d1903c4155a2f45f5668d2833e1b779f7341"
+}

@@ -1,0 +1,152 @@
+{
+  "recordedAtUTC": "2026-10-07T20:11:42.660862+00:00",
+  "coreTests": 16,
+  "fullCoreTests": 2119,
+  "failures": 0,
+  "appMockTests": 23,
+  "sourceConnected": true,
+  "registeredAtLaunch": true,
+  "uniquePendingRequestKept": true,
+  "refreshIntervalSeconds": 3600,
+  "retryEarliestSeconds": 30,
+  "requiresNetwork": true,
+  "requiresExternalPower": false,
+  "lowPowerSkipped": true,
+  "knownLowBatterySkipped": true,
+  "usesExistingLocationsOnly": true,
+  "grantedPrecisionInMemory": true,
+  "preciseLocationPersisted": false,
+  "coldLaunchWithoutFixSkipped": true,
+  "locationSources": [
+    "PhoneWeatherLocation",
+    "PhoneCurrentLocation",
+    "PhoneSearchLocation",
+    "NavigationLocation",
+    "WalkingLocation"
+  ],
+  "forceProviderRefresh": true,
+  "sharedForegroundCache": true,
+  "cacheReplacementChecked": true,
+  "permissionRecheckedAfterFetch": true,
+  "expirationCompletesOnce": true,
+  "physicalOwnerRetainedAfterExpiry": true,
+  "lateWritesFenced": true,
+  "nativeRuntimeVerified": false,
+  "liveHTTPVerified": false,
+  "exactHourlyExecutionGuaranteed": false,
+  "sourceFiles": [
+    {
+      "path": "App/Info.plist",
+      "sha256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d",
+      "previousCheckpointSHA256": [
+        "2b5d4a49be3410f868e55b1a629c3ec43ab602b322030f2fe8cd542be364fb4b",
+        "c4f3b79efd67aede122686ffb4a379619e664b0e0071d75554152b36b4f0d289",
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ],
+      "preReleaseIPadSHA256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741"
+    },
+    {
+      "path": "App/Platform/WeatherPrefetchBackground.swift",
+      "sha256": "04cf09fade6373abe190f95a672dca288ad1d20d16849f1af7b1f2403f897955"
+    },
+    {
+      "path": "App/Services/NavigationLocation.swift",
+      "sha256": "41f50a0abd6657e69a194990f1dca096d4defbc7bc66d626bdb19e83497594b8"
+    },
+    {
+      "path": "App/Services/PhoneCurrentLocation.swift",
+      "sha256": "8d9e5bb7bc827199e7a8053bc0b61107aa6bd1e5c7ab19d9c88222df5aedb742"
+    },
+    {
+      "path": "App/Services/PhoneSearchLocation.swift",
+      "sha256": "d24d45bb7cbb76bb137c6bcab30125d017c4ae4419aa9d5692637f957b6b4228",
+      "previousCheckpointSHA256": [
+        "75a5b91aa1f7158ee3d3616150e6f8ac1a34b0f5998c1a6f64f7021b3cf6231d"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneWeatherLastLocation.swift",
+      "sha256": "933f5f594fe58fcb071dbfba7117c0c6db02fae76d98e93583c2e1a53783e0ff"
+    },
+    {
+      "path": "App/Services/PhoneWeatherLocation.swift",
+      "sha256": "a2aeee054f6c98fc38c302c41ab21830ddbf1c39043dbfa008b76691d40a41b6",
+      "previousCheckpointSHA256": [
+        "cf8347d4d74e279b00d8d98456aa5b6514879feef54bde2ba57d7b883405100f"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneWeatherPrefetch.swift",
+      "sha256": "a7ab26f98a70d3daaf3403035aa2c648d2fe9030356b45636f10207302544406"
+    },
+    {
+      "path": "App/Services/PhoneWeatherService.swift",
+      "sha256": "8db6ff1b9b8d463a2b24445b796bff0e13ee4cc862b8cd1ad2f093404bbc9e3e",
+      "previousCheckpointSHA256": [
+        "01cc0e15dad460e499a824f0b9354608fcf4eb0a6c0d230722a387c40694bc62"
+      ]
+    },
+    {
+      "path": "App/Services/WalkingLocation.swift",
+      "sha256": "7f4b6125fb09b9fcca6a3f6d80a87121d94128af5d6530c928874071cfd8d568"
+    },
+    {
+      "path": "App/Services/WalkingNotifications.swift",
+      "sha256": "8bae5d8932a3f3cd74332318c831cfe65ba834f2bd4e0354b7c382f33d28f99d",
+      "previousCheckpointSHA256": [
+        "088681f09102d9b1797df118bd2a4bc2db6ce9aca7485e676edeee63b6704c10"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/Weather.swift",
+      "sha256": "0ddf8facdd10bbb762789ae704bda685835e5eadeef14846bc3f280663f0e010"
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherPrefetch.swift",
+      "sha256": "057d9605716848df8b433225d988f5a65f75517d22c6b42468ae9cfcf5b09587"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/WeatherPrefetchTests.swift",
+      "sha256": "551517805f25d2b442c9d39e6e1dbaebe9a43beb664859587574b99eed5bdc5a"
+    },
+    {
+      "path": "Verification/weather-prefetch-review/previous-source.diff",
+      "sha256": "98b85c83ef07da7be54b834fedbb57faaddb4b20294ef437518f06581f41799b"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\weather\\WeatherPrefetchWorker.kt",
+      "sha256": "fe79ece1d27a50adb60d12815b8fcdfc41bda9da4612afda39828626e05d54fa"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\weather\\WeatherRepository.kt",
+      "sha256": "86afbf0f1f059d5b1e078b860c1f2e84130f981b65648ed37157da72412c1653"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\TanociApplication.kt",
+      "sha256": "89d6a89382f6743b7dc720d726be4c2224a2456baca22f7de91c4eeae84a2ca1"
+    }
+  ],
+  "appleReferences": [
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/location",
+    "https://developer.apple.com/documentation/backgroundtasks/bgtaskrequest/earliestbegindate",
+    "https://developer.apple.com/documentation/backgroundtasks/bgtaskscheduler/getpendingtaskrequests(completionhandler:)"
+  ],
+  "review": [
+    "Android worker uses existing permission and newest last-known position, never fresh GPS; force provider fetch, same coarse cache, one-hour KEEP request with connected-network/battery constraints and retry on transient provider failure.",
+    "iOS BGProcessingTask is registered at launch under its own permitted identifier, preserves existing pending dates, requires network and not external power, skips Low Power Mode/known battery at or below 15 percent unless charging. Unknown battery remains OS-managed. First eligible request has no minimum delay; completed runs schedule an earliest one-hour request and failures an earliest 30-second retry.",
+    "Native system last location and five already-authorized app location providers feed a process-local latest-fix store. The granted position precision and original fix time are preserved in memory, matching Android; no additional GPS, permission prompt or precise coordinate file is introduced. Named-city geocoding cannot supply wearer position. Cold launch without an OS or process-local fix skips.",
+    "Background and foreground use the same UserDefaults weather cache. Forced prefetch ignores fresh-cache shortcuts but does not retimestamp stale data on failure. Compare-before-save prevents a suspended owner overwriting changed shared bytes, including a newer foreground fetch or nonempty-cache clear. Own epoch/cancellation fences same-repository clear, and background permission is checked before and after HTTP.",
+    "Expiry synchronously marks its cancellation flag, completes the OS task once on MainActor, and retains the physical owner until suspended work retires. Concurrent launches reject rather than duplicate native requests. Coalesced schedule requests prevent losing the next hour when completion races an outstanding pending-task lookup.",
+    "16 new Core tests and 23 exact App mock cases cover these paths including actual UserDefaults background-to-foreground reuse and all five passive location sources. Full Core 2119/288 source hashes, refreshed existing mocks and four App parser settings pass. Actual Apple scheduling/battery/location/background permission semantics, protected defaults and live Open-Meteo remain unverified. iOS earliestBeginDate is not an exact hourly timer; the native scheduler and retry policy are platform adaptations."
+  ],
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "releaseIPadReview": "release-ipad-review/review.json",
+  "releaseIPadCaveat": "Only the iPad-specific four-orientation array was added. All existing Info.plist values and product Swift sources unchanged. Plist configuration checked; native layout/build unverified. Prior full record preserved."
+}

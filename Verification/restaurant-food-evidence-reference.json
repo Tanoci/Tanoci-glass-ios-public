@@ -1,0 +1,58 @@
+{
+  "recordedAtUTC": "2026-10-07T13:50:45.145602+00:00",
+  "coreTests": 23,
+  "coreFailures": 0,
+  "kakaoHTTPFixtureTests": 19,
+  "foodReasonExtractionImplemented": true,
+  "groupedKakaoEnrichmentImplemented": true,
+  "actualWebClientIntegrationFixtureVerified": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveReviewVerified": false,
+  "scope": "Android current conversation Kakao-only food phase: registered businesses in groups of five; web/blog queries in parallel; 4.5-second overall budget and 4-second query cap; stop after at least three supported registrations, then supported-first shortlist. Strict branch-owned literal food reasons, source-preserving original documents and separate extracted passages. 23 Core tests and a real PhoneKakao transport/web client fixture (15 HTTP cases total). No customer composition or native/live-provider claim.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/RestaurantReviewReason.swift",
+      "sha256": "648989964e3d2d515118484a8904f7ccb90a5b7c60d33afa9c54723cf4da5f2b"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoRestaurantFoodEvidence.swift",
+      "sha256": "17dc5cffab3729b13428826258cd56682907968500b0796609b662dd286a7399"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RestaurantFoodEvidenceTests.swift",
+      "sha256": "082a433d743e4d1e3da0b9fd7dc1f73587e59f361a8746610fffece0922b0f7f"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RestaurantRecommendationPolicy.kt",
+      "sha256": "ed80bdb57a3afd35c900b484a5e77e23188af78f15fda244439f70340bebd9bd"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/KakaoRestaurantEvidencePolicy.kt",
+      "sha256": "024c54536fb9a8cabb61f0f5180aeb220a158ba1b2a24d7554f4e30bef86e9e0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RemoteChatClient.kt",
+      "sha256": "b8cafb0cc82f084251f22c5ef5a32f6eddb33858f3f7c439f329bba1427e326a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/KakaoRestaurantEvidencePolicyTest.kt",
+      "sha256": "cebc2b5742edc6e548eece4b1c0f3533cd6588cdddebad1a8502d2965468ffa5"
+    }
+  ],
+  "differences": [
+    "Explicit UTF-16 boundaries preserve Kotlin substring semantics; URL and clipping gaps are never joined into new evidence.",
+    "Source documents retain their actual original snippet; only extracted review evidence contains food passages.",
+    "Structured timeouts require cooperative cancellation in injected search functions; the actual phone HTTP adapter has independently tested physical cancellation."
+  ],
+  "remaining": [
+    "Original-query preference gates, actual preference scoring, full current restaurant search orchestration and conversation scope/history.",
+    "Source cards/narration, turn-scoped publication, public_search/navigate_place customer connections.",
+    "Naver is a separate legacy/travel provider dependency, not required by Android current domestic Kakao-only flow.",
+    "Apple build, live providers, rendered design comparison and physical acceptance."
+  ],
+  "restaurantLookupFollowupReference": "restaurant-lookup-reference.json",
+  "genericPlaceFollowupReference": "generic-place-lookup-reference.json"
+}

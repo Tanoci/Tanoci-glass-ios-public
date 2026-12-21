@@ -1,0 +1,269 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/20] Compiling TanosiCore ConversationReadAccess.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[4/20] Compiling TanosiCore GlassesSpeechLoudness.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[5/20] Compiling TanosiCore GlassesVoiceWake.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[6/20] Compiling TanosiCore LiveTranslationSession.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[7/20] Compiling TanosiCore MainParallelSearch.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[8/20] Compiling TanosiCore MainSearchEvidence.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[9/20] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[10/20] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[11/20] Emitting module TanosiCore
+[12/44] Compiling TanosiCore PhoneContextDerivation.swift
+[13/44] Compiling TanosiCore PhoneContextStore.swift
+[14/44] Compiling TanosiCore SupportDiagnostics.swift
+[15/44] Compiling TanosiCore SupportReportStore.swift
+[16/44] Compiling TanosiCore TranslationRouter.swift
+[17/44] Compiling TanosiCore TranslationSourceAdmission.swift
+[18/44] Compiling TanosiCore TranslationSourceWarnings.swift
+[19/60] Compiling TanosiCore MainLocationState.swift
+[20/60] Compiling TanosiCore MainMemoTools.swift
+[21/60] Compiling TanosiCore MainNavigatePlaceTools.swift
+[22/60] Compiling TanosiCore MainNavigationTools.swift
+[23/60] Compiling TanosiCore MainPersonalizationTools.swift
+[24/60] Compiling TanosiCore MainPublicSearchTools.swift
+[25/60] Compiling TanosiCore MainToolFailureMessage.swift
+[26/60] Compiling TanosiCore MainWeatherTools.swift
+[27/60] Compiling TanosiCore MeetingJournal.swift
+[28/60] Compiling TanosiCore MeetingProtocol.swift
+[29/60] Compiling TanosiCore OmniToolBatchRunner.swift
+[30/60] Compiling TanosiCore OmniToolExchange.swift
+[31/60] Compiling TanosiCore PublicResearchProtocol.swift
+[32/60] Compiling TanosiCore PublicSearchEvidence.swift
+[33/60] Compiling TanosiCore VisualAnalysisProtocol.swift
+[34/60] Compiling TanosiCore WeatherConversationContext.swift
+[35/61] Compiling TanosiCore LiveTranslationRun.swift
+[36/62] Compiling TanosiCore Weather.swift
+[37/62] Compiling TanosiCore CalendarEventRequest.swift
+[38/62] Compiling TanosiCore ConversationMemory.swift
+[39/62] Compiling TanosiCore ConversationToolRouter.swift
+[40/62] Compiling TanosiCore DeviceActionConfirmation.swift
+[41/62] Compiling TanosiCore HermesConversationSession.swift
+[42/62] Compiling TanosiCore HermesProtocol.swift
+[43/62] Compiling TanosiCore LiveTranslateProtocol.swift
+[44/62] Compiling TanosiCore MainAppScreenTools.swift
+[45/62] Compiling TanosiCore MainCalendarTools.swift
+[46/62] Compiling TanosiCore MainCommunicationRouter.swift
+[47/62] Compiling TanosiCore MainContactTools.swift
+[48/62] Compiling TanosiCore MainContextTools.swift
+[49/62] Compiling TanosiCore MainCurrentLocation.swift
+[50/62] Compiling TanosiCore MainDeviceClarificationTools.swift
+[51/62] Compiling TanosiCore MainFeatureTools.swift
+[52/62] Compiling TanosiCore MainGlassesTools.swift
+[53/62] Compiling TanosiCore MainInspectViewTools.swift
+[54/63] Wrapping AST for TanosiCore for debugging
+[56/65] Emitting module SourcePageHTTPHarness
+[57/65] Compiling SourcePageHTTPHarness PhonePublicSourcePageTransport.swift
+[59/67] Compiling SourcePageHTTPTests Tests.swift
+[60/67] Emitting module SourcePageHTTPTests
+[61/63] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\.build\x86_64-unknown-windows-msvc\debug\SourcePageHTTPCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC38testAlreadyCancelledTaskDoesNotResolveyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC38testAlreadyCancelledTaskDoesNotResolveyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC49testAnyPrivateAddressInDNSBatchPreventsConnectionyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC49testAnyPrivateAddressInDNSBatchPreventsConnectionyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC60testCancellationDuringDNSRetiresResolverAndRejectsLateResultyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC60testCancellationDuringDNSRetiresResolverAndRejectsLateResultyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC43testCancellationDuringReadDiscardsLateBytesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC43testCancellationDuringReadDiscardsLateBytesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC56testCancellationDuringTLSRetiresConnectionWithoutSendingyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC56testCancellationDuringTLSRetiresConnectionWithoutSendingyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC44testCancelledOperationCannotAlterNextRequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC44testCancelledOperationCannotAlterNextRequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC37testCompressedPayloadCannotBecomeTextyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC37testCompressedPayloadCannotBecomeTextyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC35testDNSFailureDoesNotRetryOrConnectyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC35testDNSFailureDoesNotRetryOrConnectyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC44testDuplicateDNSCompletionCannotConnectTwiceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC44testDuplicateDNSCompletionCannotConnectTwiceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC44testEmptyAndExcessiveDNSResultsCannotConnectyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC44testEmptyAndExcessiveDNSResultsCannotConnectyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC35testIPv6UsesAdmittedNumericEndpointyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC35testIPv6UsesAdmittedNumericEndpointyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC51testIncrementalBodyWaitsAndPreservesUTF8AcrossReadsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC51testIncrementalBodyWaitsAndPreservesUTF8AcrossReadsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC053testPinsAdmittedNumericAddressAndPreservesTLSHostnameI7RequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC053testPinsAdmittedNumericAddressAndPreservesTLSHostnameI7RequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC38testRedirectHasNoSecondDNSOrConnectionyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC38testRedirectHasNoSecondDNSOrConnectionyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC29testSendFailureNeverReadsBodyyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC29testSendFailureNeverReadsBodyyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC35testTLSFailureNeverSendsHTTPRequestyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC35testTLSFailureNeverSendsHTTPRequestyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC50testTotalDeadlineIncludesDNSAndPhysicallyCancelsItyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC50testTotalDeadlineIncludesDNSAndPhysicallyCancelsItyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC51testTotalDeadlineIncludesStalledBodyAndClosesSocketyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC51testTotalDeadlineIncludesStalledBodyAndClosesSocketyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC40testUnboundedWirePayloadClosesConnectionyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAAC40testUnboundedWirePayloadClosesConnectionyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\SourcePageHTTPTests.swift.o: locally defined symbol imported: $s19SourcePageHTTPTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s41SourcePageHTTPCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSearchFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSearchPolicy.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSourceAddressVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSourceAddressVyACSays5UInt8VGKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore23PublicSourcePageRequestV04httpF020FoundationEssentials4DataVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore23PublicSourcePageRequestV16maximumWireBytesSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore24PublicSourceHTTPResponseO4text_5endedSSSg20FoundationEssentials4DataV_SbtKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourceHTTPResponse.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSearchFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSearchPolicy.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSourceAddressVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o: locally defined symbol imported: $s10TanosiCore23PublicSourcePageRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21SourcePageHTTPHarness011PhonePublicaB9TransportV7resolve7connectAcA0aB12Cancellation_pSS_8Dispatch0J5QueueCys6ResultOySaySays5UInt8VGGs5Error_pGYbctYbKc_AA0aB10Connection_p10TanosiCore0eA7AddressV_SSAItYbKctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSearchFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSearchPolicy.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSourceAddressV7literalSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19PublicSearchFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSearchPolicy.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23PublicSourcePageRequestVyACSSKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21SourcePageHTTPHarness011PhonePublicaB9TransportV4readySSSg10TanosiCore0eaB7RequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21SourcePageHTTPHarness011PhonePublicaB9TransportV4readySSSg10TanosiCore0eaB7RequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23PublicSourcePageRequestV04httpF020FoundationEssentials4DataVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23PublicSourcePageRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PublicSourcePageRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21SourcePageHTTPHarness0aB12CancellationMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21SourcePageHTTPHarness0aB10ConnectionMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\source-page-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SourcePageHTTPHarness.build\\PhonePublicSourcePageTransport.swift.o) [LNK4217]
+[62/63] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\source-page-http-check\.build\x86_64-unknown-windows-msvc\debug\SourcePageHTTPCheckPackageTests.xctest
+Build complete! (47.15s)
+Test Suite 'All tests' started at 2026-10-09 21:07:29.914
+Test Suite 'debug.xctest' started at 2026-10-09 21:07:29.916
+Test Suite 'SourcePageHTTPTests' started at 2026-10-09 21:07:29.916
+Test Case 'SourcePageHTTPTests.testAlreadyCancelledTaskDoesNotResolve' started at 2026-10-09 21:07:29.916
+Test Case 'SourcePageHTTPTests.testAlreadyCancelledTaskDoesNotResolve' passed (0.003 seconds)
+Test Case 'SourcePageHTTPTests.testAnyPrivateAddressInDNSBatchPreventsConnection' started at 2026-10-09 21:07:29.918
+Test Case 'SourcePageHTTPTests.testAnyPrivateAddressInDNSBatchPreventsConnection' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testCancellationDuringDNSRetiresResolverAndRejectsLateResult' started at 2026-10-09 21:07:29.918
+Test Case 'SourcePageHTTPTests.testCancellationDuringDNSRetiresResolverAndRejectsLateResult' passed (0.28 seconds)
+Test Case 'SourcePageHTTPTests.testCancellationDuringReadDiscardsLateBytes' started at 2026-10-09 21:07:30.199
+Test Case 'SourcePageHTTPTests.testCancellationDuringReadDiscardsLateBytes' passed (0.047 seconds)
+Test Case 'SourcePageHTTPTests.testCancellationDuringTLSRetiresConnectionWithoutSending' started at 2026-10-09 21:07:30.245
+Test Case 'SourcePageHTTPTests.testCancellationDuringTLSRetiresConnectionWithoutSending' passed (0.016 seconds)
+Test Case 'SourcePageHTTPTests.testCancelledOperationCannotAlterNextRequest' started at 2026-10-09 21:07:30.261
+Test Case 'SourcePageHTTPTests.testCancelledOperationCannotAlterNextRequest' passed (0.047 seconds)
+Test Case 'SourcePageHTTPTests.testCompressedPayloadCannotBecomeText' started at 2026-10-09 21:07:30.308
+Test Case 'SourcePageHTTPTests.testCompressedPayloadCannotBecomeText' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testDNSFailureDoesNotRetryOrConnect' started at 2026-10-09 21:07:30.308
+Test Case 'SourcePageHTTPTests.testDNSFailureDoesNotRetryOrConnect' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testDuplicateDNSCompletionCannotConnectTwice' started at 2026-10-09 21:07:30.309
+Test Case 'SourcePageHTTPTests.testDuplicateDNSCompletionCannotConnectTwice' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testEmptyAndExcessiveDNSResultsCannotConnect' started at 2026-10-09 21:07:30.309
+Test Case 'SourcePageHTTPTests.testEmptyAndExcessiveDNSResultsCannotConnect' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testIPv6UsesAdmittedNumericEndpoint' started at 2026-10-09 21:07:30.309
+Test Case 'SourcePageHTTPTests.testIPv6UsesAdmittedNumericEndpoint' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testIncrementalBodyWaitsAndPreservesUTF8AcrossReads' started at 2026-10-09 21:07:30.309
+Test Case 'SourcePageHTTPTests.testIncrementalBodyWaitsAndPreservesUTF8AcrossReads' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testPinsAdmittedNumericAddressAndPreservesTLSHostnameAndRequest' started at 2026-10-09 21:07:30.310
+Test Case 'SourcePageHTTPTests.testPinsAdmittedNumericAddressAndPreservesTLSHostnameAndRequest' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testRedirectHasNoSecondDNSOrConnection' started at 2026-10-09 21:07:30.310
+Test Case 'SourcePageHTTPTests.testRedirectHasNoSecondDNSOrConnection' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testSendFailureNeverReadsBody' started at 2026-10-09 21:07:30.310
+Test Case 'SourcePageHTTPTests.testSendFailureNeverReadsBody' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testTLSFailureNeverSendsHTTPRequest' started at 2026-10-09 21:07:30.310
+Test Case 'SourcePageHTTPTests.testTLSFailureNeverSendsHTTPRequest' passed (0.0 seconds)
+Test Case 'SourcePageHTTPTests.testTotalDeadlineIncludesDNSAndPhysicallyCancelsIt' started at 2026-10-09 21:07:30.311
+Test Case 'SourcePageHTTPTests.testTotalDeadlineIncludesDNSAndPhysicallyCancelsIt' passed (2.507 seconds)
+Test Case 'SourcePageHTTPTests.testTotalDeadlineIncludesStalledBodyAndClosesSocket' started at 2026-10-09 21:07:32.817
+Test Case 'SourcePageHTTPTests.testTotalDeadlineIncludesStalledBodyAndClosesSocket' passed (2.5 seconds)
+Test Case 'SourcePageHTTPTests.testUnboundedWirePayloadClosesConnection' started at 2026-10-09 21:07:35.318
+Test Case 'SourcePageHTTPTests.testUnboundedWirePayloadClosesConnection' passed (0.0 seconds)
+Test Suite 'SourcePageHTTPTests' passed at 2026-10-09 21:07:35.318
+	 Executed 19 tests, with 0 failures (0 unexpected) in 5.402 (5.402) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 21:07:35.318
+	 Executed 19 tests, with 0 failures (0 unexpected) in 5.402 (5.402) seconds
+Test Suite 'All tests' passed at 2026-10-09 21:07:35.318
+	 Executed 19 tests, with 0 failures (0 unexpected) in 5.402 (5.402) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

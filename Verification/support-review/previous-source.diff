@@ -1,0 +1,1038 @@
+--- background-search/App/Features/Settings/BugReportCard.swift
+
++++ support/App/Features/Settings/BugReportCard.swift
+
+@@ -0,0 +1,156 @@
+
++import SwiftUI
++import TanosiCore
++
++@MainActor struct BugReportCard: View {
++    let glassesConnected: Bool?
++    @State private var snapshot: BugReportSnapshot?
++    var body: some View {
++        Button("버그 신고") {snapshot = PhoneSupportDiagnostics.shared.snapshot(glassesConnected:glassesConnected)}
++            .buttonStyle(SupportButtonStyle(filled:false))
++            .fullScreenCover(isPresented:Binding(get:{snapshot != nil},set:{if !$0 {snapshot = nil}})) {
++                if let snapshot {BugReportForm(snapshot:snapshot).presentationBackground(.clear)}
++            }
++    }
++}
++
++@MainActor private struct BugReportForm: View {
++    let snapshot: BugReportSnapshot
++    @Environment(\.dismiss) private var dismiss
++    @State private var description = ""
++    @State private var consent = false
++    @State private var preview = false
++    @State private var busy = false
++    @State private var message: String?
++    @State private var attachment: URL?
++    @State private var exportData: Data?
++    @State private var sharing = false
++    @State private var exporting = false
++    @State private var exportResolved = false
++    @ScaledMetric(relativeTo:.title2) private var titleSize:CGFloat = 21
++    @ScaledMetric(relativeTo:.caption) private var captionSize:CGFloat = 12
++    private var canExport: Bool {consent && !busy && !description.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty}
++    var body: some View {
++        GeometryReader { geometry in
++          ZStack {
++            Color.black.opacity(0.6).ignoresSafeArea().onTapGesture {if !busy {dismiss()}}.accessibilityHidden(true)
++            ScrollView {
++            VStack(alignment:.leading,spacing:12) {
++                Text("버그 신고").font(.system(size:titleSize,weight:.bold)).accessibilityAddTraits(.isHeader)
++                caption("최근 10분 이내의 연결·오류 상태와 앱·기기 정보를 첨부합니다. 기록이 많은 경우 최근 1,024건까지 포함해요.")
++                caption("대화 원문·음성·사진·연락처·위치·API 키는 자동 첨부하지 않습니다. 아래 설명에도 개인정보나 비밀번호를 적지 마세요.")
++                caption("기록 \(snapshot.events.count)건 · 이전 종료 오류는 자동 수집하지 않음")
++                if snapshot.events.isEmpty {caption("최근 진단 기록이 없어요. 문제가 있었던 상황을 적어 주세요.")}
++                caption("어떤 문제가 있었나요?")
++                TextField("어떤 문제가 있었나요?",text:Binding(get:{description},set:{description=BugReportPolicy.prefix($0,utf16:1_000)}),prompt:Text("예: 통역 중 상대방 말이 두 번 들렸어요."),axis:.vertical)
++                    .lineLimit(3...6).textFieldStyle(.roundedBorder).disabled(busy)
++                caption("\(description.utf16.count)/1000")
++                Button(preview ? "첨부 내용 접기" : "첨부 내용 확인") {preview.toggle()}.font(.system(size:15,weight:.semibold)).buttonStyle(.plain).foregroundStyle(TanosiTheme.primary)
++                if preview {
++                    if let data = try? snapshot.render(description:description) {
++                        let text = String(decoding:data,as:UTF8.self)
++                        Text(BugReportPolicy.prefix(text,utf16:16_000)).font(.system(size:captionSize)).textSelection(.enabled)
++                        if text.utf16.count > 16_000 {caption("미리보기는 앞부분만 표시합니다. 파일에는 수집된 진단 기록 전체가 포함됩니다.")}
++                    } else {caption("진단 자료를 표시하지 못했어요. 닫았다가 다시 시도해 주세요.")}
++                }
++                Toggle("입력한 설명과 진단 파일을 선택한 앱·받는 사람에게 공유하거나 선택한 위치에 저장합니다.",isOn:$consent)
++                    .font(.system(size:captionSize)).toggleStyle(SupportCheckboxStyle()).disabled(busy)
++                if busy {ProgressView()}
++                if let message {caption(message)}
++                Button("카카오톡·이메일로 공유") {prepare(sharing:true)}.buttonStyle(SupportButtonStyle(filled:true)).disabled(!canExport)
++                Button("TXT 파일로 직접 저장") {prepare(sharing:false)}.buttonStyle(SupportButtonStyle(filled:false)).disabled(!canExport)
++                caption("신고 파일은 앱 내에 최대 7일·10개까지 보관 후 다음 정리 시 삭제됩니다. 전달한 사본은 받는 사람이 보관할 수 있어요.")
++                Button("닫기") {dismiss()}.frame(maxWidth:.infinity).disabled(busy)
++            }.padding(20)
++            }.frame(width:min(560,max(0,geometry.size.width-48)),height:min(720,max(120,geometry.size.height-48)))
++                .background(TanosiTheme.surface,in:RoundedRectangle(cornerRadius:16)).accessibilityAddTraits(.isModal)
++          }.frame(maxWidth:.infinity,maxHeight:.infinity)
++        }.foregroundStyle(TanosiTheme.text).tint(TanosiTheme.primary)
++            .interactiveDismissDisabled(busy)
++            .sheet(isPresented:$sharing,onDismiss:{busy=false;message="공유 화면을 닫았어요. 전달 완료는 선택한 앱에서 확인해 주세요."}) {
++                if let attachment {SupportShareSheet(url:attachment)}
++            }
++            .sheet(isPresented:$exporting,onDismiss:{
++                if !exportResolved {busy=false;message="TXT 저장 위치 선택을 취소했어요."}
++            }) {
++                if let attachment {
++                    SupportExportSheet(url:attachment) { url in
++                        exportResolved=true;exporting=false
++                        guard let url else {busy=false;message="TXT 저장 위치 선택을 취소했어요.";return}
++                        guard let expected=exportData else {busy=false;message="저장할 진단 자료가 없어 다시 준비해 주세요.";return}
++                        busy=true
++                        Task { @MainActor in
++                            defer {busy=false}
++                            do {try await PhoneSupportDiagnostics.verifyExport(url,expected:expected);message="선택한 위치에 TXT 파일을 저장하고 다시 읽어 확인했어요."}
++                            catch {message="TXT 저장은 시도했지만 다시 읽어 확인하지 못했어요. 선택한 위치의 파일을 확인해 주세요."}
++                        }
++                    }
++                }
++            }
++    }
++    private func caption(_ text:String) -> some View {Text(text).font(.system(size:captionSize)).fixedSize(horizontal:false,vertical:true)}
++    private func prepare(sharing:Bool) {
++        guard canExport else {return};busy=true;message=nil;let frozenDescription=description
++        Task { @MainActor in
++            do {
++                let prepared=try await PhoneSupportDiagnostics.shared.attachment(snapshot,description:frozenDescription)
++                attachment=prepared.url;exportData=prepared.data
++                if sharing {self.sharing=true;message="공유 화면에서 TANOCI-bug-로 시작하는 TXT 파일을 확인한 뒤 전송해 주세요. 앱에서는 전송 완료를 확인할 수 없습니다."}
++                else {exportResolved=false;exporting=true}
++            } catch {busy=false;message="TXT 파일을 만들거나 다시 읽어 확인하지 못했어요. 저장 공간을 확인하고 다시 시도해 주세요."}
++        }
++    }
++}
++
++private struct SupportButtonStyle:ButtonStyle {
++    let filled:Bool
++    @Environment(\.isEnabled) private var enabled
++    @ScaledMetric(relativeTo:.subheadline) private var labelSize:CGFloat = 15
++    func makeBody(configuration:Configuration)->some View {
++        configuration.label.font(.system(size:labelSize,weight:.semibold)).foregroundStyle(filled ? TanosiTheme.onPrimary : TanosiTheme.primary)
++            .padding(.horizontal,24).frame(maxWidth:.infinity,minHeight:40)
++            .background(filled ? TanosiTheme.primary : .clear,in:Capsule())
++            .overlay(Capsule().stroke(filled ? .clear : TanosiTheme.outline,lineWidth:1))
++            .opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.38)
++    }
++}
++private struct SupportCheckboxStyle:ToggleStyle {
++    func makeBody(configuration:Configuration)->some View {
++        Button {configuration.isOn.toggle()} label: {
++            HStack(alignment:.top,spacing:0) {
++                ZStack {
++                    RoundedRectangle(cornerRadius:2).fill(configuration.isOn ? TanosiTheme.primary : .clear)
++                    RoundedRectangle(cornerRadius:2).strokeBorder(configuration.isOn ? TanosiTheme.primary : TanosiTheme.muted,lineWidth:2)
++                    if configuration.isOn {
++                        Path {p in p.move(to:.init(x:3,y:9));p.addLine(to:.init(x:7,y:13));p.addLine(to:.init(x:15,y:4))}
++                            .stroke(TanosiTheme.onPrimary,style:.init(lineWidth:2,lineCap:.square,lineJoin:.miter))
++                    }
++                }.frame(width:18,height:18).padding(15)
++                configuration.label.padding(.top,12).foregroundStyle(TanosiTheme.text)
++            }.contentShape(Rectangle())
++        }.buttonStyle(.plain).accessibilityValue(configuration.isOn ? "선택됨" : "선택 안 됨")
++            .accessibilityAddTraits(configuration.isOn ? .isSelected : [])
++    }
++}
++
++private struct SupportShareSheet: UIViewControllerRepresentable {
++    let url:URL
++    func makeUIViewController(context:Context) -> UIActivityViewController {UIActivityViewController(activityItems:[url],applicationActivities:nil)}
++    func updateUIViewController(_ controller:UIActivityViewController,context:Context) { }
++}
++private struct SupportExportSheet: UIViewControllerRepresentable {
++    let url:URL
++    let completion:(URL?) -> Void
++    func makeCoordinator() -> Coordinator {Coordinator(completion)}
++    func makeUIViewController(context:Context) -> UIDocumentPickerViewController {
++        let picker=UIDocumentPickerViewController(forExporting:[url],asCopy:true);picker.delegate=context.coordinator;return picker
++    }
++    func updateUIViewController(_ controller:UIDocumentPickerViewController,context:Context) { }
++    final class Coordinator:NSObject,UIDocumentPickerDelegate {
++        let completion:(URL?) -> Void
++        private var finished=false
++        init(_ completion:@escaping (URL?) -> Void) {self.completion=completion}
++        func documentPicker(_ controller:UIDocumentPickerViewController,didPickDocumentsAt urls:[URL]) {finish(urls.count == 1 ? urls.first : nil)}
++        func documentPickerWasCancelled(_ controller:UIDocumentPickerViewController) {finish(nil)}
++        private func finish(_ url:URL?) {guard !finished else {return};finished=true;completion(url)}
++    }
++}
+--- background-search/App/RootView.swift
+
++++ support/App/RootView.swift
+
+@@ -45,7 +45,10 @@
+
+             if previous == .translation && current != .translation { Task { await translation.stop(drain: false) } }
+         }
+         .onChange(of: workspace.translationSessionOpen) { _, open in if !open { Task { await translation.stop(drain: false) } } }
+-        .onChange(of: model.live.phase) { _, _ in translation.connectionChanged() }
++        .onChange(of: model.live.phase) { _, phase in
++            SupportRing.shared.record(.app,"event=5 ok=\(phase == .connected)")
++            translation.connectionChanged()
++        }
+         .onChange(of: model.live.selected?.id) { _, _ in translation.connectionChanged() }
+         .onChange(of: model.demoEnabled) { _, _ in voice.stop(); translation.connectionChanged() }
+         .alert("안내", isPresented: Binding(get: { workspace.notice != nil }, set: { if !$0 { workspace.notice = nil } })) {
+@@ -412,6 +415,7 @@
+
+                     }.buttonStyle(.bordered)
+                 }
+                 CustomerSettingsSection(title: "앱 정보", summary: "버전 · AI 서비스 · 문제 확인") {
++                    BugReportCard(glassesConnected:model.demoEnabled ? nil : model.live.phase == .connected)
+                     VStack(alignment: .leading, spacing: 12) {
+                         Text("TANOCI").font(.system(size: 17, weight: .semibold))
+                         Text("버전 0.6.0").font(.system(size: 12))
+--- background-search/App/Services/LiveTranslationModel.swift
+
++++ support/App/Services/LiveTranslationModel.swift
+
+@@ -6,7 +6,13 @@
+
+ enum TranslationViewPhase { case idle, choosingOutput, preparing, active, reconnecting, stopping, failed }
+ 
+ @MainActor final class LiveTranslationModel: ObservableObject {
+-    @Published private(set) var phase: TranslationViewPhase = .idle
++    @Published private(set) var phase: TranslationViewPhase = .idle {
++        didSet {
++            guard oldValue != phase else {return}
++            let codes:[TranslationViewPhase] = [.idle,.choosingOutput,.preparing,.active,.reconnecting,.stopping,.failed]
++            SupportRing.shared.record(.translation,"event=4 code=\((codes.firstIndex(of:phase) ?? 0)+1) ok=\(phase != .failed)")
++        }
++    }
+     @Published private(set) var turns: [RoutedTranslationTurn] = []
+     @Published private(set) var wearerHeard = ""
+     @Published private(set) var partnerHeard = ""
+--- background-search/App/Services/LiveVoiceConversation.swift
+
++++ support/App/Services/LiveVoiceConversation.swift
+
+@@ -10,7 +10,13 @@
+
+ enum LiveVoicePhase { case idle, preparing, active, reconnecting, failed }
+ 
+ @MainActor final class LiveVoiceConversation: ObservableObject {
+-    @Published private(set) var phase: LiveVoicePhase = .idle
++    @Published private(set) var phase: LiveVoicePhase = .idle {
++        didSet {
++            guard oldValue != phase else {return}
++            let codes:[LiveVoicePhase] = [.idle,.preparing,.active,.reconnecting,.failed]
++            SupportRing.shared.record(.conversation,"event=3 code=\((codes.firstIndex(of:phase) ?? 0)+1) ok=\(phase != .failed)")
++        }
++    }
+     @Published private(set) var lines: [VoiceLine] = []
+     @Published private(set) var searchSources: [MainSearchSource] = []
+     @Published private(set) var nearbyLocationState: MainLocationState?
+--- background-search/App/Services/PhoneMainPublicSearch.swift
+
++++ support/App/Services/PhoneMainPublicSearch.swift
+
+@@ -110,7 +110,12 @@
+
+             let raw = try await task.value
+             try Task.checkCancellation()
+             guard ticket == epoch, current() else { throw CancellationError() }
+-            if let bytes=raw.data(using:.utf8),let result=try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] {sourceContext.remember(query:request.query,result:result)}
++            if let bytes=raw.data(using:.utf8),let result=try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] {
++                // The parallel coordinator has its own path; record the final
++                // bounded receipt here as well, never the query or raw response.
++                SupportRing.shared.record(.search,"completed ok=\(result["ok"] as? Bool == true) sources=\(MainSearchEvidence.sources(result).count)")
++                sourceContext.remember(query:request.query,result:result)
++            }
+             else {sourceContext.clear()}
+             if let bytes = raw.data(using:.utf8), let result = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any],
+                result["ok"] as? Bool == true {
+@@ -151,13 +156,13 @@
+
+     }
+     func search() async throws -> String {
+         let regional = try MainRegionalSearch(localConfigured:{ true },localSearch:{ try await self.localPlaces($0) },
+-            region:{ try await self.region() },research:research,invalidateLocalPlaces:{ await self.clearPlaces() })
++            region:{ try await self.region() },research:research,invalidateLocalPlaces:{ await self.clearPlaces() },onTelemetry:{SupportRing.shared.record(.search,$0)})
+         let coordinator = try MainSearchCoordinator(localSearch:{ query in
+             if MainSearchPolicy.route(query) == .local { return try await regional.search(query) }
+             return try await self.documents(query)
+         },research:research,readPages:{[pageReader] query,raw in
+             guard let pageReader else{return raw};return try await pageReader.enrich(query:query,raw:raw)
+-        },corpusSearch:corpus,specialistSearch:specialist,parallelSearch:parallel,parallelRepairSearch:repair,onProgress:progress)
++        },onTelemetry:{SupportRing.shared.record(.search,$0)},corpusSearch:corpus,specialistSearch:specialist,parallelSearch:parallel,parallelRepairSearch:repair,onProgress:progress)
+         return try await coordinator.search(request.query)
+     }
+     func clearPlaces() { places = [] }
+--- background-search/App/Services/PhoneSupportDiagnostics.swift
+
++++ support/App/Services/PhoneSupportDiagnostics.swift
+
+@@ -0,0 +1,92 @@
+
++import Foundation
++import UIKit
++import AVFoundation
++import CoreLocation
++import CoreBluetooth
++import TanosiCore
++
++@MainActor final class PhoneSupportDiagnostics {
++    static let shared = PhoneSupportDiagnostics()
++    private let store: SupportReportStore
++    private let ring: SupportRing
++    private var writer: Task<Void,Never>?, lastRevision: UInt64?, flushing = false
++    private var generation = UUID()
++    private convenience init() {
++        let root = FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("TanosiSupport",isDirectory:true)
++        self.init(directory:root)
++    }
++    init(directory:URL,ring:SupportRing = .shared) {store=SupportReportStore(directory:directory);self.ring=ring}
++    func stop() {generation=UUID();writer?.cancel();writer=nil}
++    func start() {
++        guard writer == nil else {return}
++        let ticket=UUID();generation=ticket
++        writer = Task { [self] in
++            guard generation == ticket,!Task.isCancelled else {return}
++            let bytes = try? await store.restore()
++            guard generation == ticket,!Task.isCancelled else {return}
++            if let bytes {ring.restore(bytes)}
++            try? await store.cleanup()
++            guard generation == ticket,!Task.isCancelled else {return}
++            ring.record(.app,"event=1")
++            while generation == ticket,!Task.isCancelled {
++                await flush()
++                do {try await Task.sleep(nanoseconds:2_000_000_000)} catch {return}
++            }
++        }
++    }
++    func flush() async {
++        guard !flushing else {return}; flushing = true; defer {flushing = false}
++        let value = ring.snapshot();guard value.revision != lastRevision else {return}
++        do {try await store.checkpoint(value.events);lastRevision=value.revision} catch { /* No raw error, path or private data is logged. */ }
++    }
++    func snapshot(glassesConnected:Bool?) -> BugReportSnapshot {
++        let microphone:SupportEnvironment.Permission
++        switch AVAudioSession.sharedInstance().recordPermission {
++        case .granted: microphone = .granted
++        case .denied: microphone = .denied
++        case .undetermined: microphone = .notDetermined
++        @unknown default: microphone = .unknown
++        }
++        let camera:SupportEnvironment.Permission
++        switch AVCaptureDevice.authorizationStatus(for:.video) {
++        case .authorized: camera = .granted
++        case .denied: camera = .denied
++        case .restricted: camera = .restricted
++        case .notDetermined: camera = .notDetermined
++        @unknown default: camera = .unknown
++        }
++        let location:SupportEnvironment.Permission
++        switch CLLocationManager().authorizationStatus {
++        case .authorizedAlways,.authorizedWhenInUse: location = .granted
++        case .denied: location = .denied
++        case .restricted: location = .restricted
++        case .notDetermined: location = .notDetermined
++        @unknown default: location = .unknown
++        }
++        let bluetooth:SupportEnvironment.Permission
++        switch CBManager.authorization {
++        case .allowedAlways: bluetooth = .granted
++        case .denied: bluetooth = .denied
++        case .restricted: bluetooth = .restricted
++        case .notDetermined: bluetooth = .notDetermined
++        @unknown default: bluetooth = .unknown
++        }
++        let device = UIDevice.current
++        let environment = SupportEnvironment(appVersion:Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "",
++            build:Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "",osVersion:device.systemVersion,
++            deviceFamily:device.userInterfaceIdiom == .phone ? .phone : device.userInterfaceIdiom == .pad ? .tablet : .other,
++            glassesConnected:glassesConnected,microphone:microphone,camera:camera,location:location,bluetooth:bluetooth)
++        return BugReportSnapshot(capturedAt:Int64(Date().timeIntervalSince1970*1_000),events:ring.snapshot().events,environment:environment)
++    }
++    func attachment(_ snapshot:BugReportSnapshot,description:String) async throws -> (url:URL,data:Data) {
++        let data = try snapshot.render(description:description)
++        let url = try await store.create(snapshot,description:description)
++        return (url,data)
++    }
++    static func verifyExport(_ url:URL,expected:Data) async throws {
++        try await Task.detached(priority:.utility) {
++            let scoped = url.startAccessingSecurityScopedResource();defer {if scoped {url.stopAccessingSecurityScopedResource()}}
++            try SupportReportStore.verify(url,expected:expected)
++        }.value
++    }
++}
+--- background-search/App/TanosiApp.swift
+
++++ support/App/TanosiApp.swift
+
+@@ -214,8 +214,10 @@
+
+             RootView(model: model, workspace: workspace, voice: voice, translation: translation)
+                 .tint(TanosiTheme.primary)
+                 .preferredColorScheme(.dark)
+-                .task { if scenePhase == .active { workspace.resume() }; await workspace.reload() }
++                .task { PhoneSupportDiagnostics.shared.start(); if scenePhase == .active { workspace.resume() }; await workspace.reload() }
+                 .onChange(of: scenePhase) { _, phase in
++                    SupportRing.shared.record(.app,"event=2 foreground=\(phase == .active)")
++                    if phase == .background {Task {await PhoneSupportDiagnostics.shared.flush()}}
+                     // Permission alerts temporarily make the scene inactive.
+                     // Suspend only on background so granting Bluetooth is not cancelled.
+                     lifecycle = UUID(); let ticket = lifecycle
+--- background-search/Sources/TanosiCore/SupportDiagnostics.swift
+
++++ support/Sources/TanosiCore/SupportDiagnostics.swift
+
+@@ -0,0 +1,134 @@
+
++import Foundation
++
++public enum DiagnosticArea: String, Codable, Sendable { case app = "APP", conversation = "CONVERSATION", search = "SEARCH", tool = "TOOL", translation = "TRANSLATION", audio = "AUDIO" }
++public struct SupportEvent: Codable, Equatable, Sendable {
++    public let at: Int64, area: DiagnosticArea, values: [String:Int64]
++    public init(at: Int64, area: DiagnosticArea, values: [String:Int64]) { self.at = at; self.area = area; self.values = BugReportPolicy.clean(values) }
++}
++
++/// Android's exact metadata allowlist. Raw logs, messages, URLs, names and
++/// identifiers are discarded at entry, before any memory or disk retention.
++public enum BugReportPolicy {
++    public static let windowMS: Int64 = 600_000, retentionMS: Int64 = 604_800_000
++    public static let maximumEvents = 1_024, maximumEventBytes = 262_144, maximumReportBytes = 524_288
++    public static let numericKeys: Set<String> = ["turn","elapsedMs","firstAudioMs","generationMs","totalMs","afterSpeechMs","toolCalls","sources","count","providerStatus","sinceStartMs","waitMs","bytes","queue","code","event","first","second","third","fourth","recoveryAttempt","attempt","bufferedMs","routedType","preferredType"]
++    public static let booleanKeys: Set<String> = ["ok","executed","cache","nativeRequested","sessionReady","microphoneVerified","firstPcm","inputMissing","playing","recovering","verified","retryExhausted","receiptRejected","unexpectedScript","foreignReplyRejected","enabled","partnerInputContinuous","resumed","terminal","cancelSent","retry","noticePlaybackFailed","sessionContinues","backgroundReady","recovered","released","audio","echo","foreground","locationSession","backgroundGranted","sessionConsentReady","verificationRequired","runtimeReceiptVerified","consentCurrent","featureRecorded","referenceFiller","audioBlocked","actionExecuted","responseLinked","sourceLinked","sourceSeen","final"]
++    public static let markers = ["sessionStop","playbackRecovery","completed","searchGuard","languageGuard","ready","firstAudio","lane_failure","source","input","wearerTranslation","speech_start","source_final","admission_drop","audio_received","admission_release","admission_wait","output_begin","output_drained","output_failure","admission_recovered","admission_retired"]
++    public static let reasons = ["restart","user","disposed","event_queue_full","input_timeout","response_timeout","playback_failed","missing_response","source_identity_unresolved","source_language_mismatch","self_echo","session_finished","live_credentials_missing","permission_denied","phone_input_stalled","unknown","source_identity_timeout","pending_limit","buffer_limit","final_source_uncertain","metadata_expired","provider_cancelled","empty_response","wrong_source_lane","late_source_rejected","source_policy_changed","unresolved_at_finish","source_identity_recovered","source_identity_retired","source_audio_capacity","source_language_uncertain"]
++    public static let tools = ["public_search","current_weather","location_state","inspect_view","phone_action","navigation_state","start_navigation","stop_navigation","memory_lookup","device_action"]
++    private static let providerRanges: [String:ClosedRange<Int64>] = ["pplDiagnosticCode":0...10,"pplStageCode":0...4,"brokerHttpStatus":0...599,"providerHttpStatus":0...599]
++    private static let tokens = try! NSRegularExpression(pattern:#"(?:^|\s)([A-Za-z]+)=([^\s]+)(?=\s|$)"#)
++    public static func prefix(_ value: String, utf16: Int) -> String { String(decoding:value.utf16.prefix(max(0,utf16)),as:UTF16.self) }
++    public static func telemetry(_ original: String) -> [String:Int64] {
++        let line = prefix(original,utf16:4_096), ns = line as NSString
++        var result: [String:Int64] = [:]
++        for match in tokens.matches(in:line,range:NSRange(location:0,length:ns.length)) {
++            let key = ns.substring(with:match.range(at:1)), value = ns.substring(with:match.range(at:2))
++            if providerRanges[key] != nil || numericKeys.contains(key) { if let number = Int64(value) { result[key] = number } }
++            else if booleanKeys.contains(key), value == "true" || value == "false" { result[key] = value == "true" ? 1 : 0 }
++            else if key == "lane", ["wearer","partner"].contains(value) { result["laneCode"] = value == "wearer" ? 1 : 2 }
++            else if key == "tool", let index = tools.firstIndex(of:value) { result["toolCode"] = Int64(index+1) }
++            else if ["route","input","outputSelected"].contains(key), ["phone","glasses"].contains(value.lowercased()) { result[key+"Code"] = value.lowercased() == "phone" ? 1 : 2 }
++            else if ["reason","error"].contains(key), let index = reasons.firstIndex(of:value) { result["reasonCode"] = Int64(index+1) }
++        }
++        let words = Set(line.split(whereSeparator:{$0.isWhitespace}).map(String.init))
++        if let index = markers.lastIndex(where:{words.contains($0)}) { result["markerCode"] = Int64(index+1) }
++        return clean(result)
++    }
++    public static func clean(_ values: [String:Int64]) -> [String:Int64] {
++        var result: [String:Int64] = [:]
++        for (key,value) in values {
++            if let range = providerRanges[key] {
++                if range.contains(value), !key.hasSuffix("HttpStatus") || value == 0 || value >= 100 { result[key] = value }
++            } else if numericKeys.contains(key) { result[key] = min(10_000_000,max(-1,value)) }
++            else if booleanKeys.contains(key), value == 0 || value == 1 { result[key] = value }
++            else {
++                let maximum: Int
++                switch key {
++                case "laneCode","routeCode","inputCode","outputSelectedCode": maximum = 2
++                case "toolCode": maximum = tools.count
++                case "markerCode": maximum = markers.count
++                case "reasonCode": maximum = reasons.count
++                default: continue
++                }
++                if value >= 1, value <= maximum { result[key] = value }
++            }
++        }
++        return result
++    }
++    public static func recent(_ at: Int64, now: Int64) -> Bool { now >= 0 && at >= max(0,now-windowMS) && at <= now }
++    public static func encode(_ events: [SupportEvent]) throws -> Data {
++        var values = Array(events.suffix(maximumEvents)).map { SupportEvent(at:$0.at,area:$0.area,values:$0.values) }
++        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
++        var bytes = try encoder.encode(values)
++        while bytes.count > maximumEventBytes, !values.isEmpty {
++            values.removeFirst(min(64,values.count)); bytes = try encoder.encode(values)
++        }
++        return bytes
++    }
++    public static func decode(_ bytes: Data, now: Int64) -> [SupportEvent] {
++        guard bytes.count <= maximumEventBytes, let events = try? JSONDecoder().decode([SupportEvent].self,from:bytes) else { return [] }
++        return events.suffix(maximumEvents).filter {recent($0.at,now:now)}.map {SupportEvent(at:$0.at,area:$0.area,values:$0.values)}.filter {!$0.values.isEmpty}
++    }
++}
++
++/// Synchronous, bounded metadata only; never performs file I/O on audio paths.
++public final class SupportRing: @unchecked Sendable {
++    public static let shared = SupportRing()
++    private let lock = NSLock(), now: @Sendable () -> Int64
++    private var events: [SupportEvent] = [], revision: UInt64 = 0
++    public init(now: @escaping @Sendable () -> Int64 = {Int64(Date().timeIntervalSince1970*1_000)}) { self.now = now }
++    public func record(_ area: DiagnosticArea, _ line: String) {
++        let values = BugReportPolicy.telemetry(line); guard !values.isEmpty else { return }
++        lock.lock(); defer {lock.unlock()}; let at = now()
++        events.append(.init(at:at,area:area,values:values)); trim(at); revision &+= 1
++    }
++    public func restore(_ bytes: Data) {
++        lock.lock(); defer {lock.unlock()}; let at = now()
++        events = (BugReportPolicy.decode(bytes,now:at)+events).sorted {$0.at < $1.at}; trim(at); revision &+= 1
++    }
++    public func snapshot() -> (events:[SupportEvent], revision:UInt64) {
++        lock.lock(); defer {lock.unlock()}; trim(now()); return (events,revision)
++    }
++    private func trim(_ at: Int64) {
++        let count = events.count
++        events.removeAll {!BugReportPolicy.recent($0.at,now:at)}
++        if events.count > BugReportPolicy.maximumEvents {events.removeFirst(events.count-BugReportPolicy.maximumEvents)}
++        if events.count != count {revision &+= 1}
++    }
++}
++
++public struct SupportEnvironment: Sendable {
++    public enum Permission: String, Sendable { case granted, denied, restricted, notDetermined, unknown }
++    public enum DeviceFamily: String, Sendable { case phone, tablet, other }
++    public let appVersion: String, build: String, osVersion: String, deviceFamily: DeviceFamily
++    public let glassesConnected: Bool?, microphone: Permission, camera: Permission, location: Permission, bluetooth: Permission
++    public init(appVersion:String,build:String,osVersion:String,deviceFamily:DeviceFamily,glassesConnected:Bool?,microphone:Permission = .unknown,camera:Permission = .unknown,location:Permission = .unknown,bluetooth:Permission = .unknown) {
++        self.appVersion=appVersion;self.build=build;self.osVersion=osVersion;self.deviceFamily=deviceFamily;self.glassesConnected=glassesConnected
++        self.microphone=microphone;self.camera=camera;self.location=location;self.bluetooth=bluetooth
++    }
++    fileprivate var json: [String:Any] {
++        func version(_ value:String)->String { value.range(of:#"^[0-9]+(?:\.[0-9]+){0,3}$"#,options:.regularExpression) != nil && value.utf8.count <= 40 ? value : "unknown" }
++        return ["platform":"iOS","appVersion":version(appVersion),"build":version(build),"osVersion":version(osVersion),"deviceFamily":deviceFamily.rawValue,
++                "glassesConnected":glassesConnected.map{$0 as Any} ?? NSNull(),"microphone":microphone.rawValue,"camera":camera.rawValue,"location":location.rawValue,"bluetooth":bluetooth.rawValue]
++    }
++}
++public struct BugReportSnapshot: Sendable {
++    public let id: UUID, capturedAt: Int64, events: [SupportEvent], environment: SupportEnvironment
++    public init(id:UUID = UUID(),capturedAt:Int64,events:[SupportEvent],environment:SupportEnvironment) {
++        self.id=id;self.capturedAt=capturedAt;self.events=Array(events.filter{BugReportPolicy.recent($0.at,now:capturedAt)}.suffix(BugReportPolicy.maximumEvents));self.environment=environment
++    }
++    public func render(description:String) throws -> Data {
++        let values:[String:Any] = ["schema":1,"reportId":id.uuidString.lowercased(),"capturedAt":capturedAt,
++            "description":BugReportPolicy.prefix(description,utf16:1_000),"environment":environment.json,
++            "events":try JSONSerialization.jsonObject(with:BugReportPolicy.encode(events)),"previousCrash":NSNull(),
++            "privacy":"No raw logs, speech, transcripts, photos, credentials, contacts, location coordinates or device IDs collected. Description is user supplied.",
++            "coverage":"Recent bounded iOS app diagnostics only. Native crashes, OS termination and previous crash details are not captured. Last disk checkpoint may precede termination. No live network or hardware probe is performed.",
++            "dictionary":["markerCodes":BugReportPolicy.markers,"toolCodes":BugReportPolicy.tools,"reasonCodes":BugReportPolicy.reasons,
++                "codeIndex":"Lists are one-based. laneCode:1 wearer/2 partner; routeCode/inputCode/outputSelectedCode:1 phone/2 glasses. iOS phase events: event=1 app start,2 scene,3 conversation,4 translation,5 glasses; code values follow the named phase list.",
++                "conversationPhases":["idle","preparing","active","reconnecting","failed"],"translationPhases":["idle","choosingOutput","preparing","active","reconnecting","stopping","failed"],
++                "perplexityDiagnostics":"pplDiagnosticCode:0 success/1 query/2 consent/3 region/4 profile/5 date/6 unconfigured/7 auth/8 rate/9 unavailable/10 unknown; pplStageCode:0 none/1 access/2 search/3 validation/4 consent. HTTP 0 unknown; broker HTTP is not provider execution or billing proof."]]
++        let data = try JSONSerialization.data(withJSONObject:values,options:[.sortedKeys,.prettyPrinted])
++        guard data.count <= BugReportPolicy.maximumReportBytes else {throw SupportFileFailure.tooLarge};return data
++    }
++}
+--- background-search/Sources/TanosiCore/SupportReportStore.swift
+
++++ support/Sources/TanosiCore/SupportReportStore.swift
+
+@@ -0,0 +1,77 @@
+
++import Foundation
++
++public enum SupportFileFailure: Error { case unavailable, tooLarge, readbackMismatch }
++
++/// The root must be the app's dedicated diagnostics directory. Never traverses
++/// media folders, follows report symlinks, or overwrites an existing report.
++public actor SupportReportStore {
++    private let root: URL, fm = FileManager.default
++    public init(directory:URL) { root = directory.standardizedFileURL }
++    private func prepare() throws {
++        guard root.isFileURL else {throw SupportFileFailure.unavailable}
++        if !fm.fileExists(atPath:root.path) {try fm.createDirectory(at:root,withIntermediateDirectories:true)}
++        guard try fm.attributesOfItem(atPath:root.path)[.type] as? FileAttributeType == .typeDirectory else {throw SupportFileFailure.unavailable}
++        #if os(iOS)
++        var local = root, values = URLResourceValues(); values.isExcludedFromBackup = true; try local.setResourceValues(values)
++        try fm.setAttributes([.protectionKey:FileProtectionType.completeUntilFirstUserAuthentication],ofItemAtPath:root.path)
++        #endif
++    }
++    public func restore() throws -> Data? {
++        try prepare(); let file = root.appendingPathComponent("recent.json")
++        guard fm.fileExists(atPath:file.path) else {return nil}
++        return try Self.read(file,limit:BugReportPolicy.maximumEventBytes)
++    }
++    public func checkpoint(_ events:[SupportEvent]) throws {
++        try prepare(); let bytes = try BugReportPolicy.encode(events), file = root.appendingPathComponent("recent.json")
++        if fm.fileExists(atPath:file.path), try fm.attributesOfItem(atPath:file.path)[.type] as? FileAttributeType != .typeRegular {throw SupportFileFailure.unavailable}
++        #if os(iOS)
++        try bytes.write(to:file,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
++        #else
++        try bytes.write(to:file,options:.atomic)
++        #endif
++        guard try Self.read(file,limit:BugReportPolicy.maximumEventBytes) == bytes else {throw SupportFileFailure.readbackMismatch}
++    }
++    public func create(_ snapshot:BugReportSnapshot,description:String,now:Date = Date()) throws -> URL {
++        try prepare(); try cleanup(now:now,reservingOne:true)
++        let bytes = try snapshot.render(description:description)
++        let file = root.appendingPathComponent("TANOCI-bug-\(snapshot.id.uuidString.lowercased())-\(UUID().uuidString.lowercased()).txt")
++        // withoutOverwriting creates a new immutable attachment; a failed attempt
++        // never truncates or deletes a pre-existing file.
++        #if os(iOS)
++        try bytes.write(to:file,options:[.withoutOverwriting,.completeFileProtection])
++        #else
++        try bytes.write(to:file,options:.withoutOverwriting)
++        #endif
++        do {
++            guard try Self.read(file,limit:BugReportPolicy.maximumReportBytes) == bytes else {throw SupportFileFailure.readbackMismatch}
++            return file
++        } catch {try? fm.removeItem(at:file);throw error}
++    }
++    public func cleanup(now:Date = Date(),reservingOne:Bool = false) throws {
++        try prepare()
++        let files = try fm.contentsOfDirectory(at:root,includingPropertiesForKeys:nil,options:[]).compactMap {url -> (URL,Date)? in
++            guard url.lastPathComponent.range(of:#"^TANOCI-bug-[0-9a-fA-F-]+\.txt$"#,options:.regularExpression) != nil,
++                  let attrs = try? fm.attributesOfItem(atPath:url.path),attrs[.type] as? FileAttributeType == .typeRegular,
++                  let date = attrs[.modificationDate] as? Date else {return nil}
++            return (url,date)
++        }.sorted {$0.1 == $1.1 ? $0.0.lastPathComponent > $1.0.lastPathComponent : $0.1 > $1.1}
++        for (index,item) in files.enumerated() where index >= (reservingOne ? 9 : 10) || now.timeIntervalSince(item.1) > Double(BugReportPolicy.retentionMS)/1_000 {
++            try fm.removeItem(at:item.0)
++        }
++    }
++    /// Used for the user's chosen exported URL, only while its security scope is
++    /// held by the Apple adapter. This does not establish receiver delivery.
++    public nonisolated static func verify(_ url:URL,expected:Data) throws {
++        guard expected.count <= BugReportPolicy.maximumReportBytes else {throw SupportFileFailure.tooLarge}
++        guard try read(url,limit:BugReportPolicy.maximumReportBytes) == expected else {throw SupportFileFailure.readbackMismatch}
++    }
++    private nonisolated static func read(_ url:URL,limit:Int) throws -> Data {
++        guard url.isFileURL,try FileManager.default.attributesOfItem(atPath:url.path)[.type] as? FileAttributeType == .typeRegular else {throw SupportFileFailure.unavailable}
++        let handle = try FileHandle(forReadingFrom:url);defer {try? handle.close()}
++        var bytes = Data()
++        while let part = try handle.read(upToCount:min(8_192,limit+1-bytes.count)),!part.isEmpty {
++            bytes.append(part);guard bytes.count <= limit else {throw SupportFileFailure.tooLarge}
++        }
++        return bytes
++    }
++}
+--- background-search/Tanosi.xcodeproj/project.pbxproj
+
++++ support/Tanosi.xcodeproj/project.pbxproj
+
+@@ -235,6 +235,16 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "9229DA65739F61545C038A2C";
+ 		};
++		"F3FF945D17ED74E91B51D7B8" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Features/Settings/BugReportCard.swift";
++			"sourceTree" = "<group>";
++		};
++		"E9004240520933F1474FC58C" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "F3FF945D17ED74E91B51D7B8";
++		};
+ 		"5C05243469FAF11E66244895" = {
+ 			"isa" = "PBXFileReference";
+ 			"lastKnownFileType" = "sourcecode.swift";
+@@ -1194,6 +1204,16 @@
+
+ 		"2FA315572EE79E7A9B1B067F" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "DD9744C8236A46801E503828";
++		};
++		"9E7C4BA093BFD7D2FAC7570A" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Services/PhoneSupportDiagnostics.swift";
++			"sourceTree" = "<group>";
++		};
++		"4030B72DFB50071BE2488229" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "9E7C4BA093BFD7D2FAC7570A";
+ 		};
+ 		"F326A85FDFEA6C42D85CA863" = {
+ 			"isa" = "PBXFileReference";
+@@ -1405,7 +1425,7 @@
+
+ 		};
+ 		"FC233BDA2344D97687F5A251" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "13EDF1FDADC642B643E89749", "5BDB125B1F7068E51EF7F79A", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "8F6B66F9716FD8BAFABEE356", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "6369238A2DCCBCCBB1B7AC16", "783486B2635F51829A9F394E", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
++			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "F3FF945D17ED74E91B51D7B8", "5C05243469FAF11E66244895", "13EDF1FDADC642B643E89749", "5BDB125B1F7068E51EF7F79A", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "8F6B66F9716FD8BAFABEE356", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "6369238A2DCCBCCBB1B7AC16", "783486B2635F51829A9F394E", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "9E7C4BA093BFD7D2FAC7570A", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
+ 			"path" = "App";
+ 			"sourceTree" = "<group>";
+ 		};
+@@ -1491,7 +1511,7 @@
+
+ 		"878A52FC5FF6A57D50B7B870" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "2195475857E75124724A492D", "8BBA7A72534C85F92CFDB3A2", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "0295F091054E5592C7B50D4B", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "A02891098140B5AAFE571897", "E11EDB99BB73A2B68676E529", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
++			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "E9004240520933F1474FC58C", "BCEA700941722298B3D04EDC", "2195475857E75124724A492D", "8BBA7A72534C85F92CFDB3A2", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "0295F091054E5592C7B50D4B", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "A02891098140B5AAFE571897", "E11EDB99BB73A2B68676E529", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "4030B72DFB50071BE2488229", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"E2AA269EB967A8853A258BFA" = {
+@@ -1819,6 +1839,10 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "9229DA65739F61545C038A2C";
+ 		};
++		"C889794673E46C983C7CFC7E" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "F3FF945D17ED74E91B51D7B8";
++		};
+ 		"E815520FB6B7B1CE26C53AD0" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "5C05243469FAF11E66244895";
+@@ -2202,6 +2226,10 @@
+
+ 		"700E364FFC3130843E8D342F" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "DD9744C8236A46801E503828";
++		};
++		"768DFB2B5B71D7CBDF7B5E92" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "9E7C4BA093BFD7D2FAC7570A";
+ 		};
+ 		"D5DE9E550F904B24DD088A97" = {
+ 			"isa" = "PBXBuildFile";
+@@ -2282,7 +2310,7 @@
+
+ 		"8CAACECCEBCEC40D7B76C839" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "F8EFA8D2B8B0F686B1DD2D3B", "09661F5A8015B330689387C7", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "5286916F8E31175F3EC12729", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "FD809F136546053022FFD3C7", "A13A3EFEE2DC0FB6B0819B63", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
++			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "C889794673E46C983C7CFC7E", "E815520FB6B7B1CE26C53AD0", "F8EFA8D2B8B0F686B1DD2D3B", "09661F5A8015B330689387C7", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "5286916F8E31175F3EC12729", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "FD809F136546053022FFD3C7", "A13A3EFEE2DC0FB6B0819B63", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "768DFB2B5B71D7CBDF7B5E92", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"8452107819A961804D047ECC" = {
+--- background-search/Tests/TanosiCoreTests/SupportDiagnosticsTests.swift
+
++++ support/Tests/TanosiCoreTests/SupportDiagnosticsTests.swift
+
+@@ -0,0 +1,158 @@
+
++import Foundation
++import XCTest
++@testable import TanosiCore
++
++private final class SupportTestClock: @unchecked Sendable {
++    private let lock = NSLock(); private var value: Int64 = 1_000_000
++    func now() -> Int64 {lock.lock();defer{lock.unlock()};return value}
++    func set(_ next:Int64) {lock.lock();value=next;lock.unlock()}
++}
++final class SupportDiagnosticsTests: XCTestCase {
++    private func environment() -> SupportEnvironment {.init(appVersion:"0.6.0",build:"12",osVersion:"26.0",deviceFamily:.phone,glassesConnected:true)}
++    private func report(_ events:[SupportEvent] = []) -> BugReportSnapshot {.init(capturedAt:1_000_000,events:events,environment:environment())}
++    private func json(_ data:Data) throws -> [String:Any] {try XCTUnwrap(JSONSerialization.jsonObject(with:data) as? [String:Any])}
++    func testDiagnosticsRejectsFreeTextSecretsAddressesIDsAndErrorMessages() throws {
++        let values = BugReportPolicy.telemetry("question=SECRET_USER_TEXT token=sk-secret contact=01012345678 latitude=37.5 url=https://private.test error=secret_failure ok=true sources=3")
++        XCTAssertEqual(values,["ok":1,"sources":3])
++        let text = String(decoding:try report([.init(at:1_000_000,area:.search,values:values)]).render(description:"manual description"),as:UTF8.self)
++        for secret in ["SECRET_USER_TEXT","sk-secret","01012345678","37.5","private.test","secret_failure"] {XCTAssertFalse(text.contains(secret))}
++    }
++    func testNumericMetadataClampsAndRejectsOverflowOrNonIntegers() {
++        XCTAssertEqual(BugReportPolicy.telemetry("turn=-20 bytes=20000000 queue=9223372036854775808 count=1.5 elapsedMs=12"),["turn":-1,"bytes":10_000_000,"elapsedMs":12])
++    }
++    func testProviderDiagnosticRangesDoNotConfuseHTTPWithExecution() {
++        XCTAssertEqual(BugReportPolicy.telemetry("brokerHttpStatus=403 providerHttpStatus=0 pplDiagnosticCode=7 pplStageCode=1"),["brokerHttpStatus":403,"providerHttpStatus":0,"pplDiagnosticCode":7,"pplStageCode":1])
++        XCTAssertTrue(BugReportPolicy.telemetry("brokerHttpStatus=99 providerHttpStatus=600 pplDiagnosticCode=11 pplStageCode=-1").isEmpty)
++    }
++    func testOnlyExactBooleanLiteralsAreKept() {
++        XCTAssertEqual(BugReportPolicy.telemetry("ok=true executed=false foreground=TRUE enabled=1 audioBlocked=false"),["ok":1,"executed":0,"audioBlocked":0])
++    }
++    func testKnownRoutesLanesToolsAndReasonsBecomeStableNumericCodes() {
++        XCTAssertEqual(BugReportPolicy.telemetry("lane=partner route=GLASSES input=phone outputSelected=glasses tool=public_search reason=permission_denied"),["laneCode":2,"routeCode":2,"inputCode":1,"outputSelectedCode":2,"toolCode":1,"reasonCode":14])
++        XCTAssertTrue(BugReportPolicy.telemetry("lane=private route=headset tool=upload reason=password").isEmpty)
++    }
++    func testMarkerDictionaryOrderMatchesAndroidRatherThanTextOrder() {
++        XCTAssertEqual(BugReportPolicy.telemetry("completed sessionStop") ["markerCode"],3)
++        XCTAssertNil(BugReportPolicy.telemetry("not_completed question=ready")["markerCode"])
++        XCTAssertEqual(BugReportPolicy.telemetry("admission_retired") ["markerCode"],22)
++    }
++    func testDiagnosticInputBoundIsUTF16AndNeverParsesTail() {
++        XCTAssertTrue(BugReportPolicy.telemetry(String(repeating:"😀",count:2_048)+" ok=true").isEmpty)
++        XCTAssertEqual(BugReportPolicy.telemetry("ok=true "+String(repeating:"x",count:5_000)),["ok":1])
++    }
++    func testTamperedStoredKeysCannotEscapeAllowlist() throws {
++        let input = Data(#"[{"at":1000000,"area":"SEARCH","values":{"password":1234,"ok":7,"reasonCode":99,"brokerHttpStatus":99,"sources":2}}]"#.utf8)
++        let values = BugReportPolicy.decode(input,now:1_000_000)
++        XCTAssertEqual(values.count,1);XCTAssertEqual(values[0].values,["sources":2])
++    }
++    func testStoredEventsRejectFutureExpiredCorruptAndOversizeData() throws {
++        let events = [399_999,400_000,1_000_000,1_000_001].map {SupportEvent(at:Int64($0),area:.app,values:["event":1])}
++        XCTAssertEqual(BugReportPolicy.decode(try BugReportPolicy.encode(events),now:1_000_000).map(\.at),[400_000,1_000_000])
++        XCTAssertTrue(BugReportPolicy.decode(Data("bad".utf8),now:1_000_000).isEmpty)
++        XCTAssertTrue(BugReportPolicy.decode(Data(repeating:32,count:262_145),now:1_000_000).isEmpty)
++        XCTAssertFalse(BugReportPolicy.recent(0,now:Int64.min))
++    }
++    func testPersistedEventBytesAreBoundedAndKeepNewestBlock() throws {
++        let fields = Dictionary(uniqueKeysWithValues:BugReportPolicy.numericKeys.map {($0,Int64(10_000_000))})
++        let events = (0..<2_000).map {SupportEvent(at:Int64($0),area:.search,values:fields)}
++        let data = try BugReportPolicy.encode(events), decoded = BugReportPolicy.decode(data,now:2_000)
++        XCTAssertLessThanOrEqual(data.count,262_144);XCTAssertLessThanOrEqual(decoded.count,1_024);XCTAssertEqual(decoded.last?.at,1_999)
++    }
++    func testRingRetiresExpiredAndFutureEventsAfterClockChanges() {
++        let clock = SupportTestClock(), ring = SupportRing(now:clock.now)
++        ring.record(.app,"event=1");let revision = ring.snapshot().revision
++        clock.set(1_600_001);XCTAssertTrue(ring.snapshot().events.isEmpty);XCTAssertGreaterThan(ring.snapshot().revision,revision)
++        ring.record(.app,"event=2");clock.set(1_600_000);XCTAssertTrue(ring.snapshot().events.isEmpty)
++    }
++    func testRingBoundsConcurrentWritersAndRejectsEmptyMetadata() {
++        let ring = SupportRing(now:{1_000_000})
++        DispatchQueue.concurrentPerform(iterations:2_048) {ring.record(.audio,"count=\($0)")}
++        ring.record(.app,"secret=not-retained")
++        XCTAssertEqual(ring.snapshot().events.count,1_024);XCTAssertTrue(ring.snapshot().events.allSatisfy{$0.values.count == 1})
++    }
++    func testRestoreMergesEarlierCheckpointWithCurrentSessionAndTrims() throws {
++        let ring = SupportRing(now:{1_000_000});ring.record(.app,"event=2")
++        try ring.restore(BugReportPolicy.encode([.init(at:999_999,area:.app,values:["event":1])]))
++        XCTAssertEqual(ring.snapshot().events.map{$0.values["event"]},[1,2])
++    }
++    func testReportFreezesEntryTimeEventsWithoutFollowingRingChanges() throws {
++        let ring = SupportRing(now:{1_000_000});ring.record(.app,"event=1")
++        let frozen = report(ring.snapshot().events);ring.record(.app,"event=2")
++        let result = try json(frozen.render(description:"user"));XCTAssertEqual((result["events"] as? [Any])?.count,1)
++        XCTAssertEqual(result["capturedAt"] as? Int,1_000_000);XCTAssertEqual(frozen.events.count,1)
++    }
++    func testDescriptionIsOnlyUserSuppliedTextAndBoundedTo1000UTF16() throws {
++        let result = try json(report().render(description:String(repeating:"😀",count:600)))
++        XCTAssertEqual((result["description"] as? String)?.utf16.count,1_000)
++        XCTAssertTrue(result["previousCrash"] is NSNull);XCTAssertTrue((result["coverage"] as? String)?.contains("not captured") == true)
++    }
++    func testEnvironmentNeverAcceptsArbitraryDeviceNameOrBuildSecret() throws {
++        let env = SupportEnvironment(appVersion:"token=secret",build:UUID().uuidString,osVersion:"26.1",deviceFamily:.phone,glassesConnected:nil)
++        let result = try json(BugReportSnapshot(capturedAt:1_000_000,events:[],environment:env).render(description:""))
++        let value = try XCTUnwrap(result["environment"] as? [String:Any])
++        XCTAssertEqual(value["appVersion"] as? String,"unknown");XCTAssertEqual(value["build"] as? String,"unknown");XCTAssertEqual(value["osVersion"] as? String,"26.1")
++        XCTAssertTrue(value["glassesConnected"] is NSNull);XCTAssertNil(value["deviceID"])
++    }
++}
++
++final class SupportReportStoreTests:XCTestCase {
++    func testReadbackNeverFollowsSymbolicReport() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)}
++        let target=root.appendingPathComponent("private.txt"),link=root.appendingPathComponent("TANOCI-bug-dead.txt")
++        try Data("private".utf8).write(to:target);try FileManager.default.createSymbolicLink(at:link,withDestinationURL:target)
++        XCTAssertThrowsError(try SupportReportStore.verify(link,expected:Data("private".utf8)))
++        try await SupportReportStore(directory:root).cleanup(now:Date().addingTimeInterval(700_000))
++        XCTAssertEqual(try Data(contentsOf:target),Data("private".utf8));XCTAssertTrue(FileManager.default.fileExists(atPath:link.path))
++    }
++    func testCheckpointNeverOverwritesSymbolicRecentTarget() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)}
++        let target=root.appendingPathComponent("private.txt"),link=root.appendingPathComponent("recent.json")
++        try Data("private".utf8).write(to:target);try FileManager.default.createSymbolicLink(at:link,withDestinationURL:target)
++        do {try await SupportReportStore(directory:root).checkpoint([]);XCTFail("followed recent symlink")} catch {}
++        XCTAssertEqual(try Data(contentsOf:target),Data("private".utf8))
++    }
++    func testSymbolicReportDirectoryCannotReceiveNewAttachments() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)}
++        let target=root.appendingPathComponent("private"),link=root.appendingPathComponent("reports")
++        try FileManager.default.createDirectory(at:target,withIntermediateDirectories:true);try FileManager.default.createSymbolicLink(at:link,withDestinationURL:target)
++        do {_ = try await SupportReportStore(directory:link).create(report(),description:"private");XCTFail("followed root symlink")} catch {}
++        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath:target.path).isEmpty)
++    }
++    private func folder() throws -> URL {let url=FileManager.default.temporaryDirectory.appendingPathComponent("support-test-"+UUID().uuidString);try FileManager.default.createDirectory(at:url,withIntermediateDirectories:true);return url}
++    private func report() -> BugReportSnapshot {.init(capturedAt:1_000_000,events:[],environment:.init(appVersion:"0.6.0",build:"1",osVersion:"26",deviceFamily:.phone,glassesConnected:false))}
++    func testReportFileIsVerifiedAndEveryExportIsImmutable() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let store=SupportReportStore(directory:root),report=report()
++        let first=try await store.create(report,description:"first"),second=try await store.create(report,description:"edited")
++        XCTAssertNotEqual(first,second);try SupportReportStore.verify(first,expected:report.render(description:"first"));try SupportReportStore.verify(second,expected:report.render(description:"edited"))
++        XCTAssertTrue(first.lastPathComponent.hasPrefix("TANOCI-bug-"));XCTAssertEqual(first.pathExtension,"txt")
++    }
++    func testReadbackRejectsTruncationTrailingBytesAndAlteredData() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let file=root.appendingPathComponent("export.txt"),expected=Data("actual report".utf8)
++        for data in [Data("actual".utf8),expected+Data([0]),Data("edited report".utf8)] {try data.write(to:file);XCTAssertThrowsError(try SupportReportStore.verify(file,expected:expected))}
++    }
++    func testReadbackRejectsOversizedFileAndDirectory() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let file=root.appendingPathComponent("huge.txt")
++        try Data(repeating:32,count:524_289).write(to:file);XCTAssertThrowsError(try SupportReportStore.verify(file,expected:Data()))
++        XCTAssertThrowsError(try SupportReportStore.verify(root,expected:Data()))
++    }
++    func testRecentCheckpointRestoresOnlySanitizedMetadata() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let store=SupportReportStore(directory:root)
++        try await store.checkpoint([.init(at:1_000_000,area:.app,values:["event":1,"secret":42])])
++        let data=try await store.restore();let values=BugReportPolicy.decode(try XCTUnwrap(data),now:1_000_000)
++        XCTAssertEqual(values.first?.values,["event":1]);XCTAssertFalse(String(decoding:try XCTUnwrap(data),as:UTF8.self).contains("secret"))
++    }
++    func testCleanupKeepsTenReportsAndNeverTraversesOtherFiles() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let store=SupportReportStore(directory:root),unrelated=root.appendingPathComponent("user.txt"),nested=root.appendingPathComponent("nested")
++        try Data("keep".utf8).write(to:unrelated);try FileManager.default.createDirectory(at:nested,withIntermediateDirectories:true)
++        let child=nested.appendingPathComponent("TANOCI-bug-dead.txt");try Data("keep".utf8).write(to:child)
++        for _ in 0..<12 {_ = try await store.create(report(),description:"test")}
++        let files=try FileManager.default.contentsOfDirectory(at:root,includingPropertiesForKeys:nil).filter{$0.lastPathComponent.hasPrefix("TANOCI-bug-")}
++        XCTAssertEqual(files.count,10);XCTAssertEqual(try Data(contentsOf:unrelated),Data("keep".utf8));XCTAssertTrue(FileManager.default.fileExists(atPath:child.path))
++    }
++    func testCleanupExpiresSevenDayReportButKeepsOtherUserText() async throws {
++        let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let store=SupportReportStore(directory:root)
++        let file=try await store.create(report(),description:"test"),old=Date().addingTimeInterval(-604_801)
++        try FileManager.default.setAttributes([.modificationDate:old],ofItemAtPath:file.path)
++        try await store.cleanup();XCTAssertFalse(FileManager.default.fileExists(atPath:file.path))
++    }
++}
+--- background-search/Verification/hermes-voice-harness/Tests.swift
+
++++ support/Verification/hermes-voice-harness/Tests.swift
+
+@@ -456,6 +456,17 @@
+
+ }
+ 
+ extension MainVoiceAudioTests {
++    func testActualConversationPhasesProduceOnlySanitizedSupportMetadata() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await opened(voice,glasses:false)
++        try socket.emit("input_audio_buffer.speech_started",["item_id":"private-turn"])
++        try socket.emit("conversation.item.input_audio_transcription.completed",["item_id":"private-turn","transcript":"PRIVATE_TRANSCRIPT_SENTINEL"])
++        await ticks();await stop(voice,rig)
++        let events=SupportRing.shared.snapshot().events.filter{$0.area == .conversation}
++        XCTAssertEqual(events.suffix(3).compactMap{$0.values["code"]},[2,3,1])
++        let data=try BugReportPolicy.encode(events)
++        XCTAssertFalse(String(decoding:data,as:UTF8.self).contains("PRIVATE_TRANSCRIPT_SENTINEL"))
++        XCTAssertTrue(events.suffix(3).allSatisfy{Set($0.values.keys) == ["event","code","ok"]})
++    }
+     func testActualVoicePhoneWatchdogAllowsOnlyOneRetryWithoutFrames() async throws {
+         setup(); let rig = MainAudioRig(glasses:false), voice = rig.voice(); let socket = try await opened(voice,glasses:false)
+         VoiceProbe.offset = 9; await wait { VoiceProbe.phoneStarts == 2 }; await ticks()
+--- background-search/Verification/main-public-search-harness/Tests.swift
+
++++ support/Verification/main-public-search-harness/Tests.swift
+
+@@ -265,6 +265,14 @@
+
+     func release(){held=nil}
+ }
+ extension MainPublicSearchTests {
++    func testActualSearchTelemetryRetainsOnlyCountsWithoutQueryOrSourceURLs() async throws {
++        setup();let choice=consent(false),remote=OptionalSearchTransport(),service=service(choice,remote,Transport(200,capital))
++        _=try await service.search(request("대한민국 수도"),current:{true})
++        let events=SupportRing.shared.snapshot().events.filter{$0.area == .search}
++        XCTAssertFalse(events.isEmpty);XCTAssertTrue(events.contains{$0.values["sources"] != nil})
++        let text=String(decoding:try BugReportPolicy.encode(events),as:UTF8.self)
++        XCTAssertFalse(text.contains("대한민국"));XCTAssertFalse(text.contains("example.org"));XCTAssertFalse(text.contains("https://"))
++    }
+     private func backgroundAccess() -> ConversationReadAccess {
+         let access = ConversationReadAccess(foreground:{UIApplication.shared.applicationState == .active},background:{UIApplication.shared.applicationState == .background})
+         access.bind(UUID()); UIApplication.shared.applicationState = .background; return access
+--- background-search/Verification/support-harness/AVFoundation.swift
+
++++ support/Verification/support-harness/AVFoundation.swift
+
+@@ -0,0 +1,12 @@
+
++public enum AVAudioSessionRecordPermission {case granted,denied,undetermined}
++@MainActor public final class AVAudioSession {
++    private static let shared=AVAudioSession()
++    public static func sharedInstance()->AVAudioSession {shared}
++    public var recordPermission=AVAudioSessionRecordPermission.granted
++}
++public enum AVMediaType {case video}
++public enum AVAuthorizationStatus {case authorized,denied,restricted,notDetermined}
++@MainActor public enum AVCaptureDevice {
++    public static var status=AVAuthorizationStatus.authorized
++    public static func authorizationStatus(for type:AVMediaType)->AVAuthorizationStatus {status}
++}
+--- background-search/Verification/support-harness/CoreBluetooth.swift
+
++++ support/Verification/support-harness/CoreBluetooth.swift
+
+@@ -0,0 +1,2 @@
+
++public enum CBManagerAuthorization {case allowedAlways,denied,restricted,notDetermined}
++@MainActor public enum CBManager {public static var authorization=CBManagerAuthorization.allowedAlways}
+--- background-search/Verification/support-harness/CoreLocation.swift
+
++++ support/Verification/support-harness/CoreLocation.swift
+
+@@ -0,0 +1,6 @@
+
++public enum CLAuthorizationStatus {case authorizedAlways,authorizedWhenInUse,denied,restricted,notDetermined}
++@MainActor public final class CLLocationManager {
++    public static var status=CLAuthorizationStatus.authorizedWhenInUse
++    public var authorizationStatus:CLAuthorizationStatus {Self.status}
++    public init(){}
++}
+--- background-search/Verification/support-harness/Tests.swift
+
++++ support/Verification/support-harness/Tests.swift
+
+@@ -0,0 +1,66 @@
+
++import Foundation
++import XCTest
++import UIKit
++import AVFoundation
++import CoreLocation
++import CoreBluetooth
++import TanosiCore
++@testable import SupportHarness
++
++@MainActor final class SupportAdapterTests:XCTestCase {
++    private func folder() throws->URL {let root=FileManager.default.temporaryDirectory.appendingPathComponent("support-app-"+UUID().uuidString);try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true);return root}
++    private func fields(_ report:BugReportSnapshot) throws->[String:Any] {try XCTUnwrap(JSONSerialization.jsonObject(with:report.render(description:"manual")) as? [String:Any])}
++    private func setup(){AVAudioSession.sharedInstance().recordPermission = .granted;AVCaptureDevice.status = .authorized;CLLocationManager.status = .authorizedWhenInUse;CBManager.authorization = .allowedAlways;UIDevice.current.systemVersion="26.1";UIDevice.current.userInterfaceIdiom = .phone;ScopeProbe.reset()}
++    private func wait(_ condition:()->Bool) async throws {for _ in 0..<2_000 {if condition(){return};try await Task.sleep(nanoseconds:1_000_000)};XCTFail("diagnostic startup");throw SupportFileFailure.unavailable}
++    func testEnvironmentReadsExistingFactsWithoutLocationOrPermissionOperations() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)}
++        let service=PhoneSupportDiagnostics(directory:root,ring:.init()),report=service.snapshot(glassesConnected:true),result=try fields(report)
++        let environment=try XCTUnwrap(result["environment"] as? [String:Any])
++        for key in ["microphone","camera","location","bluetooth"] {XCTAssertEqual(environment[key] as? String,"granted")}
++        XCTAssertEqual(environment["deviceFamily"] as? String,"phone");XCTAssertEqual(environment["osVersion"] as? String,"26.1")
++        XCTAssertEqual(environment["glassesConnected"] as? Bool,true);XCTAssertNil(environment["name"]);XCTAssertNil(environment["identifierForVendor"])
++        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath:root.path).isEmpty)
++    }
++    func testDeniedAndUndecidedPermissionsRemainDistinctWithoutPrompt() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)}
++        AVAudioSession.sharedInstance().recordPermission = .undetermined;AVCaptureDevice.status = .denied;CLLocationManager.status = .restricted;CBManager.authorization = .notDetermined
++        let service=PhoneSupportDiagnostics(directory:root,ring:.init()),result=try fields(service.snapshot(glassesConnected:nil)),environment=try XCTUnwrap(result["environment"] as? [String:Any])
++        XCTAssertEqual(environment["microphone"] as? String,"notDetermined");XCTAssertEqual(environment["camera"] as? String,"denied");XCTAssertEqual(environment["location"] as? String,"restricted");XCTAssertEqual(environment["bluetooth"] as? String,"notDetermined")
++        XCTAssertTrue(environment["glassesConnected"] is NSNull)
++    }
++    func testAdapterEntrySnapshotDoesNotFollowNewEventsOrEnvironmentChanges() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)}
++        let ring=SupportRing(),service=PhoneSupportDiagnostics(directory:root,ring:ring);ring.record(.app,"event=1")
++        let frozen=service.snapshot(glassesConnected:false);ring.record(.app,"event=2");UIDevice.current.systemVersion="27.0"
++        let result=try fields(frozen);XCTAssertEqual((result["events"] as? [Any])?.count,1);XCTAssertEqual((result["environment"] as? [String:Any])?["osVersion"] as? String,"26.1")
++    }
++    func testStartRestoresCheckpointOnceAndFlushesOnlySanitizedEvents() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let disk=SupportReportStore(directory:root)
++        try await disk.checkpoint([.init(at:Int64(Date().timeIntervalSince1970*1_000),area:.search,values:["sources":2])])
++        let ring=SupportRing(),service=PhoneSupportDiagnostics(directory:root,ring:ring);defer{service.stop()}
++        service.start();service.start();try await wait{ring.snapshot().events.contains{$0.values["event"]==1}}
++        XCTAssertEqual(ring.snapshot().events.filter{$0.values["event"]==1}.count,1);XCTAssertTrue(ring.snapshot().events.contains{$0.values["sources"]==2})
++        ring.record(.conversation,"event=3 transcript=PRIVATE_SENTINEL")
++        for _ in 0..<10 {await service.flush();try await Task.sleep(nanoseconds:2_000_000)}
++        let bytes=try await disk.restore();XCTAssertFalse(String(decoding:try XCTUnwrap(bytes),as:UTF8.self).contains("PRIVATE_SENTINEL"))
++        XCTAssertTrue(BugReportPolicy.decode(try XCTUnwrap(bytes),now:Int64(Date().timeIntervalSince1970*1_000)).contains{$0.values["event"]==3})
++    }
++    func testAdapterAttachmentIsFrozenAndReadbackMatchesDescription() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let service=PhoneSupportDiagnostics(directory:root,ring:.init())
++        let snapshot=service.snapshot(glassesConnected:false),first=try await service.attachment(snapshot,description:"first"),second=try await service.attachment(snapshot,description:"second")
++        XCTAssertNotEqual(first.url,second.url);XCTAssertEqual(try Data(contentsOf:first.url),first.data)
++        try await PhoneSupportDiagnostics.verifyExport(first.url,expected:first.data)
++        XCTAssertEqual(ScopeProbe.count().0,1);XCTAssertEqual(ScopeProbe.count().1,1)
++    }
++    func testFailedExportReadbackReleasesSecurityScopeAndDoesNotClaimSaved() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let url=root.appendingPathComponent("export.txt")
++        try Data("wrong".utf8).write(to:url)
++        do {try await PhoneSupportDiagnostics.verifyExport(url,expected:Data("expected".utf8));XCTFail("readback success")}catch{}
++        XCTAssertEqual(ScopeProbe.count().0,1);XCTAssertEqual(ScopeProbe.count().1,1)
++    }
++    func testStopBeforeStartupCannotRestoreOrRecordIntoStoppedService() async throws {
++        setup();let root=try folder();defer{try? FileManager.default.removeItem(at:root)};let ring=SupportRing(),service=PhoneSupportDiagnostics(directory:root,ring:ring)
++        service.start();service.stop();try await Task.sleep(nanoseconds:30_000_000)
++        XCTAssertTrue(ring.snapshot().events.isEmpty)
++    }
++}
+--- background-search/Verification/support-harness/UIKit.swift
+
++++ support/Verification/support-harness/UIKit.swift
+
+@@ -0,0 +1,19 @@
+
++import Foundation
++public enum UIUserInterfaceIdiom {case phone,pad,unspecified}
++@MainActor public final class UIDevice {
++    public static let current=UIDevice()
++    public var systemVersion="26.1",userInterfaceIdiom=UIUserInterfaceIdiom.phone
++    public var name="PRIVATE_DEVICE_NAME",identifierForVendor=UUID()
++}
++public enum ScopeProbe {
++    private static let lock=NSLock()
++    nonisolated(unsafe) private static var starts=0,stops=0
++    public static func reset(){lock.lock();starts=0;stops=0;lock.unlock()}
++    public static func count()->(Int,Int){lock.lock();defer{lock.unlock()};return(starts,stops)}
++    public static func start(){lock.lock();starts+=1;lock.unlock()}
++    public static func stop(){lock.lock();stops+=1;lock.unlock()}
++}
++public extension URL {
++    func startAccessingSecurityScopedResource()->Bool {ScopeProbe.start();return true}
++    func stopAccessingSecurityScopedResource(){ScopeProbe.stop()}
++}

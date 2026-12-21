@@ -1,0 +1,56 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\loc-settings-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.23s)
+Test Suite 'All tests' started at 2026-10-09 20:52:24.882
+Test Suite 'debug.xctest' started at 2026-10-09 20:52:24.884
+Test Suite 'LocationSettingsTests' started at 2026-10-09 20:52:24.884
+Test Case 'LocationSettingsTests.testAlreadyPreciseDoesNotRequestUpgrade' started at 2026-10-09 20:52:24.884
+Test Case 'LocationSettingsTests.testAlreadyPreciseDoesNotRequestUpgrade' passed (0.251 seconds)
+Test Case 'LocationSettingsTests.testBackgroundAndInactiveCannotStartRequests' started at 2026-10-09 20:52:25.135
+Test Case 'LocationSettingsTests.testBackgroundAndInactiveCannotStartRequests' passed (0.0 seconds)
+Test Case 'LocationSettingsTests.testBackgroundCallbackRetiresOwner' started at 2026-10-09 20:52:25.136
+Test Case 'LocationSettingsTests.testBackgroundCallbackRetiresOwner' passed (0.004 seconds)
+Test Case 'LocationSettingsTests.testBackgroundPrecisionCompletionDoesNotPublishGrant' started at 2026-10-09 20:52:25.139
+Test Case 'LocationSettingsTests.testBackgroundPrecisionCompletionDoesNotPublishGrant' passed (0.032 seconds)
+Test Case 'LocationSettingsTests.testCancelBeforeServiceProbeCannotPrompt' started at 2026-10-09 20:52:25.171
+Test Case 'LocationSettingsTests.testCancelBeforeServiceProbeCannotPrompt' passed (0.031 seconds)
+Test Case 'LocationSettingsTests.testCancellationDropsOldCompletionDuringNewRequest' started at 2026-10-09 20:52:25.203
+Test Case 'LocationSettingsTests.testCancellationDropsOldCompletionDuringNewRequest' passed (0.046 seconds)
+Test Case 'LocationSettingsTests.testDelegateGrantFinishesEvenWhenPromptMakesAppInactive' started at 2026-10-09 20:52:25.249
+Test Case 'LocationSettingsTests.testDelegateGrantFinishesEvenWhenPromptMakesAppInactive' passed (0.015 seconds)
+Test Case 'LocationSettingsTests.testDeniedDoesNotReprompt' started at 2026-10-09 20:52:25.264
+Test Case 'LocationSettingsTests.testDeniedDoesNotReprompt' passed (0.016 seconds)
+Test Case 'LocationSettingsTests.testDoubleTapAndRefreshDoNotOverlapPrompt' started at 2026-10-09 20:52:25.280
+Test Case 'LocationSettingsTests.testDoubleTapAndRefreshDoNotOverlapPrompt' passed (0.016 seconds)
+Test Case 'LocationSettingsTests.testPrecisionCompletionReadsActualFacts' started at 2026-10-09 20:52:25.296
+Test Case 'LocationSettingsTests.testPrecisionCompletionReadsActualFacts' passed (0.031 seconds)
+Test Case 'LocationSettingsTests.testPrecisionErrorKeepsReducedState' started at 2026-10-09 20:52:25.326
+Test Case 'LocationSettingsTests.testPrecisionErrorKeepsReducedState' passed (0.032 seconds)
+Test Case 'LocationSettingsTests.testReducedUsesDeclaredPurposeAndNilErrorDoesNotMeanGranted' started at 2026-10-09 20:52:25.358
+Test Case 'LocationSettingsTests.testReducedUsesDeclaredPurposeAndNilErrorDoesNotMeanGranted' passed (0.031 seconds)
+Test Case 'LocationSettingsTests.testRefreshPreciseReadsWithoutPrompt' started at 2026-10-09 20:52:25.390
+Test Case 'LocationSettingsTests.testRefreshPreciseReadsWithoutPrompt' passed (0.016 seconds)
+Test Case 'LocationSettingsTests.testRefreshReducedReadsWithoutPrompt' started at 2026-10-09 20:52:25.406
+Test Case 'LocationSettingsTests.testRefreshReducedReadsWithoutPrompt' passed (0.016 seconds)
+Test Case 'LocationSettingsTests.testRefreshUnavailableDistinguishesDisabledServices' started at 2026-10-09 20:52:25.422
+Test Case 'LocationSettingsTests.testRefreshUnavailableDistinguishesDisabledServices' passed (0.017 seconds)
+Test Case 'LocationSettingsTests.testRestrictedDoesNotReprompt' started at 2026-10-09 20:52:25.438
+Test Case 'LocationSettingsTests.testRestrictedDoesNotReprompt' passed (0.015 seconds)
+Test Case 'LocationSettingsTests.testReturnFromSettingsReadsRevokedPermission' started at 2026-10-09 20:52:25.454
+Test Case 'LocationSettingsTests.testReturnFromSettingsReadsRevokedPermission' passed (0.031 seconds)
+Test Case 'LocationSettingsTests.testServicesDisabledDoesNotPrompt' started at 2026-10-09 20:52:25.484
+Test Case 'LocationSettingsTests.testServicesDisabledDoesNotPrompt' passed (0.016 seconds)
+Test Case 'LocationSettingsTests.testTimeoutRetiresUnansweredRequestAndLateDelegate' started at 2026-10-09 20:52:25.500
+Test Case 'LocationSettingsTests.testTimeoutRetiresUnansweredRequestAndLateDelegate' passed (0.077 seconds)
+Test Case 'LocationSettingsTests.testUndecidedOnlyPromptsOnExplicitTap' started at 2026-10-09 20:52:25.577
+Test Case 'LocationSettingsTests.testUndecidedOnlyPromptsOnExplicitTap' passed (0.03 seconds)
+Test Suite 'LocationSettingsTests' passed at 2026-10-09 20:52:25.608
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.723 (0.723) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:52:25.608
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.723 (0.723) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:52:25.608
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.723 (0.723) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

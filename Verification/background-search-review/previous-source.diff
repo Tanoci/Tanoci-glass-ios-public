@@ -1,0 +1,919 @@
+--- voice-wake/App/Features/Onboarding/FirstUseGuideView.swift
+
++++ background-search/App/Features/Onboarding/FirstUseGuideView.swift
+
+@@ -130,7 +130,7 @@
+
+             }.frame(maxWidth: .infinity, alignment: .leading).padding(18)
+                 .background(mint, in: RoundedRectangle(cornerRadius: 24))
+             step("TIP", .hearing, "안 들리거나 잘못 들었을 때", "연결과 음량을 확인하고, 알아들은 문구가 다르면 짧고 또렷하게 다시 말해 주세요. 통역 중 폰 마이크는 상대방 쪽으로 두세요.")
+-            note("현재 iOS에서는 안경 음성과 통역을 준비 중입니다. 사용할 수 있는 기능은 각 화면에서 확인해 주세요. 중요한 정보는 출처를 확인하세요.")
++            note("대화·통역은 각 화면에서 시작해 주세요. 안경 소리가 들리지 않으면 화면의 오디오 선택에서 안경을 확인하세요. AI 연결 설정 안내가 나오면 구매처에 문의하세요. 중요한 정보는 출처를 확인하세요.")
+         default:
+             step("1회", .guideCamera, "사진 찍기", "앞쪽 물리 버튼을 한 번 누르세요.")
+             step("2회", .video, "영상 녹화", "앞쪽 물리 버튼을 두 번 눌러 시작하고, 한 번 눌러 종료하세요.")
+--- voice-wake/App/Info.plist
+
++++ background-search/App/Info.plist
+
+@@ -18,6 +18,7 @@
+
+     <key>NSMicrophoneUsageDescription</key><string>대화·회의 기록은 휴대폰 마이크 음성을 Alibaba 싱가포르 AI 서비스로 보내 답변과 기록을 만듭니다. 시작한 음성 대화는 화면을 잠가도 계속되며 앱이나 알림에서 종료할 수 있습니다. 시작한 음성 메모도 잠금 중 휴대폰에 계속 녹음합니다. 종료를 누르면 마이크 사용을 멈춥니다.</string>
+     <key>NSSpeechRecognitionUsageDescription</key><string>음성 메모 녹음을 텍스트로 변환합니다. 기기 내 한국어 인식을 우선 사용하며, 지원하지 않는 기기에서는 Apple 음성인식 서비스로 음성을 보낼 수 있습니다. 허용하지 않아도 녹음 파일은 저장됩니다.</string>
+     <key>NSLocationWhenInUseUsageDescription</key><string>현재 위치를 물으면 Apple의 지명 변환 서비스로 지역을 확인하고 AI에는 좌표 대신 지역 이름만 전달합니다. 현재 날씨 조회와 주기적인 사전 조회에는 허용된 위치를 Open-Meteo에 보내며 AI에는 좌표 대신 날씨 요약을 전달합니다. 사전 조회는 이미 확보한 위치만 사용하고 새 위치 측정을 시작하지 않습니다. 현재 위치로 경로를 찾고, 시작한 보행 안내는 화면을 잠가도 중지할 때까지 위치를 확인합니다. 별도 동의한 경우 경로 요청의 출발·목적지 좌표를 타노시 서버를 통해 카카오에 보냅니다.</string>
++    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key><string>앱에서 시작한 음성 대화 중 화면을 잠근 뒤 주변 장소나 현재 날씨를 요청하면 위치를 한 번 확인합니다. 주변 검색에는 위치를 타노시 서버를 통해 카카오로, 현재 날씨에는 Open-Meteo로 보내며 AI에는 좌표 대신 지역 이름과 검색 결과를 전달합니다. 대화가 종료되면 새 위치를 조회하지 않습니다. 시작한 보행 안내는 중지할 때까지 위치를 확인합니다.</string>
+     <key>UIBackgroundModes</key><array><string>location</string><string>audio</string><string>processing</string><string>bluetooth-central</string></array>
+     <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>$(PRODUCT_BUNDLE_IDENTIFIER).capture-export</string><string>$(PRODUCT_BUNDLE_IDENTIFIER).weather-prefetch</string></array>
+     <key>NSCameraUsageDescription</key><string>카메라 화면에서 장면을 확인하고 촬영한 사진을 타노시 앱에 저장합니다.</string>
+--- voice-wake/App/RootView.swift
+
++++ background-search/App/RootView.swift
+
+@@ -15,7 +15,7 @@
+
+             Group {
+                 switch workspace.navigation.current {
+                 case .home: HomeView(model: model, workspace: workspace, openSettings: { workspace.open(.settings) }, openFeature: workspace.open)
+-                case .conversation: ConversationView(model: model, voice: voice, openSettings: { workspace.open(.settings) }, openFeature: { workspace.notice = "\($0) 기능은 준비 중입니다." })
++                case .conversation: ConversationView(model: model, voice: voice, openSettings: { workspace.open(.settings) })
+                 case .settings: SettingsView(model: model, gemmaModels: workspace.gemmaModels, personalization: workspace.personalization,writeConsent:voice.deviceConfirmation.writeConsent)
+                 default: FeatureDetailView(workspace: workspace, translation: translation)
+                 }
+@@ -174,12 +174,12 @@
+
+     @State private var chatDraft = ""
+     @State private var chatReplyAudio = false
+     @State private var showChatSwitchConfirmation = false
++    @State private var showLockedSearchSettings = false
+     @State private var keyboardVisible = false
+     @FocusState private var composerFocused: Bool
+     @Environment(\.openURL) private var openURL
+     @Environment(\.scenePhase) private var scenePhase
+     let openSettings: () -> Void
+-    let openFeature: (String) -> Void
+     private var active: Bool {
+         model.demoEnabled ? (model.conversation != .idle && model.conversation != .failed) : voice.isRunning
+     }
+@@ -213,7 +213,7 @@
+
+                 Spacer()
+                 Menu {
+                     Button("연결 설정", action: openSettings).disabled(active)
+-                    Button("잠금 중 주변 검색") { openFeature("잠금 중 주변 검색") }.disabled(active)
++                    Button("잠금 중 주변 검색") { showLockedSearchSettings = true }.disabled(active)
+                     if !model.demoEnabled {PerplexityConsentMenu(consent:voice.deviceConfirmation.publicSearchConsent)}
+                 } label: {
+                     MaterialIcon(icon: .more).foregroundStyle(TanosiTheme.text)
+@@ -304,7 +304,7 @@
+
+                     .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+             }
+             if model.demoEnabled {
+-                Button("주변 검색을 위한 위치 허용") { openFeature("주변 검색을 위한 위치 허용") }
++                Button("주변 검색을 위한 위치 허용", action: openSettings)
+                     .font(.system(size:14)).padding(.vertical,8).disabled(active)
+             } else if voice.nearbyLocationState?.servicesEnabled == false {
+                 Button("휴대폰 위치 서비스 켜기") { if let url = URL(string:UIApplication.openSettingsURLString) { openURL(url) } }
+@@ -338,7 +338,7 @@
+
+             Button {
+                 if active { model.stopConversation(); voice.stop() }
+                 else if model.demoEnabled && model.connection.audio == .connected { model.startConversation() }
+-                else if model.demoEnabled { openFeature("안경 연결 체험") }
++                else if model.demoEnabled { openSettings() }
+                 else if selectedChat { startChat() }
+                 else { voice.start() }
+             } label: {
+@@ -354,11 +354,19 @@
+
+                 Button("음성 종료 후 채팅") { selectChat(true) }
+                 Button("취소",role:.cancel) { }
+             } message: { Text("현재 음성 대화와 진행 중인 답변을 종료하고 채팅에 연결해요. 입력한 글은 유지되며, 연결 후 전송을 누르면 보냅니다.") }
++            .alert("잠금 중 주변 검색",isPresented:$showLockedSearchSettings) {
++                Button("iPhone 설정 열기") {
++                    if let url = URL(string:UIApplication.openSettingsURLString) { openURL(url) }
++                }
++                Button("닫기",role:.cancel) { }
++            } message: {
++                Text("앱에서 시작한 음성 대화 중에 주변 장소나 현재 날씨를 물으면 위치를 한 번 확인해요. 잠금 상태의 새 위치 조회에는 위치 접근 ‘항상’ 허용이 필요해요. iPhone 설정에서 타노시의 위치 접근을 확인해 주세요. 위치 확인이 안 되면 앱을 열거나 동네·도시 이름을 말씀해 주세요. 이 설정만으로 음성 대화가 시작되지는 않아요.")
++            }
+             .onReceive(NotificationCenter.default.publisher(for:UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
+             .onReceive(NotificationCenter.default.publisher(for:UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
+             .task { if !model.demoEnabled { await voice.refreshNearbyLocationState() } }
+             .onChange(of:scenePhase) { _,phase in
+-                if phase != .active { showChatSwitchConfirmation = false;voice.deviceConfirmation.publicSearchConsent.dismiss() }
++                if phase != .active { showChatSwitchConfirmation = false;showLockedSearchSettings = false;voice.deviceConfirmation.publicSearchConsent.dismiss() }
+                 if phase == .active && !model.demoEnabled { Task { await voice.refreshNearbyLocationState() } }
+             }
+     }
+@@ -410,7 +418,8 @@
+
+                         Button("처음 사용 안내") { showingGuide = true }.buttonStyle(.bordered)
+                         Button("알람·타이머 확인") { showingClock = true }.buttonStyle(.bordered)
+                         Text("AI 서비스 설정").font(.system(size: 17, weight: .semibold))
+-                        preparation("iOS AI 서비스 설정과 실행 확인이 필요합니다. 안경 음성과 통역은 준비 중입니다.")
++                        preparation((VoiceConfiguration.read().approvedBrokerVersion ?? 0) >= 2_026_100_212
++                            ? "대화·번역 설정 완료" : "초기 설정이 필요해요. 구매처에 문의해 주세요.")
+                         #if DEBUG
+                         KakaoMapConfiguration()
+                         #if TANOSI_DEVELOPER_TOOLS
+--- voice-wake/App/Services/PhoneMainPublicSearch.swift
+
++++ background-search/App/Services/PhoneMainPublicSearch.swift
+
+@@ -41,19 +41,19 @@
+
+         self.specialist = specialist; self.transport = transport
+     }
+ 
+-    static func live(configuration: VoiceConfiguration = .read(), installationID: String, personalization: HermesConversationSession? = nil,publicSearchConsent:PhonePerplexityConsent?=nil) throws -> PhoneMainPublicSearch {
++    static func live(configuration: VoiceConfiguration = .read(), installationID: String, personalization: HermesConversationSession? = nil,publicSearchConsent:PhonePerplexityConsent?=nil,access:ConversationReadAccess?=nil) throws -> PhoneMainPublicSearch {
+         let native = PhonePublicResearch(configuration:configuration)
+         let corpus = try CorpusSearchClient(transport:PhoneCorpusSearchTransport())
+         let github = try MainPublicGithubSearch(transport:PhoneGithubPublicTransport())
+         let consent=publicSearchConsent ?? PhonePerplexityConsent()
+         let perplexity=PerplexitySearchClient(consent:consent.gate,transport:PhonePerplexitySearchTransport())
+         let pages=PhonePublicSourcePageTransport.live
+-        return .init(location:PhoneSearchLocation(),research:{ try await native.search($0,installationID:installationID).json() },
++        return .init(location:PhoneSearchLocation(access:access),research:{ try await native.search($0,installationID:installationID).json() },
+                      corpus:{ try await corpus.search($0) },specialist:{ try await github.search($0) },personalization:personalization,
+                      publicSearchConsent:consent,perplexity:perplexity,pageReader:.init(fetch:{try await pages.read($0)}))
+     }
+ 
+-    func search(_ request: MainPublicSearchRequest, current: @escaping @MainActor () -> Bool) async throws -> String {
++    func search(_ request: MainPublicSearchRequest, canPresentConsent: Bool = true, current: @escaping @MainActor () -> Bool) async throws -> String {
+         try Task.checkCancellation()
+         guard job == nil else { throw VoiceFailure.busy }
+         guard current(), PublicSearchQueryPolicy.allowed(request.query) else { throw CancellationError() }
+@@ -70,7 +70,7 @@
+
+         let queryGrant = NavigationConsentGate(granted:true)
+         let scope = ConversationPlaceContext.plan(request.query,history:request.priorTurns)
+         let coordinateGrant = NavigationConsentGate(granted:scope.currentLocation || scope.namedNearby != nil)
+-        let admission=publicSearchConsent?.admission(foreground:current() && MainSearchGoalPlan.plan(request.query) != nil)
++        let admission=publicSearchConsent?.admission(foreground:canPresentConsent && current() && MainSearchGoalPlan.plan(request.query) != nil)
+         let parallel:Provider?,repair:Provider?
+         if let admission,let perplexity,let gate=publicSearchConsent?.gate {
+             parallel={query in
+--- voice-wake/App/Services/PhoneSearchLocation.swift
+
++++ background-search/App/Services/PhoneSearchLocation.swift
+
+@@ -10,9 +10,10 @@
+
+     var cancelled: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
+ }
+ 
+-/// One foreground nearby-search fix. Coordinates remain in the local request;
++/// One bounded nearby-search fix. Coordinates remain in the local request;
+ /// the caller must separately hold a relay grant before sending them to Kakao.
+-/// No permission prompt, background subscription, persistence or location log.
++/// Background requires the original voice owner and existing Always access.
++/// No permission prompt, continuous watch, persistence or location log.
+ @MainActor final class PhoneSearchLocation: NSObject, CLLocationManagerDelegate {
+     struct Snapshot: Sendable {
+         let location: CurrentLocationSnapshot, origin: KakaoSearchOrigin?
+@@ -26,14 +27,17 @@
+
+     private var timer: Task<Void,Never>?, cancellation: SearchLocationCancellation?
+     private var generation = UUID(), phase = Phase.idle, origin: KakaoSearchOrigin?, enabled: Bool?
+     private let sleep: @Sendable (UInt64) async throws -> Void
++    private let access: ConversationReadAccess?
++    private var readOwner: UUID?
+     private enum Phase { case idle, probing, location, geocoding }
+-    init(sleep: @escaping @Sendable (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds:$0) }) {
+-        self.sleep = sleep; super.init()
++    init(access: ConversationReadAccess? = nil, sleep: @escaping @Sendable (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds:$0) }) {
++        self.access = access; self.sleep = sleep; super.init()
+     }
+     func read() async throws -> Snapshot {
+         guard phase == .idle else { throw VoiceFailure.busy }
+         try Task.checkCancellation()
+         let id = UUID(); generation = id; phase = .probing; origin = nil
++        readOwner = access?.owner
+         let services = await Task.detached { CLLocationManager.locationServicesEnabled() }.value
+         do {
+             try Task.checkCancellation(); guard generation == id else { throw CancellationError() }
+@@ -46,10 +50,11 @@
+
+                 guard !flag.cancelled else { finish(.failure(CancellationError())); return }
+                 let source = CLLocationManager(); manager = source; source.delegate = self
+                 guard live(source) else { return }
+-                guard UIApplication.shared.applicationState == .active else { complete(.foregroundRequired); return }
++                guard readAllowed(source) else { complete(.foregroundRequired); return }
+                 guard facts(source).accessIssue == nil else { complete(.locationFixUnavailable); return }
+                 phase = .location; arm(seconds:9,id:id)
+                 source.desiredAccuracy = kCLLocationAccuracyHundredMeters; source.distanceFilter = kCLDistanceFilterNone
++                source.allowsBackgroundLocationUpdates = readOwner != nil && source.authorizationStatus == .authorizedAlways
+                 source.startUpdatingLocation()
+             }
+         } onCancel: { [weak self] in
+@@ -59,6 +64,10 @@
+
+         try Task.checkCancellation(); return result
+     }
+     func cancel() { cancellation?.cancel(); finish(.failure(CancellationError())) }
++    private func readAllowed(_ source: CLLocationManager) -> Bool {
++        guard access?.permits(readOwner) ?? (UIApplication.shared.applicationState == .active) else { return false }
++        return UIApplication.shared.applicationState == .active || source.authorizationStatus == .authorizedAlways
++    }
+     private func facts(_ source: CLLocationManager) -> MainLocationState {
+         let permission: MainLocationState.Permission
+         switch source.authorizationStatus {
+@@ -78,11 +87,13 @@
+
+     }
+     func locationManagerDidChangeAuthorization(_ source: CLLocationManager) {
+         guard live(source) else { return }
++        source.allowsBackgroundLocationUpdates = readOwner != nil && source.authorizationStatus == .authorizedAlways
++        guard readAllowed(source) else { complete(.foregroundRequired); return }
+         if facts(source).accessIssue != nil { complete(.locationFixUnavailable) }
+     }
+     func locationManager(_ source: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+         guard live(source), phase == .location else { return }
+-        guard UIApplication.shared.applicationState == .active else { complete(.foregroundRequired); return }
++        guard readAllowed(source) else { complete(.foregroundRequired); return }
+         guard facts(source).accessIssue == nil else { complete(.locationFixUnavailable); return }
+         let now = Date()
+         guard let fix = locations.filter({ CurrentRegionFixPolicy.accepts(latitude:$0.coordinate.latitude,longitude:$0.coordinate.longitude,
+@@ -94,7 +105,7 @@
+
+         coder.reverseGeocodeLocation(fix,preferredLocale:Locale(identifier:"ko_KR")) { [weak self,weak source] places,_ in
+             Task { @MainActor in
+                 guard let self,let source,self.generation == id,self.live(source),self.phase == .geocoding else { return }
+-                guard UIApplication.shared.applicationState == .active else { self.complete(.foregroundRequired); return }
++                guard self.readAllowed(source) else { self.complete(.foregroundRequired); return }
+                 guard self.facts(source).accessIssue == nil else { self.complete(.locationFixUnavailable); return }
+                 guard let place = places?.first else { self.complete(.placeNameUnavailable); return }
+                 self.complete(nil,region:.init(countryCode:place.isoCountryCode,
+@@ -119,12 +130,12 @@
+
+     private func complete(_ failure: CurrentLocationSnapshot.Failure?,region: CurrentRegion? = nil) {
+         guard let source = manager else { return }
+         let state = facts(source)
+-        let usable = state.accessIssue == nil && state.foreground && (failure == nil || failure == .placeNameUnavailable)
++        let usable = state.accessIssue == nil && readAllowed(source) && (failure == nil || failure == .placeNameUnavailable)
+         finish(.success(.init(location:.init(state:state,region:usable ? region : nil,failure:failure),origin:usable ? origin : nil)))
+     }
+     private func finish(_ result: Result<Snapshot,Error>) {
+         generation = UUID(); timer?.cancel(); timer = nil
+-        manager?.delegate = nil; manager?.stopUpdatingLocation(); manager = nil
++        manager?.delegate = nil; manager?.allowsBackgroundLocationUpdates = false; manager?.stopUpdatingLocation(); manager = nil; readOwner = nil
+         geocoder?.cancelGeocode(); geocoder = nil; origin = nil; phase = .idle; cancellation = nil
+         let callback = pending; pending = nil; callback?.resume(with:result)
+     }
+--- voice-wake/App/Services/PhoneWeatherCityAlias.swift
+
++++ background-search/App/Services/PhoneWeatherCityAlias.swift
+
+@@ -10,10 +10,12 @@
+
+     private var deadline: Task<Void, Never>?
+     private var ticket = UUID()
+     private let sleep: @Sendable (UInt64) async throws -> Void
+-    init(sleep: @escaping @Sendable (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds: $0) }) { self.sleep = sleep }
++    private let access: ConversationReadAccess?
++    init(access: ConversationReadAccess? = nil, sleep: @escaping @Sendable (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds: $0) }) { self.access = access; self.sleep = sleep }
+     func read(_ name: String, countryCode: String?) async throws -> [NamedWeatherPlace] {
+         try Task.checkCancellation(); guard pending == nil else { throw WeatherFailure.failed }
+-        guard NamedWeatherLocationPolicy.query(name) != nil, UIApplication.shared.applicationState == .active else { return [] }
++        let owner = access?.owner
++        guard NamedWeatherLocationPolicy.query(name) != nil, access?.permits(owner) ?? (UIApplication.shared.applicationState == .active) else { return [] }
+         let id = UUID(); ticket = id
+         let values = try await withTaskCancellationHandler {
+             try await withCheckedThrowingContinuation { callback in
+@@ -25,7 +27,7 @@
+
+                 coder.geocodeAddressString(name, in: nil, preferredLocale: Locale(identifier: "en_US")) { [weak self] places, _ in
+                     Task { @MainActor in
+                         guard let self, self.ticket == id, self.pending != nil else { return }
+-                        guard UIApplication.shared.applicationState == .active else { self.finish(.success([])); return }
++                        guard self.access?.permits(owner) ?? (UIApplication.shared.applicationState == .active) else { self.finish(.success([])); return }
+                         let results = (places ?? []).prefix(5).compactMap { place -> NamedWeatherPlace? in
+                             guard let city = place.locality?.trimmingCharacters(in: .whitespacesAndNewlines), let country = place.isoCountryCode?.uppercased(),
+                                   countryCode == nil || country == countryCode, let coordinate = place.location?.coordinate else { return nil }
+--- voice-wake/App/Services/PhoneWeatherLocation.swift
+
++++ background-search/App/Services/PhoneWeatherLocation.swift
+
+@@ -4,24 +4,30 @@
+
+ import TanosiCore
+ 
+ /// Weather never opens a permission sheet: Android's main weather tool checks
+-/// existing access. No reverse geocoder or background watch. An accepted fix is
++/// existing access. No reverse geocoder or continuous watch. An accepted fix is
+ /// shared in memory for prefetch; no precise location is written to disk.
+ @MainActor final class PhoneWeatherLocation: NSObject, CLLocationManagerDelegate {
+     private var manager: CLLocationManager?, pending: CheckedContinuation<WeatherCoordinate, Error>?
+     private var deadline: Task<Void, Never>?
+     private var ticket = UUID()
+     private let sleep: @Sendable (UInt64) async throws -> Void
+-    init(sleep: @escaping @Sendable (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds: $0) }) { self.sleep = sleep; super.init() }
++    private let access: ConversationReadAccess?
++    private var readOwner: UUID?
++    init(access: ConversationReadAccess? = nil, sleep: @escaping @Sendable (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds: $0) }) { self.access = access; self.sleep = sleep; super.init() }
+     func read() async throws -> WeatherCoordinate {
+         try Task.checkCancellation(); guard pending == nil else { throw WeatherFailure.failed }
+-        guard UIApplication.shared.applicationState == .active else { throw WeatherFailure.locationUnavailable }
++        let owner = access?.owner
++        guard access?.permits(owner) ?? (UIApplication.shared.applicationState == .active) else { throw WeatherFailure.locationUnavailable }
++        readOwner = owner
+         let id = UUID(); ticket = id
+         let result = try await withTaskCancellationHandler {
+             try await withCheckedThrowingContinuation { callback in
+                 pending = callback
+                 let source = CLLocationManager(); manager = source; source.delegate = self
+                 guard allowed(source) else { finish(.failure(WeatherFailure.permissionMissing)); return }
++                guard readAllowed(source) else { finish(.failure(WeatherFailure.locationUnavailable)); return }
+                 source.desiredAccuracy = kCLLocationAccuracyHundredMeters; source.distanceFilter = kCLDistanceFilterNone
++                source.allowsBackgroundLocationUpdates = readOwner != nil && source.authorizationStatus == .authorizedAlways
+                 deadline = Task { [weak self, sleep] in
+                     do { try await sleep(3_000_000_000); try Task.checkCancellation() } catch { return }
+                     guard let self, ticket == id else { return }; finish(.failure(WeatherFailure.locationUnavailable))
+@@ -33,13 +39,20 @@
+
+     }
+     func cancel() { finish(.failure(CancellationError())) }
+     private func allowed(_ source: CLLocationManager) -> Bool { source.authorizationStatus == .authorizedWhenInUse || source.authorizationStatus == .authorizedAlways }
++    private func readAllowed(_ source: CLLocationManager) -> Bool {
++        guard access?.permits(readOwner) ?? (UIApplication.shared.applicationState == .active) else { return false }
++        return UIApplication.shared.applicationState == .active || source.authorizationStatus == .authorizedAlways
++    }
+     func locationManagerDidChangeAuthorization(_ source: CLLocationManager) {
+-        guard manager === source, pending != nil, !allowed(source) else { return }; finish(.failure(WeatherFailure.permissionMissing))
++        guard manager === source, pending != nil else { return }
++        source.allowsBackgroundLocationUpdates = readOwner != nil && source.authorizationStatus == .authorizedAlways
++        if !allowed(source) { finish(.failure(WeatherFailure.permissionMissing)) }
++        else if !readAllowed(source) { finish(.failure(WeatherFailure.locationUnavailable)) }
+     }
+     func locationManager(_ source: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+         guard manager === source, pending != nil else { return }
+         guard allowed(source) else { finish(.failure(WeatherFailure.permissionMissing)); return }
+-        guard UIApplication.shared.applicationState == .active else { finish(.failure(WeatherFailure.locationUnavailable)); return }
++        guard readAllowed(source) else { finish(.failure(WeatherFailure.locationUnavailable)); return }
+         let now = Date()
+         guard let fix = locations.filter({ CurrentRegionFixPolicy.accepts(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude,
+             accuracy: $0.horizontalAccuracy, age: now.timeIntervalSince($0.timestamp)) }).max(by: { $0.timestamp < $1.timestamp }),
+@@ -54,7 +67,7 @@
+
+     }
+     private func finish(_ result: Result<WeatherCoordinate, Error>) {
+         ticket = UUID(); deadline?.cancel(); deadline = nil
+-        manager?.delegate = nil; manager?.stopUpdatingLocation(); manager = nil
++        manager?.delegate = nil; manager?.allowsBackgroundLocationUpdates = false; manager?.stopUpdatingLocation(); manager = nil; readOwner = nil
+         let callback = pending; pending = nil; callback?.resume(with: result)
+     }
+ }
+--- voice-wake/App/Services/PhoneWeatherService.swift
+
++++ background-search/App/Services/PhoneWeatherService.swift
+
+@@ -3,73 +3,93 @@
+
+ import TanosiCore
+ 
+ @MainActor final class PhoneWeatherService {
+-    private let location = PhoneWeatherLocation()
+-    private let cityAlias = PhoneWeatherCityAlias()
++    private let location: PhoneWeatherLocation
++    private let cityAlias: PhoneWeatherCityAlias
++    private let access: ConversationReadAccess?
++    private let defaults: UserDefaults
+     private let client: OpenMeteoWeatherClient
+-    private lazy var cities = NamedWeatherResolver(search: { [client] query, language in
+-        try await client.cities(query, language: language)
+-    }, aliases: { [cityAlias] name, country in try await cityAlias.read(name, countryCode: country) })
+-    private let repository: WeatherRepository
+-    private var epoch = UUID(), lookupBusy = false
+-    init(defaults: UserDefaults = .standard, client: OpenMeteoWeatherClient = .init()) {
+-        self.client = client
++    private var cities: NamedWeatherResolver?
++    private var repository: WeatherRepository?
++    private var epoch = UUID(), lookupBusy = false, readBusy = false
++    init(defaults: UserDefaults = .standard, client: OpenMeteoWeatherClient = .init(), access: ConversationReadAccess? = nil) {
++        self.client = client; self.defaults = defaults; self.access = access
++        location = PhoneWeatherLocation(access: access); cityAlias = PhoneWeatherCityAlias(access: access)
++    }
++    private func repository(owner: UUID?, ticket: UUID) -> WeatherRepository {
+         let key = PhoneWeatherLastLocation.cacheKey
+-        repository = WeatherRepository(load: { defaults.data(forKey: key) }, save: {
++        let defaults = defaults, client = client
++        return WeatherRepository(load: { defaults.data(forKey: key) }, save: {
+             if let data = $0 { defaults.set(data, forKey: key) } else { defaults.removeObject(forKey: key) }
+-        }, fetch: { point in
+-            try await Self.requireAccess()
++        }, fetch: { [weak self] point in
++            guard let self else { throw CancellationError() }
++            try self.current(owner: owner, ticket: ticket)
++            try await self.requireAccess(owner: owner, ticket: ticket)
+             let result = try await client.fetch(point)
+-            try Task.checkCancellation(); try await Self.requireAccess()
++            try await self.requireAccess(owner: owner, ticket: ticket)
+             return result
+         })
+     }
+-    func cancel() { epoch = UUID(); location.cancel(); repository.cancelPending(); cityAlias.cancel(); cities.cancel() }
+-    private static func requireAccess() async throws {
++    func cancel() { epoch = UUID(); location.cancel(); repository?.cancelPending(); cityAlias.cancel(); cities?.cancel() }
++    private func current(owner: UUID?, ticket: UUID) throws {
+         try Task.checkCancellation()
++        guard ticket == epoch else { throw CancellationError() }
++        guard access?.permits(owner) ?? (UIApplication.shared.applicationState == .active) else { throw CancellationError() }
++    }
++    private func requireAccess(owner: UUID?, ticket: UUID) async throws {
++        try current(owner: owner, ticket: ticket)
+         let state = try await PhoneLocationState.read { false }
++        try current(owner: owner, ticket: ticket)
+         guard state.permission == .precise || state.permission == .approximate else { throw WeatherFailure.permissionMissing }
+-        guard state.accessIssue == nil, UIApplication.shared.applicationState == .active else { throw WeatherFailure.locationUnavailable }
++        guard state.accessIssue == nil else { throw WeatherFailure.locationUnavailable }
+     }
+     func read() async throws -> WeatherSnapshot {
+-        let ticket = epoch
+-        try await Self.requireAccess()
+-        try Task.checkCancellation(); guard ticket == epoch else { throw CancellationError() }
++        guard !readBusy else { throw WeatherFailure.failed }
++        readBusy = true; defer { readBusy = false; repository = nil }
++        let ticket = epoch, owner = access?.owner
++        try await requireAccess(owner: owner, ticket: ticket)
++        // Each physical read retains its original owner through permission probes,
++        // network suspension and cache commit. A new conversation cannot adopt it.
++        let repository = repository(owner: owner, ticket: ticket); self.repository = repository
+         return try await withThrowingTaskGroup(of: WeatherSnapshot.self) { group in
+             group.addTask { @MainActor [self] in
+-                try Task.checkCancellation(); guard ticket == epoch else { throw CancellationError() }
++                try current(owner: owner, ticket: ticket)
+                 if let cached = repository.cached(maxAge: 3_600) { return cached }
+                 let point = try await location.read(); try Task.checkCancellation()
+-                try await Self.requireAccess()
+-                try Task.checkCancellation(); guard ticket == epoch else { throw CancellationError() }
++                try await requireAccess(owner: owner, ticket: ticket)
+                 return try await repository.current(point)
+             }
+             group.addTask { try await Task.sleep(nanoseconds: 7_000_000_000); throw WeatherFailure.timeout }
+             defer { group.cancelAll() }
+             guard let result = try await group.next() else { throw WeatherFailure.failed }
+-            try Task.checkCancellation(); return result
++            try current(owner: owner, ticket: ticket); return result
+         }
+     }
+     func lookup(_ request: WeatherRequest) async throws -> WeatherAnswer {
+-        try Task.checkCancellation(); guard !lookupBusy, UIApplication.shared.applicationState == .active else { throw WeatherFailure.failed }
++        try Task.checkCancellation(); guard !lookupBusy else { throw WeatherFailure.failed }
+         guard request.target != .clarification, request.date != .unsupported else { throw WeatherLookupFailure.placeUnclear }
+-        lookupBusy = true; defer { lookupBusy = false }; let ticket = epoch
+-        func current() throws { try Task.checkCancellation(); guard ticket == epoch else { throw CancellationError() }; guard UIApplication.shared.applicationState == .active else { throw WeatherFailure.failed } }
++        lookupBusy = true; defer { lookupBusy = false; cities = nil }; let ticket = epoch, owner = access?.owner
++        func current() throws { try self.current(owner: owner, ticket: ticket) }
++        let cities = NamedWeatherResolver(search: { [client] query, language in
++            try current(); let values = try await client.cities(query, language: language); try current(); return values
++        }, aliases: { [cityAlias] name, country in
++            try current(); let values = try await cityAlias.read(name, countryCode: country); try current(); return values
++        }); self.cities = cities
+         return try await withThrowingTaskGroup(of: WeatherAnswer.self) { group in
+             group.addTask { @MainActor [self] in
+                 try current()
+                 let point: WeatherCoordinate, name: String?
+                 switch request.target {
+                 case .current:
+-                    try await Self.requireAccess(); try current()
++                    try await requireAccess(owner: owner, ticket: ticket); try current()
+                     point = try await location.read(); try current(); name = nil
+-                    try await Self.requireAccess(); try current()
++                    try await requireAccess(owner: owner, ticket: ticket); try current()
+                 case .named(let value):
+                     guard let place = try await cities.resolve(value) else { throw WeatherLookupFailure.placeUnclear }
+                     try current(); point = try .init(latitude: place.latitude, longitude: place.longitude); name = value
+                 case .clarification: throw WeatherLookupFailure.placeUnclear
+                 }
+                 let forecast = try await client.forecast(point); try current()
+-                if request.needsPhoneLocation { try await Self.requireAccess(); try current() }
++                if request.needsPhoneLocation { try await requireAccess(owner: owner, ticket: ticket); try current() }
+                 // Date-specific and public named-place results never replace the
+                 // wearer's current-weather cache or use a stale brief as a forecast.
+                 return try forecast.answer(date: request.date, placeName: name)
+--- voice-wake/App/Services/PhoneWeatherWebSearch.swift
+
++++ background-search/App/Services/PhoneWeatherWebSearch.swift
+
+@@ -1,29 +1,37 @@
+
+ import Foundation
+ import TanosiCore
+ 
+-/// Owns a separate foreground region lookup so weather cannot discard the
++/// Owns a separate bounded region lookup so weather cannot discard the
+ /// public-search turn's registered navigation places or source receipt.
+ @MainActor final class PhoneWeatherWebSearch {
+     private let location: PhoneSearchLocation
+     private let research: MainRegionalSearch.Provider
++    private let access: ConversationReadAccess?
+     private var job: Task<String, Error>?, epoch = UUID()
+-    init(location: PhoneSearchLocation? = nil, research: @escaping MainRegionalSearch.Provider) {
+-        self.location = location ?? PhoneSearchLocation(); self.research = research
++    init(location: PhoneSearchLocation? = nil, access: ConversationReadAccess? = nil, research: @escaping MainRegionalSearch.Provider) {
++        self.location = location ?? PhoneSearchLocation(access:access); self.research = research; self.access = access
+     }
+-    static func live(configuration: VoiceConfiguration = .read(), installationID: String) -> PhoneWeatherWebSearch {
++    static func live(configuration: VoiceConfiguration = .read(), installationID: String, access: ConversationReadAccess? = nil) -> PhoneWeatherWebSearch {
+         let native = PhonePublicResearch(configuration: configuration)
+-        return .init(research: { try await native.search($0, installationID: installationID).json() })
++        return .init(access:access,research: { try await native.search($0, installationID: installationID).json() })
+     }
+     func search(budgetMS: Int = 37_000) async throws -> String {
+         try Task.checkCancellation(); guard job == nil else { throw VoiceFailure.busy }
+-        let ticket = epoch, location = location
++        let ticket = epoch, location = location, owner = access?.owner
++        let current: @MainActor () throws -> Void = { [self] in
++            try Task.checkCancellation()
++            guard ticket == epoch, access?.permits(owner) ?? true else { throw CancellationError() }
++        }
++        try current()
+         let regional = try MainRegionalSearch(localConfigured: { false }, localSearch: { _ in throw VoiceFailure.invalidProtocol },
+-            region: { try await location.read().location }, research: research, budgetMS: budgetMS)
++            region: { try await current(); let value = try await location.read().location; try await current(); return value }, research: { [research] query in
++                try await current(); let value = try await research(query); try await current(); return value
++            }, budgetMS: budgetMS)
+         let task = Task { try await regional.search(WeatherSearchFallback.query) }; job = task
+         defer { job = nil }
+         return try await withTaskCancellationHandler {
+             let raw = try await task.value; try Task.checkCancellation()
+-            guard ticket == epoch else { throw CancellationError() }; return raw
++            try current(); return raw
+         } onCancel: { task.cancel() }
+     }
+     func cancel() { epoch = UUID(); job?.cancel(); location.cancel() }
+--- voice-wake/App/TanosiApp.swift
+
++++ background-search/App/TanosiApp.swift
+
+@@ -65,20 +65,24 @@
+
+         }
+         if let featureTools, let screenTools = try? MainAppScreenTools(confirmation:deviceConfirmation.controller,
+             stage:{ [weak featureTools] feature,input in featureTools?.requestScreen(feature,input:input) ?? false }) { connectedTools.append(screenTools); singleCallTools.insert("open_app_screen") }
+-        let weather = PhoneWeatherService()
+-        let weatherSearch = PhoneWeatherWebSearch.live(installationID:LiveVoiceConversation.installationID())
++        let publicReadAccess = ConversationReadAccess(foreground: { [weak workspace] in
++            UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation
++        }, background: { UIApplication.shared.applicationState == .background })
++        let weather = PhoneWeatherService(access:publicReadAccess)
++        let weatherSearch = PhoneWeatherWebSearch.live(installationID:LiveVoiceConversation.installationID(),access:publicReadAccess)
+         let weatherConversation = WeatherConversationContext()
+         let searchConversation = MainPublicSearchConversation()
+         let personalization = HermesConversationSession(service:workspace.personalization.service,events:workspace.personalization.events,
+             available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation })
+         let publicSearch = try? PhoneMainPublicSearch.live(installationID:LiveVoiceConversation.installationID(),personalization:personalization,
+-            publicSearchConsent:deviceConfirmation.publicSearchConsent)
++            publicSearchConsent:deviceConfirmation.publicSearchConsent,access:publicReadAccess)
+         if let search = publicSearch,
+            let searchTools = try? MainPublicSearchTools(conversation:searchConversation,
+-            available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation },
+-            search:{ [weak workspace] request in
+-                try await search.search(request,current:{
+-                    UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation
++            available:{ publicReadAccess.mayRead },
++            search:{ request in
++                let owner = publicReadAccess.owner
++                return try await search.search(request,canPresentConsent:publicReadAccess.mayPresentConsent,current:{
++                    publicReadAccess.permits(owner)
+                     && searchConversation.sessionID == request.sessionID && searchConversation.priorTurns(for:request.input) != nil
+                 })
+             },locationState:{ try await PhoneLocationState.read { false } },cancel:{ search.cancel() }) {
+@@ -93,7 +97,7 @@
+
+             connectedTools.append(navigateTools); singleCallTools.insert("navigate_place")
+         }
+         if let weatherTools = try? MainWeatherTools(
+-            available: { [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation },
++            available: { publicReadAccess.mayRead },
+             state: { try await PhoneLocationState.read { false } }, read: { try await weather.read() }, lookup: { try await weather.lookup($0) },
+             conversation: weatherConversation, searchFallback: { request in try await weatherSearch.search(budgetMS: request.date == .current ? 37_000 : 20_000) },
+             cancel: { weather.cancel(); weatherSearch.cancel() }) {
+@@ -185,6 +189,7 @@
+
+         publicSearch?.onProgress={ [weak mainVoice] request,progress in mainVoice?.observeSearchProgress(request:request,progress:progress) }
+         var notificationOwner: UUID?
+         mainVoice.onBackgroundOwnerChange = { [weak mainVoice, weak workspace] owner in
++            publicReadAccess.bind(owner)
+             let controls = ConversationBackgroundNotifications.shared
+             guard let owner else {
+                 if controls.owner == notificationOwner { controls.bind(nil) }
+--- voice-wake/Sources/TanosiCore/ConversationReadAccess.swift
+
++++ background-search/Sources/TanosiCore/ConversationReadAccess.swift
+
+@@ -0,0 +1,19 @@
+
++import Foundation
++
++/// Public read-only tools may continue an explicitly started voice session.
++/// This gate grants neither OS location access nor permission to show a prompt.
++@MainActor public final class ConversationReadAccess {
++    public private(set) var owner: UUID?
++    private let foreground: @MainActor () -> Bool
++    private let background: @MainActor () -> Bool
++    public init(foreground: @escaping @MainActor () -> Bool, background: @escaping @MainActor () -> Bool) {
++        self.foreground = foreground; self.background = background
++    }
++    public func bind(_ owner: UUID?) { self.owner = owner }
++    public var mayPresentConsent: Bool { foreground() }
++    public var mayRead: Bool { permits(owner) }
++    public func permits(_ capturedOwner: UUID?) -> Bool {
++        if let capturedOwner, capturedOwner != owner { return false }
++        return foreground() || (background() && capturedOwner != nil && capturedOwner == owner)
++    }
++}
+--- voice-wake/Tests/TanosiCoreTests/ConversationReadAccessTests.swift
+
++++ background-search/Tests/TanosiCoreTests/ConversationReadAccessTests.swift
+
+@@ -0,0 +1,37 @@
+
++import XCTest
++@testable import TanosiCore
++
++@MainActor final class ConversationReadAccessTests:XCTestCase {
++    func testForegroundPublicReadsAndConsentDoNotRequireVoiceOwner() async {
++        let access=ConversationReadAccess(foreground:{true},background:{false})
++        XCTAssertTrue(access.mayRead);XCTAssertTrue(access.mayPresentConsent);XCTAssertTrue(access.permits(nil))
++    }
++    func testBackgroundWithoutEstablishedVoiceCannotReadOrPrompt() async {
++        let access=ConversationReadAccess(foreground:{false},background:{true})
++        XCTAssertFalse(access.mayRead);XCTAssertFalse(access.mayPresentConsent);XCTAssertFalse(access.permits(nil))
++    }
++    func testOwnedBackgroundVoiceCanReadButNeverPresentConsent() async {
++        let access=ConversationReadAccess(foreground:{false},background:{true}),owner=UUID();access.bind(owner)
++        XCTAssertTrue(access.mayRead);XCTAssertTrue(access.permits(owner));XCTAssertFalse(access.mayPresentConsent)
++    }
++    func testStoppedOwnerCannotUseItsPermitEvenAfterForegroundReturn() async {
++        var foreground=false;let access=ConversationReadAccess(foreground:{foreground},background:{!foreground}),owner=UUID();access.bind(owner)
++        access.bind(nil);XCTAssertFalse(access.permits(owner));foreground=true;XCTAssertFalse(access.permits(owner));XCTAssertTrue(access.mayRead)
++    }
++    func testReplacementOwnerCannotReviveOldRead() async {
++        let access=ConversationReadAccess(foreground:{false},background:{true}),old=UUID(),next=UUID();access.bind(old);access.bind(next)
++        XCTAssertFalse(access.permits(old));XCTAssertTrue(access.permits(next))
++    }
++    func testInactiveSystemSheetDoesNotGrantBackgroundReadOrPrompt() async {
++        let access=ConversationReadAccess(foreground:{false},background:{false});access.bind(UUID())
++        XCTAssertFalse(access.mayRead);XCTAssertFalse(access.mayPresentConsent)
++    }
++    func testNoOwnerReadCannotAcquireNewBackgroundVoiceAuthority() async {
++        let access=ConversationReadAccess(foreground:{false},background:{true});access.bind(UUID())
++        XCTAssertFalse(access.permits(nil));XCTAssertTrue(access.mayRead)
++    }
++    func testForegroundStartPermitSurvivesLockOnlyWhileSameOwnerIsActive() async {
++        var foreground=true;let access=ConversationReadAccess(foreground:{foreground},background:{!foreground}),owner=UUID();access.bind(owner)
++        XCTAssertTrue(access.permits(owner));foreground=false;XCTAssertTrue(access.permits(owner));access.bind(nil);XCTAssertFalse(access.permits(owner))
++    }
++}
+--- voice-wake/Verification/main-public-search-harness/CoreLocation.swift
+
++++ background-search/Verification/main-public-search-harness/CoreLocation.swift
+
+@@ -29,6 +29,7 @@
+
+     public weak var delegate: (any CLLocationManagerDelegate)?
+     public var authorizationStatus: CLAuthorizationStatus, accuracyAuthorization: CLAccuracyAuthorization
+     public var desiredAccuracy = 0.0, distanceFilter = 0.0
++    public var allowsBackgroundLocationUpdates = false
+     public var starts = 0, stops = 0, prompts = 0
+     public init() { authorizationStatus = Self.status; accuracyAuthorization = Self.accuracy; Self.instances.append(self) }
+     public func requestWhenInUseAuthorization() { prompts += 1 }
+--- voice-wake/Verification/main-public-search-harness/Tests.swift
+
++++ background-search/Verification/main-public-search-harness/Tests.swift
+
+@@ -265,6 +265,55 @@
+
+     func release(){held=nil}
+ }
+ extension MainPublicSearchTests {
++    private func backgroundAccess() -> ConversationReadAccess {
++        let access = ConversationReadAccess(foreground:{UIApplication.shared.applicationState == .active},background:{UIApplication.shared.applicationState == .background})
++        access.bind(UUID()); UIApplication.shared.applicationState = .background; return access
++    }
++    func testBackgroundPublicSearchNeverPresentsUndecidedOptionalConsent() async throws {
++        setup(); let access = backgroundAccess(), owner = access.owner, choice = consent(), remote = OptionalSearchTransport()
++        let service = service(choice,remote,Transport(200,capital))
++        let result = try json(await service.search(request("대한민국 수도"),canPresentConsent:access.mayPresentConsent,current:{access.permits(owner)}))
++        XCTAssertEqual(result["ok"] as? Bool,true); XCTAssertFalse(choice.showingChoice)
++        let requests = await remote.requests; XCTAssertTrue(requests.isEmpty); XCTAssertTrue(CLLocationManager.instances.isEmpty)
++    }
++    func testBackgroundAlreadyAllowedOptionalSearchKeepsExistingChoice() async throws {
++        setup(); let access = backgroundAccess(), owner = access.owner, choice = consent(true), remote = OptionalSearchTransport()
++        let service = service(choice,remote,Transport(200,capital))
++        let result = try json(await service.search(request("대한민국 수도"),canPresentConsent:access.mayPresentConsent,current:{access.permits(owner)}))
++        XCTAssertEqual(result["search_count"] as? Int,2); XCTAssertFalse(choice.showingChoice)
++        let requests = await remote.requests; XCTAssertEqual(requests.count,2); XCTAssertTrue(CLLocationManager.instances.isEmpty)
++    }
++    func testBackgroundSearchCannotPublishUnderReplacementVoice() async throws {
++        setup(); let access = backgroundAccess(), owner = access.owner, choice = consent(false), remote = OptionalSearchTransport(), kakao = Transport(200,capital,held:true)
++        let service = service(choice,remote,kakao), query = try await request("대한민국 수도")
++        let task = Task {try await service.search(query,canPresentConsent:false,current:{access.permits(owner)})}
++        try await wait {await kakao.waiter != nil}; access.bind(UUID()); UIApplication.shared.applicationState = .active; await kakao.release()
++        do {_ = try await task.value; XCTFail("old owner publication")} catch is CancellationError {} catch {XCTFail("wrong cancellation")}
++        XCTAssertTrue(service.sources.isEmpty); XCTAssertNil(service.completedSessionID)
++    }
++    func testBackgroundNearbyAlwaysUsesBoundedFixAndKeepsVerifiedPlace() async throws {
++        setup(.authorizedAlways); let access = backgroundAccess(), owner = access.owner, transport = Transport(200,place)
++        let service = PhoneMainPublicSearch(location:.init(access:access),research:{_ in "{\"ok\":false}"},transport:{_,_ in transport})
++        let query = try await request("내 근처 약국 찾아줘"), task = Task {try await service.search(query,canPresentConsent:false,current:{access.permits(owner)})}
++        try await fix(); let result = try json(await task.value)
++        XCTAssertEqual(result["ok"] as? Bool,true); XCTAssertEqual(service.places.first?.name,"역삼약국")
++        XCTAssertTrue(CLLocationManager.instances.allSatisfy{$0.prompts == 0 && !$0.allowsBackgroundLocationUpdates})
++    }
++    func testBackgroundWeatherFallbackReadsOnlyBoundedPublicRegion() async throws {
++        setup(.authorizedAlways); let access = backgroundAccess(), research = Research()
++        let service = PhoneWeatherWebSearch(access:access,research:{try await research.search($0)})
++        let task = Task {try await service.search()}; try await fix(); let result = try json(await task.value), queries = await research.queries
++        XCTAssertEqual(result["ok"] as? Bool,true); XCTAssertEqual(queries.count,1)
++        XCTAssertFalse(queries[0].contains("127.0")); XCTAssertFalse(queries[0].contains("37.5"))
++        XCTAssertTrue(CLLocationManager.instances.allSatisfy{$0.prompts == 0 && !$0.allowsBackgroundLocationUpdates})
++    }
++    func testBackgroundWeatherFallbackCannotReturnToReplacementOwner() async throws {
++        setup(.authorizedAlways); let access = backgroundAccess(), research = HeldWeatherResearch()
++        let service = PhoneWeatherWebSearch(access:access,research:{try await research.search($0)})
++        let task = Task {try await service.search()}; try await fix(); try await wait {await research.started}
++        access.bind(UUID()); UIApplication.shared.applicationState = .active; await research.release()
++        do {_ = try await task.value; XCTFail("old regional weather")} catch is CancellationError {} catch {XCTFail("wrong cancellation")}
++    }
+     func testProgressCallbackKeepsConfirmedRequestAndOneCoordinatorIdentity() async throws {
+         setup();let choice=consent(false),remote=OptionalSearchTransport(),kakao=Transport(200,capital,held:true),service=service(choice,remote,kakao)
+         let query=try await request("대한민국 수도");var events:[MainSearchCoordinator.Progress]=[]
+--- voice-wake/Verification/search-location-harness/CoreLocation.swift
+
++++ background-search/Verification/search-location-harness/CoreLocation.swift
+
+@@ -29,6 +29,7 @@
+
+     public weak var delegate: (any CLLocationManagerDelegate)?
+     public var authorizationStatus: CLAuthorizationStatus, accuracyAuthorization: CLAccuracyAuthorization
+     public var desiredAccuracy = 0.0, distanceFilter = 0.0
++    public var allowsBackgroundLocationUpdates = false
+     public var starts = 0, stops = 0, prompts = 0
+     public init() { authorizationStatus = Self.status; accuracyAuthorization = Self.accuracy; Self.instances.append(self) }
+     public func requestWhenInUseAuthorization() { prompts += 1 }
+--- voice-wake/Verification/search-location-harness/Tests.swift
+
++++ background-search/Verification/search-location-harness/Tests.swift
+
+@@ -6,6 +6,54 @@
+
+ @testable import SearchLocationHarness
+ 
+ @MainActor final class SearchLocationTests: XCTestCase {
++    private func access() -> ConversationReadAccess {
++        let access = ConversationReadAccess(foreground:{UIApplication.shared.applicationState == .active},background:{UIApplication.shared.applicationState == .background})
++        access.bind(UUID()); return access
++    }
++    func testOwnedBackgroundAlwaysSearchReturnsRegionAndRetiresUpdates() async throws {
++        setup(.authorizedAlways); let access = access(); UIApplication.shared.applicationState = .background
++        let reader = PhoneSearchLocation(access:access), task = Task {try await reader.read()}
++        try await wait {CLLocationManager.instances.last?.starts == 1}; let manager = CLLocationManager.instances.last!
++        XCTAssertTrue(manager.allowsBackgroundLocationUpdates); manager.send([.init()]); CLGeocoder.instances.last!.callback?([CLPlacemark()],nil)
++        let result = try await task.value
++        XCTAssertNotNil(result.origin); XCTAssertEqual(result.location.region?.countryCode,"KR")
++        XCTAssertFalse(result.location.state.foreground); XCTAssertFalse(result.location.state.sessionReady)
++        XCTAssertFalse(manager.allowsBackgroundLocationUpdates); XCTAssertNil(manager.delegate); XCTAssertEqual(manager.prompts,0)
++    }
++    func testBackgroundWhenInUseNeverStartsSearchGPSOrPrompts() async throws {
++        setup(); let access = access(); UIApplication.shared.applicationState = .background
++        let result = try await PhoneSearchLocation(access:access).read()
++        XCTAssertNil(result.origin); XCTAssertNil(result.location.region)
++        XCTAssertEqual(result.location.state.accessIssue,"background_access_required")
++        XCTAssertTrue(CLLocationManager.instances.allSatisfy{$0.starts == 0 && $0.prompts == 0})
++    }
++    func testStoppedVoiceCannotReturnPendingSearchFixEvenAfterForeground() async throws {
++        setup(.authorizedAlways); let access = access(); UIApplication.shared.applicationState = .background
++        let reader = PhoneSearchLocation(access:access), task = Task {try await reader.read()}
++        try await wait {CLLocationManager.instances.last?.starts == 1}; let manager = CLLocationManager.instances.last!
++        access.bind(nil); UIApplication.shared.applicationState = .active; manager.send([.init()])
++        let result = try await task.value; XCTAssertNil(result.origin); XCTAssertNil(result.location.region)
++        XCTAssertTrue(CLGeocoder.instances.isEmpty); XCTAssertFalse(manager.allowsBackgroundLocationUpdates)
++    }
++    func testReplacementVoiceCannotAdoptPendingSearchGeocoder() async throws {
++        setup(.authorizedAlways); let access = access(), reader = PhoneSearchLocation(access:access), task = Task {try await reader.read()}
++        try await wait {CLLocationManager.instances.last?.starts == 1}; CLLocationManager.instances.last!.send([.init()])
++        access.bind(UUID()); CLGeocoder.instances.last!.callback?([CLPlacemark()],nil)
++        let result = try await task.value; XCTAssertNil(result.origin); XCTAssertNil(result.location.region)
++    }
++    func testLockDuringOwnedAlwaysFixKeepsOriginalRequest() async throws {
++        setup(.authorizedAlways); let access = access(), reader = PhoneSearchLocation(access:access), task = Task {try await reader.read()}
++        try await wait {CLLocationManager.instances.last?.starts == 1}; UIApplication.shared.applicationState = .background
++        CLLocationManager.instances.last!.send([.init()]); CLGeocoder.instances.last!.callback?([CLPlacemark()],nil)
++        let result = try await task.value; XCTAssertNotNil(result.origin); XCTAssertNotNil(result.location.region)
++    }
++    func testPermissionDowngradeDuringBackgroundSearchRetiresListener() async throws {
++        setup(.authorizedAlways); let access = access(); UIApplication.shared.applicationState = .background
++        let reader = PhoneSearchLocation(access:access), task = Task {try await reader.read()}
++        try await wait {CLLocationManager.instances.last?.starts == 1}; let manager = CLLocationManager.instances.last!
++        manager.authorize(.authorizedWhenInUse); let result = try await task.value
++        XCTAssertNil(result.origin); XCTAssertNil(manager.delegate); XCTAssertFalse(manager.allowsBackgroundLocationUpdates)
++    }
+     private func setup(_ status: CLAuthorizationStatus = .authorizedWhenInUse, accuracy: CLAccuracyAuthorization = .fullAccuracy) {
+         CLLocationManager.enabled = true; CLLocationManager.status = status; CLLocationManager.accuracy = accuracy; CLLocationManager.serviceProbe = nil
+         CLLocationManager.instances = []; CLGeocoder.instances = []; UIApplication.shared.applicationState = .active
+--- voice-wake/Verification/weather-harness/CoreLocation.swift
+
++++ background-search/Verification/weather-harness/CoreLocation.swift
+
+@@ -29,6 +29,7 @@
+
+     public weak var delegate: (any CLLocationManagerDelegate)?
+     public var authorizationStatus: CLAuthorizationStatus, accuracyAuthorization: CLAccuracyAuthorization
+     public var desiredAccuracy = 0.0, distanceFilter = 0.0
++    public var allowsBackgroundLocationUpdates = false
+     public var starts = 0, stops = 0, prompts = 0
+     public init() { authorizationStatus = Self.status; accuracyAuthorization = Self.accuracy; Self.instances.append(self) }
+     public func requestWhenInUseAuthorization() { prompts += 1 }
+--- voice-wake/Verification/weather-harness/Tests.swift
+
++++ background-search/Verification/weather-harness/Tests.swift
+
+@@ -40,6 +40,83 @@
+
+     static func configuration() -> URLSessionConfiguration { let c=URLSessionConfiguration.ephemeral;c.protocolClasses=[WeatherURLFixture.self];return c }
+ }
+ final class WeatherAdapterTests: XCTestCase {
++    @MainActor private func access() -> ConversationReadAccess {
++        let access = ConversationReadAccess(foreground:{UIApplication.shared.applicationState == .active},background:{UIApplication.shared.applicationState == .background})
++        access.bind(UUID()); return access
++    }
++    @MainActor func testOwnedBackgroundCurrentWeatherFetchesAndCachesWithoutPrompts() async throws {
++        setup(.authorizedAlways); WeatherURLFixture.reset("ok"); let access = access(); UIApplication.shared.applicationState = .background
++        let defaults = UserDefaults(suiteName:"background-weather-"+UUID().uuidString)!
++        defer {defaults.removeObject(forKey:PhoneWeatherLastLocation.cacheKey)}
++        let service = PhoneWeatherService(defaults:defaults,client:.init(configuration:WeatherURLFixture.configuration),access:access)
++        let task = Task {try await service.read()}; try await wait {CLLocationManager.instances.contains{$0.starts == 1}}
++        let manager = CLLocationManager.instances.first{$0.starts == 1}!
++        XCTAssertTrue(manager.allowsBackgroundLocationUpdates); manager.send([.init()])
++        let result = try await task.value; XCTAssertFalse(result.fromCache); XCTAssertEqual(result.brief.temperature,20)
++        XCTAssertEqual(WeatherURLFixture.count,1); XCTAssertNotNil(defaults.data(forKey:PhoneWeatherLastLocation.cacheKey))
++        let cached = try await service.read(); XCTAssertTrue(cached.fromCache); XCTAssertEqual(WeatherURLFixture.count,1)
++        XCTAssertFalse(manager.allowsBackgroundLocationUpdates); XCTAssertTrue(CLLocationManager.instances.allSatisfy{$0.prompts == 0})
++    }
++    @MainActor func testBackgroundWeatherWhenInUseCannotUseLocationOrCache() async throws {
++        setup(); WeatherURLFixture.reset("ok"); let access = access(); UIApplication.shared.applicationState = .background
++        let defaults = UserDefaults(suiteName:"background-denied-weather-"+UUID().uuidString)!
++        defer {defaults.removeObject(forKey:PhoneWeatherLastLocation.cacheKey)}
++        let brief = try OpenMeteoContract.decode(WeatherURLFixture.data)
++        defaults.set(try JSONEncoder().encode(WeatherCacheEntry(brief:brief,point:.init(latitude:37,longitude:127),fetchedAt:Date())),forKey:PhoneWeatherLastLocation.cacheKey)
++        do {_ = try await PhoneWeatherService(defaults:defaults,access:access).read(); XCTFail("background cache without access")}
++        catch {XCTAssertEqual(error as? WeatherFailure,.locationUnavailable)}
++        XCTAssertEqual(WeatherURLFixture.count,0); XCTAssertTrue(CLLocationManager.instances.allSatisfy{$0.starts == 0 && $0.prompts == 0})
++    }
++    @MainActor func testOwnedBackgroundNamedWeatherNeedsNoPhoneLocation() async throws {
++        setup(.denied); WeatherURLFixture.reset("named"); let access = access(); UIApplication.shared.applicationState = .background
++        let service = PhoneWeatherService(defaults:UserDefaults(suiteName:"background-city-"+UUID().uuidString)!,client:.init(configuration:WeatherURLFixture.configuration),access:access)
++        let result = try await service.lookup(.init(target:.named("도쿄"),date:.current))
++        XCTAssertTrue(result.message.hasPrefix("도쿄의 현재 날씨")); XCTAssertTrue(CLLocationManager.instances.isEmpty); XCTAssertEqual(WeatherURLFixture.count,2)
++    }
++    @MainActor func testBackgroundWeatherCannotStartWithoutVoiceOwner() async throws {
++        setup(.authorizedAlways); let access = access(); access.bind(nil); UIApplication.shared.applicationState = .background
++        do {_ = try await PhoneWeatherLocation(access:access).read(); XCTFail("unowned location")}
++        catch {XCTAssertEqual(error as? WeatherFailure,.locationUnavailable)}
++        XCTAssertTrue(CLLocationManager.instances.isEmpty)
++    }
++    @MainActor func testWeatherOwnerReplacementDuringPermissionProbeCannotStartGPS() async throws {
++        setup(.authorizedAlways); let access = access(), entered = expectation(description:"owned permission probe"), gate = DispatchSemaphore(value:0)
++        CLLocationManager.serviceProbe = {entered.fulfill();gate.wait()}; defer {CLLocationManager.serviceProbe = nil}
++        let service = PhoneWeatherService(defaults:UserDefaults(suiteName:"owned-probe-"+UUID().uuidString)!,access:access)
++        let task = Task {try await service.read()}; await fulfillment(of:[entered],timeout:2)
++        access.bind(UUID()); gate.signal()
++        do {_ = try await task.value; XCTFail("replacement adopted read")} catch is CancellationError {} catch {XCTFail("wrong cancellation")}
++        XCTAssertTrue(CLLocationManager.instances.allSatisfy{$0.starts == 0})
++    }
++    @MainActor func testWeatherOwnerReplacementAfterHTTPPreventsCacheCommit() async throws {
++        setup(.authorizedAlways); WeatherURLFixture.reset("ok"); let access = access()
++        let entered = expectation(description:"post HTTP permission probe"), gate = DispatchSemaphore(value:0); var probes = 0
++        CLLocationManager.serviceProbe = {probes += 1;if probes == 4 {entered.fulfill();gate.wait()}}; defer {CLLocationManager.serviceProbe = nil}
++        let defaults = UserDefaults(suiteName:"owned-http-"+UUID().uuidString)!
++        defer {defaults.removeObject(forKey:PhoneWeatherLastLocation.cacheKey)}
++        let service = PhoneWeatherService(defaults:defaults,client:.init(configuration:WeatherURLFixture.configuration),access:access)
++        let task = Task {try await service.read()}; try await wait {CLLocationManager.instances.contains{$0.starts == 1}}
++        CLLocationManager.instances.first{$0.starts == 1}!.send([.init()]); await fulfillment(of:[entered],timeout:2)
++        access.bind(UUID()); gate.signal()
++        do {_ = try await task.value; XCTFail("old weather cached")} catch is CancellationError {} catch {XCTFail("wrong cancellation")}
++        XCTAssertEqual(WeatherURLFixture.count,1); XCTAssertNil(defaults.data(forKey:PhoneWeatherLastLocation.cacheKey))
++    }
++    @MainActor func testBackgroundCityAliasDropsReplacedOwnerWithoutReadingGPS() async throws {
++        setup(.denied); let access = access(); UIApplication.shared.applicationState = .background
++        let aliases = PhoneWeatherCityAlias(access:access), task = Task {try await aliases.read("Tokyo",countryCode:nil)}
++        try await wait {CLGeocoder.instances.last?.callback != nil}; access.bind(UUID()); UIApplication.shared.applicationState = .active
++        CLGeocoder.instances.last!.callback?([CLPlacemark()],nil); let result = try await task.value
++        XCTAssertTrue(result.isEmpty); XCTAssertTrue(CLLocationManager.instances.isEmpty)
++    }
++    @MainActor func testBackgroundWeatherPermissionDowngradeDropsFixAndStopsUpdates() async throws {
++        setup(.authorizedAlways); let access = access(); UIApplication.shared.applicationState = .background
++        let reader = PhoneWeatherLocation(access:access), task = Task {try await reader.read()}
++        try await wait {CLLocationManager.instances.last?.starts == 1}; let manager = CLLocationManager.instances.last!
++        manager.authorize(.authorizedWhenInUse)
++        do {_ = try await task.value; XCTFail("downgraded location")}
++        catch {XCTAssertEqual(error as? WeatherFailure,.locationUnavailable)}
++        XCTAssertNil(manager.delegate); XCTAssertFalse(manager.allowsBackgroundLocationUpdates)
++    }
+     private func fetch(_ mode: String) async throws -> WeatherBrief {
+         WeatherURLFixture.reset(mode)
+         return try await OpenMeteoWeatherClient(configuration:WeatherURLFixture.configuration).fetch(.init(latitude:37.51,longitude:127.01))

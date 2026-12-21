@@ -1,0 +1,741 @@
+--- permission-settings/Sources/TanosiCore/PhoneContextDerivation.swift
+
++++ phone-context-foundation/Sources/TanosiCore/PhoneContextDerivation.swift
+
+@@ -0,0 +1,187 @@
+
++import Foundation
++
++public enum PhoneContextEntityType: String, Codable, Sendable { case person = "PERSON", place = "PLACE", activity = "ACTIVITY" }
++public enum PhoneContextPredicate: String, Codable, Sendable {
++    case participatedIn = "PARTICIPATED_IN", oftenVisits = "OFTEN_VISITS", prefersTime = "PREFERS_TIME"
++    case family = "IS_FAMILY_OF", friend = "IS_FRIEND_OF", associated = "ASSOCIATED_WITH"
++}
++public enum PhoneContextSource: String, Codable, Sendable { case calendar = "CALENDAR", contact = "CONTACT" }
++public enum PhoneContextScope: String, Codable, Sendable { case recent = "RECENT", longTerm = "LONG_TERM" }
++
++public struct PhoneContextCalendarSample: Equatable, Sendable {
++    public let title: String, startMS: Int64, allDay: Bool, location: String?
++    public init(title: String, startMS: Int64, allDay: Bool = false, location: String? = nil) {
++        self.title = title; self.startMS = startMS; self.allDay = allDay; self.location = location
++    }
++}
++public struct PhoneContextContactSample: Equatable, Sendable {
++    public let displayName: String, starred: Bool
++    public init(displayName: String, starred: Bool = false) { self.displayName = displayName; self.starred = starred }
++}
++public struct PhoneContextEntityPlan: Equatable, Codable, Sendable {
++    public let type: PhoneContextEntityType, name: String, importance: Double, aliases: [String]
++    public init(type: PhoneContextEntityType, name: String, importance: Double, aliases: [String] = []) {
++        self.type = type; self.name = name; self.importance = importance; self.aliases = aliases
++    }
++}
++public struct PhoneContextRelationPlan: Equatable, Codable, Sendable {
++    public let predicate: PhoneContextPredicate, entity: PhoneContextEntityPlan?, value: String?
++    public let confidence: Double, observedText: String, source: PhoneContextSource, scope: PhoneContextScope, expiresMS: Int64?
++    public init(predicate: PhoneContextPredicate, entity: PhoneContextEntityPlan? = nil, value: String? = nil,
++                confidence: Double, observedText: String, source: PhoneContextSource, scope: PhoneContextScope = .recent, expiresMS: Int64? = nil) {
++        self.predicate = predicate; self.entity = entity; self.value = value; self.confidence = confidence
++        self.observedText = observedText; self.source = source; self.scope = scope; self.expiresMS = expiresMS
++    }
++}
++public struct PhoneContextDerivationResult: Equatable, Sendable {
++    public let plans: [PhoneContextRelationPlan], calendarEventsScanned: Int, contactsScanned: Int
++}
++
++/// Kotlin trim/ASCII-regex whitespace and UTF16 boundaries; do not merge decomposed names implicitly.
++enum PhoneContextText {
++    static func trim(_ value: String) -> String {
++        let scalars = Array(value.unicodeScalars)
++        func space(_ value: Unicode.Scalar) -> Bool {
++            (9...13).contains(value.value) || (28...31).contains(value.value) ||
++                [.spaceSeparator, .lineSeparator, .paragraphSeparator].contains(value.properties.generalCategory)
++        }
++        let kept = scalars.drop(while: space).reversed().drop(while: space).reversed()
++        return String(String.UnicodeScalarView(kept))
++    }
++    static func normalize(_ value: String, replacement: String = " ") -> String {
++        trim(value).lowercased().replacingOccurrences(of: #"[ \t\n\x0B\f\r]+"#, with: replacement, options: .regularExpression)
++    }
++    static func hasBMPLetter(_ text: String) -> Bool {
++        text.unicodeScalars.contains { scalar in
++            scalar.value <= 0xffff && [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter].contains(scalar.properties.generalCategory)
++        }
++    }
++}
++
++public enum PhoneContextRoleLexicon {
++    public enum Category: String, Sendable { case family, close, social }
++    public struct Term: Equatable, Sendable {
++        public let canonical: String, variants: [String], category: Category
++        public var predicate: PhoneContextPredicate {
++            switch category { case .family: return .family; case .close: return .friend; case .social: return .associated }
++        }
++        fileprivate init(_ category: Category, _ variants: String...) {
++            self.category = category; self.variants = variants; canonical = variants[0]
++        }
++    }
++    /// Order is intentional: Android first-match makes 큰아빠 match 아빠 and 외삼촌 match 삼촌.
++    public static let terms: [Term] = [
++        .init(.family, "엄마", "어머니", "어머님", "모친"), .init(.family, "아빠", "아버지", "아버님", "부친"),
++        .init(.family, "할머니", "할머님", "조모"), .init(.family, "할아버지", "할아버님", "조부"),
++        .init(.family, "언니"), .init(.family, "오빠"), .init(.family, "누나"), .init(.family, "형"), .init(.family, "동생"),
++        .init(.family, "이모"), .init(.family, "고모"), .init(.family, "삼촌"), .init(.family, "외삼촌"),
++        .init(.family, "큰아빠", "큰아버지"), .init(.family, "작은아빠", "작은아버지"),
++        .init(.family, "아내", "와이프", "집사람"), .init(.family, "남편", "신랑"), .init(.family, "아들"), .init(.family, "딸"),
++        .init(.family, "장모님", "장모"), .init(.family, "장인어른", "장인"),
++        .init(.close, "남친", "남자친구"), .init(.close, "여친", "여자친구"), .init(.social, "선생님", "쌤"),
++        .init(.social, "교수님"), .init(.social, "사장님"), .init(.social, "팀장님"), .init(.social, "과장님"), .init(.social, "부장님")
++    ]
++    public static func detectInName(_ displayName: String) -> Term? {
++        let name = Array(PhoneContextText.normalize(displayName, replacement: "").utf16)
++        guard !name.isEmpty else { return nil }
++        return terms.first { term in
++            term.variants.contains { variant in
++                let units = Array(variant.utf16)
++                return name.count <= units.count + 3 && name.suffix(units.count).elementsEqual(units)
++            }
++        }
++    }
++    public static func detectInText(_ text: String) -> [Term] {
++        let normalized = PhoneContextText.normalize(text, replacement: "")
++        return terms.filter { term in term.variants.contains { normalized.range(of: $0, options: .literal) != nil } }
++    }
++}
++
++/// Exact bounded pattern rules from Android PhoneContextDerivation. No I/O, permissions or upload.
++/// The platform reader must bound sample collection to1000 events/500 contacts before calling.
++public enum PhoneContextDerivation {
++    public static let patternTTL: Int64 = 90 * 24 * 60 * 60 * 1000
++    public static func derive(events: [PhoneContextCalendarSample], contacts: [PhoneContextContactSample], nowMS: Int64,
++                              timeZone: TimeZone = .current) -> PhoneContextDerivationResult {
++        let sum = nowMS.addingReportingOverflow(patternTTL)
++        let expiry = sum.overflow ? Int64.max : sum.partialValue
++        var plans: [PhoneContextRelationPlan] = []
++        let titles = events.filter { !$0.allDay }.compactMap { event -> String? in
++            let clean = PhoneContextText.trim(event.title)
++            guard (2...30).contains(clean.utf16.count), PhoneContextText.hasBMPLetter(clean),
++                  !["제목 없는 일정", "새 일정", "일정", "미정", "tbd"].contains(PhoneContextText.normalize(clean)) else { return nil }
++            return clean
++        }
++        for group in repeated(titles, limit: 12) {
++            let title = canonical(group)
++            plans.append(.init(predicate: .participatedIn, entity: .init(type: .activity, name: title, importance: 0.6),
++                confidence: confidence(group.count), observedText: "최근 캘린더에 '\(title)' 일정이 \(group.count)회 반복됨",
++                source: .calendar, expiresMS: expiry))
++        }
++        let places = events.compactMap { $0.location }.map(PhoneContextText.trim).filter { (2...40).contains($0.utf16.count) }
++        for group in repeated(places, limit: 8) {
++            let place = canonical(group)
++            plans.append(.init(predicate: .oftenVisits, entity: .init(type: .place, name: place, importance: 0.7),
++                confidence: confidence(group.count), observedText: "최근 일정 장소로 '\(place)'이(가) \(group.count)회 등장",
++                source: .calendar, expiresMS: expiry))
++        }
++        let timed = events.filter { !$0.allDay }
++        if timed.count >= 6 {
++            let slots = orderedGroups(timed.map { slotOf(startMS: $0.startMS, timeZone: timeZone) }, normalized: false)
++            if let largest = slots.enumerated().max(by: { a, b in
++                a.element.count == b.element.count ? a.offset > b.offset : a.element.count < b.element.count
++            })?.element {
++                let share = Double(largest.count) / Double(timed.count), slot = largest[0]
++                if share >= 0.5 {
++                    plans.append(.init(predicate: .prefersTime, value: slot, confidence: min(0.8, 0.55 + share * 0.3),
++                        observedText: "일정 \(timed.count)건 중 \(largest.count)건이 \(slot) 시간대에 집중됨", source: .calendar))
++                }
++            }
++        }
++        let detected = contacts.compactMap { contact -> (PhoneContextContactSample, PhoneContextRoleLexicon.Term)? in
++            PhoneContextRoleLexicon.detectInName(contact.displayName).map { (contact, $0) }
++        }
++        for (contact, role) in detected.prefix(10) {
++            plans.append(.init(predicate: role.predicate,
++                entity: .init(type: .person, name: PhoneContextText.trim(contact.displayName), importance: 0.9, aliases: role.variants),
++                value: role.canonical, confidence: 0.85, observedText: "연락처 이름 '\(contact.displayName)'에서 호칭(\(role.canonical)) 확인",
++                source: .contact, scope: .longTerm))
++        }
++        for contact in contacts.filter({ $0.starred && PhoneContextRoleLexicon.detectInName($0.displayName) == nil }).prefix(15) {
++            plans.append(.init(predicate: .associated,
++                entity: .init(type: .person, name: PhoneContextText.trim(contact.displayName), importance: 0.75), confidence: 0.7,
++                observedText: "즐겨찾기 연락처 '\(contact.displayName)'", source: .contact, scope: .longTerm))
++        }
++        return .init(plans: Array(plans.prefix(50)), calendarEventsScanned: events.count, contactsScanned: contacts.count)
++    }
++    public static func slotOf(startMS: Int64, timeZone: TimeZone) -> String {
++        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = timeZone
++        let hour = calendar.component(.hour, from: Date(timeIntervalSince1970: Double(startMS) / 1000))
++        switch hour { case 5...10: return "아침"; case 11...16: return "점심"; case 17...20: return "저녁"; default: return "밤" }
++    }
++    public static func familyRole(_ displayName: String) -> String? {
++        guard let role = PhoneContextRoleLexicon.detectInName(displayName), role.category == .family else { return nil }
++        return role.canonical
++    }
++    private static func confidence(_ count: Int) -> Double { min(0.85, 0.5 + Double(count) * 0.05) }
++    private static func orderedGroups(_ values: [String], normalized: Bool = true) -> [[String]] {
++        var indices: [[UInt16]: Int] = [:], result: [[String]] = []
++        for value in values {
++            let key = Array((normalized ? PhoneContextText.normalize(value) : value).utf16)
++            if let index = indices[key] { result[index].append(value) }
++            else { indices[key] = result.count; result.append([value]) }
++        }
++        return result
++    }
++    private static func repeated(_ values: [String], limit: Int) -> [[String]] {
++        orderedGroups(values).enumerated().filter { $0.element.count >= 3 }.sorted {
++            $0.element.count == $1.element.count ? $0.offset < $1.offset : $0.element.count > $1.element.count
++        }.prefix(limit).map(\.element)
++    }
++    private static func canonical(_ values: [String]) -> String {
++        // Kotlin LinkedHashMap/maxBy resolves ties by first occurrence, not dictionary iteration.
++        orderedGroups(values, normalized: false).enumerated().max {
++            $0.element.count == $1.element.count ? $0.offset > $1.offset : $0.element.count < $1.element.count
++        }!.element[0]
++    }
++}
+--- permission-settings/Sources/TanosiCore/PhoneContextStore.swift
+
++++ phone-context-foundation/Sources/TanosiCore/PhoneContextStore.swift
+
+@@ -0,0 +1,164 @@
+
++import Foundation
++
++public enum PhoneContextStoreError: Error { case invalid, corrupt, limit, unsafePath, unavailable }
++public struct PhoneContextStoredRelation: Codable, Equatable, Sendable {
++    public let id: UUID, firstObservedMS: Int64
++    public private(set) var plan: PhoneContextRelationPlan, lastObservedMS: Int64, planObservedMS: Int64, confidence: Double, updates: Int
++    fileprivate init(plan: PhoneContextRelationPlan, nowMS: Int64) {
++        id = UUID(); self.plan = plan; firstObservedMS = nowMS; lastObservedMS = nowMS; planObservedMS = nowMS; confidence = plan.confidence; updates = 1
++    }
++    fileprivate mutating func reinforce(_ incoming: PhoneContextRelationPlan, nowMS: Int64) {
++        var entity = incoming.entity
++        if let prior = plan.entity, let next = incoming.entity {
++            var aliases = prior.aliases, keys = Set(aliases.map(PhoneContextStore.normalize))
++            for alias in next.aliases where keys.insert(PhoneContextStore.normalize(alias)).inserted { aliases.append(alias) }
++            entity = .init(type: prior.type, name: prior.name, importance: max(prior.importance, next.importance), aliases: aliases)
++        }
++        plan = .init(predicate: incoming.predicate, entity: entity, value: incoming.value, confidence: incoming.confidence,
++            observedText: incoming.observedText, source: incoming.source, scope: incoming.scope, expiresMS: incoming.expiresMS ?? plan.expiresMS)
++        confidence = min(0.99, min(0.99, confidence) + (1 - min(0.99, confidence)) * incoming.confidence * 0.35)
++        lastObservedMS = max(lastObservedMS, nowMS); planObservedMS = nowMS; updates += 1
++    }
++}
++private struct PhoneContextStoredEvidence: Codable {
++    let id: UUID, relation: UUID, observedText: String, observedMS: Int64, confidence: Double
++}
++private struct PhoneContextGraph: Codable {
++    var version = 1, user = "사용자"
++    var relations: [PhoneContextStoredRelation] = []
++    var evidence: [PhoneContextStoredEvidence] = []
++}
++
++/// The phone-bootstrap subset of the local graph, separate from user-authored memo storage.
++/// Host supplies authenticated encryption. No plaintext fallback, network or automatic ingestion.
++public actor PhoneContextStore {
++    public static let maximumBytes = 8 * 1024 * 1024
++    private let root: URL, seal: @Sendable (Data, Bool) throws -> Data, open: @Sendable (Data) throws -> Data
++    private let files = FileManager.default
++    private var file: URL { root.appendingPathComponent("phone-context-v1.enc") }
++    public init(root: URL, seal: @escaping @Sendable (Data, Bool) throws -> Data, open: @escaping @Sendable (Data) throws -> Data) {
++        self.root = root.standardizedFileURL; self.seal = seal; self.open = open
++    }
++
++    /// One all-or-nothing commit. A readback failure is reported as uncertain, never retried automatically.
++    public func apply(_ plans: [PhoneContextRelationPlan], nowMS: Int64) throws -> Int {
++        try Task.checkCancellation()
++        guard plans.count <= 50, plans.allSatisfy({ Self.valid($0, observedMS: nowMS) }) else { throw PhoneContextStoreError.invalid }
++        guard !plans.isEmpty else { return 0 }
++        var graph = try load()
++        guard graph.evidence.count + plans.count <= 50_000 else { throw PhoneContextStoreError.limit }
++        for plan in plans {
++            let id: UUID
++            if let index = graph.relations.firstIndex(where: { Self.key($0.plan) == Self.key(plan) }) {
++                guard graph.relations[index].updates < 50_000 else { throw PhoneContextStoreError.limit }
++                graph.relations[index].reinforce(plan, nowMS: nowMS)
++                guard (graph.relations[index].plan.entity?.aliases.count ?? 0) <= 64 else { throw PhoneContextStoreError.limit }
++                id = graph.relations[index].id
++            } else {
++                guard graph.relations.count < 5_000 else { throw PhoneContextStoreError.limit }
++                let relation = PhoneContextStoredRelation(plan: plan, nowMS: nowMS)
++                graph.relations.append(relation); id = relation.id
++            }
++            graph.evidence.append(.init(id: UUID(), relation: id, observedText: plan.observedText, observedMS: nowMS, confidence: plan.confidence))
++        }
++        let data = try JSONEncoder().encode(graph)
++        guard data.count <= Self.maximumBytes else { throw PhoneContextStoreError.limit }
++        try Task.checkCancellation()
++        let bytes = try seal(data, !exists(file))
++        guard !bytes.isEmpty, bytes.count <= Self.maximumBytes + 128 else { throw PhoneContextStoreError.limit }
++        try requireRoot(); if exists(file) { try requireFile() }
++        try Task.checkCancellation()
++        #if os(iOS)
++        try bytes.write(to: file, options: [.atomic, .completeFileProtection])
++        #else
++        try bytes.write(to: file, options: .atomic)
++        #endif
++        // Do not turn a committed write into cancellation. Callers fence stale UI independently.
++        try requireFile()
++        guard try Data(contentsOf: file) == bytes else { throw PhoneContextStoreError.unavailable }
++        return plans.count
++    }
++
++    public func activeCount() throws -> Int { try load().relations.count }
++    public func usableRelations(nowMS: Int64) throws -> [PhoneContextStoredRelation] {
++        try load().relations.filter { $0.lastObservedMS <= nowMS && ($0.plan.expiresMS == nil || $0.plan.expiresMS! > nowMS) }
++    }
++    public func relations(matching name: String, nowMS: Int64) throws -> [PhoneContextStoredRelation] {
++        let target = Self.normalize(name)
++        guard !target.isEmpty else { return [] }
++        return try usableRelations(nowMS: nowMS).filter { relation in
++            guard let entity = relation.plan.entity else { return target == Self.normalize("사용자") }
++            return target == Self.normalize("사용자") || Self.normalize(entity.name) == target || entity.aliases.contains { Self.normalize($0) == target }
++        }
++    }
++    public func clear() throws {
++        try Task.checkCancellation(); try requireRoot()
++        guard exists(file) else { return }
++        try requireFile(); try Task.checkCancellation()
++        try files.removeItem(at: file)
++        guard !exists(file) else { throw PhoneContextStoreError.unavailable }
++    }
++    private func load() throws -> PhoneContextGraph {
++        try Task.checkCancellation(); try requireRoot()
++        guard exists(file) else { return .init() }
++        try requireFile()
++        guard let size = try files.attributesOfItem(atPath: file.path)[.size] as? NSNumber,
++              size.intValue > 0, size.intValue <= Self.maximumBytes + 128 else { throw PhoneContextStoreError.limit }
++        let encrypted = try Data(contentsOf: file)
++        guard encrypted.count <= Self.maximumBytes + 128 else { throw PhoneContextStoreError.limit }
++        let plain = try open(encrypted)
++        guard plain.count <= Self.maximumBytes else { throw PhoneContextStoreError.limit }
++        let graph: PhoneContextGraph
++        do { graph = try JSONDecoder().decode(PhoneContextGraph.self, from: plain) } catch { throw PhoneContextStoreError.corrupt }
++        guard graph.version == 1, graph.user == "사용자", graph.relations.count <= 5_000, graph.evidence.count <= 50_000 else { throw PhoneContextStoreError.corrupt }
++        let ids = Set(graph.relations.map(\.id)), keys = Set(graph.relations.map { Self.key($0.plan) })
++        guard ids.count == graph.relations.count, keys.count == graph.relations.count,
++              graph.relations.allSatisfy({ r in
++                  r.firstObservedMS <= r.lastObservedMS && r.planObservedMS <= r.lastObservedMS && (1...50_000).contains(r.updates) && r.confidence.isFinite && (0...0.99).contains(r.confidence) &&
++                  Self.valid(r.plan, observedMS: r.planObservedMS)
++              }), Set(graph.evidence.map(\.id)).count == graph.evidence.count,
++              graph.evidence.allSatisfy({ e in ids.contains(e.relation) && Self.text(e.observedText, max: 2_000) && e.confidence.isFinite && (0...1).contains(e.confidence) }) else { throw PhoneContextStoreError.corrupt }
++        try Task.checkCancellation()
++        return graph
++    }
++    static func normalize(_ value: String) -> String {
++        PhoneContextText.normalize(value.precomposedStringWithCompatibilityMapping)
++    }
++    private static func key(_ plan: PhoneContextRelationPlan) -> [String] {
++        [plan.predicate.rawValue, plan.entity?.type.rawValue ?? "", normalize(plan.entity?.name ?? ""), normalize(plan.value ?? "")]
++    }
++    private static func text(_ value: String, max: Int) -> Bool {
++        !PhoneContextText.trim(value).isEmpty && value.utf16.count <= max && !value.contains("\0")
++    }
++    private static func valid(_ plan: PhoneContextRelationPlan, observedMS: Int64) -> Bool {
++        guard plan.confidence.isFinite, (0...0.99).contains(plan.confidence), text(plan.observedText, max: 2_000),
++              plan.expiresMS == nil || plan.expiresMS! > observedMS else { return false }
++        if let entity = plan.entity {
++            guard text(entity.name, max: 500), entity.importance.isFinite, (0...1).contains(entity.importance), entity.aliases.count <= 64,
++                  entity.aliases.allSatisfy({ text($0, max: 500) }) else { return false }
++        }
++        if let value = plan.value, !text(value, max: 500) { return false }
++        switch plan.predicate {
++        case .participatedIn: return plan.source == .calendar && plan.entity?.type == .activity && plan.value == nil && plan.scope == .recent
++        case .oftenVisits: return plan.source == .calendar && plan.entity?.type == .place && plan.value == nil && plan.scope == .recent
++        case .prefersTime: return plan.source == .calendar && plan.entity == nil && ["아침","점심","저녁","밤"].contains(plan.value ?? "") && plan.scope == .recent
++        case .family, .friend: return plan.source == .contact && plan.entity?.type == .person && plan.value != nil && plan.scope == .longTerm
++        case .associated: return plan.source == .contact && plan.entity?.type == .person && plan.scope == .longTerm
++        }
++    }
++    private func exists(_ url: URL) -> Bool { files.fileExists(atPath: url.path) || (try? files.destinationOfSymbolicLink(atPath: url.path)) != nil }
++    private func requireRoot() throws {
++        guard root.isFileURL, root.resolvingSymlinksInPath().standardizedFileURL == root else { throw PhoneContextStoreError.unsafePath }
++        try files.createDirectory(at: root, withIntermediateDirectories: true)
++        guard root.resolvingSymlinksInPath().standardizedFileURL == root,
++              try root.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else { throw PhoneContextStoreError.unsafePath }
++        #if os(iOS)
++        var directory = root, values = URLResourceValues(); values.isExcludedFromBackup = true; try directory.setResourceValues(values)
++        #endif
++    }
++    private func requireFile() throws {
++        guard (try? files.destinationOfSymbolicLink(atPath: file.path)) == nil,
++              file.resolvingSymlinksInPath().standardizedFileURL == file,
++              try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { throw PhoneContextStoreError.unsafePath }
++    }
++}
+--- permission-settings/Tests/TanosiCoreTests/PhoneContextDerivationTests.swift
+
++++ phone-context-foundation/Tests/TanosiCoreTests/PhoneContextDerivationTests.swift
+
+@@ -0,0 +1,174 @@
+
++import XCTest
++@testable import TanosiCore
++
++final class PhoneContextDerivationTests: XCTestCase {
++    private let zone = TimeZone(identifier: "Asia/Seoul")!
++    private let now: Int64 = 1_785_121_200_000
++    private func event(_ title: String = "모임", hour: Int = 19, place: String? = nil, allDay: Bool = false) -> PhoneContextCalendarSample {
++        var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
++        let date = calendar.date(from: DateComponents(year: 2026, month: 7, day: 27, hour: hour))!
++        return .init(title: title, startMS: Int64(date.timeIntervalSince1970 * 1000), allDay: allDay, location: place)
++    }
++    private func derive(_ events: [PhoneContextCalendarSample] = [], contacts: [PhoneContextContactSample] = []) -> PhoneContextDerivationResult {
++        PhoneContextDerivation.derive(events: events, contacts: contacts, nowMS: now, timeZone: zone)
++    }
++    func testAndroidRepeatedActivityCreatesPlan() {
++        let result = derive(Array(repeating: event("필라테스"), count: 4))
++        XCTAssertEqual(result.plans.count, 1)
++        let plan = result.plans[0]
++        XCTAssertEqual(plan.predicate, .participatedIn); XCTAssertEqual(plan.entity?.name, "필라테스")
++        XCTAssertEqual(plan.entity?.type, .activity); XCTAssertEqual(plan.confidence, 0.7, accuracy: 0.0001)
++        XCTAssertEqual(plan.expiresMS, now + 7_776_000_000)
++    }
++    func testAndroidTwoRepeatsRemainSilent() {
++        XCTAssertTrue(derive(Array(repeating: event("치과"), count: 2)).plans.isEmpty)
++    }
++    func testAndroidAllDayExcludedFromActivity() {
++        XCTAssertTrue(derive(Array(repeating: event("광복절", allDay: true), count: 5)).plans.isEmpty)
++    }
++    func testAndroidRepeatedPlaceCreatesPlan() {
++        let result = derive((1...3).map { event("회의 \($0)", place: "판교 테크원") })
++        XCTAssertEqual(result.plans.count, 1); XCTAssertEqual(result.plans[0].predicate, .oftenVisits)
++        XCTAssertEqual(result.plans[0].entity?.name, "판교 테크원"); XCTAssertEqual(result.plans[0].entity?.type, .place)
++    }
++    func testAndroidEveningConcentrationCreatesTimePreference() {
++        let plan = derive((1...6).map { event("모임 \($0)") }).plans.first { $0.predicate == .prefersTime }
++        XCTAssertEqual(plan?.value, "저녁"); XCTAssertNil(plan?.expiresMS)
++    }
++    func testAndroidDispersedTimeDoesNotInferPreference() {
++        let result = derive([8,12,15,19,22,7].enumerated().map { event("모임 \($0.offset)", hour: $0.element) })
++        XCTAssertFalse(result.plans.contains { $0.predicate == .prefersTime })
++    }
++    func testAndroidFamilyContactCreatesRelation() {
++        let plan = derive(contacts: [.init(displayName: "엄마")]).plans.first
++        XCTAssertEqual(plan?.predicate, .family); XCTAssertEqual(plan?.value, "엄마"); XCTAssertEqual(plan?.entity?.type, .person)
++    }
++    func testAndroidStarredContactExcludesOrdinaryContact() {
++        let plans = derive(contacts: [.init(displayName: "김민수", starred: true), .init(displayName: "스팸업체")]).plans
++        XCTAssertEqual(plans.map { $0.entity?.name }, ["김민수"]); XCTAssertEqual(plans.first?.predicate, .associated)
++    }
++    func testAndroidFamilyPrefixAndBusinessExclusion() {
++        XCTAssertEqual(PhoneContextDerivation.familyRole("우리엄마"), "엄마")
++        XCTAssertEqual(PhoneContextDerivation.familyRole("큰이모"), "이모")
++        XCTAssertNil(PhoneContextDerivation.familyRole("김철수")); XCTAssertNil(PhoneContextDerivation.familyRole("엄마손칼국수판교점"))
++    }
++    func testAndroidFourSlotNames() {
++        for (hour, expected) in [(7,"아침"),(12,"점심"),(19,"저녁"),(23,"밤")] {
++            XCTAssertEqual(PhoneContextDerivation.slotOf(startMS: event(hour: hour).startMS, timeZone: zone), expected)
++        }
++    }
++    func testAndroidBoyfriendVariantsMatchSameRole() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("남친"), PhoneContextRoleLexicon.detectInName("남자친구"))
++    }
++    func testAndroidRoleCategoryPredicates() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("엄마")?.predicate, .family)
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("여친")?.predicate, .friend)
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("선생님")?.predicate, .associated)
++    }
++    func testAndroidShortPrefixOnlyForName() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("큰이모")?.canonical, "이모")
++        XCTAssertNil(PhoneContextRoleLexicon.detectInName("엄마손칼국수판교점")); XCTAssertNil(PhoneContextRoleLexicon.detectInName("김철수"))
++    }
++    func testAndroidFindsRoleWithinSentence() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInText("지난번에 남친이랑 갔던곳이 어디였지?").map(\.canonical), ["남친"])
++        XCTAssertTrue(PhoneContextRoleLexicon.detectInText("저녁 뭐 먹지").isEmpty)
++    }
++    func testAndroidMultipleSentenceRolesFollowDictionaryOrder() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInText("이모랑 엄마랑 같이 갔어").map(\.canonical), ["엄마","이모"])
++    }
++    func testAndroidAllAliasesAttachedToDerivedPerson() {
++        XCTAssertEqual(derive(contacts: [.init(displayName: "어머니")]).plans.first?.entity?.aliases, ["엄마","어머니","어머님","모친"])
++    }
++    func testCategoryCapsAndCombinedOrder() {
++        var events: [PhoneContextCalendarSample] = []
++        for n in 0..<16 { events += Array(repeating: event("활동\(n)", place: "장소\(n)"), count: 3) }
++        let contacts = Array(repeating: PhoneContextContactSample(displayName: "엄마", starred: true), count: 13) +
++            (0..<20).map { PhoneContextContactSample(displayName: "지인\($0)", starred: true) }
++        let plans = derive(events, contacts: contacts).plans
++        XCTAssertEqual(plans.count, 46)
++        XCTAssertEqual(plans.prefix(12).map(\.predicate), Array(repeating: .participatedIn, count: 12))
++        XCTAssertEqual(plans[12..<20].map(\.predicate), Array(repeating: .oftenVisits, count: 8))
++        XCTAssertEqual(plans[20].predicate, .prefersTime)
++        XCTAssertEqual(plans[21..<31].map(\.predicate), Array(repeating: .family, count: 10))
++        XCTAssertEqual(plans.suffix(15).map(\.predicate), Array(repeating: .associated, count: 15))
++    }
++    func testJunkNumericPunctuationAndLengthTitlesExcluded() {
++        let invalid = ["제목 없는 일정", "새 일정", "일정", "미정", "TBD", "12345", "!@#$", "a", String(repeating: "가", count: 31), "𐐀𐐁"]
++        for title in invalid {
++            XCTAssertTrue(derive(Array(repeating: event(title), count: 3)).plans.isEmpty, title)
++        }
++        XCTAssertEqual(derive(Array(repeating: event(String(repeating: "가", count: 30)), count: 3)).plans.count, 1)
++    }
++    func testTitlesUseUTF16LengthRatherThanGraphemeCount() {
++        XCTAssertEqual(derive(Array(repeating: event("가" + String(repeating: "😀", count: 14)), count: 3)).plans.count, 1)
++        XCTAssertTrue(derive(Array(repeating: event("가" + String(repeating: "😀", count: 15)), count: 3)).plans.isEmpty)
++    }
++    func testCanonicalNameFrequencyAndFirstTieAreDeterministic() {
++        let result = derive([event(" Yoga "), event("yoga"), event("yoga")])
++        XCTAssertEqual(result.plans.first?.entity?.name, "yoga")
++        let tie = derive([event("Yoga"), event("yoga"), event("YOGA")])
++        XCTAssertEqual(tie.plans.first?.entity?.name, "Yoga")
++    }
++    func testEqualFrequencyGroupsPreserveEncounterOrder() {
++        let plans = derive([event("요가"),event("수영"),event("수영"),event("요가"),event("수영"),event("요가")]).plans
++        XCTAssertEqual(plans.filter { $0.predicate == .participatedIn }.map { $0.entity?.name }, ["요가","수영"])
++    }
++    func testMoreFrequentGroupPrecedesEarlierGroup() {
++        let events = Array(repeating: event("요가"), count: 3) + Array(repeating: event("수영"), count: 4)
++        XCTAssertEqual(derive(events).plans.filter { $0.predicate == .participatedIn }.map { $0.entity?.name }, ["수영","요가"])
++    }
++    func testHalfTimeThresholdIncludesTieAndUsesFirstEncounteredSlot() {
++        let events = [19,19,19,8,8,8].enumerated().map { event("모임\($0.offset)", hour: $0.element) }
++        let preference = derive(events).plans.first { $0.predicate == .prefersTime }
++        XCTAssertEqual(preference?.value, "저녁"); XCTAssertEqual(preference!.confidence, 0.7, accuracy: 0.0001)
++    }
++    func testTimePreferenceNeedsSixTimedSamples() {
++        XCTAssertFalse(derive(Array(repeating: event(), count: 5) + [event(allDay: true)]).plans.contains { $0.predicate == .prefersTime })
++    }
++    func testAllDayPlaceStillContributesAndPlaceMayContainDigits() {
++        let plan = derive(Array(repeating: event(place: "123", allDay: true), count: 3)).plans.first
++        XCTAssertEqual(plan?.predicate, .oftenVisits); XCTAssertEqual(plan?.entity?.name, "123")
++    }
++    func testRoleFirstMatchPreservesAndroidOverlapRatherThanLongestSuffix() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("큰아빠")?.canonical, "아빠")
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("외삼촌")?.canonical, "삼촌")
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("우리친한엄마"), nil)
++        XCTAssertNotNil(PhoneContextRoleLexicon.detectInName("😀엄마")); XCTAssertNil(PhoneContextRoleLexicon.detectInName("😀😀엄마"))
++    }
++    func testTrimAndASCIIWhitespaceMatchKotlinBoundaries() {
++        XCTAssertEqual(PhoneContextRoleLexicon.detectInName("\u{00a0} 우리 엄마 \t")?.canonical, "엄마")
++        XCTAssertNil(PhoneContextRoleLexicon.detectInName("우리\u{00a0}\u{00a0}엄마"))
++        XCTAssertEqual(PhoneContextText.trim("\u{0085}x\u{0085}"), "\u{0085}x\u{0085}")
++    }
++    func testDecomposedUnicodeIsNotSilentlyMergedWithAndroidDistinctName() {
++        let composed = "가족", decomposed = composed.decomposedStringWithCanonicalMapping
++        let plans = derive([event(composed),event(composed),event(decomposed)]).plans
++        XCTAssertTrue(plans.isEmpty)
++        XCTAssertNil(PhoneContextRoleLexicon.detectInName("엄마".decomposedStringWithCanonicalMapping))
++    }
++    func testConfidenceCapsAndSourceScopeMetadata() {
++        let plans = derive(Array(repeating: event("수영", place: "체육관"), count: 12), contacts: [.init(displayName: "여친")]).plans
++        XCTAssertEqual(plans[0].confidence, 0.85); XCTAssertEqual(plans[0].source, .calendar)
++        XCTAssertEqual(plans[2].confidence, 0.8); XCTAssertEqual(plans[3].scope, .longTerm)
++        XCTAssertEqual(plans[3].source, .contact); XCTAssertNil(plans[3].expiresMS)
++    }
++    func testTimeZoneAndSlotBoundaries() {
++        for (hour, name) in [(4,"밤"),(5,"아침"),(10,"아침"),(11,"점심"),(16,"점심"),(17,"저녁"),(20,"저녁"),(21,"밤")] {
++            XCTAssertEqual(PhoneContextDerivation.slotOf(startMS: event(hour: hour).startMS, timeZone: zone), name)
++        }
++        XCTAssertEqual(PhoneContextDerivation.slotOf(startMS: event(hour: 5).startMS, timeZone: TimeZone(secondsFromGMT: 0)!), "저녁")
++    }
++    func testScanCountsEmptyResultAndSaturatingExpiry() {
++        let result = derive([event("x")], contacts: [.init(displayName: "모르는 사람")])
++        XCTAssertTrue(result.plans.isEmpty); XCTAssertEqual(result.calendarEventsScanned, 1); XCTAssertEqual(result.contactsScanned, 1)
++        let overflow = PhoneContextDerivation.derive(events: Array(repeating: event(), count: 3), contacts: [], nowMS: .max, timeZone: zone)
++        XCTAssertEqual(overflow.plans.first?.expiresMS, .max)
++    }
++    func testPlanEncodingContainsOnlyDerivedFieldsAndNoRawPhoneSample() throws {
++        let plan = derive(contacts: [.init(displayName: "우리 엄마")]).plans[0]
++        let bytes = try JSONEncoder().encode(plan)
++        XCTAssertEqual(try JSONDecoder().decode(PhoneContextRelationPlan.self, from: bytes), plan)
++        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
++        XCTAssertNil(object["phoneNumber"]); XCTAssertNil(object["startMS"]); XCTAssertNil(object["calendarBody"])
++    }
++}
+--- permission-settings/Tests/TanosiCoreTests/PhoneContextStoreTests.swift
+
++++ phone-context-foundation/Tests/TanosiCoreTests/PhoneContextStoreTests.swift
+
+@@ -0,0 +1,192 @@
+
++import XCTest
++@testable import TanosiCore
++
++/// Deliberately non-cryptographic test codec. Production authenticated encryption is host supplied.
++private enum PhoneContextTestCodec {
++    static let marker = Data("TEST-CODEC-NOT-ENCRYPTION:".utf8)
++    static func seal(_ data: Data, _ creating: Bool) throws -> Data { marker + Data(data.map { $0 ^ 0x5a }) }
++    static func open(_ bytes: Data) throws -> Data {
++        guard bytes.starts(with: marker) else { throw PhoneContextStoreError.corrupt }
++        return Data(bytes.dropFirst(marker.count).map { $0 ^ 0x5a })
++    }
++}
++final class PhoneContextStoreTests: XCTestCase {
++    private func directory() throws -> URL {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent("context-store-tests-\(UUID())", isDirectory: true)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        addTeardownBlock { try? FileManager.default.removeItem(at: root) }
++        return root
++    }
++    private func store(_ root: URL) -> PhoneContextStore {
++        .init(root: root, seal: { try PhoneContextTestCodec.seal($0, $1) }, open: { try PhoneContextTestCodec.open($0) })
++    }
++    private func plan(_ name: String = "엄마") -> PhoneContextRelationPlan {
++        .init(predicate: .family, entity: .init(type: .person, name: name, importance: 0.9, aliases: ["엄마","어머니"]),
++              value: "엄마", confidence: 0.85, observedText: "연락처 호칭 확인", source: .contact, scope: .longTerm)
++    }
++    private func file(_ root: URL) -> URL { root.appendingPathComponent("phone-context-v1.enc") }
++    private func rejected(_ operation: () async throws -> Void) async {
++        do { try await operation(); XCTFail("Invalid operation was accepted") } catch {}
++    }
++    private func mutate(_ root: URL, _ change: (inout [String: Any]) -> Void) throws {
++        var graph = try XCTUnwrap(JSONSerialization.jsonObject(with: PhoneContextTestCodec.open(Data(contentsOf: file(root)))) as? [String: Any])
++        change(&graph)
++        try PhoneContextTestCodec.seal(JSONSerialization.data(withJSONObject: graph), false).write(to: file(root))
++    }
++    func testEmptyStoreAndEmptyApplyDoNotCreateDataFile() async throws {
++        let root = try directory(), subject = store(root)
++        let count = try await subject.activeCount(), applied = try await subject.apply([], nowMS: 100)
++        XCTAssertEqual(count, 0); XCTAssertEqual(applied, 0); XCTAssertFalse(FileManager.default.fileExists(atPath: file(root).path))
++    }
++    func testPersistAndReopenRetainsDerivedRelation() async throws {
++        let root = try directory(); let written = try await store(root).apply([plan()], nowMS: 100)
++        let rows = try await store(root).usableRelations(nowMS: 100)
++        XCTAssertEqual(written, 1); XCTAssertEqual(rows.count, 1); XCTAssertEqual(rows[0].plan, plan())
++        XCTAssertEqual(rows[0].updates, 1); XCTAssertEqual(rows[0].firstObservedMS, 100)
++    }
++    func testFileUsesSuppliedCodecAndNeverPlaintextFallback() async throws {
++        let root = try directory(); _ = try await store(root).apply([plan("우리엄마")], nowMS: 100)
++        let bytes = try Data(contentsOf: file(root))
++        XCTAssertTrue(bytes.starts(with: PhoneContextTestCodec.marker)); XCTAssertNil(bytes.range(of: Data("우리엄마".utf8)))
++        let failing = PhoneContextStore(root: root, seal: { _,_ in throw PhoneContextStoreError.unavailable }, open: { _ in throw PhoneContextStoreError.unavailable })
++        await rejected { _ = try await failing.activeCount() }; XCTAssertEqual(try Data(contentsOf: file(root)), bytes)
++    }
++    func testRepeatedPlanReinforcesSameRelationWithAndroidFormula() async throws {
++        let root = try directory(), subject = store(root)
++        _ = try await subject.apply([plan()], nowMS: 100)
++        let id = try await subject.usableRelations(nowMS: 100)[0].id
++        _ = try await subject.apply([plan()], nowMS: 200)
++        let rows = try await subject.usableRelations(nowMS: 200)
++        XCTAssertEqual(rows.count, 1); XCTAssertEqual(rows[0].id, id); XCTAssertEqual(rows[0].updates, 2)
++        XCTAssertEqual(rows[0].confidence, 0.894625, accuracy: 0.00000001)
++        XCTAssertEqual(rows[0].firstObservedMS, 100); XCTAssertEqual(rows[0].lastObservedMS, 200)
++    }
++    func testRepeatedPlanWithinBatchCountsEachEvidenceAndReinforcement() async throws {
++        let root = try directory(), subject = store(root)
++        let written = try await subject.apply([plan(),plan()], nowMS: 100)
++        let rows = try await subject.usableRelations(nowMS: 100)
++        XCTAssertEqual(written, 2); XCTAssertEqual(rows.count, 1); XCTAssertEqual(rows[0].updates, 2)
++    }
++    func testNormalizationMergesCompatibilityCaseWhitespaceAndAliases() async throws {
++        let root = try directory(), subject = store(root)
++        _ = try await subject.apply([plan("ＭＯＭ  HOME")], nowMS: 100)
++        _ = try await subject.apply([plan("mom\thome")], nowMS: 200)
++        let rows = try await subject.relations(matching: "mom home", nowMS: 200)
++        XCTAssertEqual(rows.count, 1); XCTAssertEqual(rows[0].updates, 2); XCTAssertEqual(rows[0].plan.entity?.name, "ＭＯＭ  HOME")
++        let aliases = try await subject.relations(matching: "어머니", nowMS: 200)
++        XCTAssertEqual(aliases.map(\.id), rows.map(\.id))
++    }
++    func testDifferentPeopleStaySeparateEvenWithSameRole() async throws {
++        let root = try directory(), subject = store(root)
++        _ = try await subject.apply([plan("엄마"),plan("우리엄마")], nowMS: 100)
++        let count = try await subject.activeCount(); XCTAssertEqual(count, 2)
++    }
++    func testExpiryExcludesFromQueryWithoutChangingStoredCount() async throws {
++        let root = try directory(), subject = store(root)
++        let activity = PhoneContextRelationPlan(predicate: .participatedIn, entity: .init(type: .activity, name: "요가", importance: 0.6), confidence: 0.65,
++            observedText: "요가 3회", source: .calendar, expiresMS: 200)
++        _ = try await subject.apply([activity], nowMS: 100)
++        let before = try await subject.usableRelations(nowMS: 199), expired = try await subject.usableRelations(nowMS: 200), count = try await subject.activeCount()
++        XCTAssertEqual(before.count, 1); XCTAssertTrue(expired.isEmpty); XCTAssertEqual(count, 1)
++    }
++    func testClockRollbackDoesNotReplaceLastObservationOrCorruptReload() async throws {
++        let root = try directory(), subject = store(root)
++        _ = try await subject.apply([plan()], nowMS: 200); _ = try await subject.apply([plan()], nowMS: 100)
++        let rows = try await store(root).usableRelations(nowMS: 200), future = try await subject.usableRelations(nowMS: 199)
++        XCTAssertEqual(rows[0].lastObservedMS, 200); XCTAssertEqual(rows[0].planObservedMS, 100); XCTAssertTrue(future.isEmpty)
++    }
++    func testBatchValidationIsAtomicAndPreservesExistingData() async throws {
++        let root = try directory(), subject = store(root); _ = try await subject.apply([plan()], nowMS: 100)
++        let before = try Data(contentsOf: file(root))
++        await rejected { _ = try await subject.apply([self.plan("새엄마"),self.plan("")], nowMS: 200) }
++        XCTAssertEqual(try Data(contentsOf: file(root)), before)
++    }
++    func testMoreThan50PlansRejectedBeforeWrite() async throws {
++        let root = try directory(), subject = store(root)
++        await rejected { _ = try await subject.apply(Array(repeating: self.plan(), count: 51), nowMS: 100) }
++        XCTAssertFalse(FileManager.default.fileExists(atPath: file(root).path))
++    }
++    func testInvalidMetadataCannotEnterStore() async throws {
++        let root = try directory(), subject = store(root)
++        let invalid = PhoneContextRelationPlan(predicate: .family, entity: .init(type: .place, name: "엄마", importance: 0.9), value: "엄마",
++            confidence: .nan, observedText: "관계", source: .calendar)
++        await rejected { _ = try await subject.apply([invalid], nowMS: 100) }
++        await rejected { _ = try await subject.apply([self.plan("bad\0name")], nowMS: 100) }
++    }
++    func testFailedSealLeavesPreviousFileUnchanged() async throws {
++        let root = try directory(); _ = try await store(root).apply([plan()], nowMS: 100)
++        let before = try Data(contentsOf: file(root))
++        let broken = PhoneContextStore(root: root, seal: { _,_ in throw PhoneContextStoreError.unavailable }, open: { try PhoneContextTestCodec.open($0) })
++        await rejected { _ = try await broken.apply([self.plan("우리엄마")], nowMS: 200) }
++        XCTAssertEqual(try Data(contentsOf: file(root)), before)
++    }
++    func testOversizedCipherOutputDoesNotCreateFile() async throws {
++        let root = try directory()
++        let subject = PhoneContextStore(root: root, seal: { _,_ in Data(repeating: 1, count: PhoneContextStore.maximumBytes + 129) }, open: { $0 })
++        await rejected { _ = try await subject.apply([self.plan()], nowMS: 100) }
++        XCTAssertFalse(FileManager.default.fileExists(atPath: file(root).path))
++    }
++    func testCorruptFileIsNotReplacedByEmptyGraph() async throws {
++        let root = try directory(), bytes = Data("bad-data".utf8)
++        try bytes.write(to: file(root)); let subject = store(root)
++        await rejected { _ = try await subject.activeCount() }
++        await rejected { _ = try await subject.apply([self.plan()], nowMS: 100) }
++        XCTAssertEqual(try Data(contentsOf: file(root)), bytes)
++    }
++    func testSchemaVersionTamperingRejected() async throws {
++        let root = try directory(), subject = store(root); _ = try await subject.apply([plan()], nowMS: 100)
++        try mutate(root) { $0["version"] = 2 }
++        await rejected { _ = try await subject.activeCount() }
++    }
++    func testDuplicateRelationshipIDsRejected() async throws {
++        let root = try directory(), subject = store(root); _ = try await subject.apply([plan()], nowMS: 100)
++        try mutate(root) { value in let rows = value["relations"] as! [[String: Any]]; value["relations"] = rows + rows }
++        await rejected { _ = try await subject.activeCount() }
++    }
++    func testOrphanEvidenceRejected() async throws {
++        let root = try directory(), subject = store(root); _ = try await subject.apply([plan()], nowMS: 100)
++        try mutate(root) { value in var rows = value["evidence"] as! [[String: Any]]; rows[0]["relation"] = UUID().uuidString; value["evidence"] = rows }
++        await rejected { _ = try await subject.activeCount() }
++    }
++    func testClearCanRemoveCorruptOwnFileAndPreservesUnrelatedFiles() async throws {
++        let root = try directory(), other = root.appendingPathComponent("memo.enc")
++        try Data([1]).write(to: file(root)); try Data([2]).write(to: other)
++        let subject = store(root); try await subject.clear()
++        let count = try await subject.activeCount(); XCTAssertEqual(count, 0); XCTAssertEqual(try Data(contentsOf: other), Data([2]))
++        try await subject.clear()
++    }
++    func testRootSymlinkRejectedWithoutTouchingTarget() async throws {
++        let parent = try directory(), target = try directory(), link = parent.appendingPathComponent("linked")
++        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: target)
++        let subject = store(link)
++        await rejected { _ = try await subject.apply([self.plan()], nowMS: 100) }
++        XCTAssertFalse(FileManager.default.fileExists(atPath: file(target).path))
++    }
++    func testFileSymlinkRejectedForReadWriteAndDelete() async throws {
++        let root = try directory(), other = root.appendingPathComponent("outside.enc")
++        try Data([1,2,3]).write(to: other); try FileManager.default.createSymbolicLink(at: file(root), withDestinationURL: other)
++        let subject = store(root)
++        await rejected { _ = try await subject.activeCount() }; await rejected { _ = try await subject.apply([self.plan()], nowMS: 100) }
++        await rejected { try await subject.clear() }; XCTAssertEqual(try Data(contentsOf: other), Data([1,2,3]))
++    }
++    func testDirectoryAtDataPathIsNeverRecursivelyRemoved() async throws {
++        let root = try directory(); try FileManager.default.createDirectory(at: file(root), withIntermediateDirectories: false)
++        let child = file(root).appendingPathComponent("keep"); try Data([7]).write(to: child)
++        await rejected { try await self.store(root).clear() }; XCTAssertEqual(try Data(contentsOf: child), Data([7]))
++    }
++    func testConcurrentBatchesSerializeWithoutLostUpdates() async throws {
++        let root = try directory(), subject = store(root), first = plan(), second = plan("우리엄마")
++        async let a = subject.apply([first], nowMS: 100)
++        async let b = subject.apply([second], nowMS: 100)
++        let counts = try await [a,b]; XCTAssertEqual(counts, [1,1])
++        let count = try await subject.activeCount(); XCTAssertEqual(count, 2)
++    }
++    func testAlreadyCancelledTaskCannotWrite() async throws {
++        let root = try directory(), subject = store(root), item = plan()
++        let task = Task {
++            withUnsafeCurrentTask { $0?.cancel() }
++            return try await subject.apply([item], nowMS: 100)
++        }
++        await rejected { _ = try await task.value }; XCTAssertFalse(FileManager.default.fileExists(atPath: file(root).path))
++    }
++}

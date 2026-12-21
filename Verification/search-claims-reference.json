@@ -1,0 +1,80 @@
+{
+  "recordedAtUTC": "2026-10-09T15:10:35.242881+00:00",
+  "coreTests": 16,
+  "fullCoreTests": 2308,
+  "searchAppTests": 24,
+  "voiceAppTests": 110,
+  "httpTests": 13,
+  "failures": 0,
+  "sourceBoundClaims": true,
+  "providerProvenancePreserved": true,
+  "scopeRequiredBeforeComparison": true,
+  "nanosecondTimeComparison": true,
+  "exactDecimalStringValues": true,
+  "compactionClearsLinks": true,
+  "nativeRuntimeVerified": false,
+  "liveHTTPVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainParallelSearch.swift",
+      "sha256": "829f6c39710e99f2343a2f00068d41f081cc48911753a4e17a8b1542b963e827",
+      "previousCheckpointSHA256": [
+        "74d76d355c596452b700015aebaa6c0ba19d535e551e8c4114161ff95f7477f1",
+        "4b88dee5c7c472e594dded2eeca5ce4649051729998aee5f5b6da6d9454ed965"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchClaimEvidence.swift",
+      "sha256": "1a07e81ff9a6693bb76eca80f5e316354c2ccff1acf84b54b934d06a2f1af54d"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchEvidence.swift",
+      "sha256": "70374d3de435a746838ee96e9234e41f011beb7e079c5496caa3c93886d6bb54",
+      "previousCheckpointSHA256": [
+        "adfed23e83e64df072417787076f6bb2767f30856d036026cb044c4a8277454c"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchObservation.swift",
+      "sha256": "d20400e77a5f1d51b77252258d536cda1cf4f09ad9974b59924a194d031aa70d"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchClaimEvidenceTests.swift",
+      "sha256": "e2e754249998c3e12b5fa000eded3dc82a24ca9f4661d0ad0ab4ac1cf9a5aa36"
+    },
+    {
+      "path": "Verification/search-claims-review/previous-source.diff",
+      "sha256": "087d5c53275d3079e0898c0ab143835c56368da0ff2394e3678a9f9d825dd74d"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchClaimEvidence.kt",
+      "sha256": "9bdcba80ae328093f3637a09012c232474130b615b76c95486756b954b16f24f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchEvidence.kt",
+      "sha256": "74063d88094d1cf989dfe2b109f14190fa14fbf39e44a09d19ce24f4fbbe2ef9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "sha256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolOutputBudget.kt",
+      "sha256": "919b3d79e95169a9d82d644ff333303b2dcbd2da018419ff75b514acf32155df"
+    }
+  ],
+  "review": [
+    "Explicit structured provider claims only; no extraction from prose. Up to24 claims and24 pair hints, eight supplemental input bundles,64 rows per bundle. Only retained safe source URLs and eligible observation IDs may link a claim. Recompute claim identity; provider claim ID is separate. Raw enclosing provider overrides spoofed claim provider. Repeated attachment is stable.",
+    "Entity/property must agree; unit, market, value type and date precision must be present and comparable. Different fact times are distinguished. Agreement is a hint, never truth or independent corroboration. ISO whole seconds normalize independently from exact nine-digit fractional time, avoiding Date floating-point or millisecond collapse.",
+    "Deliberate Swift wire adaptation: numeric claims serialize as canonical decimal strings with value_type=number, not binary doubles. Up to64 decimal digits and normalized scale bounded to64. Reject values outside that stable domain; use plain notation when exponent notation would exceed64 characters. Android emits BigDecimal JSON numbers; no claim of byte-identical numeric wire format. Tests cover64-character fraction roundtrip and nanosecond differences.",
+    "Normalization, legacy merger and parallel merger attach validated claims. Final output compaction clears claims and source claim links together. Observation date parsing rejects invalid calendar dates and more than nine fractional digits. Source observations remain provenance, not factual validation.",
+    "Exact full Core2308, searchApp24, voiceApp110, HTTP13 passed using local fixtures; frontend source unchanged from verified four configurations. Apple build/render, real endpoints, physical SDK, source reuse and page-reader connection remain pending. Original21 Android drift failures retained."
+  ],
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "normalizationFollowupReference": "search-normalization-reference.json",
+  "normalizationFollowupReview": "Saved source diff reviewed with fullCore2412 and actualAppsearch35. Historical scope/counts retained; remaining harnesses not all rerun; prior hashes retained. App/frontend source unchanged; original Android references unchanged."
+}

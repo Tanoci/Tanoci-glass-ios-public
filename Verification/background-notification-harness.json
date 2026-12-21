@@ -1,0 +1,17 @@
+{
+  "recordedAtUTC": "2026-10-09T20:33:28.801715+00:00",
+  "testsExecuted": 14,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact App ConversationBackgroundNotifications controller on Windows with controlled authorization, post and remove operations. Fourteen cases cover owner admission, permission denial/late completion, foreground-only authorization, stale/repeated/unknown actions, exact current stop, delayed post cancellation, rapid lifecycle transitions, separate publication IDs, late failures, and startup cleanup. Native UserNotifications factory/delegate/category installation and physical background execution are not compiled or executed on Windows.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/ConversationBackgroundNotifications.swift",
+      "sha256": "f55ed1de89872259649813b1e303df2ffc4d2ac6af9c2b768598e6617b2d85d9"
+    },
+    {
+      "path": "Verification/background-notification-harness/Tests.swift",
+      "sha256": "eed40c20793956dfc16f8e89c947d674f353672d8d157b4dcb376bd7ac466bd5"
+    }
+  ]
+}

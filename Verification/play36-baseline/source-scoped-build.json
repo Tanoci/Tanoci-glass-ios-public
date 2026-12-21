@@ -1,0 +1,166 @@
+[
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchGoalPlan.kt",
+    "sha256": "07AD90F83879BA1BC2AFF53D7B6644068A107FAEFC5274EBA84A81B95029C435"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchPolicy.kt",
+    "sha256": "7D515117FDED306BFF0A6296EB22DCE6703F8432AFE7E81AD70F441111E42631"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchRequirement.kt",
+    "sha256": "997D9E13B0C466CF121C7FF199E3BB5718B224B7DAC120BA9C2B672AA4E6B160"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchReview.kt",
+    "sha256": "50F35942B22433931A001F5A6593DD98F2B82652596704D6FFA697ECD3A8A09A"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+    "sha256": "DDFDA0CA5C27587DA0CDAB7E114CEB919218F4825C34EA36601FC20BB38C053F"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchRanking.kt",
+    "sha256": "CCF7656A8E6F23B0FD80818F0347EE776DED3A54E71DA21D70AA72A49FCAA867"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchSourceContext.kt",
+    "sha256": "1EBD8B88EDAC0891B1C1EDCD2D0466615300108A8D78AE9D8C63DA59B70FE6CC"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchPricingGoal.kt",
+    "sha256": "4D7541B72AEA06F0A770F518B8F217F0B39AE9E00A163AB8686AB06E325E6F4E"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchWorkflow.kt",
+    "sha256": "CD049905AE56DD4F82048A317F249DAFB5C91A880ADAE84DA03B308C4149523A"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/SourceWorkflowClient.kt",
+    "sha256": "F2CFB56C0038A1CEC54769D8C233D1D2B283476FEFA928C9F5732D8A251C1725"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchProgressPolicy.kt",
+    "sha256": "621521F62FE167CC6063255CF545AAF90C2B5F314943F4178F652784C884C686"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchAnswerPolicy.kt",
+    "sha256": "EE49763F34B3742D2C0AECF4999543760786A180A7F623A24F24DEBF9ACC4F30"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniSession.kt",
+    "sha256": "184576812C7E999619609517117CFDB1BD8E2382ACEF6D67FD15932313D96B4B"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniPanel.kt",
+    "sha256": "76966160E25DC5E49D2273661177FE10E6E0303AE5FBAF029BBD6220732AE9A2"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniTools.kt",
+    "sha256": "85720A3F4D5712E0ECDB5F83DFE8A14789EAC02F5326DFB04467537F2A7B050A"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/MainVoiceNotice.kt",
+    "sha256": "9BE0162F5DDA5FBBA986364AA70A3802A58EF95F2F6064397EE4E18D431E660B"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/ai/remote/PerplexitySearchClient.kt",
+    "sha256": "87A050959F6B989BE90CC8FB8A99B2D0180FEA84D9D521E0751BCBC1DA4A4EA7"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchPricingGoalTest.kt",
+    "sha256": "01DE97928B5ACF70290795D519E1B8E088EBA5B75554163EBA66F07E3173DDC1"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchPricingCoordinatorTest.kt",
+    "sha256": "39457C29C4AD9A6B506B7FCE0EA4AD825BAA18048CC27B5B7FE004E6A1C5236D"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchProgressPolicyTest.kt",
+    "sha256": "53F4907D9CEFE56612824E676F3EC93BDE0950CE7CAB92751DD7BF73A8AB9DF6"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchAnswerPolicyTest.kt",
+    "sha256": "ABBF81CD2648EBCDBEC0436A3B2937AE49B021980038684F16CD8C4514282AB2"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainOmniSearchAnswerTest.kt",
+    "sha256": "7D04D57B8F0CBD5C219B4AE7238D656D60622B33C66055AA425DBA3B7D6C0A69"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/PerplexitySearchClientTest.kt",
+    "sha256": "D95135125ADF56B561222A860F67660B2A08411110E2E52C616420A3599B1D11"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/PerplexityAdaptiveClientTest.kt",
+    "sha256": "059A3323167DA9B31C79885D714DC9CBEA52E58F57235196307F7CAC38C59162"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchWorkflowTest.kt",
+    "sha256": "602530AE3976311E6F6AF7CF9D95CDA3A0F4151D19BC9A934D45BC6FE207EB87"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/SourceWorkflowClientTest.kt",
+    "sha256": "8E0DFF201892A8D52208397E46D029140DFB77BC569A0B4D2F6919CBEC66C997"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/PerplexitySearchReceiptDiagnosticsTest.kt",
+    "sha256": "0D1DA3B067DB5E6D13E2843D2D1EF07176BB9859938CF6B45C1811B184A8466F"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainAnswerStyleTest.kt",
+    "sha256": "6BB6E705095F86EE2FE8E9C09D9AB621B5AF71A38900A5C56D04DCA819A4C535"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchCoordinatorTest.kt",
+    "sha256": "72D9AA02FD65E4BEE51B186C6056145002E4B1CAD442A27A2C273E0084D437D1"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/ai/remote/MainVoiceSearchProgressTest.kt",
+    "sha256": "48AC2D7E6D26252FF6968126687D274AFD5D54D0C4C6ECA39C65A08B5A56C44E"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/api_cost_start.pcm",
+    "sha256": "D4C4EA2B9CD542B518A743A5D1F552222899968E680F066715E1A3E4DFB03064"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/news_start.pcm",
+    "sha256": "E9F316D4EE3609A5A6261183FB49BFA527963C6DDA155358E27216765E752455"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/price_start.pcm",
+    "sha256": "63358DC36261F015551D5DB75AD0DABCE08EF5C6C71664A9677801554E05D9E9"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/general_start.pcm",
+    "sha256": "701CDA4ED93F02D993C7A0F67E2B05DC501FCC9ECBCBDE571D4250BCA9966A27"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/search_continues.pcm",
+    "sha256": "C3F7E56B16D0E35657D5154EDCA22FF3161C704EEAEC41BE4B0B87E9A6D8BA42"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/reading_sources.pcm",
+    "sha256": "CC0163699AA8FA83BEA0A90438E2CE1AEE24D4E5A097F265D27348CD77869C93"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/checking_details.pcm",
+    "sha256": "FBD6964C3C2FD54B2C000750CC13E358AE5B06EF57FBA9A619CF3A5414D343C3"
+  },
+  {
+    "path": "/app/src/main/assets/main_notices/preparing_answer.pcm",
+    "sha256": "E93FF85D4C2F541E3C7AAAD6CDA509495C3537524FB3F7C0B54F77AADB6B8AA6"
+  },
+  {
+    "path": "/app/src/main/java/com/keione/smartglasses/support/BugReportData.kt",
+    "sha256": "9F26E79825CD21AF3FFBD0D73828A15CCC9B74CC3C2E1C44259C439946547467"
+  },
+  {
+    "path": "/app/src/test/java/com/keione/smartglasses/support/SearchProviderDiagnosticsPrivacyTest.kt",
+    "sha256": "1A10682435413761B1D1F25758F65198481BB672940A0D6981A280FB42208F9C"
+  },
+  {
+    "path": "/app/build.gradle.kts",
+    "sha256": "C9D1B9D326194BE7CA05E4E1963912941C7B69FEE80CD4076CD2545A16D34DE2"
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "recordedAtUTC": "2026-10-07T17:09:54.670495+00:00",
+  "contractTests": 20,
+  "failures": 0,
+  "fullCoreTests": 1959,
+  "allCoreSourceHashes": 271,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/HermesProtocol.swift",
+      "sha256": "8aadde3559b2594d7537faa4cfbf94233d71f57e747169ffaafe3939aa34e462"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPersonalizationIntent.swift",
+      "sha256": "7c4f36ff0af401278488c4c66724c1aa1d84f49fe4d3b93cdc62f24fe7c3d1b2"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/HermesProtocolTests.swift",
+      "sha256": "838f7d28e34b789305b6bd7d4c9a819ee27bb26d62124387c0ec8f3987430d0d"
+    },
+    {
+      "path": "Sources/TanosiCore/ReviewedPublicSources.swift",
+      "sha256": "447f8556036df888ef9547222162675aa1b9c4cb55b2ffbc109794c6c415b8ce"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusSearchContract.swift",
+      "sha256": "040cfcbc9136a677d7ad265d04121c9cae5c4ac5c3d6c5f0ac9090b18f30ad80"
+    },
+    {
+      "path": "Sources/TanosiCore/StrictToolStringObject.swift",
+      "sha256": "f5d945b4e49f7047a3e2ad23ac68c2a64a84f7b0b73fcb13293e208648a80e42"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolOutputBudget.swift",
+      "sha256": "6403b2b045b47d25e12a6b1fa5b9633d08ae8069dc4d081009b7c6e576cc3494",
+      "previousCheckpointSHA256": [
+        "19197eec4113339df9a7f1656c7d0e220bdb661c87275c194fd4b0b03f7160c5"
+      ]
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/HermesProtocol.kt",
+      "sha256": "64f4a4cc5cef2c4bd1bffddacd37638b7340b0bb9c5385580ac26a11fcba6d07"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/ReviewedPublicSources.kt",
+      "sha256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/HermesPersonalization.kt",
+      "sha256": "d119886ff832cc0afb45c3888b6488c3d77c7b7d32ab3d3658822c67fb6aafdd"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/HermesSessionReadiness.kt",
+      "sha256": "780b3605b23b3b0fa6be399fab8bed9ebb47b9f13da012b91166687b295de597"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/HermesOmniBridge.kt",
+      "sha256": "44c92e2522aacb4d63d070f25167721035a5fe3777cc1b3b3e6412c034136b16"
+    }
+  ],
+  "customerPersonalizationConnected": false,
+  "transportImplemented": false,
+  "enrollmentPerformed": false,
+  "serverRequests": 0,
+  "nativeRuntimeVerified": false,
+  "existingSwiftFilesUnchangedFromClockArchive": 477,
+  "scope": "Added only two Core sources and twenty Core test cases. Every previously packaged Swift file remains byte-identical to the clock checkpoint. All 1959 Core tests rerun; prior mock harness snapshots continue to describe their own unchanged inputs. No app registration, network, credentials, consent or UI enabled.",
+  "behavior": [
+    "Private Hermes enrollment/profile/tool receipt parser preserves the fixed Android allowlists, 64KiB response cap, token format, UUID, integer-only epochs/counts, 91-day credential expiry and reviewed-source URL/license/TTL bounds.",
+    "Uses the existing exact Android reviewed public-source registry and full Node MIT notice. Source text remains untrusted evidence, not live search or instruction.",
+    "Exact original Hermes 0.21.5 runtime/commit/native memory receipt and expected work ID are required when requested. prepare requested/false is distinct from completed/true; no enabled bit proves execution.",
+    "Model-safe projection excludes token, installation ID and authority epochs; read_profile excludes prepared source content. Feature counts do not create confirmed interests.",
+    "Explicit first-person, single-domain remember request mirrors Android; quoted/negative/third-party/question/ownership claims are rejected. Strict tool argument parser rejects duplicate and escaped-duplicate fields.",
+    "Fresh process verification gate starts inactive. Pending off/delete, disabled state and expiry prevent use; consent lease ignores only data epoch updates, never auth/revision/generation changes."
+  ],
+  "remaining": [
+    "Implement durable credential/pending-revocation storage and typed transport/controller, consent/settings/onboarding UI, conditional voice tool registration, verified worker execution, event signals and prepared-source use.",
+    "Three personalization tools remain unconnected in the customer app. Core contract tests are not a live server or iPhone acceptance result."
+  ],
+  "followupImplementation": "hermes-voice-reference.json records current conditional voice registration/readiness/revocation. Initial false voice flags and full Core totals in this older checkpoint describe that earlier stage.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged."
+}

@@ -1,0 +1,42 @@
+{
+  "recordedAtUTC": "2026-10-07T03:42:24.306461+00:00",
+  "corePrivacyTests": 22,
+  "nativePipelineSourceImplemented": true,
+  "nativeVisionRuntimeVerified": false,
+  "nativeImagePixelsVerified": false,
+  "publicPreviewConnected": true,
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\PresenterTrackLock.kt",
+      "sha256": "afa91ead5c4167f097831038e6f9510371b937cdecff6d92c8efcf5fc31d2605",
+      "readScope": "full presenter eligibility/stability/lock and KeepOnlyPrivacyPolicy"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\FaceBlurSelector.kt",
+      "sha256": "1b713ba9a752c06fd38e003279e630b47dc1f2e749b34342a8e566f6910dd2bc",
+      "readScope": "normalized rectangle and 25% plus capped 1.5x movement padding"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\PrivacyBlurRegionPolicy.kt",
+      "sha256": "bc67aab823c3af2aec6f04af48168e51269fc5e4266fc2c1c9a19a1693c23ce3",
+      "readScope": "8 region limit and coordinate checks"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\LivePrivacyFaceDetector.kt",
+      "sha256": "34e6874b1d700955fe657b575acfcc3b91b9cbef579e772f2eccf1726441c5af",
+      "readScope": "250ms sampling context, 400ms empty hold and ephemeral IDs"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\LiveStreamController.kt",
+      "sha256": "2da9d51631ac9a5855709ebc3985f07bfb46e3449b6a6bb496f65b4a023c8200",
+      "readScope": "applyPrivacyMask, candidate samples and 1500ms stale watchdog"
+    }
+  ],
+  "differences": [
+    "Vision object tracking plus fresh-face IoU association replaces Android MLKit face tracking; tracking quality/crossings unverified",
+    "Tracker reset after Vision errors makes prior presenter require explicit reacquisition",
+    "Three CPU box passes approximate Gaussian and replace Core Image; Android shader visual equivalence unverified",
+    "Preview and RTMPS source connected; native pipeline runtime unverified"
+  ],
+  "cpuPixelTests": 13
+}

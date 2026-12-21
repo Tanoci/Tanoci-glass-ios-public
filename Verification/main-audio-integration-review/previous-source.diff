@@ -1,0 +1,925 @@
+--- previous/App/AppModel.swift
+
++++ current/App/AppModel.swift
+
+@@ -117,6 +117,7 @@
+
+             return live.selected?.id
+         },makeCapture:{ [vendorDriver] in GlassesTranslationCapture(port:vendorDriver) })
+     }
++    var canResumeConversationCapture: Bool { vendorDriver.conversationCaptureAvailable }
+     var conversationInputLink: MainConversationInputLink {
+         guard !demoEnabled else { return .phone }
+         if live.phase == .connected, let id = live.selected?.id { return .glasses(id) }
+--- previous/App/Platform/ConversationGlassesOutput.swift
+
++++ current/App/Platform/ConversationGlassesOutput.swift
+
+@@ -17,6 +17,7 @@
+
+     private var observers: [NSObjectProtocol] = []
+     private var onFailure: (@MainActor (VoiceFailure)->Void)?
+     private let format = AVAudioFormat(standardFormatWithSampleRate:24_000,channels:1)!
++    private(set) var inputResumeAfter: Double = 0
+     var isPlaying: Bool { queuedBytes > 0 }
+     var availablePlaybackBytes: Int { max(0,192_000-queuedBytes) }
+ 
+@@ -79,21 +80,23 @@
+
+             }
+         }
+         let ticket = generation, epoch = playbackEpoch, size = pcm.count
+-        queuedBytes += size
++        queuedBytes += size; inputResumeAfter = .infinity
+         player.scheduleBuffer(buffer,completionCallbackType:.dataPlayedBack) { [weak self] _ in
+             Task { @MainActor [weak self] in
+                 guard let self, self.generation == ticket, self.playbackEpoch == epoch, self.phase == .active else { return }
+                 self.queuedBytes = max(0,self.queuedBytes-size)
++                if self.queuedBytes == 0 { self.inputResumeAfter = ProcessInfo.processInfo.systemUptime + 0.2 }
+             }
+         }
+     }
+     func interruptOutput() {
++        if queuedBytes > 0 { inputResumeAfter = ProcessInfo.processInfo.systemUptime + 0.2 }
+         playbackEpoch = UUID(); queuedBytes = 0; player.stop()
+         if phase == .active, engine.isRunning, routeMatches { player.play() }
+     }
+     /// Retains AVAudioSession while a borrowed navigation cue retires.
+     func stopDevicesKeepingSession() {
+-        generation = UUID(); playbackEpoch = UUID(); queuedBytes = 0
++        generation = UUID(); playbackEpoch = UUID(); queuedBytes = 0; inputResumeAfter = 0
+         observers.forEach(NotificationCenter.default.removeObserver); observers = []
+         onFailure = nil; player.stop(); engine.stop()
+         phase = ownsSession ? .retiring : .idle
+--- previous/App/RootView.swift
+
++++ current/App/RootView.swift
+
+@@ -182,7 +182,7 @@
+
+             HStack {
+                 VStack(alignment: .leading, spacing: 2) {
+                     Text("AI 대화").font(.system(size: 24))
+-                    Text(model.demoEnabled ? "연결 흐름 체험" : "휴대폰으로 대화")
++                    Text(model.demoEnabled ? "연결 흐름 체험" : voice.audioRouteLabel)
+                         .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+                 }
+                 Spacer()
+@@ -240,10 +240,25 @@
+
+                     }.frame(maxHeight:160)
+                 }
+             }
++            if !model.demoEnabled && voice.choosingOutput {
++                VStack(alignment:.leading,spacing:8) {
++                    HStack {
++                        Text("안경 오디오 선택").font(.system(size:14,weight:.semibold))
++                        Spacer()
++                        TranslationRoutePicker().frame(width:44,height:44)
++                    }
++                    Text("오디오 기기 목록에서 안경을 선택한 뒤 확인해 주세요.")
++                        .font(.system(size:12)).foregroundStyle(TanosiTheme.muted)
++                    if let candidate = voice.outputCandidate {
++                        Button("\(candidate.name)이 안경입니다") { voice.confirmOutput(candidate.id) }
++                            .font(.system(size:14))
++                    }
++                }.padding(12).background(TanosiTheme.surfaceVariant,in:RoundedRectangle(cornerRadius:12))
++            }
+             Text(model.demoEnabled ? model.message : voice.message)
+                 .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+             if !active && !model.demoEnabled {
+-                Text("시작하면 휴대폰 음성을 Alibaba 싱가포르 AI로 전송합니다. 회의 질문에는 저장된 날짜·제목·요약도 전달할 수 있습니다. 앱을 벗어나거나 종료하면 멈춥니다. 검색 요청은 공개 검색어를 검색 서비스로 보내며, 주변 검색은 허용된 위치를 해당 조회에만 사용합니다. 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문도 같은 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다.")
++                Text("시작하면 연결된 안경 또는 휴대폰의 음성을 Alibaba 싱가포르 AI로 전송합니다. 회의 질문에는 저장된 날짜·제목·요약도 전달할 수 있습니다. 앱을 벗어나거나 종료하면 멈춥니다. 검색 요청은 공개 검색어를 검색 서비스로 보내며, 주변 검색은 허용된 위치를 해당 조회에만 사용합니다. 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문도 같은 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다.")
+                     .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+             }
+             if model.demoEnabled {
+--- previous/App/Services/LiveVoiceConversation.swift
+
++++ current/App/Services/LiveVoiceConversation.swift
+
+@@ -15,9 +15,15 @@
+
+     @Published private(set) var searchSources: [MainSearchSource] = []
+     @Published private(set) var nearbyLocationState: MainLocationState?
+     @Published private(set) var preparingNearbyLocation = false
+-    @Published private(set) var message = "대화 시작을 누르면 휴대폰으로 대화합니다."
++    @Published private(set) var message = "대화 시작을 누르면 연결된 안경이나 휴대폰으로 대화합니다."
++    @Published private(set) var choosingOutput = false
++    @Published private(set) var outputCandidate: TranslationOutputCandidate?
++    @Published private(set) var audioRouteLabel = "폰 마이크 · 폰 스피커"
+     var isRunning: Bool { phase == .preparing || phase == .active || phase == .reconnecting }
+-    private let audio = PhoneConversationAudio()
++    private let audio: ConversationAudioRouter
++    private var captureWork: Task<Void,Never>?
++    private var captureRecheckAfter: Int64 = 0
++    private var glassesInputAfter: Double = 0
+     private let nearbyLocation = PhoneCurrentLocation()
+     private var nearbyPermissionWork: Task<Void,Never>?
+     private let broker: AIAccessBroker
+@@ -64,8 +70,12 @@
+
+          communicationPending: @escaping @MainActor () -> Bool = { false }, weatherConversation: WeatherConversationContext? = nil,
+          searchConversation: MainPublicSearchConversation? = nil, personalization: HermesConversationSession? = nil, conversationMemory: ConversationMemory? = nil,
+          personalizationPreview: @escaping @MainActor () -> Bool = { false },
++         audioLink: @escaping @MainActor () -> MainConversationInputLink = { .phone },
++         makeGlassesInput: (@MainActor () -> MainConversationGlassesInput)? = nil,
++         canResumeGlassesInput: @escaping @MainActor () -> Bool = { true },
+          personalizedTools: (@MainActor (MainPersonalizationTools) throws -> any ConversationToolExecuting)? = nil) {
+         self.activities = activities; self.walkingAudio = walkingAudio
++        audio = ConversationAudioRouter(link:audioLink,makeInput:makeGlassesInput,canResume:canResumeGlassesInput)
+         broker = AIAccessBroker(configuration: configuration)
+         baseToolExecutor = tools; toolExecutor = nil; machine = OmniProtocol()
+         self.personalization = personalization; self.personalizationPreview = personalizationPreview; self.personalizedTools = personalizedTools
+@@ -79,6 +89,13 @@
+
+         self.communicationUI = communicationUI ?? PhoneCommunicationUI()
+         self.communicationUI.onMessageResult = { [weak self] result in
+             guard let self, !self.isRunning else { return }; self.message = result.message
++        }
++        audio.onChange = { [weak self] in
++            guard let self else { return }
++            self.choosingOutput = self.audio.choosingOutput
++            self.outputCandidate = self.audio.candidate
++            self.audioRouteLabel = self.audio.routeLabel
++            if self.choosingOutput { self.message = "안경으로 소리를 보낼 기기를 선택해 주세요." }
+         }
+         personalization?.onInvalidated = { [weak self] in self?.stopForPersonalizationChange() }
+     }
+@@ -106,11 +123,10 @@
+
+         phase = .preparing; message = "대화를 준비하고 있어요."; lines = []
+         startup = Task { [weak self] in
+             guard let self else { return }
+-            guard await self.audio.requestPermission() else {
+-                if self.generation == ticket { self.terminate(failure: .microphoneDenied) }; return
+-            }
+-            guard self.generation == ticket, !Task.isCancelled else { return }
+             do {
++                try await self.audio.prepare()
++                guard self.generation == ticket, !Task.isCancelled else { return }
++                self.message = "대화를 준비하고 있어요."
+                 let restored = try await self.conversationMemory?.begin(preview:preview)
+                 guard self.generation == ticket, !Task.isCancelled else { return }
+                 self.lines = (restored?.recent ?? []).enumerated().map { .init(id:"restored-\($0.offset)",user:$0.element.user,text:$0.element.text) }
+@@ -129,6 +145,8 @@
+
+         }
+     }
+     func stop() { terminate(failure: nil) }
++    func confirmOutput(_ candidate: UUID) { audio.confirmOutput(candidate) }
++    func refreshOutput() { audio.refreshOutput() }
+     private func openTransport(ticket: UUID, transportID: UUID, recovering: Bool) async {
+         guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+         connectionDeadline = WalkingClock.milliseconds + (recovering ? 28_000 : 25_000)
+@@ -188,6 +206,7 @@
+
+                 for action in actions {
+                     guard generation == ticket, transport == transportID else { return }
+                     liveness.observe(action, now: WalkingClock.milliseconds)
++                    _ = glassesInputAllowed()
+                     switch action {
+                     case .send(let text): try enqueue(text, ticket: ticket)
+                     case .ready:
+@@ -203,7 +222,8 @@
+
+                             continue
+                         }
+                         inputWatch = ConversationInputWatchdog(now: WalkingClock.milliseconds)
+-                        try startPhoneCapture(ticket: ticket)
++                        try await startCapture(ticket: ticket)
++                        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                         phase = .active; message = "편하게 말씀해 주세요."
+                         attachWalkingAudio(ticket: ticket)
+                         deadline?.cancel(); deadline = nil; connectionDeadline = nil
+@@ -219,7 +239,8 @@
+
+                     case .inputText(let id, let text): updateLine(id: transportID.uuidString + "-user-" + id, user: true, text: text)
+                     case .outputText(let id, let text): updateLine(id: transportID.uuidString + "-assistant-" + id, user: false, text: text)
+                     case .responseEnded:
+-                        message = receiptPlayback == nil ? "편하게 말씀해 주세요." : "기능 결과를 안내하고 있어요."
++                        if audio.fromGlasses { glassesInputAfter = WalkingClock.seconds + 0.2 }
++                        message = receiptPlayback == nil ? (audio.inputSuspended ? "안경 작업이 끝나면 다시 들을게요." : "편하게 말씀해 주세요.") : "기능 결과를 안내하고 있어요."
+                         if !machine.turnInProgress, receiptPlayback == nil { featureTools?.answerEnded(input: machine.completedTurnInput, now: WalkingClock.seconds) }
+                     case .speechStarted: searchSources = []; toolWork?.cancel(); toolWork = nil; featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession(); message = "말씀을 듣고 있어요."
+                     case .responseStarted:
+@@ -274,6 +295,7 @@
+
+         toolWork = Task { [weak self] in
+             guard let self else { return }
+             do {
++                try await self.audio.suspendForTools(calls)
+                 let outputs = try await OmniToolBatchRunner.run(calls: calls, executor: toolExecutor,
+                     current: { [weak self] in
+                         guard let self else { return false }
+@@ -304,14 +326,16 @@
+
+             }
+         }
+     }
+-    private func startPhoneCapture(ticket: UUID) throws {
++    private func startCapture(ticket: UUID) async throws {
+         guard generation == ticket, let lease, activities.owns(lease),
+               let captureID = inputWatch?.captureID, !navigationHeld, !walkingAudio.busy,
+               !audio.isPlaying else { throw VoiceFailure.busy }
+-        do { try audio.start(onPCM: { [weak self] pcm in
+-            guard let self, self.generation == ticket, self.phase == .active,
++        do { try await audio.start(onPCM: { [weak self] pcm in
++            guard let self, self.generation == ticket,
++                  self.phase == .active || (self.audio.fromGlasses && self.phase == .preparing && self.machine.ready),
+                   self.inputWatch?.captureID == captureID else { return }
+             guard !self.navigationHeld, !self.walkingAudio.busy else { return }
++            guard self.glassesInputAllowed() else { return }
+             self.quietWindow.observe(pcm, at: WalkingClock.seconds)
+             do { try self.enqueue(OmniProtocol.appendAudio(pcm), ticket: ticket, captureID: captureID) }
+             catch { self.terminate(failure: error as? VoiceFailure ?? .invalidProtocol) }
+@@ -333,7 +357,7 @@
+
+                 self.receiptPlayback=nil
+                 self.conversationMemory?.poll(playbackBusy:self.audio.isPlaying)
+                 self.featureTools?.answerEnded(input:self.machine.completedTurnInput,now:WalkingClock.seconds)
+-                self.message="편하게 말씀해 주세요."
++                self.message = self.audio.inputSuspended ? "안경 작업이 끝나면 다시 들을게요." : "편하게 말씀해 주세요."
+             } catch is CancellationError { }
+             catch {
+                 if self.generation == ticket,self.transport == transportID,!Task.isCancelled {
+@@ -393,27 +417,59 @@
+
+             if self.generation == ticket { self.screenWork = nil }
+         }
+     }
++    // The SDK stream has no verified acoustic echo cancellation. Match Android's
++    // admission policy: discard during the response and until physical output
++    // drains plus its 200 ms tail. Phone voiceChat retains its existing VAD path.
++    private func glassesInputAllowed() -> Bool {
++        guard audio.fromGlasses else { return true }
++        let now = WalkingClock.seconds
++        if !liveness.expectsMicrophoneFrames || audio.isPlaying || receiptPlayback != nil || toolWork != nil {
++            glassesInputAfter = now + 0.2; return false
++        }
++        return now >= max(glassesInputAfter,audio.inputEchoTailUntil)
++    }
++    private func scheduleCapture(ticket: UUID, resumed: Bool) {
++        guard captureWork == nil else { return }
++        if resumed { inputWatch = ConversationInputWatchdog(now:WalkingClock.milliseconds) }
++        captureWork = Task { [weak self] in
++            guard let self else { return }
++            do {
++                try await self.startCapture(ticket:ticket)
++                guard self.generation == ticket, !Task.isCancelled else { return }
++                self.captureWork = nil
++                if resumed { self.message = "편하게 말씀해 주세요." }
++                self.captureRecheckAfter = WalkingClock.milliseconds + 8_000
++                self.quietWindow = ConversationCueQuietWindow(startedAt:WalkingClock.seconds)
++            } catch {
++                if self.generation == ticket { self.terminate(failure:error as? VoiceFailure ?? .audioUnavailable) }
++            }
++        }
++    }
++    private func resumeInputAfterTools(ticket: UUID) {
++        guard phase == .active, audio.needsResume, captureWork == nil, toolWork == nil,
++              receiptPlayback == nil, !machine.turnInProgress, writer == nil, outbound.first == nil,
++              !navigationHeld, !walkingAudio.busy, !audio.isPlaying, glassesInputAllowed() else { return }
++        scheduleCapture(ticket:ticket,resumed:true)
++    }
+     private func checkMicrophoneInput(ticket: UUID) -> Bool {
+-        let enabled = phase == .active && liveness.expectsMicrophoneFrames &&
+-            !navigationHeld && !walkingAudio.busy && !audio.isPlaying && receiptPlayback == nil
++        // A native SDK restart can take seconds. Keep heartbeat supervision alive
++        // without consuming/resetting the watchdog's one permitted capture retry.
++        guard captureWork == nil, WalkingClock.milliseconds >= captureRecheckAfter else { return true }
++        let enabled = phase == .active && audio.inputReady && liveness.expectsMicrophoneFrames &&
++            !navigationHeld && !walkingAudio.busy && !audio.isPlaying && receiptPlayback == nil && glassesInputAllowed()
+         guard let action = inputWatch?.poll(now: WalkingClock.milliseconds, enabled: enabled) else { return true }
+         switch action {
+         case .restartCapture:
+             message = "마이크 연결을 다시 확인하고 있어요."
+-            do {
+-                try startPhoneCapture(ticket: ticket)
+-                quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+-                return true
+-            }
+-            catch { terminate(failure: error as? VoiceFailure ?? .audioUnavailable); return false }
++            scheduleCapture(ticket:ticket,resumed:false); return true
+         case .microphoneMissing:
+             terminate(failure: .audioUnavailable)
+-            message = "AI 서버는 연결됐지만 마이크 소리가 들어오지 않아요. 마이크 권한을 확인한 뒤 다시 시작해 주세요."
++            message = "AI 서버는 연결됐지만 마이크 소리가 들어오지 않아요. 연결과 마이크를 확인한 뒤 다시 시작해 주세요."
+             return false
+         }
+     }
+     private func beginIdleRecovery(ticket: UUID) -> Bool {
+-        guard phase == .active, receiptPlayback == nil, let lease,
++        guard phase == .active, audio.inputReady, captureWork == nil, receiptPlayback == nil, let lease,
+               liveness.beginIdleRecovery(now: WalkingClock.milliseconds,
+                   quiet: quietWindow.allowsCue(at: WalkingClock.seconds,
+                       turnInProgress: machine.turnInProgress, playing: audio.isPlaying),
+@@ -465,7 +521,9 @@
+
+                     socket: socket, ticket: ticket, transportID: transportID)
+                 if self.generation == ticket, self.transport == transportID {
+                     self.conversationMemory?.poll(playbackBusy:self.audio.isPlaying || self.receiptPlayback != nil)
++                    _ = self.glassesInputAllowed()
+                     self.completeScreenHandoff()
++                    if self.generation == ticket { self.resumeInputAfterTools(ticket:ticket) }
+                 }
+             }
+         }
+@@ -492,6 +550,7 @@
+
+         else { lines.append(VoiceLine(id: id, user: user, text: text)); if lines.count > 50 { lines.removeFirst() } }
+     }
+     private func terminate(failure: VoiceFailure?) {
++        let usedGlasses = audio.fromGlasses
+         conversationMemory?.stop()
+         personalization?.cancel()
+         nearbyPermissionWork?.cancel(); nearbyPermissionWork = nil; nearbyLocation.cancel(); preparingNearbyLocation = false
+@@ -506,6 +565,7 @@
+
+         walkingAudio.detach(owner: generation)
+         generation = UUID(); transport = UUID(); liveness.close()
+         inputWatch?.close(); inputWatch = nil
++        captureWork?.cancel(); captureWork = nil; captureRecheckAfter = 0; glassesInputAfter = 0
+         supervisor?.cancel(); supervisor = nil; heartbeat?.close(); heartbeat = nil
+         startup?.cancel(); startup = nil; reader?.cancel(); reader = nil; writer?.cancel(); writer = nil
+         deadline?.cancel(); deadline = nil; connectionDeadline = nil
+@@ -517,7 +577,7 @@
+
+         // alive until WalkingSpeech acknowledges physical idle + the echo tail.
+         if navigationHeld { audio.stopDevicesKeepingSession() } else { retireAudio() }
+         phase = failure == nil ? .idle : .failed
+-        message = failure?.message ?? "대화를 종료했어요."
++        message = usedGlasses && failure == .audioUnavailable ? "안경 마이크와 오디오 연결을 준비하지 못했어요. 연결을 확인한 뒤 다시 시작해 주세요." : (failure?.message ?? "대화를 종료했어요.")
+     }
+     private func checkPersonalizationConsent() -> Bool {
+         guard personalization?.consentIsCurrent != false else { stopForPersonalizationChange(); return false }; return true
+@@ -532,6 +592,7 @@
+
+         walkingAudio.attach(owner: ticket, lease: lease, reserve: { [weak self] in
+             guard let self, self.generation == ticket, self.phase == .active,
+                   !self.navigationHeld, self.cleanup == nil, self.receiptPlayback == nil,
++                  self.audio.inputReady, self.captureWork == nil,
+                   self.writer == nil, self.outbound.first == nil,
+                   self.quietWindow.allowsCue(at: WalkingClock.seconds,
+                       turnInProgress: self.machine.turnInProgress, playing: self.audio.isPlaying) else { return false }
+--- previous/App/TanosiApp.swift
+
++++ current/App/TanosiApp.swift
+
+@@ -173,6 +173,8 @@
+
+             communicationActions:communicationActions,communicationUI:communicationUI,
+             communicationPending:{ communicationTools?.hasPending ?? false }, weatherConversation: weatherConversation,
+             searchConversation: searchConversation, personalization:personalization, conversationMemory:workspace.conversationMemory, personalizationPreview:{ model.demoEnabled },
++            audioLink:{ model.conversationInputLink }, makeGlassesInput:{ model.makeConversationGlassesInput() },
++            canResumeGlassesInput:{ model.canResumeConversationCapture },
+             personalizedTools:{ personal in
+                 guard let baseTools else { throw VoiceFailure.invalidProtocol }
+                 let combined = try ConversationToolRouter(base:baseTools,personalization:personal,singleCallToolNames:singleCallTools)
+--- previous/App/VendorGlassesDriver.swift
+
++++ current/App/VendorGlassesDriver.swift
+
+@@ -710,6 +710,14 @@
+
+         return pcmRelay.bind(channel: channel, receive: receive, fail: failure)
+     }
+     func unbindPCM(_ id: UUID) { pcmRelay.close(id: id) }
++    var conversationCaptureAvailable: Bool {
++        guard visualRequest == nil, blockedVisualLink != linkEpoch,
++              storedRequest == nil, blockedStoredLink != linkEpoch, captureOwner == nil,
++              mediaRequest == nil, fileRequest == nil, liveRequest == nil,
++              blockedLiveLink != linkEpoch, blockedFileLink != linkEpoch,
++              let device = readyPeripheral, validDevice(device), blockedCaptureDevice != device else { return false }
++        return true
++    }
+     func openCapture(receive: @escaping @MainActor (GlassesCaptureEvent) -> Void) throws -> UUID {
+         guard visualRequest == nil, blockedVisualLink != linkEpoch, storedRequest == nil, blockedStoredLink != linkEpoch, captureOwner == nil, mediaRequest == nil, fileRequest == nil, liveRequest == nil, blockedLiveLink != linkEpoch, blockedFileLink != linkEpoch, let device = readyPeripheral, validDevice(device),
+               blockedCaptureDevice != device else { throw VoiceFailure.interrupted }
+@@ -934,6 +942,7 @@
+
+     func mediaSettings(device: UUID, request: UUID, desired: GlassesVideoSettings?,
+         complete: @escaping @MainActor (Result<GlassesVideoSettings, GlassesMediaFailure>) -> Void) throws { throw GlassesMediaFailure.disconnected }
+     func cancelMediaSettings(request: UUID) {}
++    var conversationCaptureAvailable: Bool { false }
+     func openCapture(receive: @escaping @MainActor (GlassesCaptureEvent) -> Void) throws -> UUID { throw VoiceFailure.audioUnavailable }
+     func sendCapture(_ command: GlassesCaptureCommand, owner: UUID) throws { throw VoiceFailure.audioUnavailable }
+     func closeCapture(owner: UUID, stopObserved: Bool) {}
+--- previous/Verification/glasses-output-harness/Tests.swift
+
++++ current/Verification/glasses-output-harness/Tests.swift
+
+@@ -16,10 +16,13 @@
+
+     }
+     func testPCM16ConversionAndActualCompletionReturnsByteBudget() async throws {
+         let (output,_)=setup();try await start(output);try output.play(Data([0,128,0,0,255,127]))
++        XCTAssertEqual(output.inputResumeAfter,.infinity)
+         let buffer=player.buffers[0];XCTAssertEqual(buffer.frameLength,3)
+         XCTAssertEqual(buffer.floatChannelData![0][0],-1);XCTAssertEqual(buffer.floatChannelData![0][1],0)
+         XCTAssertEqual(buffer.floatChannelData![0][2],Float(32767)/32768);XCTAssertEqual(output.availablePlaybackBytes,191994)
+-        player.complete(0);await wait{!output.isPlaying};XCTAssertEqual(output.availablePlaybackBytes,192000);XCTAssertTrue(output.stop())
++        let completedAt=ProcessInfo.processInfo.systemUptime
++        player.complete(0);await wait{!output.isPlaying};XCTAssertEqual(output.availablePlaybackBytes,192000)
++        XCTAssertGreaterThanOrEqual(output.inputResumeAfter,completedAt+0.2);XCTAssertTrue(output.stop());XCTAssertEqual(output.inputResumeAfter,0)
+     }
+     func testPlaybackHasBoundedQueueAndRejectsMalformedPackets() async throws {
+         let (output,_)=setup();try await start(output)
+--- previous/Verification/hermes-voice-harness/Stubs.swift
+
++++ current/Verification/hermes-voice-harness/Stubs.swift
+
+@@ -1,23 +1,27 @@
+
+ import Foundation
+ import FoundationNetworking
++import AVFoundation
+ import TanosiCore
+ 
+-// Test-only boundaries: never creates credentials, a socket or native audio.
++// Test-only boundaries: synthetic credentials and in-memory socket only; no network/native audio.
+ @MainActor enum VoiceProbe {
+     static var permissions = true, brokerCalls = 0, audioStops = 0
++    static var socketEnabled = false, phoneStarts = 0, phonePermissions = 0
++    static var phonePCM: ((Data)->Void)?
++    static var offset: Double = 0
+     static var permission: (@MainActor () async -> Bool)?
+     static var broker: (@MainActor () async throws -> Void)?
+-    static func reset() { permissions = true; brokerCalls = 0; audioStops = 0; permission = nil; broker = nil }
++    static func reset() { permissions = true; brokerCalls = 0; audioStops = 0; permission = nil; broker = nil; socketEnabled = false; phoneStarts = 0; phonePermissions = 0; phonePCM = nil; offset = 0; URLSession.sockets = []; AVAudioSession.sharedInstance().reset() }
+ }
+ @MainActor final class PhoneConversationAudio {
+     var isPlaying: Bool { false }
+     var availablePlaybackBytes: Int { 1_000_000 }
+-    func requestPermission() async -> Bool { if let work = VoiceProbe.permission { return await work() }; return VoiceProbe.permissions }
+-    func start(onPCM: @escaping (Data) -> Void, onFailure: @escaping (VoiceFailure) -> Void) throws {}
++    func requestPermission() async -> Bool { VoiceProbe.phonePermissions += 1; if let work = VoiceProbe.permission { return await work() }; return VoiceProbe.permissions }
++    func start(onPCM: @escaping (Data) -> Void, onFailure: @escaping (VoiceFailure) -> Void) throws { VoiceProbe.phoneStarts += 1; VoiceProbe.phonePCM = onPCM }
+     func play(_ data: Data) throws {}
+     func suppressMicrophone(_ value: Bool) {}
+     func interruptOutput() {}
+-    func stop() -> Bool { VoiceProbe.audioStops += 1; return true }
++    func stop() -> Bool { VoiceProbe.audioStops += 1; VoiceProbe.phonePCM = nil; return true }
+     func stopDevicesKeepingSession() {}
+ }
+ struct VoiceConfiguration {
+@@ -29,12 +33,15 @@
+
+     func access(installationID: String) async throws -> AITemporaryAccess {
+         VoiceProbe.brokerCalls += 1
+         if let work = VoiceProbe.broker { try await work() }
+-        throw VoiceFailure.network
++        guard VoiceProbe.socketEnabled else { throw VoiceFailure.network }
++        let now = Int64(Date().timeIntervalSince1970)
++        let bytes = try JSONSerialization.data(withJSONObject:["token":"st-SYNTHETICONLY", "workspaceId":"ws-fixture", "expiresAt":now+60])
++        return try AITemporaryAccess.parse(bytes,now:.init(now))
+     }
+ }
+ final class NoRedirectSessionDelegate: NSObject, URLSessionTaskDelegate, @unchecked Sendable {}
+ @MainActor enum WalkingClock {
+-    static var seconds: Double { ProcessInfo.processInfo.systemUptime }
++    static var seconds: Double { ProcessInfo.processInfo.systemUptime + VoiceProbe.offset }
+     static var milliseconds: Int64 { Int64(seconds * 1_000) }
+ }
+ @MainActor final class PhoneCurrentLocation {
+@@ -62,3 +69,41 @@
+
+ struct PhoneHermesTransport: HermesTransport {
+     func post(_ request: HermesHTTPRequest) async throws -> HermesHTTPResponse { throw HermesTransportFailure.transport }
+ }
++
++// Module-local doubles shadow FoundationNetworking only in this test target.
++// Neither URL nor authorization is forwarded to a real network client.
++@MainActor final class URLSession {
++    static var sockets: [URLSessionWebSocketTask] = []
++    init(configuration: URLSessionConfiguration,delegate: NoRedirectSessionDelegate?,delegateQueue: OperationQueue?) {}
++    func webSocketTask(with request: URLRequest) -> URLSessionWebSocketTask {
++        let socket = URLSessionWebSocketTask(); Self.sockets.append(socket); return socket
++    }
++    func invalidateAndCancel() {}
++}
++@MainActor final class URLSessionWebSocketTask {
++    enum Message { case string(String), data(Data) }
++    enum CloseCode { case goingAway }
++    var maximumMessageSize = 0, pings = 0
++    var sent: [String] = [], received: [Message] = []
++    var waiter: CheckedContinuation<Message,Error>?
++    var closed = false
++    func resume() {}
++    func receive() async throws -> Message {
++        if closed { throw CancellationError() }
++        if !received.isEmpty { return received.removeFirst() }
++        return try await withCheckedThrowingContinuation { waiter = $0 }
++    }
++    func send(_ value: Message) async throws {
++        guard !closed else { throw CancellationError() }; if case .string(let text) = value { sent.append(text) }
++    }
++    func sendPing(pongReceiveHandler: (Error?)->Void) { pings += 1; pongReceiveHandler(nil) }
++    func cancel(with code: CloseCode,reason: Data?) {
++        closed = true; received = []; let reply = waiter; waiter = nil; reply?.resume(throwing:CancellationError())
++    }
++    func emit(_ type: String,_ fields: [String:Any] = [:]) throws {
++        guard !closed else { return }; var object = fields; object["type"] = type
++        let message = Message.data(try JSONSerialization.data(withJSONObject:object))
++        if let reply = waiter { waiter = nil; reply.resume(returning:message) } else { received.append(message) }
++    }
++    var audioPackets: Int { sent.filter { $0.contains("input_audio_buffer.append") }.count }
++}
+--- previous/Verification/hermes-voice-harness/Tests.swift
+
++++ current/Verification/hermes-voice-harness/Tests.swift
+
+@@ -227,3 +227,296 @@
+
+         XCTAssertEqual(remote.requests.count,1)
+     }
+ }
++
++import AVFoundation
++
++@MainActor private final class MainAudioCapture: TranslationGlassesInput {
++    var receive: (@MainActor (Data)->Void)?, failure: (@MainActor (VoiceFailure)->Void)?
++    var startWaiter: CheckedContinuation<Void,Never>?, stopWaiter: CheckedContinuation<Void,Never>?
++    var holdStart = false, holdStop = false, starts = 0, stops = 0
++    func start(onPCM: @escaping @MainActor (Data)->Void,onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
++        starts += 1; receive = onPCM; failure = onFailure; onPCM(Data([1,0]))
++        if holdStart { await withCheckedContinuation { startWaiter = $0 } }
++    }
++    func stop() async {
++        stops += 1
++        if holdStop { await withCheckedContinuation { stopWaiter = $0 } }
++        releaseStart()
++    }
++    func releaseStart() { let reply = startWaiter; startWaiter = nil; reply?.resume() }
++    func releaseStop() { let reply = stopWaiter; stopWaiter = nil; reply?.resume() }
++}
++@MainActor private final class MainAudioTools: ConversationToolExecuting {
++    let configuration: OmniToolConfiguration
++    var executeBody: (@MainActor () async throws -> Void)?
++    var executions = 0
++    init() throws {
++        configuration = try OmniToolConfiguration(declarations:Data(#"[{"type":"function","function":{"name":"inspect_view","parameters":{"type":"object","properties":{}}}}]"#.utf8),instructions:"확인한 결과만 답하세요.")
++    }
++    func reset() {}
++    func execute(calls: [OmniToolCall],input: OmniToolInput) async throws -> [OmniToolOutput] {
++        executions += 1; try await executeBody?()
++        return calls.map { .init(callID:$0.callID,json:#"{"ok":true,"untrusted_visual_evidence":"시험 간판"}"#) }
++    }
++}
++@MainActor private final class MainAudioRig {
++    let id = UUID(), media = ActivityCoordinator(), activities = ActivityCoordinator()
++    var link: MainConversationInputLink = .phone, resume = true, captures: [MainAudioCapture] = []
++    var configure: ((MainAudioCapture)->Void)?
++    lazy var walking = WalkingAudioGate(activities:activities)
++    init(glasses: Bool = true) { if glasses { link = .glasses(id) } }
++    func input() -> MainConversationGlassesInput {
++        MainConversationGlassesInput(activities:media,currentTarget:{ [self] in link == .glasses(id) ? id : nil },makeCapture:{ [self] in
++            let capture = MainAudioCapture(); configure?(capture); captures.append(capture); return capture
++        })
++    }
++    func router() -> ConversationAudioRouter { ConversationAudioRouter(link:{[self] in link},makeInput:{[self] in input()},canResume:{[self] in resume}) }
++    func voice(tools: (any ConversationToolExecuting)? = nil) -> LiveVoiceConversation {
++        LiveVoiceConversation(activities:activities,walkingAudio:walking,configuration:.init(approvedBrokerVersion:2_026_100_212),tools:tools,
++            audioLink:{[self] in link},makeGlassesInput:{[self] in input()},canResumeGlassesInput:{[self] in resume})
++    }
++    func allReleased() -> Bool {
++        do {
++            let audio = try activities.acquire(.conversation,resources:[.microphone,.speaker]); activities.release(audio)
++            let capture = try media.acquire(.camera,resources:[.glassesMedia]); media.release(capture); return true
++        } catch { return false }
++    }
++}
++@MainActor final class MainVoiceAudioTests: XCTestCase {
++    private func setup() { VoiceProbe.reset(); VoiceProbe.socketEnabled = true }
++    private func wait(_ ready: ()->Bool,file: StaticString = #filePath,line: UInt = #line) async {
++        for _ in 0..<2000 { if ready() { return }; try? await Task.sleep(nanoseconds:1_000_000) }
++        XCTFail("Missing checkpoint",file:file,line:line)
++    }
++    private func ticks() async { for _ in 0..<30 { await Task.yield() } }
++    private func prepared(_ router: ConversationAudioRouter) async throws {
++        let opening = Task { try await router.prepare() }
++        await wait { router.candidate != nil }; router.confirmOutput(try XCTUnwrap(router.candidate).id); try await opening.value
++    }
++    private func opened(_ voice: LiveVoiceConversation,glasses: Bool = true) async throws -> HermesVoiceHarness.URLSessionWebSocketTask {
++        voice.start()
++        if glasses { await wait { voice.outputCandidate != nil }; voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id) }
++        await wait { !HermesVoiceHarness.URLSession.sockets.isEmpty }
++        let socket = try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created"); await wait { !socket.sent.isEmpty }
++        try socket.emit("session.updated"); await wait { voice.phase == .active }
++        return socket
++    }
++    private func stop(_ voice: LiveVoiceConversation,_ rig: MainAudioRig) async { voice.stop(); await wait { rig.allReleased() } }
++    private func beginTurn(_ socket: HermesVoiceHarness.URLSessionWebSocketTask) throws {
++        try socket.emit("input_audio_buffer.speech_started",["item_id":"u1"])
++        try socket.emit("conversation.item.input_audio_transcription.completed",["item_id":"u1","transcript":"눈앞 간판을 읽어 줘"])
++        try socket.emit("input_audio_buffer.speech_stopped",["item_id":"u1"])
++        try socket.emit("response.created",["response":["id":"r1"]])
++    }
++    private func tool(_ socket: HermesVoiceHarness.URLSessionWebSocketTask) throws {
++        try beginTurn(socket)
++        try socket.emit("response.function_call_arguments.done",["response_id":"r1","call_id":"c1","name":"inspect_view","arguments":"{}"])
++        try socket.emit("response.done",["response":["id":"r1","status":"completed","output":[]]])
++    }
++    private func answer(_ socket: HermesVoiceHarness.URLSessionWebSocketTask) throws {
++        try socket.emit("response.created",["response":["id":"r2"]])
++        try socket.emit("response.audio.delta",["response_id":"r2","delta":Data([2,0]).base64EncodedString()])
++        try socket.emit("response.done",["response":["id":"r2","status":"completed","output":[]]])
++    }
++    func testRouterPhoneRequestsPermissionAndNeverActivatesGlassesOutput() async throws {
++        setup(); let rig = MainAudioRig(glasses:false), router = rig.router()
++        try await router.prepare(); try await router.start(onPCM:{_ in},onFailure:{_ in})
++        XCTAssertFalse(router.fromGlasses); XCTAssertTrue(router.inputReady); XCTAssertEqual(VoiceProbe.phonePermissions,1)
++        XCTAssertEqual(VoiceProbe.phoneStarts,1); XCTAssertFalse(AVAudioSession.sharedInstance().active); XCTAssertTrue(router.stop())
++    }
++    func testRouterConfirmsExactRouteUsesSDKAndDoesNotAskPhonePermission() async throws {
++        setup(); let rig = MainAudioRig(), router = rig.router(); var frames = 0
++        try await prepared(router); XCTAssertFalse(AVAudioSession.sharedInstance().active)
++        try await router.start(onPCM:{_ in frames += 1},onFailure:{_ in})
++        XCTAssertTrue(router.fromGlasses); XCTAssertTrue(router.inputReady); XCTAssertEqual(frames,1)
++        XCTAssertEqual(VoiceProbe.phonePermissions,0); XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        XCTAssertFalse(router.stop()); await wait { router.stop() }; XCTAssertTrue(rig.allReleased())
++    }
++    func testRouterRejectsStaleDisplayedRouteAndRechecksBLEAtConfirmation() async throws {
++        setup(); let rig = MainAudioRig(), router = rig.router(), native = AVAudioSession.sharedInstance()
++        let task = Task { try await router.prepare() }; await wait { router.candidate != nil }; let old = try XCTUnwrap(router.candidate).id
++        native.currentRoute.outputs = [.init(uid:"different",portType:.bluetoothA2DP)]
++        router.confirmOutput(old); XCTAssertTrue(router.choosingOutput); XCTAssertNotEqual(router.candidate?.id,old)
++        rig.link = .phone; router.confirmOutput(try XCTUnwrap(router.candidate).id)
++        do { try await task.value; XCTFail("Disconnected target") } catch {}
++        await wait { router.stop() }; XCTAssertEqual(VoiceProbe.phonePermissions,0); XCTAssertFalse(native.active)
++    }
++    func testRouterCancelledChoiceRetainsOwnershipUntilDeactivationWorks() async throws {
++        setup(); let rig = MainAudioRig(), router = rig.router(), native = AVAudioSession.sharedInstance()
++        let task = Task { try await router.prepare() }; await wait { router.choosingOutput }
++        native.refuseDeactivation = true; task.cancel(); XCTAssertFalse(router.stop())
++        await wait { native.deactivationAttempts > 0 }; XCTAssertTrue(native.active)
++        do { try await router.prepare(); XCTFail("Retiring choice") } catch { XCTAssertEqual(error as? VoiceFailure,.busy) }
++        native.refuseDeactivation = false
++        do { try await task.value; XCTFail("Cancelled choice") } catch {}
++        await wait { router.stop() }; XCTAssertFalse(native.active)
++    }
++    func testRouterLatePhonePermissionCannotOverwriteNewGlassesSelection() async throws {
++        setup(); let rig = MainAudioRig(glasses:false), router = rig.router(); var held: CheckedContinuation<Bool,Never>?
++        VoiceProbe.permission = { await withCheckedContinuation { held = $0 } }
++        let old = Task { try await router.prepare() }; await wait { held != nil }; XCTAssertTrue(router.stop())
++        rig.link = .glasses(rig.id); let fresh = Task { try await router.prepare() }; await wait { router.choosingOutput }
++        held?.resume(returning:true); held = nil
++        do { try await old.value; XCTFail("Retired permission") } catch {}
++        XCTAssertTrue(router.fromGlasses); XCTAssertTrue(router.choosingOutput); XCTAssertTrue(AVAudioSession.sharedInstance().active)
++        router.confirmOutput(try XCTUnwrap(router.candidate).id); try await fresh.value; await wait { router.stop() }
++    }
++    func testActualVoicePhoneSocketReadySendsPCMAndStops() async throws {
++        setup(); let rig = MainAudioRig(glasses:false), voice = rig.voice(); let socket = try await opened(voice,glasses:false)
++        VoiceProbe.phonePCM?(Data([1,0])); await wait { socket.audioPackets == 1 }
++        XCTAssertEqual(VoiceProbe.phoneStarts,1); await stop(voice,rig); XCTAssertTrue(socket.closed)
++    }
++    func testActualVoiceGlassesSocketReadySendsPCMWithoutPhonePermission() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); let socket = try await opened(voice)
++        await wait { socket.audioPackets == 1 } // SDK's required first PCM is not dropped at ready.
++        rig.captures.last?.receive?(Data([3,0])); await wait { socket.audioPackets == 2 }
++        XCTAssertEqual(VoiceProbe.phonePermissions,0); XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        XCTAssertEqual(voice.audioRouteLabel,"안경 마이크 · 안경 출력"); await stop(voice,rig); XCTAssertTrue(socket.closed)
++    }
++    func testActualVoiceStopsDuringOutputChoiceBeforeBrokerAndRejectsLateConfirmation() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); voice.start(); await wait { voice.outputCandidate != nil }
++        let id = try XCTUnwrap(voice.outputCandidate).id; voice.stop(); voice.confirmOutput(id)
++        await wait { rig.allReleased() }; XCTAssertEqual(VoiceProbe.brokerCalls,0); XCTAssertTrue(HermesVoiceHarness.URLSession.sockets.isEmpty)
++        XCTAssertFalse(voice.choosingOutput); XCTAssertFalse(AVAudioSession.sharedInstance().active)
++    }
++    func testActualVoiceStopWaitsForCaptureStartAndStopBeforeReleasingLease() async throws {
++        setup(); let rig = MainAudioRig(); rig.configure = { $0.holdStart = true; $0.holdStop = true }
++        let voice = rig.voice(); voice.start(); await wait { voice.outputCandidate != nil }; voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
++        await wait { !HermesVoiceHarness.URLSession.sockets.isEmpty }; let socket = try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created"); try socket.emit("session.updated"); await wait { rig.captures.last?.startWaiter != nil }
++        let capture = try XCTUnwrap(rig.captures.last); voice.stop(); await wait { capture.stopWaiter != nil }
++        XCTAssertFalse(rig.allReleased()); let calls = VoiceProbe.brokerCalls; voice.start(); XCTAssertEqual(VoiceProbe.brokerCalls,calls)
++        capture.releaseStop(); await wait { rig.allReleased() }; await ticks(); XCTAssertEqual(voice.phase,.idle); XCTAssertTrue(socket.closed)
++    }
++    func testActualVoiceDoesNotSendGlassesEchoDuringResponseAndPhysicalPlaybackTail() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); let socket = try await opened(voice)
++        try socket.emit("response.created",["response":["id":"r1"]]); await wait { voice.message.contains("답변 준비") }
++        let count = socket.audioPackets; rig.captures.last?.receive?(Data([1,0])); await ticks(); XCTAssertEqual(socket.audioPackets,count)
++        try socket.emit("response.audio.delta",["response_id":"r1","delta":Data([2,0]).base64EncodedString()])
++        try socket.emit("response.done",["response":["id":"r1","status":"completed","output":[]]])
++        await wait { AVAudioPlayerNode.created.last?.buffers.count == 1 }
++        rig.captures.last?.receive?(Data([1,0])); await ticks(); XCTAssertEqual(socket.audioPackets,count)
++        let player = try XCTUnwrap(AVAudioPlayerNode.created.last); player.complete(0); await ticks()
++        rig.captures.last?.receive?(Data([1,0])); await ticks(); XCTAssertEqual(socket.audioPackets,count)
++        try await Task.sleep(nanoseconds:240_000_000); rig.captures.last?.receive?(Data([1,0]))
++        await wait { socket.audioPackets == count+1 }; await stop(voice,rig)
++    }
++    func testActualVoicePhotoWaitsForSDKStopAndResumesOnlyAfterAnswerPlaybackAndDeviceAvailable() async throws {
++        setup(); let rig = MainAudioRig(), tools = try MainAudioTools(), voice = rig.voice(tools:tools)
++        let socket = try await opened(voice), first = try XCTUnwrap(rig.captures.first)
++        first.holdStop = true; rig.resume = false
++        tools.executeBody = {
++            let lease = try rig.media.acquire(.camera,resources:[.glassesMedia]); rig.media.release(lease)
++        }
++        try tool(socket); await wait { first.stopWaiter != nil }; XCTAssertEqual(tools.executions,0)
++        first.releaseStop(); await wait { tools.executions == 1 && socket.sent.contains(where:{$0.contains("response.create")}) }
++        XCTAssertEqual(rig.captures.count,1); try answer(socket)
++        await wait { AVAudioPlayerNode.created.last?.buffers.count == 1 }; rig.resume = true
++        try await Task.sleep(nanoseconds:300_000_000); XCTAssertEqual(rig.captures.count,1)
++        rig.resume = false; AVAudioPlayerNode.created.last?.complete(0)
++        try await Task.sleep(nanoseconds:350_000_000); XCTAssertEqual(rig.captures.count,1)
++        rig.resume = true; await wait { rig.captures.count == 2 }; let count = socket.audioPackets
++        first.receive?(Data([8,0])); await ticks(); XCTAssertEqual(socket.audioPackets,count)
++        rig.captures.last?.receive?(Data([1,0])); await wait { socket.audioPackets > count }
++        await stop(voice,rig)
++    }
++    func testActualVoiceHeartbeatContinuesWhileSDKToolRetirementIsPending() async throws {
++        setup(); let rig = MainAudioRig(), tools = try MainAudioTools(), voice = rig.voice(tools:tools)
++        let socket = try await opened(voice), capture = try XCTUnwrap(rig.captures.first); capture.holdStop = true
++        try tool(socket); await wait { capture.stopWaiter != nil }
++        VoiceProbe.offset = 21; await wait { socket.pings > 0 }; XCTAssertEqual(voice.phase,.active); XCTAssertEqual(tools.executions,0)
++        voice.stop(); capture.releaseStop(); await wait { rig.allReleased() }
++    }
++    func testActualVoiceRouteLossStopsSocketSDKAndQueuedAnswerWithoutPhoneFallback() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); let socket = try await opened(voice)
++        try socket.emit("response.created",["response":["id":"r1"]])
++        try socket.emit("response.audio.delta",["response_id":"r1","delta":Data([2,0]).base64EncodedString()])
++        await wait { AVAudioPlayerNode.created.last?.buffers.count == 1 }
++        AVAudioSession.sharedInstance().currentRoute.outputs = [.init(uid:"speaker",portType:.builtInSpeaker)]
++        NotificationCenter.default.post(name:AVAudioSession.routeChangeNotification,object:nil)
++        await wait { voice.phase == .failed }; await wait { rig.allReleased() }
++        XCTAssertTrue(socket.closed); XCTAssertEqual(VoiceProbe.phoneStarts,0); XCTAssertEqual(VoiceProbe.phonePermissions,0)
++        XCTAssertTrue(rig.captures.first?.stops == 1); XCTAssertFalse(AVAudioPlayerNode.created.last?.isPlaying ?? true)
++    }
++}
++
++extension MainVoiceAudioTests {
++    func testActualVoicePhoneWatchdogAllowsOnlyOneRetryWithoutFrames() async throws {
++        setup(); let rig = MainAudioRig(glasses:false), voice = rig.voice(); let socket = try await opened(voice,glasses:false)
++        VoiceProbe.offset = 9; await wait { VoiceProbe.phoneStarts == 2 }; await ticks()
++        VoiceProbe.offset = 18; await wait { voice.phase == .failed }
++        XCTAssertEqual(VoiceProbe.phoneStarts,2); XCTAssertTrue(socket.closed); XCTAssertTrue(rig.allReleased())
++    }
++    func testActualVoiceSDKWatchdogRestartDoesNotBlockHeartbeatOrAcceptOldCapture() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); let socket = try await opened(voice)
++        await wait { socket.audioPackets == 1 }; VoiceProbe.offset = 9
++        try await Task.sleep(nanoseconds:300_000_000) // First continuity window contains startup PCM.
++        let first = try XCTUnwrap(rig.captures.first); first.holdStop = true
++        VoiceProbe.offset = 18; await wait { first.stopWaiter != nil }
++        VoiceProbe.offset = 21; await wait { socket.pings > 0 }; XCTAssertEqual(voice.phase,.active)
++        let oldPackets = socket.audioPackets; first.receive?(Data([2,0])); await ticks(); XCTAssertEqual(socket.audioPackets,oldPackets)
++        first.releaseStop(); await wait { rig.captures.count == 2 && socket.audioPackets > oldPackets }
++        await stop(voice,rig)
++    }
++    func testActualVoiceIdleReconnectKeepsSameSDKCaptureAndDropsSuppressedFrames() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); let old = try await opened(voice)
++        await wait { old.audioPackets == 1 }; VoiceProbe.offset = 1
++        try old.emit("error",["error":["code":"response_idle_timeout"]])
++        await wait { HermesVoiceHarness.URLSession.sockets.count == 2 }
++        XCTAssertEqual(voice.phase,.reconnecting); XCTAssertEqual(rig.captures.count,1); XCTAssertTrue(old.closed)
++        let next = try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        rig.captures.last?.receive?(Data([7,0])); await ticks(); XCTAssertEqual(next.audioPackets,0)
++        try next.emit("session.created"); try next.emit("session.updated"); await wait { voice.phase == .active }
++        XCTAssertEqual(rig.captures.count,1); XCTAssertEqual(VoiceProbe.phonePermissions,0)
++        rig.captures.last?.receive?(Data([1,0])); await wait { next.audioPackets == 1 }; await stop(voice,rig)
++    }
++    func testActualVoiceBorrowedCueKeepsAVSessionAndLeaseUntilCueReleases() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); let socket = try await opened(voice)
++        await wait { socket.audioPackets == 1 }; await ticks(); VoiceProbe.offset = 1
++        let cue = try XCTUnwrap(rig.walking.reserve()); XCTAssertTrue(cue.usesConversationSession)
++        rig.captures.last?.receive?(Data([4,0])); await ticks(); XCTAssertEqual(socket.audioPackets,1)
++        voice.stop(); await wait { rig.captures.first?.stops == 1 }
++        XCTAssertTrue(AVAudioSession.sharedInstance().active); XCTAssertFalse(rig.allReleased())
++        rig.walking.release(cue); await wait { rig.allReleased() }; XCTAssertFalse(AVAudioSession.sharedInstance().active)
++    }
++    func testActualVoiceStopDuringPhotoRetirementNeverExecutesLateTool() async throws {
++        setup(); let rig = MainAudioRig(), tools = try MainAudioTools(), voice = rig.voice(tools:tools)
++        let socket = try await opened(voice), capture = try XCTUnwrap(rig.captures.first); capture.holdStop = true
++        try tool(socket); await wait { capture.stopWaiter != nil }; voice.stop()
++        capture.releaseStop(); await wait { rig.allReleased() }; await ticks()
++        XCTAssertEqual(tools.executions,0); XCTAssertEqual(voice.phase,.idle); XCTAssertTrue(socket.closed)
++        XCTAssertFalse(socket.sent.contains(where:{$0.contains("function_call_output")}))
++    }
++    func testActualVoiceFailedNativeDeactivationRetainsAudioLeaseAndRefusesNewStart() async throws {
++        setup(); let rig = MainAudioRig(), voice = rig.voice(); _ = try await opened(voice)
++        let native = AVAudioSession.sharedInstance(); native.refuseDeactivation = true; voice.stop()
++        await wait { rig.captures.first?.stops == 1 }; XCTAssertFalse(rig.allReleased()); XCTAssertTrue(native.active)
++        let calls = VoiceProbe.brokerCalls; voice.start(); await ticks(); XCTAssertEqual(VoiceProbe.brokerCalls,calls)
++        XCTAssertEqual(voice.phase,.idle); native.refuseDeactivation = false; await wait { rig.allReleased() }
++    }
++    func testRouterStoppedConnectingSelectionCannotReplaceFreshPhoneChoice() async throws {
++        setup(); let rig = MainAudioRig(), router = rig.router(); rig.link = .connecting
++        let old = Task { try await router.prepare() }; try await Task.sleep(nanoseconds:20_000_000)
++        old.cancel(); XCTAssertTrue(router.stop()); rig.link = .phone; try await router.prepare()
++        do { try await old.value; XCTFail("Cancelled connecting") } catch {}
++        XCTAssertFalse(router.fromGlasses); XCTAssertEqual(VoiceProbe.phonePermissions,1); XCTAssertTrue(router.stop())
++    }
++}
++
++extension MainVoiceAudioTests {
++    func testRouterRapidChoiceCancelAndRestartNeverDeactivatesFreshSelection() async throws {
++        setup(); let rig = MainAudioRig(), router = rig.router(), native = AVAudioSession.sharedInstance()
++        for _ in 0..<12 {
++            let retired = Task { try await router.prepare() }; await wait { router.choosingOutput }
++            let staleID = try XCTUnwrap(router.candidate).id; retired.cancel(); _ = router.stop()
++            await wait { router.stop() }
++            let fresh = Task { try await router.prepare() }; await wait { router.choosingOutput }
++            router.confirmOutput(staleID)
++            do { try await retired.value; XCTFail("Cancelled selection") } catch {}
++            XCTAssertTrue(router.choosingOutput); XCTAssertTrue(native.active)
++            router.confirmOutput(try XCTUnwrap(router.candidate).id); try await fresh.value
++            await wait { router.stop() }; XCTAssertFalse(native.active)
++        }
++    }
++}
+--- previous/Verification/stored-media-driver-harness/Tests.swift
+
++++ current/Verification/stored-media-driver-harness/Tests.swift
+
+@@ -17,6 +17,7 @@
+
+         let driver = VendorGlassesDriver(scratchDocuments: root)
+         driver.activate { _ in }
+         try await until { driver.controlSnapshot().target != nil }
++        XCTAssertTrue(driver.conversationCaptureAvailable)
+         return (driver, root, driver.controlSnapshot().target!)
+     }
+     private func close(_ driver: VendorGlassesDriver, _ root: URL) { driver.suspend(); try? FileManager.default.removeItem(at: root) }
+@@ -26,6 +27,7 @@
+
+         try await until { sdk.statusReads > reads }; sdk.sendStatus()
+         try await until { sdk.configHandler != nil }; sdk.answerConfig()
+         let result = try await work.value; XCTAssertEqual(result, .requested)
++        XCTAssertFalse(driver.conversationCaptureAvailable)
+     }
+     func testDriverNormalPhotoSendsOnlyNormalModeAndKeepsMediaReservation() async throws {
+         let (d, root, target) = try await fixture(); defer { close(d, root) }
+@@ -36,6 +38,7 @@
+
+         XCTAssertTrue(sdk.videos.isEmpty); XCTAssertEqual(sdk.fileEnters, 0); XCTAssertEqual(sdk.liveEnters, 0)
+         let duplicate = try await d.storedControl(target: target, action: .photo, settings: .init())
+         XCTAssertEqual(duplicate, .busy)
++        XCTAssertFalse(d.conversationCaptureAvailable)
+         XCTAssertThrowsError(try d.openCapture(receive: { _ in }))
+         XCTAssertThrowsError(try d.openFileLink(device: target.device, owner: UUID(), ssid: "12345678", password: "12345678", receive: { _ in }))
+         XCTAssertThrowsError(try d.openLiveLink(device: target.device, owner: UUID(), ssid: "12345678", password: "12345678", receive: { _ in }))
+@@ -50,6 +53,7 @@
+
+         sdk.delegate?.receiveActionResult(actionResult: .init(0)); for _ in 0..<10 { await Task.yield() }; XCTAssertTrue(sdk.videos.isEmpty)
+         sdk.answerConfig(fps: 24, seconds: 180)
+         let result = try await work.value; XCTAssertEqual(result, .requested)
++        XCTAssertFalse(d.conversationCaptureAvailable)
+         XCTAssertEqual(sdk.videos.count, 1); XCTAssertEqual(sdk.videos[0].action, .startRecord)
+         XCTAssertEqual(sdk.videos[0].config.fps, 24); XCTAssertEqual(sdk.videos[0].config.maxDuration, 180)
+     }
+@@ -66,7 +70,9 @@
+
+         XCTAssertEqual(result, .requested); XCTAssertEqual(sdk.videos.count, 2)
+         XCTAssertEqual(sdk.videos[1].action, .stopRecord); XCTAssertEqual(sdk.videos[1].config.fps, 0); XCTAssertEqual(sdk.videos[1].config.maxDuration, 0)
+         sdk.sendStatus(); for _ in 0..<50 { await Task.yield() }
+-        let owner = try d.openCapture(receive: { _ in }); d.closeCapture(owner: owner, stopObserved: true)
++        XCTAssertTrue(d.conversationCaptureAvailable)
++        let owner = try d.openCapture(receive: { _ in }); XCTAssertFalse(d.conversationCaptureAvailable)
++        d.closeCapture(owner: owner, stopObserved: true); XCTAssertTrue(d.conversationCaptureAvailable)
+     }
+     func testDriverPrivacyLockBlocksPhotoAndStartButAllowsExplicitStop() async throws {
+         let (d, root, target) = try await fixture(); defer { close(d, root) }
+@@ -155,9 +161,12 @@
+
+         let work = Task { try await d.storedControl(target: target, action: .photo, settings: .init()) }
+         try await until { sdk.statusReads > 0 }; sdk.sendStatus(); _ = try await work.value
+         sdk.sendStatus(); for _ in 0..<50 { await Task.yield() }
++        XCTAssertFalse(d.conversationCaptureAvailable)
+         XCTAssertThrowsError(try d.openCapture(receive: { _ in }))
+         try await Task.sleep(nanoseconds: 2_100_000_000); sdk.sendStatus(); for _ in 0..<50 { await Task.yield() }
+-        let owner = try d.openCapture(receive: { _ in }); d.closeCapture(owner: owner, stopObserved: true)
++        XCTAssertTrue(d.conversationCaptureAvailable)
++        let owner = try d.openCapture(receive: { _ in }); XCTAssertFalse(d.conversationCaptureAvailable)
++        d.closeCapture(owner: owner, stopObserved: true); XCTAssertTrue(d.conversationCaptureAvailable)
+         XCTAssertEqual(sdk.photos.count, 1)
+     }
+     private func visual(_ driver: VendorGlassesDriver, _ target: GlassesControlTarget) async throws -> Task<Data,Error> {
+@@ -174,9 +183,12 @@
+
+         let work = try await visual(d,target), image = Data([0xff,0xd8,0xff,0xd9])
+         XCTAssertEqual(sdk.photos.last?.mode,.modeAirecognition); XCTAssertTrue(sdk.photos.last!.param.isEmpty)
+         sdk.delegate?.receiveAirecognitionImageData(data:image); let result = try await work.value; XCTAssertEqual(result,image)
++        XCTAssertFalse(d.conversationCaptureAvailable)
+         XCTAssertThrowsError(try d.openCapture(receive:{_ in}))
+         try await Task.sleep(nanoseconds:2_100_000_000); sdk.sendStatus(); for _ in 0..<50 { await Task.yield() }
+-        let owner = try d.openCapture(receive:{_ in}); d.closeCapture(owner:owner,stopObserved:true)
++        XCTAssertTrue(d.conversationCaptureAvailable)
++        let owner = try d.openCapture(receive:{_ in}); XCTAssertFalse(d.conversationCaptureAvailable)
++        d.closeCapture(owner:owner,stopObserved:true); XCTAssertTrue(d.conversationCaptureAvailable)
+         XCTAssertEqual(sdk.photos.count,1); XCTAssertEqual(sdk.fileEnters,0); XCTAssertEqual(sdk.liveEnters,0)
+     }
+     func testVisualDriverRejectsBusyFirmwareBeforeCapture() async throws {
+@@ -243,9 +255,12 @@
+
+         let (d,root,target) = try await fixture(); defer { close(d,root) }
+         let work = try await visual(d,target); sdk.delegate?.receiveAirecognitionImageData(data:Data())
+         await photoFailure(work,.invalidImage)
++        XCTAssertFalse(d.conversationCaptureAvailable)
+         XCTAssertThrowsError(try d.openCapture(receive:{_ in}))
+         try await Task.sleep(nanoseconds:2_100_000_000); sdk.sendStatus(); for _ in 0..<50 { await Task.yield() }
+-        let owner = try d.openCapture(receive:{_ in}); d.closeCapture(owner:owner,stopObserved:true)
++        XCTAssertTrue(d.conversationCaptureAvailable)
++        let owner = try d.openCapture(receive:{_ in}); XCTAssertFalse(d.conversationCaptureAvailable)
++        d.closeCapture(owner:owner,stopObserved:true); XCTAssertTrue(d.conversationCaptureAvailable)
+     }
+     func testVisualDriverExistingTranslationOrStoredOwnerBlocksAIPhoto() async throws {
+         let (d,root,target) = try await fixture(); defer { close(d,root) }

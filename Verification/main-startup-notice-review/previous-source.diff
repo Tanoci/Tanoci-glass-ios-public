@@ -1,0 +1,443 @@
+--- previous/App/Platform/ConversationAudioRouter.swift
+
++++ current/App/Platform/ConversationAudioRouter.swift
+
+@@ -26,6 +26,7 @@
+
+     var inputSuspended: Bool { toolPaused }
+     var needsResume: Bool { toolPaused && input?.phase == .suspended && canResume() }
+     private let phone = PhoneConversationAudio(), glasses = ConversationGlassesOutput()
++    private let startupNotice = ConversationStartupNotice()
+     private let link: @MainActor ()->MainConversationInputLink
+     private let makeInput: (@MainActor ()->MainConversationGlassesInput)?
+     private let canResume: @MainActor ()->Bool
+@@ -49,7 +50,7 @@
+
+         phone.onOutputAvailable = { [weak self] in self?.onChange?() }
+     }
+     func prepare() async throws {
+-        guard !started, input == nil, choiceRetirement == nil, inputRetirement == nil else { throw VoiceFailure.busy }
++        guard !started, startupNotice.retired, input == nil, choiceRetirement == nil, inputRetirement == nil else { throw VoiceFailure.busy }
+         let ticket = generation
+         let selection = try await MainConversationInputSelection.select(read:link)
+         try requireCurrent(ticket); selected = selection
+@@ -150,8 +151,17 @@
+
+         }
+         choiceRetirement = work; return work
+     }
++    /// Preparing/greeting notices never activate either capture lane. Without
++    /// an attributed A2DP output the fixed notice is skipped, including loading.
++    @discardableResult func playStartupNotice(load: () throws -> Data) async -> Bool {
++        guard !started, startupNotice.retired, let uid, choiceLinkIsCurrent, !Task.isCancelled else { return false }
++        guard let pcm = try? load() else { return false }
++        let ticket = generation
++        let played = await startupNotice.play(pcm,outputUID:uid)
++        return played && generation == ticket && !Task.isCancelled && choiceLinkIsCurrent
++    }
+     func start(onPCM: @escaping @MainActor (Data)->Void,onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
+-        guard !promoting else { throw VoiceFailure.busy }
++        guard !promoting, startupNotice.retired else { throw VoiceFailure.busy }
+         guard !phone.outputNeedsResolution else { throw VoiceFailure.audioUnavailable }
+         if !fromGlasses, glassesExpected, uid == nil { throw VoiceFailure.audioUnavailable }
+         let ticket = generation; receive = onPCM; failure = onFailure
+@@ -226,6 +236,7 @@
+
+     func stopDevicesKeepingSession() {
+         generation = UUID(); receive = nil; failure = nil; started = false; toolPaused = false; promoting = false
+         finishChoice(.failure(CancellationError()))
++        startupNotice.cancel()
+         phone.stopDevicesKeepingSession(); glasses.stopDevicesKeepingSession()
+         if let input, inputRetirement == nil {
+             inputRetirement = Task { @MainActor [self] in await input.stop(); self.input = nil; inputRetirement = nil }
+@@ -235,7 +246,7 @@
+
+         stopDevicesKeepingSession()
+         if let ticket = choiceGeneration { _ = releaseChoice(ticket:ticket) }
+         let phoneClosed = phone.stop(), glassesClosed = glasses.stop()
+-        guard phoneClosed, glassesClosed, !choiceOwnsSession, choiceRetirement == nil, inputRetirement == nil else { return false }
++        guard phoneClosed, glassesClosed, startupNotice.retired, !choiceOwnsSession, choiceRetirement == nil, inputRetirement == nil else { return false }
+         selected = .phone; uid = nil; suppressed = false; glassesExpected = false; onChange?(); return true
+     }
+     private func requireCurrent(_ ticket: UUID) throws {
+--- previous/App/Platform/ConversationNoticeAssets.swift
+
++++ current/App/Platform/ConversationNoticeAssets.swift
+
+@@ -0,0 +1,18 @@
+
++import CryptoKit
++import Foundation
++import UIKit
++import TanosiCore
++
++enum ConversationNoticeAssets {
++    static func load(_ notice: ConversationNotice) throws -> Data {
++        guard let asset = NSDataAsset(name:notice.rawValue) else { throw VoiceFailure.audioUnavailable }
++        let expectedBytes: Int, expected: String
++        switch notice {
++        case .preparing: expectedBytes = 88320; expected = "6bd8e4ff871a81d6ab8d35adc18736404e86d691a83f9cc9d17cfda8d7eca79c"
++        case .greeting: expectedBytes = 218880; expected = "1aefc5ee8ddb48ede2d12c958297c075ff9f2485829ed48c04a51b361326c0c1"
++        }
++        guard asset.data.count == expectedBytes,
++              SHA256.hash(data:asset.data).map({String(format:"%02x",$0)}).joined() == expected else { throw VoiceFailure.audioUnavailable }
++        return asset.data
++    }
++}
+--- previous/App/Platform/ConversationStartupNotice.swift
+
++++ current/App/Platform/ConversationStartupNotice.swift
+
+@@ -0,0 +1,58 @@
+
++import Foundation
++import TanosiCore
++
++enum ConversationNotice: String { case preparing = "conversation_preparing", greeting = "conversation_greeting" }
++
++/// Fixed PCM only, on the already attributed glasses output, before capture.
++/// Retirement includes native deactivation and the Android 250ms physical tail.
++@MainActor final class ConversationStartupNotice {
++    private let output = ConversationGlassesOutput()
++    private var active: (id: UUID, task: Task<Bool,Never>)?
++    var retired: Bool { active == nil }
++
++    func cancel() { active?.task.cancel(); output.stopDevicesKeepingSession() }
++
++    func play(_ pcm: Data, outputUID: String) async -> Bool {
++        guard active == nil, !Task.isCancelled, !pcm.isEmpty,
++              pcm.count.isMultiple(of:2), pcm.count <= 336_000 else { return false }
++        let id = UUID()
++        let task = Task { @MainActor [self] in
++            var failed = false, completed = false, began = false
++            do {
++                try Task.checkCancellation()
++                try await output.start(outputUID:outputUID,onFailure:{ _ in failed = true })
++                began = true
++                let deadline = ProcessInfo.processInfo.systemUptime + 7
++                var offset = 0
++                while offset < pcm.count || output.isPlaying {
++                    try Task.checkCancellation()
++                    guard !failed, ProcessInfo.processInfo.systemUptime < deadline else { throw VoiceFailure.timeout }
++                    if offset < pcm.count {
++                        let end = min(offset+9_600,pcm.count)
++                        if output.availablePlaybackBytes >= end-offset {
++                            try output.play(pcm.subdata(in:offset..<end)); offset = end
++                            continue
++                        }
++                    }
++                    try await Task.sleep(nanoseconds:5_000_000)
++                }
++                completed = !failed && !Task.isCancelled
++            } catch { completed = false }
++            // Neither a cancelled caller nor a failed native deactivation may
++            // hand the speaker/microphone lease to the following capture/cue.
++            await Task { @MainActor [self] in
++                while !output.stop() { try? await Task.sleep(nanoseconds:100_000_000) }
++                if began { try? await Task.sleep(nanoseconds:250_000_000) }
++            }.value
++            let result = completed && !Task.isCancelled
++            if active?.id == id { active = nil }
++            return result
++        }
++        active = (id,task)
++        return await withTaskCancellationHandler(operation:{ await task.value },onCancel:{
++            Task { @MainActor [weak self] in
++                guard let self, self.active?.id == id else { return }; self.cancel()
++            }
++        })
++    }
++}
+--- previous/App/Services/LiveVoiceConversation.swift
+
++++ current/App/Services/LiveVoiceConversation.swift
+
+@@ -54,6 +54,7 @@
+
+     private var outbound = VoiceSendQueue()
+     private var generation = UUID()
+     private var transport = UUID()
++    private var announceStartup = false
+     private var awaitingRecoveredSpeech = false
+     private var transportHasSentAudio = false
+     private var transportAudioInFlight = false
+@@ -122,6 +123,7 @@
+
+         // Freeze preview once, before any permission/restore suspension. Android
+         // previews never declare tools or read persistent conversation/profile.
+         let preview = personalizationPreview()
++        announceStartup = !preview
+         let ticket = generation
+         quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+         liveness = ConversationLiveness()
+@@ -132,6 +134,10 @@
+
+                 try await self.audio.prepare()
+                 guard self.generation == ticket, !Task.isCancelled else { return }
+                 self.message = "대화를 준비하고 있어요."
++                if self.announceStartup {
++                    await self.audio.playStartupNotice { try ConversationNoticeAssets.load(.preparing) }
++                    guard self.generation == ticket, !Task.isCancelled else { return }
++                }
+                 let restored = try await self.conversationMemory?.begin(preview:preview)
+                 guard self.generation == ticket, !Task.isCancelled else { return }
+                 self.lines = (restored?.recent ?? []).enumerated().map { .init(id:"restored-\($0.offset)",user:$0.element.user,text:$0.element.text) }
+@@ -155,9 +161,9 @@
+
+     func choosePhoneOutput() { audio.choosePhoneOutput() }
+     private func openTransport(ticket: UUID, transportID: UUID, recovering: Bool) async {
+         guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+-        connectionDeadline = WalkingClock.milliseconds + (recovering ? 28_000 : 25_000)
++        connectionDeadline = WalkingClock.milliseconds + 28_000
+         deadline = Task { [weak self] in
+-            do { try await Task.sleep(nanoseconds: recovering ? 28_000_000_000 : 25_000_000_000) } catch { return }
++            do { try await Task.sleep(nanoseconds: 28_000_000_000) } catch { return }
+             guard let self, self.generation == ticket, self.transport == transportID,
+                   self.phase == .preparing || self.phase == .reconnecting else { return }
+             _ = self.checkConnectionDeadline()
+@@ -228,6 +234,15 @@
+
+                             message = "연결을 복구했어요. 편하게 말씀해 주세요."
+                             deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                             continue
++                        }
++                        // Connection is ready. Greeting retirement has its own
++                        // bounded playback; do not charge it to broker startup.
++                        deadline?.cancel(); deadline = nil; connectionDeadline = nil
++                        if announceStartup {
++                            announceStartup = false
++                            await audio.playStartupNotice { try ConversationNoticeAssets.load(.greeting) }
++                            guard generation == ticket, transport == transportID, !Task.isCancelled,
++                                  checkPersonalizationConsent() else { return }
+                         }
+                         inputWatch = ConversationInputWatchdog(now: WalkingClock.milliseconds)
+                         try await startCapture(ticket: ticket)
+@@ -606,6 +621,7 @@
+
+         featureTools?.cancelPending()
+         walkingAudio.detach(owner: generation)
+         generation = UUID(); transport = UUID(); liveness.close()
++        announceStartup = false
+         awaitingRecoveredSpeech = false; transportHasSentAudio = false; transportAudioInFlight = false
+         inputWatch?.close(); inputWatch = nil
+         captureWork?.cancel(); captureWork = nil; captureRecheckAfter = 0; glassesInputAfter = 0
+--- previous/Verification/hermes-voice-harness/Stubs.swift
+
++++ current/Verification/hermes-voice-harness/Stubs.swift
+
+@@ -14,7 +14,7 @@
+
+     static var offset: Double = 0
+     static var permission: (@MainActor () async -> Bool)?
+     static var broker: (@MainActor () async throws -> Void)?
+-    static func reset() { permissions = true; brokerCalls = 0; audioStops = 0; permission = nil; broker = nil; socketEnabled = false; phoneStarts = 0; phonePermissions = 0; phonePCM = nil; offset = 0; URLSession.sockets = []; AVAudioSession.sharedInstance().reset(); AVAudioSession.sharedInstance().currentRoute.outputs = [.init(uid:"speaker",portType:.builtInSpeaker)]; phoneOutputUID = nil; phoneTail = 0; phonePlayed = [] }
++    static func reset() { ConversationNoticeAssets.loads = []; ConversationNoticeAssets.fail = false; permissions = true; brokerCalls = 0; audioStops = 0; permission = nil; broker = nil; socketEnabled = false; phoneStarts = 0; phonePermissions = 0; phonePCM = nil; offset = 0; URLSession.sockets = []; AVAudioSession.sharedInstance().reset(); AVAudioSession.sharedInstance().currentRoute.outputs = [.init(uid:"speaker",portType:.builtInSpeaker)]; phoneOutputUID = nil; phoneTail = 0; phonePlayed = [] }
+ }
+ @MainActor final class PhoneConversationAudio {
+     var onOutputAvailable: (@MainActor ()->Void)?
+@@ -128,3 +128,15 @@
+
+     }
+     var audioPackets: Int { sent.filter { $0.contains("input_audio_buffer.append") }.count }
+ }
++
++// Data-asset/cryptographic boundary only. Native player and notice lifecycle are
++// the exact App sources; sizes match the separately hash-verified Android PCM.
++@MainActor enum ConversationNoticeAssets {
++    static var loads: [ConversationNotice] = []
++    static var fail = false
++    static func load(_ kind: ConversationNotice) throws -> Data {
++        loads.append(kind)
++        if fail { throw VoiceFailure.audioUnavailable }
++        return Data(repeating:0,count:kind == .preparing ? 88_320 : 218_880)
++    }
++}
+--- previous/Verification/hermes-voice-harness/Tests.swift
+
++++ current/Verification/hermes-voice-harness/Tests.swift
+
+@@ -271,8 +271,8 @@
+
+         })
+     }
+     func router() -> ConversationAudioRouter { ConversationAudioRouter(link:{[self] in link},makeInput:{[self] in input()},canResume:{[self] in resume}) }
+-    func voice(tools: (any ConversationToolExecuting)? = nil) -> LiveVoiceConversation {
+-        LiveVoiceConversation(activities:activities,walkingAudio:walking,configuration:.init(approvedBrokerVersion:2_026_100_212),tools:tools,
++    func voice(tools: (any ConversationToolExecuting)? = nil, preview: Bool = false) -> LiveVoiceConversation {
++        LiveVoiceConversation(activities:activities,walkingAudio:walking,configuration:.init(approvedBrokerVersion:2_026_100_212),tools:tools,personalizationPreview:{preview},
+             audioLink:{[self] in link},makeGlassesInput:{[self] in input()},canResumeGlassesInput:{[self] in resume})
+     }
+     func allReleased() -> Bool {
+@@ -293,13 +293,26 @@
+
+         let opening = Task { try await router.prepare() }
+         await wait { router.candidate != nil }; router.confirmOutput(try XCTUnwrap(router.candidate).id); try await opening.value
+     }
++    private func drainNotices(until done: ()->Bool) async {
++        var completed: [ObjectIdentifier:Int] = [:]
++        for _ in 0..<2000 {
++            if done() { return }
++            for player in AVAudioPlayerNode.created where player.isPlaying {
++                let id = ObjectIdentifier(player), count = player.callbacks.count
++                for index in (completed[id] ?? 0)..<count { player.complete(index) }
++                completed[id] = count
++            }
++            try? await Task.sleep(nanoseconds:1_000_000)
++        }
++        XCTFail("Notice/capture transition did not complete")
++    }
+     private func opened(_ voice: LiveVoiceConversation,glasses: Bool = true) async throws -> HermesVoiceHarness.URLSessionWebSocketTask {
+         voice.start()
+         if glasses { await wait { voice.outputCandidate != nil }; voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id) }
+-        await wait { !HermesVoiceHarness.URLSession.sockets.isEmpty }
++        await drainNotices { !HermesVoiceHarness.URLSession.sockets.isEmpty }
+         let socket = try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
+         try socket.emit("session.created"); await wait { !socket.sent.isEmpty }
+-        try socket.emit("session.updated"); await wait { voice.phase == .active }
++        try socket.emit("session.updated"); await drainNotices { voice.phase == .active }
+         return socket
+     }
+     private func stop(_ voice: LiveVoiceConversation,_ rig: MainAudioRig) async { voice.stop(); await wait { rig.allReleased() } }
+@@ -383,8 +396,8 @@
+
+     func testActualVoiceStopWaitsForCaptureStartAndStopBeforeReleasingLease() async throws {
+         setup(); let rig = MainAudioRig(); rig.configure = { $0.holdStart = true; $0.holdStop = true }
+         let voice = rig.voice(); voice.start(); await wait { voice.outputCandidate != nil }; voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
+-        await wait { !HermesVoiceHarness.URLSession.sockets.isEmpty }; let socket = try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
+-        try socket.emit("session.created"); try socket.emit("session.updated"); await wait { rig.captures.last?.startWaiter != nil }
++        await drainNotices { !HermesVoiceHarness.URLSession.sockets.isEmpty }; let socket = try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created"); try socket.emit("session.updated"); await drainNotices { rig.captures.last?.startWaiter != nil }
+         let capture = try XCTUnwrap(rig.captures.last); voice.stop(); await wait { capture.stopWaiter != nil }
+         XCTAssertFalse(rig.allReleased()); let calls = VoiceProbe.brokerCalls; voice.start(); XCTAssertEqual(VoiceProbe.brokerCalls,calls)
+         capture.releaseStop(); await wait { rig.allReleased() }; await ticks(); XCTAssertEqual(voice.phase,.idle); XCTAssertTrue(socket.closed)
+@@ -760,3 +773,100 @@
+
+         await wait{VoiceProbe.phonePlayed.count==2};XCTAssertEqual(VoiceProbe.phoneStarts,1);await stop(voice,rig)
+     }
+ }
++
++extension MainVoiceAudioTests {
++    func testStartupGreetingStreamsBoundedPCMAndRetiresBeforeFollowingCapture() async throws {
++        setup();a2dp();let notice=ConversationStartupNotice();let pcm=Data(repeating:1,count:218_880)
++        let play=Task{await notice.play(pcm,outputUID:"glasses")}
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==20};let player=try XCTUnwrap(AVAudioPlayerNode.created.last)
++        XCTAssertEqual(player.buffers.reduce(0){$0+Int($1.frameLength)*2},192_000)
++        XCTAssertTrue(AVAudioEngine.created.allSatisfy{!$0.inputNode.hasTap});XCTAssertFalse(notice.retired)
++        let repeated=await notice.play(Data([0,0]),outputUID:"glasses");XCTAssertFalse(repeated)
++        await drainNotices{notice.retired};let result=await play.value;XCTAssertTrue(result)
++        XCTAssertEqual(player.buffers.reduce(0){$0+Int($1.frameLength)*2},pcm.count)
++        XCTAssertTrue(player.buffers.allSatisfy{$0.frameLength<=4800});XCTAssertFalse(AVAudioSession.sharedInstance().active)
++    }
++    func testStartupNoticeInvalidPCMNeverActivatesNativeOutput() async {
++        setup();a2dp();let notice=ConversationStartupNotice(),native=AVAudioSession.sharedInstance()
++        for pcm in [Data(),Data([1]),Data(repeating:0,count:336_002)] {
++            let result=await notice.play(pcm,outputUID:"glasses");XCTAssertFalse(result)
++        }
++        XCTAssertEqual(native.activationAttempts,0);XCTAssertTrue(notice.retired)
++    }
++    func testStartupNoticeCancellationWaitsForNativeReleaseAndPhysicalTail() async throws {
++        setup();a2dp();let notice=ConversationStartupNotice(),native=AVAudioSession.sharedInstance()
++        let play=Task{await notice.play(Data([0,0]),outputUID:"glasses")}
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1};native.refuseDeactivation=true;play.cancel()
++        await wait{native.deactivationAttempts>0};XCTAssertFalse(notice.retired);XCTAssertTrue(native.active)
++        let releasedAt=ProcessInfo.processInfo.systemUptime;native.refuseDeactivation=false
++        let result=await play.value;XCTAssertFalse(result);XCTAssertTrue(notice.retired)
++        XCTAssertGreaterThanOrEqual(ProcessInfo.processInfo.systemUptime-releasedAt,0.24);XCTAssertFalse(native.active)
++    }
++    func testStartupNoticeOldCompletionCannotReleaseFreshPlayerOrNativeSession() async throws {
++        setup();a2dp();let notice=ConversationStartupNotice()
++        let old=Task{await notice.play(Data([0,0]),outputUID:"glasses")}
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1};let retired=try XCTUnwrap(AVAudioPlayerNode.created.last)
++        old.cancel();_ = await old.value
++        let fresh=Task{await notice.play(Data([2,0]),outputUID:"glasses")}
++        await wait{AVAudioPlayerNode.created.last !== retired && AVAudioPlayerNode.created.last?.buffers.count==1}
++        retired.complete(0);await ticks();XCTAssertFalse(notice.retired);XCTAssertTrue(AVAudioSession.sharedInstance().active)
++        await drainNotices{notice.retired};let result=await fresh.value;XCTAssertTrue(result)
++    }
++    func testStartupNoticeRouteFailureDoesNotFallBackToPhone() async throws {
++        setup();a2dp();let notice=ConversationStartupNotice(),native=AVAudioSession.sharedInstance()
++        let play=Task{await notice.play(Data([0,0]),outputUID:"glasses")}
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1}
++        native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        NotificationCenter.default.post(name:AVAudioSession.routeChangeNotification,object:nil)
++        let result=await play.value;XCTAssertFalse(result);XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertTrue(notice.retired)
++    }
++    func testStartupNoticeUnfinishedPhysicalPlaybackHasSevenSecondDeadline() async throws {
++        setup();a2dp();let notice=ConversationStartupNotice(),started=ProcessInfo.processInfo.systemUptime
++        let result=await notice.play(Data([0,0]),outputUID:"glasses")
++        XCTAssertFalse(result);XCTAssertGreaterThanOrEqual(ProcessInfo.processInfo.systemUptime-started,7)
++        XCTAssertTrue(notice.retired);XCTAssertFalse(AVAudioSession.sharedInstance().active)
++    }
++    func testRouterDoesNotReadNoticeAssetWithoutAttributedGlassesOutput() async throws {
++        setup();let rig=MainAudioRig(glasses:false),router=rig.router();try await router.prepare();var loads=0
++        let played=await router.playStartupNotice{loads+=1;return Data([0,0])}
++        XCTAssertFalse(played);XCTAssertEqual(loads,0);XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertTrue(router.stop())
++    }
++    func testActualStartupPreparingBeforeBrokerAndGreetingBeforeSDKCapture() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice();voice.start();await wait{voice.outputCandidate != nil}
++        voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
++        await wait{ConversationNoticeAssets.loads == [.preparing] && AVAudioPlayerNode.created.last?.buffers.count==10}
++        XCTAssertEqual(VoiceProbe.brokerCalls,0);XCTAssertTrue(rig.captures.isEmpty)
++        await drainNotices{!HermesVoiceHarness.URLSession.sockets.isEmpty};let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated")
++        await wait{ConversationNoticeAssets.loads == [.preparing,.greeting] && AVAudioPlayerNode.created.last?.buffers.count==20}
++        XCTAssertTrue(rig.captures.isEmpty);XCTAssertEqual(socket.audioPackets,0);XCTAssertEqual(voice.phase,.preparing)
++        // The broker deadline has been retired at ready; heartbeat remains live.
++        VoiceProbe.offset += 29;await wait{socket.pings>0};XCTAssertEqual(voice.phase,.preparing)
++        await drainNotices{voice.phase == .active};await wait{socket.audioPackets==1};XCTAssertEqual(rig.captures.count,1)
++        try socket.emit("session.updated");await drained(socket);XCTAssertEqual(ConversationNoticeAssets.loads,[.preparing,.greeting])
++        await stop(voice,rig)
++    }
++    func testActualStartupStopKeepsLeaseUntilCancelledNoticeReleaseAndTail() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice(),native=AVAudioSession.sharedInstance()
++        voice.start();await wait{voice.outputCandidate != nil};voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==10};let old=try XCTUnwrap(AVAudioPlayerNode.created.last)
++        native.refuseDeactivation=true;voice.stop();await ticks();XCTAssertFalse(rig.allReleased());XCTAssertEqual(VoiceProbe.brokerCalls,0)
++        voice.start();XCTAssertEqual(voice.phase,.idle);native.refuseDeactivation=false;let began=ProcessInfo.processInfo.systemUptime
++        await wait{rig.allReleased()};XCTAssertGreaterThanOrEqual(ProcessInfo.processInfo.systemUptime-began,0.24)
++        old.complete(0);await ticks();XCTAssertTrue(HermesVoiceHarness.URLSession.sockets.isEmpty);XCTAssertTrue(rig.captures.isEmpty)
++    }
++    func testActualStartupPreviewSkipsBothNoticesOnAttributedGlasses() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice(preview:true);_ = try await opened(voice)
++        XCTAssertTrue(ConversationNoticeAssets.loads.isEmpty);await stop(voice,rig)
++    }
++    func testActualStartupMissingAssetContinuesWithoutPhoneNoticeFallback() async throws {
++        setup();ConversationNoticeAssets.fail=true;let rig=MainAudioRig(),voice=rig.voice();_ = try await opened(voice)
++        XCTAssertEqual(ConversationNoticeAssets.loads,[.preparing,.greeting]);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        XCTAssertTrue(AVAudioPlayerNode.created.allSatisfy{$0.buffers.isEmpty});await stop(voice,rig)
++    }
++    func testActualIdleRecoveryDoesNotReplayStartupNotices() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice(),old=try await opened(voice)
++        await wait{old.audioPackets==1};_ = try await recovered(voice,old)
++        XCTAssertEqual(ConversationNoticeAssets.loads,[.preparing,.greeting]);XCTAssertEqual(rig.captures.count,1);await stop(voice,rig)
++    }
++}
+--- previous/Verification/phone-conversation-audio-harness/Tests.swift
+
++++ current/Verification/phone-conversation-audio-harness/Tests.swift
+
+@@ -248,3 +248,23 @@
+
+         p.complete(1);await wait{!router.isPlaying};XCTAssertTrue(router.stop())
+     }
+ }
++
++extension PhoneAudioTests {
++    func testActualPhoneTapCannotStartUntilNoticeNativeReleaseAndTailComplete() async throws {
++        let (_,native)=setup();let router=ConversationAudioRouter();try await confirmed(router)
++        let notice=Task{await router.playStartupNotice{Data([0,0])}}
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1}
++        XCTAssertTrue(AVAudioEngine.created.allSatisfy{!$0.inputNode.hasTap});XCTAssertFalse(router.inputReady)
++        do{try await router.start(onPCM:{_ in},onFailure:{_ in});XCTFail("Notice still owns output")}catch{}
++        let noticePlayer=player;native.refuseDeactivation=true;noticePlayer.complete(0)
++        let prior=native.deactivationAttempts;await wait{native.deactivationAttempts>prior}
++        XCTAssertTrue(AVAudioEngine.created.allSatisfy{!$0.inputNode.hasTap});XCTAssertTrue(native.active)
++        native.refuseDeactivation=false;let start=ProcessInfo.processInfo.systemUptime
++        let played=await notice.value;XCTAssertTrue(played);XCTAssertGreaterThanOrEqual(ProcessInfo.processInfo.systemUptime-start,0.24)
++        XCTAssertFalse(native.active);var frames:[Data]=[]
++        try await router.start(onPCM:{frames.append($0)},onFailure:{_ in XCTFail("capture failure")})
++        XCTAssertTrue(engine.inputNode.hasTap);XCTAssertTrue(router.inputReady)
++        XCTAssertEqual(native.currentRoute.inputs[0].uid,"phone");XCTAssertEqual(native.currentRoute.outputs[0].uid,"glasses")
++        capture(Data([1,0]));await wait{frames==[Data([1,0])]};XCTAssertTrue(router.stop())
++    }
++}

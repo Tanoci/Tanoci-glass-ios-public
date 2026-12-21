@@ -1,0 +1,64 @@
+{
+  "recordedAtUTC": "2026-10-07T12:59:59.542071+00:00",
+  "coordinatorCoreTests": 24,
+  "workflowCoreTests": 5,
+  "coreFailures": 0,
+  "coordinatorImplemented": true,
+  "workflowPlanImplemented": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveProvidersVerified": false,
+  "scope": "Exact Core coordinator and local workflow routing on Windows with injected cancellable providers. Includes concurrent scheduling, deadline/receipt retention, bounded gap repair, optional provider exclusivity, final evidence/budget composition. Does not implement or execute remaining regional/market/repository/page-reader/workflow HTTP adapters or connect public_search to the customer conversation.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainSearchCoordinator.swift",
+      "sha256": "15e57404d5a144b45369b6cec34ffca71f009306737eeb2839e916bfee5b53c9",
+      "previousCheckpointSHA256": [
+        "8054b71f623ffaf1fdd25f2b491745978f1b445eb55b9e24e43f078f1c1aa7d0",
+        "ef34076081798bb590b7def31c3bb9626b6559d13b3ad40884f22615d6b06f16"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchWorkflow.swift",
+      "sha256": "0f2750eaa53770605aa2a16e87cac347c5534f3ba41e044b92b27f4c3bc60cd9"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchCoordinatorTests.swift",
+      "sha256": "0126da78effc5bfdffe49f3d8d4269a4bf3d6f6e33e168a775554aba5c9af741"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchWorkflowTests.swift",
+      "sha256": "c61c2997173fb4097ca9b69019e64e32fa8c15399ff5b4c48e211aab9e2a7e9e"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+      "sha256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchWorkflow.kt",
+      "sha256": "d3d28f7bec8d30a583aeb9c120ef8a33ecc7329d2742f42203dd36a80682a317"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchCoordinatorTest.kt",
+      "sha256": "fad7dea7cff14f238ca6e94171e27d25450e558f069359959c088087c05eae20"
+    }
+  ],
+  "differences": [
+    "Local route delegates deadline ownership to the regional provider, matching Android; malformed/error responses are sanitized and final local output uses the common budget.",
+    "Per-search actor isolates invocation state; retained result snapshots survive shared timeout, but late cancelled provider completions cannot be saved.",
+    "Receipt counts use checked 64-bit sums; overflow remains unknown. Invalid normalized provider replies retain their adapter identity."
+  ],
+  "remaining": [
+    "Regional Core routing and GitHub client/HTTP are separately verified. Kakao nearby/restaurant, overseas Places, market/general web, reviewed page reader and workflow metadata native adapters remain pending.",
+    "Customer public_search tool composition, confirmed history/playback safeguards and weather fallback.",
+    "Apple SDK build/runtime, actual provider credentials/network, iPhone/glasses and rendered Android parity."
+  ],
+  "githubClientVerification": "github-search-reference.json",
+  "regionalVerification": "regional-search-reference.json",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged."
+}

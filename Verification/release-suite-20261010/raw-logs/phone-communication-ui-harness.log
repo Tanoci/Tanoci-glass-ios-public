@@ -1,0 +1,480 @@
+[0/1] Planning build
+Building for debugging...
+[0/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Compiling TanosiCore CalendarEventRequest.swift
+[4/33] Compiling TanosiCore ConversationReadAccess.swift
+[5/33] Compiling TanosiCore ConversationTextInput.swift
+[6/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[7/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[8/33] Compiling TanosiCore GlassesVoiceWake.swift
+[9/33] Compiling TanosiCore LiveTranslationSession.swift
+[10/33] Compiling TanosiCore MainConversationCapture.swift
+[11/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[12/33] Compiling TanosiCore MainMemoTools.swift
+[13/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[14/33] Compiling TanosiCore MainParallelSearch.swift
+[15/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[16/33] Compiling TanosiCore MainSearchCoordinator.swift
+[17/33] Compiling TanosiCore MainSearchEvidence.swift
+[18/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[19/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[20/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[21/33] Compiling TanosiCore MainSearchObservation.swift
+[22/33] Compiling TanosiCore MainSearchPageReader.swift
+[23/33] Compiling TanosiCore MainSearchPolicy.swift
+[24/33] Emitting module TanosiCore
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/94] Compiling TanosiCore ConversationMemory.swift
+[58/94] Compiling TanosiCore ConversationToolRouter.swift
+[59/94] Compiling TanosiCore CorpusSearchClient.swift
+[60/94] Compiling TanosiCore HermesConversationSession.swift
+[61/94] Compiling TanosiCore HermesProtocol.swift
+[62/94] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/94] Compiling TanosiCore LiveTranslationRun.swift
+[64/94] Compiling TanosiCore MainCommunicationRouter.swift
+[65/94] Compiling TanosiCore MainContextTools.swift
+[66/94] Compiling TanosiCore MainCurrentLocation.swift
+[67/94] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/94] Compiling TanosiCore MainFeatureTools.swift
+[69/94] Compiling TanosiCore MainInspectViewTools.swift
+[70/94] Compiling TanosiCore MainLocationState.swift
+[71/94] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/94] Compiling TanosiCore MainNavigationTools.swift
+[73/94] Compiling TanosiCore MainPersonalizationTools.swift
+[74/94] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/94] Compiling TanosiCore MainPublicSearchTools.swift
+[76/94] Compiling TanosiCore MainToolFailureMessage.swift
+[77/94] Compiling TanosiCore MainWeatherTools.swift
+[78/94] Compiling TanosiCore MeetingJournal.swift
+[79/94] Compiling TanosiCore MeetingProtocol.swift
+[80/94] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/94] Compiling TanosiCore OmniToolExchange.swift
+[82/94] Compiling TanosiCore PublicResearchProtocol.swift
+[83/94] Compiling TanosiCore PublicSearchEvidence.swift
+[84/94] Compiling TanosiCore VisualAnalysisProtocol.swift
+[85/94] Compiling TanosiCore WeatherConversationContext.swift
+[86/95] Wrapping AST for TanosiCore for debugging
+[88/97] Emitting module PhoneCommunicationUIHarness
+[89/97] Compiling PhoneCommunicationUIHarness PhoneCommunicationUI.swift
+[91/99] Emitting module PhoneCommunicationUITests
+[92/99] Compiling PhoneCommunicationUITests Tests.swift
+[93/95] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\.build\x86_64-unknown-windows-msvc\debug\PhoneCommunicationUICheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o: locally defined symbol imported: $s5UIKit16UIViewControllerCACycfc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o: locally defined symbol imported: $s5UIKit16UIViewControllerCfd (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o: locally defined symbol imported: $s5UIKit16UIViewControllerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC52testMessageUICancelDismissesAndReportsNoTransmissionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC52testMessageUICancelDismissesAndReportsNoTransmissionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC74testMessageUIDismissalHoldsOwnershipAndDuplicateDelegateCannotDismissTwiceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC74testMessageUIDismissalHoldsOwnershipAndDuplicateDelegateCannotDismissTwiceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC49testMessageUIEmptyOversizedOrNulBodyNeverPresentsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC49testMessageUIEmptyOversizedOrNulBodyNeverPresentsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC53testMessageUIFailedCallbackReportsFailureAndDismissesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC53testMessageUIFailedCallbackReportsFailureAndDismissesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC65testMessageUIPresentationTimeoutCannotBeReportedAsOpenedOrRetriedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC65testMessageUIPresentationTimeoutCannotBeReportedAsOpenedOrRetriedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC47testMessageUIRejectsDetachedOrOccupiedPresenteryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC47testMessageUIRejectsDetachedOrOccupiedPresenteryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC54testMessageUISentCallbackDoesNotClaimRecipientDeliveryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC54testMessageUISentCallbackDoesNotClaimRecipientDeliveryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC57testMessageUIUnavailableServiceOrMissingHostCannotPresentyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC57testMessageUIUnavailableServiceOrMissingHostCannotPresentyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC56testMessageUIUnknownControllerCannotDismissOwnedComposeryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC56testMessageUIUnknownControllerCannotDismissOwnedComposeryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC038testMessageUIUsesExactRecipientAndBodyI23ReportsOnlyComposerOpenyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC038testMessageUIUsesExactRecipientAndBodyI23ReportsOnlyComposerOpenyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA54UICallbackTimeoutKeepsNativeOwnerUntilActualRetirementyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA54UICallbackTimeoutKeepsNativeOwnerUntilActualRetirementyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA53UICancelledOwnerCannotOpenOSEvenWithFreshConfirmationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA53UICancelledOwnerCannotOpenOSEvenWithFreshConfirmationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA50UIDuplicateNativeCallbacksCannotPublishTwoReceiptsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA50UIDuplicateNativeCallbacksCannotPublishTwoReceiptsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA36UIExpiredOrFutureConsentNeverOpensOSyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA36UIExpiredOrFutureConsentNeverOpensOSyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA48UIForegroundAndOwnerGateMustBothPassBeforeOSCallyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA48UIForegroundAndOwnerGateMustBothPassBeforeOSCallyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA57UIOpensOnlyNormalizedTelephoneURLAndDoesNotClaimConnectedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA57UIOpensOnlyNormalizedTelephoneURLAndDoesNotClaimConnectedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA52UIRejectsControlStringsAndUnsupportedKindsAtBoundaryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA52UIRejectsControlStringsAndUnsupportedKindsAtBoundaryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA42UIRepeatedConfirmedIdentityCannotOpenAgainyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA42UIRepeatedConfirmedIdentityCannotOpenAgainyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA53UIRetiresExpiredReplayIDsWithoutImposingLifetimeQuotayyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA53UIRetiresExpiredReplayIDsWithoutImposingLifetimeQuotayyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA41UIURLRejectionProducesFailureWithoutRetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA41UIURLRejectionProducesFailureWithoutRetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA46UIUnsupportedCallCannotInvokeUIApplicationOpenyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAAC04testA46UIUnsupportedCallCannotInvokeUIApplicationOpenyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\PhoneCommunicationUITests.swift.o: locally defined symbol imported: $s25PhoneCommunicationUITestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s47PhoneCommunicationUICheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUICheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC10canOpenURLySb20FoundationEssentials0E0VF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s9MessageUI30MFMessageComposeViewControllerC11canSendTextSbyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s10TanosiCore22ConfirmedCommunicationV7isFresh2atSbSd_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationActions.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s10TanosiCore22MainCommunicationToolsC10safeNumberySbSSFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC25OpenExternalURLOptionsKeyVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC4open_7options17completionHandlery20FoundationEssentials3URLV_SDyAC25OpenExternalURLOptionsKeyVypGySbcSgtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s9MessageUI30MFMessageComposeViewControllerCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s10TanosiCore18DeviceActionResultVyACSS_SStcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\DeviceActionConfirmation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC25OpenExternalURLOptionsKeyVSHAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit16UIViewControllerC7dismiss8animated10completionySb_yycSgtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s9MessageUI30MFMessageComposeViewControllerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC25OpenExternalURLOptionsKeyVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s10TanosiCore18DeviceActionResultVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\DeviceActionConfirmation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s9MessageUI38MFMessageComposeViewControllerDelegateMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o: locally defined symbol imported: $s5UIKit16UIViewControllerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5resetyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s9MessageUI30MFMessageComposeViewControllerC9availableSbvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22MainCommunicationToolsC22directNumberIdentifierSSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneV10identifier4name6number5labelACSS_S3StcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22ConfirmedCommunicationV2id4kind7contact4body11confirmedAtAC20FoundationEssentials4UUIDV_SSAA12ContactPhoneVSSSdtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationActions.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC3now4waitACSdyScMYcc_yyYaYbKctcfcfA0_ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC3now4waitACSdyScMYcc_yyYaYbKctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC4open_7allowed10completiony10TanosiCore09ConfirmedB0V_SbyScMYcXEyAG18DeviceActionResultVctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC4busySbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC10canPerformySbSSF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22ConfirmedCommunicationVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationActions.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18DeviceActionResultVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\DeviceActionConfirmation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit16UIViewControllerCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC6attachyy5UIKit16UIViewControllerCF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit8UIWindowCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC6detachyy5UIKit16UIViewControllerCF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UIC28messageComposeViewController_13didFinishWithy07MessageD009MFMessagefgH0C_AF0lF6ResultOtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s9MessageUI30MFMessageComposeViewControllerCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\MessageUI.build\\MessageUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18DeviceActionResultVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\DeviceActionConfirmation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22ConfirmedCommunicationVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationActions.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUITests.build\\Tests.swift.o: locally defined symbol imported: $s27PhoneCommunicationUIHarness0aB2UICMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-communication-ui-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneCommunicationUIHarness.build\\PhoneCommunicationUI.swift.o) [LNK4217]
+[94/95] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-communication-ui-check\.build\x86_64-unknown-windows-msvc\debug\PhoneCommunicationUICheckPackageTests.xctest
+Build complete! (69.98s)
+Test Suite 'All tests' started at 2026-10-09 20:56:50.149
+Test Suite 'debug.xctest' started at 2026-10-09 20:56:50.151
+Test Suite 'PhoneCommunicationUITests' started at 2026-10-09 20:56:50.151
+Test Case 'PhoneCommunicationUITests.testMessageUICancelDismissesAndReportsNoTransmission' started at 2026-10-09 20:56:50.151
+Test Case 'PhoneCommunicationUITests.testMessageUICancelDismissesAndReportsNoTransmission' passed (0.005 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIDismissalHoldsOwnershipAndDuplicateDelegateCannotDismissTwice' started at 2026-10-09 20:56:50.156
+Test Case 'PhoneCommunicationUITests.testMessageUIDismissalHoldsOwnershipAndDuplicateDelegateCannotDismissTwice' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIEmptyOversizedOrNulBodyNeverPresents' started at 2026-10-09 20:56:50.156
+Test Case 'PhoneCommunicationUITests.testMessageUIEmptyOversizedOrNulBodyNeverPresents' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIFailedCallbackReportsFailureAndDismisses' started at 2026-10-09 20:56:50.157
+Test Case 'PhoneCommunicationUITests.testMessageUIFailedCallbackReportsFailureAndDismisses' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIPresentationTimeoutCannotBeReportedAsOpenedOrRetried' started at 2026-10-09 20:56:50.157
+Test Case 'PhoneCommunicationUITests.testMessageUIPresentationTimeoutCannotBeReportedAsOpenedOrRetried' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIRejectsDetachedOrOccupiedPresenter' started at 2026-10-09 20:56:50.157
+Test Case 'PhoneCommunicationUITests.testMessageUIRejectsDetachedOrOccupiedPresenter' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUISentCallbackDoesNotClaimRecipientDelivery' started at 2026-10-09 20:56:50.157
+Test Case 'PhoneCommunicationUITests.testMessageUISentCallbackDoesNotClaimRecipientDelivery' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIUnavailableServiceOrMissingHostCannotPresent' started at 2026-10-09 20:56:50.157
+Test Case 'PhoneCommunicationUITests.testMessageUIUnavailableServiceOrMissingHostCannotPresent' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIUnknownControllerCannotDismissOwnedComposer' started at 2026-10-09 20:56:50.158
+Test Case 'PhoneCommunicationUITests.testMessageUIUnknownControllerCannotDismissOwnedComposer' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testMessageUIUsesExactRecipientAndBodyAndReportsOnlyComposerOpen' started at 2026-10-09 20:56:50.158
+Test Case 'PhoneCommunicationUITests.testMessageUIUsesExactRecipientAndBodyAndReportsOnlyComposerOpen' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUICallbackTimeoutKeepsNativeOwnerUntilActualRetirement' started at 2026-10-09 20:56:50.158
+Test Case 'PhoneCommunicationUITests.testPhoneUICallbackTimeoutKeepsNativeOwnerUntilActualRetirement' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUICancelledOwnerCannotOpenOSEvenWithFreshConfirmation' started at 2026-10-09 20:56:50.158
+Test Case 'PhoneCommunicationUITests.testPhoneUICancelledOwnerCannotOpenOSEvenWithFreshConfirmation' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIDuplicateNativeCallbacksCannotPublishTwoReceipts' started at 2026-10-09 20:56:50.158
+Test Case 'PhoneCommunicationUITests.testPhoneUIDuplicateNativeCallbacksCannotPublishTwoReceipts' passed (0.001 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIExpiredOrFutureConsentNeverOpensOS' started at 2026-10-09 20:56:50.159
+Test Case 'PhoneCommunicationUITests.testPhoneUIExpiredOrFutureConsentNeverOpensOS' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIForegroundAndOwnerGateMustBothPassBeforeOSCall' started at 2026-10-09 20:56:50.159
+Test Case 'PhoneCommunicationUITests.testPhoneUIForegroundAndOwnerGateMustBothPassBeforeOSCall' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIOpensOnlyNormalizedTelephoneURLAndDoesNotClaimConnected' started at 2026-10-09 20:56:50.159
+Test Case 'PhoneCommunicationUITests.testPhoneUIOpensOnlyNormalizedTelephoneURLAndDoesNotClaimConnected' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIRejectsControlStringsAndUnsupportedKindsAtBoundary' started at 2026-10-09 20:56:50.160
+Test Case 'PhoneCommunicationUITests.testPhoneUIRejectsControlStringsAndUnsupportedKindsAtBoundary' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIRepeatedConfirmedIdentityCannotOpenAgain' started at 2026-10-09 20:56:50.160
+Test Case 'PhoneCommunicationUITests.testPhoneUIRepeatedConfirmedIdentityCannotOpenAgain' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIRetiresExpiredReplayIDsWithoutImposingLifetimeQuota' started at 2026-10-09 20:56:50.160
+Test Case 'PhoneCommunicationUITests.testPhoneUIRetiresExpiredReplayIDsWithoutImposingLifetimeQuota' passed (0.012 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIURLRejectionProducesFailureWithoutRetry' started at 2026-10-09 20:56:50.172
+Test Case 'PhoneCommunicationUITests.testPhoneUIURLRejectionProducesFailureWithoutRetry' passed (0.0 seconds)
+Test Case 'PhoneCommunicationUITests.testPhoneUIUnsupportedCallCannotInvokeUIApplicationOpen' started at 2026-10-09 20:56:50.172
+Test Case 'PhoneCommunicationUITests.testPhoneUIUnsupportedCallCannotInvokeUIApplicationOpen' passed (0.0 seconds)
+Test Suite 'PhoneCommunicationUITests' passed at 2026-10-09 20:56:50.172
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.021 (0.021) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:56:50.172
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.021 (0.021) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:56:50.172
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.021 (0.021) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

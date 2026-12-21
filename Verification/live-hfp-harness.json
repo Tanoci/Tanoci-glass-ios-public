@@ -1,0 +1,24 @@
+{
+  "recordedAtUTC": "2026-10-09T20:51:43.993714+00:00",
+  "testsExecuted": 10,
+  "failures": 0,
+  "scope": "Exact App GlassesLiveAudio compiled and executed on Windows against mock AVFoundation. Tests first PCM, cancellation, denied/late permission, route loss, malformed timestamps, converter failure and deactivation ownership. No Apple SDK typecheck, actual HFP route/audio/resampling, or radio coexistence verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/GlassesLiveAudio.swift",
+      "sha256": "2817c7a3b729c48bfe57090801790ae17bd83188e6ea7ad775aba3efa7c66016"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveHFPAudio.swift",
+      "sha256": "463da60233d6c7107d85fa46d7c230569d604b98fe64551683366d1f8d8edb75"
+    },
+    {
+      "path": "Verification/live-hfp-harness/live-hfp-avfoundation-stub.swift",
+      "sha256": "be1eadf97214465e991c6d666f8ccfecae31e992d508d6525d5655317644367d"
+    },
+    {
+      "path": "Verification/live-hfp-harness/live-hfp-app-tests.swift",
+      "sha256": "f1f1feea10929944f82bf05b61b09c92d97a9ebe55a74adf5a03baf7f96405f1"
+    }
+  ]
+}

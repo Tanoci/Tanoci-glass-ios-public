@@ -1,0 +1,92 @@
+{
+  "recordedAtUTC": "2026-10-07T20:33:55.775656+00:00",
+  "coreTests": 22,
+  "fullCoreTests": 2141,
+  "failures": 0,
+  "runtimeAppMockTests": 38,
+  "newRuntimeMockTests": 7,
+  "sourceConnected": true,
+  "summaryUTF16Limit": 120,
+  "turnUTF16Limit": 200,
+  "quietDelayMS": 4000,
+  "stateTTLSeconds": 86400,
+  "e2bOnly": true,
+  "noModelDownloadOrNetworkFallback": true,
+  "previousStatePreservedOnFailure": true,
+  "completedDrainedPairsOnly": true,
+  "previewAndCommunicationExcluded": true,
+  "newSpeechCancels": true,
+  "newSessionCancels": true,
+  "screenAndBackgroundCancel": true,
+  "requestScopedNativeCancellation": true,
+  "physicalOwnerRetained": true,
+  "lateSaveFenced": true,
+  "liveAndEvaluationOriginsSeparated": true,
+  "invalidStoredBytesRetainedButIgnored": true,
+  "mainOnlinePromptUnchanged": true,
+  "localVoiceMergePolicyImplemented": true,
+  "localVoiceConsumerConnected": false,
+  "fullPersonalContextGraphImplemented": false,
+  "nativeRuntimeVerified": false,
+  "realModelInferenceVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/FeatureWorkspace.swift",
+      "sha256": "8143f2ea7ab70117df1386c5bfdf4178a28a4dad50bdbc1468a52f8121e322c2"
+    },
+    {
+      "path": "App/Platform/GemmaPhotoRuntime.swift",
+      "sha256": "cf1a9aca40bc361c7ae0017710998b62b2fa27982d4f03949e8f9755f4772236"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationMemory.swift",
+      "sha256": "2bbe6a7918f7aeae675317984f0474918eb78c2d70f6f7bc4c80b386f71f11c8"
+    },
+    {
+      "path": "Sources/TanosiCore/RollingConversationState.swift",
+      "sha256": "e9a9be00c52ce5615cad94390bb88a5548554fe25e138e02ea2e65b35aaabd49"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RollingConversationStateTests.swift",
+      "sha256": "2e8e73eeddd67a0f4fe5e9e95bc23cecfff384daebf4edf099b60832853c7bb6"
+    },
+    {
+      "path": "Verification/rolling-conversation-state-review/previous-source.diff",
+      "sha256": "85fa3fe85192393d4bb05d162f35d1e6bbf8efc55ca4cb84e0adefe3a9a3f5c5"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\memory\\ConversationStateSummarizer.kt",
+      "sha256": "b9ff31f296078faa36ae32aefab1c17d1265303aef03e323c18b5f447cb96121"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\memory\\ConversationStateStore.kt",
+      "sha256": "31990cc2c124db705fe2bd391ced81f5868d8a95a133a9eb7c54a1a238230b1b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\memory\\ConversationStateUpdater.kt",
+      "sha256": "2cdf6720b5c8b94c0265a50229ae37c4dfffa3b64fb7535705a488112d59bee3"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\KeiOneApp.kt",
+      "sha256": "c32c6395e3e70a0a35a7ee42d4307cc67bf72a68f499bcf39921e8a3072b3e58"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaLiteRtProvider.kt",
+      "sha256": "b5994dee973fb7d29e8453509e74773135a96c8d2c55a27d1f013b49dab3023f"
+    }
+  ],
+  "review": [
+    "Android MainOmniPanel onMemoryTurn calls ConversationStateUpdater, but its online memory loader continues to read RecordsRepository directly. The rolling summary is merged by Android local voice loader. iOS now generates/stores rolling state from accepted main-voice pairs without inventing injection into its online prompt; local merge policy is available, full local voice consumer still pending.",
+    "Exact Korean summarization instruction preserves user facts/decisions/topic and discards assistant questions/suggestions/completed work. Two 200-UTF16 turn excerpts, 120-UTF16 clean result, min8 and sentence-boundary truncation; scalar-safe bounds and full control-output rejection precede truncation.",
+    "Separate versioned UserDefaults state stores timestamp and conversation origin. Only dated, nonfuture, <=24h, control-free matching-origin state is loaded. Legacy/corrupt/expired/evaluation bytes remain untouched; clear/reset removes owned state and fences active results.",
+    "App-owned updater waits four quiet seconds; newer completion replaces its timer, speech and new-session preparation cancel it. FeatureWorkspace navigation/back/background/work admission also cancel. Only completed/drained memory pairs enter; preview, communication, rejected/interrupted and Google Places exclusions stay inherited from ConversationMemory. Voice stop alone leaves an already accepted app-owned update eligible.",
+    "GemmaPhotoRuntime uses a ready E2B only and skips busy/unavailable models without queue, download or remote fallback. Each generation uses a fresh text-only conversation with no tools and its own cancel handle. Busy ownership remains until native send actually returns; failures or invalid output preserve previous state.",
+    "22 Core tests include exact protocol/memory/updater/store flow. Seven additional exact Gemma runtime mocks (38 total) include E2B-only choice, foreground isolation, cancel retirement and Core updater/native adapter pipeline. Full Core2141/290 hashes and affected existing harnesses current. Apple build, native model inference/performance/cancel, actual protected defaults, local voice consumer and full silent personal-context graph remain pending."
+  ]
+}

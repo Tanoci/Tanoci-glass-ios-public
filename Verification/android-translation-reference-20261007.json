@@ -1,0 +1,127 @@
+{
+  "checkedAtUTC": "2026-10-06T22:12:17.388669+00:00",
+  "sourceRoot": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation",
+  "scope": "Read-only Android translation protocol, policies and customer UI reference. iOS dual-lane/session/SDK-port/customer UI source connected; no Apple typecheck, rendered parity, live network, physical route or glasses validation.",
+  "sourceFiles": [
+    {
+      "path": "china/ChinaLiveTranslateClient.kt",
+      "sha256": "238de16e8bb4d5432cfb2ea9f7d34fc035231b2398a61ec0a70beeae281db4e9"
+    },
+    {
+      "path": "china/LiveTranslateLanguages.kt",
+      "sha256": "847e221709565df8a8e95de3382facb0d2dcb370a6d5c485f5b51863e660c89c"
+    },
+    {
+      "path": "china/LiveTranslationInputFrame.kt",
+      "sha256": "fbf36b64a208af3ddfadc17e11760e81c8c2e19489152dfdc53b3320d907ff9e"
+    },
+    {
+      "path": "NativeLiveTranslation.kt",
+      "sha256": "8564d5f9564a772ed5cc52f4b766398ca0099f14e8c558fddbe5f31600b7b565",
+      "readScope": "full"
+    },
+    {
+      "path": "NativeSourceAdmission.kt",
+      "sha256": "67a2b749c46990975db5d440f9243dd4e1520a2504e9384d2e96b45a5cc398cd",
+      "readScope": "full",
+      "corePolicyPorted": true
+    },
+    {
+      "path": "NativeTranslationLanguageGate.kt",
+      "sha256": "e5cda1ecfedbc50d4191fefe862404fdb240e1364ecd329723c7e18f2d2e4126",
+      "readScope": "full",
+      "corePolicyPorted": true
+    },
+    {
+      "path": "NativePlaybackEchoGuard.kt",
+      "sha256": "97f4424e2e91c7233146ae56f91b8de3f30bee82dd08e272775d25ac9d38262b",
+      "readScope": "full",
+      "corePolicyPorted": true
+    },
+    {
+      "path": "NativeKoreanSpeechGate.kt",
+      "sha256": "d6cc34899f8ef467d537f0e1a3d771feaeeebd3b474f2619804fdb8d8badcaa4",
+      "readScope": "full",
+      "corePolicyPorted": true
+    },
+    {
+      "path": "NativeTranslationOutputQueue.kt",
+      "sha256": "3a51ea58efdadc32c6b5797a886aec6908890063fd4d5fac52224f0edb69fccc",
+      "readScope": "full",
+      "coreSchedulerPorted": true
+    },
+    {
+      "path": "NativeWearerEpoch.kt",
+      "sha256": "4546dc093667b5e5efc164cf1f20eaaf4058a45cecca8fb0dd944772a0462080",
+      "readScope": "full",
+      "corePolicyPorted": true
+    },
+    {
+      "path": "NativeTranslationTranscript.kt",
+      "sha256": "1ddf24bc1086b77d5d43f89e876cd4ec7f5619307ecfb674654ae1790f8712fd",
+      "readScope": "full",
+      "corePolicyPorted": true
+    },
+    {
+      "path": "ui/TranslationSetupScreen.kt",
+      "sha256": "ddbda36cedca0255cbb46bf9b22c086b6afc05f1520f2d8fdf540e403ecfe3a3",
+      "readScope": "full"
+    },
+    {
+      "path": "ui/TranslationScreen.kt",
+      "sha256": "1307548afc5102eaccd332b5b20c5ddf8e54a4d1a6632c11f8086cf836f0f14e",
+      "readScope": "customer top-level, Transcript, LanguagePane, speaker colors and MicButton; unused legacy helpers only partially read"
+    },
+    {
+      "path": "NativeTranslationRuntime.kt",
+      "sha256": "b71c5e692b742a0851d8bcb85a8dfd6ecb98d9ff1ef7e44ca71a792d3b4b3ddf",
+      "readScope": "startup, shutdown, notices, recovery ownership, button submission and photo handoff"
+    },
+    {
+      "path": "NativeTranslationBindings.kt",
+      "sha256": "c260b215a875f206a7bc30c4e88ad992d60964d09b2309fa8e4edcc789cb4145",
+      "readScope": "full"
+    },
+    {
+      "path": "NativeTranslationRecovery.kt",
+      "sha256": "e0ae53a08616530ed386ff2035f4cede983f62442ee2c6dfc5ab07e284b813cc",
+      "readScope": "full"
+    },
+    {
+      "path": "../ai/remote/StartupGlassesNotice.kt",
+      "sha256": "794d263d416a00ee2b331d414e0c9f1f029900f6f0e30cc50d1eb0c41e1975d5",
+      "readScope": "full"
+    },
+    {
+      "path": "china/ChinaOmniPcmPlayer.kt",
+      "sha256": "c16e7f25beacb5464e3ee89d0cdb52e83de2158343b3b109df2bebb9fed9b6f6",
+      "readScope": "24kHz playback format constant only"
+    }
+  ],
+  "officialReference": "https://www.alibabacloud.com/help/en/model-studio/qwen3-5-livetranslate-flash-realtime",
+  "sourceProtocolImplemented": true,
+  "iOSRuntimeVerified": false,
+  "customerFlowConnected": true,
+  "sourceAdmissionImplemented": true,
+  "languageEchoKoreanSpeechPolicyImplemented": true,
+  "physicalOutputQueueImplemented": true,
+  "sharedOutputSchedulerImplemented": true,
+  "physicalOutputQueueNote": "Core FIFO, concrete iOS audio and customer source connected; user-attributed A2DP UID is revalidated. No Apple typecheck or hardware/runtime verification.",
+  "iOSAudioAdapterSourceImplemented": true,
+  "glassesOutputIdentityResolved": false,
+  "transcriptAndWearerEpochCoreImplemented": true,
+  "realWebSocketHeartbeatSourceImplemented": true,
+  "upperDualLaneSessionSourceImplemented": true,
+  "upperSessionIntegrationTests": 24,
+  "customerUIReviewAtUTC": "2026-10-06T23:13:49.107436+00:00",
+  "runtimeReviewAtUTC": "2026-10-06T23:21:40.986551+00:00",
+  "remainingRuntimeParity": [
+    "actual automatic reconnect and SDK stop/start parity validation",
+    "completed hardware-button utterance capture/ownership and realtime-paced upload",
+    "background continuity",
+    "real route and playback validation"
+  ],
+  "automaticRecoverySourceImplemented": true,
+  "recoveryPolicyAndMockTests": 16,
+  "recoveryRuntimeVerified": false
+}

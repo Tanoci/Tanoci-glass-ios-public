@@ -1,0 +1,285 @@
+{
+  "recordedAtUTC": "2026-10-09T16:19:36.809560+00:00",
+  "coreTests": 19,
+  "fullCoreTests": 2380,
+  "voiceAppTests": 122,
+  "additionalVoiceAppTests": 12,
+  "searchAppTests": 35,
+  "additionalSearchAppTests": 2,
+  "failures": 0,
+  "customerProgressConnected": true,
+  "fixedLocalAssetsOnly": true,
+  "queryNotStoredByPolicy": true,
+  "ownerStageAndAudioGates": true,
+  "progressDrainedBeforeAnswer": true,
+  "requestInvocationFenced": true,
+  "mutedTextSkipsAssetLoading": true,
+  "nativeRuntimeVerified": false,
+  "physicalAudioVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Assets.xcassets/conversation_search_api_cost_start.dataset/Contents.json",
+      "sha256": "4a051ff002ff8207868ac2e79d6a46a10b50b0d2597e0c51c10b01818d7d45d0"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_api_cost_start.dataset/api_cost_start.pcm",
+      "sha256": "d4c4ea2b9cd542b518a743a5d1f552222899968e680f066715e1a3e4dfb03064"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_checking_details.dataset/Contents.json",
+      "sha256": "6360d83d0d178c16762e6d4e9c66540f63ceeb887d95a48f1176b376e1c29050"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_checking_details.dataset/checking_details.pcm",
+      "sha256": "fbd6964c3c2fd54b2c000750cc13e358ae5b06ef57fba9a619cf3a5414d343c3"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_general_start.dataset/Contents.json",
+      "sha256": "d524b0d8fb101cbcf22b1d3c7310ba83cbf329b65e6231efa1ac860aa15ac8ea"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_general_start.dataset/general_start.pcm",
+      "sha256": "701cda4ed93f02d993c7a0f67e2b05dc501fcc9ecbcbde571d4250bca9966a27"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_news_start.dataset/Contents.json",
+      "sha256": "82935b2efc2d8de8e8664ac6e8d5fe569049a61f0424bf6205e747eab0321482"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_news_start.dataset/news_start.pcm",
+      "sha256": "e9f316d4ee3609a5a6261183fb49bfa527963c6dda155358e27216765e752455"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_preparing_answer.dataset/Contents.json",
+      "sha256": "2626c78cbcfe8a8a3add9d311b43a147c31c5f31cb01a3f692d411f1bb139dfe"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_preparing_answer.dataset/preparing_answer.pcm",
+      "sha256": "e93ff85d4c2f541e3c7aaad6cda509495c3537524fb3f7c0b54f77aadb6b8aa6"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_price_start.dataset/Contents.json",
+      "sha256": "6607b32e29250cbf2347ea47d3f28c8fd1ab2be58ed50d1f976f2451fb4f5d0c"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_price_start.dataset/price_start.pcm",
+      "sha256": "63358dc36261f015551d5db75ad0dabce08ef5c6c71664a9677801554e05d9e9"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_reading_sources.dataset/Contents.json",
+      "sha256": "9a4e98e43ff1bd8cb973c40a66d034cc22a2c3ec614b3250c8453f1aba0a20b0"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_reading_sources.dataset/reading_sources.pcm",
+      "sha256": "cc0163699aa8fa83bea0a90438e2ce1aee24d4e5a097f265d27348cd77869c93"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_search_continues.dataset/Contents.json",
+      "sha256": "6a7815ca3e34518bfc6e7928dca14fcaa027e94e07e603bb883b1a4ed42862d9"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_search_continues.dataset/search_continues.pcm",
+      "sha256": "c3f7e56b16d0e35657d5154edca22ff3161c704eeaec41be4b0b87e9a6d8ba42"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_search_wait.dataset/Contents.json",
+      "sha256": "68598638e2ca46fc6c7aae44b124458188d3b5d0bf46e1735e8a7c6bd9a01393"
+    },
+    {
+      "path": "App/Assets.xcassets/conversation_search_search_wait.dataset/search_wait.pcm",
+      "sha256": "b1fb62236f6cd15390578cdc3bf2175073a3291ada2b0ca8e4d1daaac5c43c85"
+    },
+    {
+      "path": "App/Platform/ConversationSearchNoticeAssets.swift",
+      "sha256": "3cfec46fcb26f69328bccad4b7dc9c75988891aefb88023c844e88e9018e1e50"
+    },
+    {
+      "path": "App/Platform/ConversationSearchProgress.swift",
+      "sha256": "cb485873f2e2352fa9f523551ff7d31b8323598531aca4cc05249a1330197205"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "8ddf5f9029d6a7ca66bdab0cee1332e922c15a6efbbb2d57987c4a7da231a9e3",
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchProgressPolicy.swift",
+      "sha256": "cd13859ff6f29d00d45f8f4cb4549203df52707e209f9ca8abf031ed09d6c7c4"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354",
+      "previousCheckpointSHA256": [
+        "b438be6c4c11cc5904171bc8a4f2a5534b1798b0a00a93c50d8a8f57954bb253",
+        "08e39bf4ec7a019b3487f7c57b53dfd31807be3cd3108d677734af5dc5bb75f2",
+        "3abdd0a9a8990d92ad1be1250d23c91b62c6492139633a1ca40c94a166c7b654",
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ],
+      "preReleasePreparationSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchProgressPolicyTests.swift",
+      "sha256": "322d0a5da5c7f4a67d0416da9e9b04ed8c0fbf94daf08e42dc2044a983f987cf"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Stubs.swift",
+      "sha256": "5092fc657525674a97c39b49628f18acc382f16887793684864b9d00f6405bb3",
+      "previousCheckpointSHA256": [
+        "8cf11f542590ec6e73ff1313c1ef972ef235d591e65c3e99ccfc5d2515db44b7"
+      ]
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "bc1bb7c79733b0d0f66db10dd18ef1eaf2b81b4a5cde4b7905a9695c62e52901",
+        "549dccf77b6f6e5935d50386c6b58c2e9e6dd9a91454a3b93d404fdf25168feb",
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd",
+      "previousCheckpointSHA256": [
+        "cc818720b25caa8af6c94fad155814ab0a6e894f2d6b9894d6bee5c707814e58",
+        "31f6ca7c14fff15f752c7fa334eb3e844121ddf1b55e6f3fd65338929672b99e"
+      ]
+    },
+    {
+      "path": "Verification/search-progress-review/previous-source.diff",
+      "sha256": "82f731efc64371e7e28b9f2d2407a23e0baac3b40345a4e95773d3d621329a6f"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchProgressPolicy.kt",
+      "sha256": "621521f62fe167cc6063255cf545aaf90c2b5f314943f4178f652784c884c686"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainVoiceNotice.kt",
+      "sha256": "9be0162f5dda5fbba986364aa70a3802a58ef95f2f6064397ee4e18d431e660b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "184576812c7e999619609517117cfdb1bd8e2382acef6d67fd15932313d96b4b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "sha256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f"
+    }
+  ],
+  "assets": [
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\api_cost_start.pcm",
+      "path": "App/Assets.xcassets/conversation_search_api_cost_start.dataset/api_cost_start.pcm",
+      "bytes": 157440,
+      "sha256": "d4c4ea2b9cd542b518a743a5d1f552222899968e680f066715e1a3e4dfb03064"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\news_start.pcm",
+      "path": "App/Assets.xcassets/conversation_search_news_start.dataset/news_start.pcm",
+      "bytes": 126720,
+      "sha256": "e9f316d4ee3609a5a6261183fb49bfa527963c6dda155358e27216765e752455"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\price_start.pcm",
+      "path": "App/Assets.xcassets/conversation_search_price_start.dataset/price_start.pcm",
+      "bytes": 126720,
+      "sha256": "63358dc36261f015551d5db75ad0dabce08ef5c6c71664a9677801554e05d9e9"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\general_start.pcm",
+      "path": "App/Assets.xcassets/conversation_search_general_start.dataset/general_start.pcm",
+      "bytes": 134400,
+      "sha256": "701cda4ed93f02d993c7a0f67e2b05dc501fcc9ecbcbde571d4250bca9966a27"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\search_wait.pcm",
+      "path": "App/Assets.xcassets/conversation_search_search_wait.dataset/search_wait.pcm",
+      "bytes": 165120,
+      "sha256": "b1fb62236f6cd15390578cdc3bf2175073a3291ada2b0ca8e4d1daaac5c43c85"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\search_continues.pcm",
+      "path": "App/Assets.xcassets/conversation_search_search_continues.dataset/search_continues.pcm",
+      "bytes": 207360,
+      "sha256": "c3f7e56b16d0e35657d5154edca22ff3161c704eeaec41be4b0b87e9a6d8ba42"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\reading_sources.pcm",
+      "path": "App/Assets.xcassets/conversation_search_reading_sources.dataset/reading_sources.pcm",
+      "bytes": 145920,
+      "sha256": "cc0163699aa8fa83bea0a90438e2ce1aee24d4e5a097f265d27348cd77869c93"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\checking_details.pcm",
+      "path": "App/Assets.xcassets/conversation_search_checking_details.dataset/checking_details.pcm",
+      "bytes": 145920,
+      "sha256": "fbd6964c3c2fd54b2c000750cc13e358ae5b06ef57fba9a619cf3a5414d343c3"
+    },
+    {
+      "androidPath": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\preparing_answer.pcm",
+      "path": "App/Assets.xcassets/conversation_search_preparing_answer.dataset/preparing_answer.pcm",
+      "bytes": 126720,
+      "sha256": "e93ff85d4c2f541e3c7aaad6cda509495c3537524fb3f7c0b54f77aadb6b8aa6"
+    }
+  ],
+  "review": [
+    "Core19 cases port Android progress policy:700ms first delay,10s interval, at most3 followups, no catchup burst, observed stages only, exact cue identity and current owner/stage/audio gate recheck. Fixed category selection never stores or voices the query, private input or source URLs. Clock rollback and subtraction overflow cannot emit cues.",
+    "Nine original24kHz mono16-bit Android PCM assets copied byte-for-byte and SHA256 checked. The UIKit/CryptoKit asset loader checks both size and digest. Windows voice fixtures use controlled zero PCM and separately exercise207360-byte long-clip backpressure; no audible equivalence or native asset loading claim.",
+    "ConversationSearchProgress uses the already prepared response route. It never opens capture or selects another output. Checks after asset load and before each9600-byte chunk, waits for physical completion callbacks, stops an owned clip after7seconds and leaves retrieval/output usable. Cancel/reset cannot interrupt a replacement answer. Attributed phone/A2DP route handling remains in the existing router.",
+    "LiveVoiceConversation begins progress only for confirmed public_search/current_weather/navigate_place tool calls. It cancels and drains before publishing tool receipts or accepting answer audio. Source-bearing results may continue a fixed preparing-answer notice, with response-boundary pause/restart preserving limits. New speech, text submission and stop reset ownership. Muted text never loads progress assets and never requests microphone access.",
+    "PhoneMainPublicSearch forwards actual coordinator metadata with request/turn and a per-invocation UUID fence; cancellation and completed old jobs cannot leak progress into a new invocation. The customer composition connects that callback weakly to the retained conversation instance.",
+    "Current Core2380, actual voice122, actual searchApp35 and frontend4 rerun. Other historical harness scopes/counts retained with explicit saved source review/prior hashes, not all rerun. Original21 Android reference drift failures retained. Native build/render, actual broker, physical glasses and complete Android parity remain unverified."
+  ],
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review."
+}

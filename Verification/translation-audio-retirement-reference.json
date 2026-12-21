@@ -1,0 +1,54 @@
+{
+  "recordedAtUTC": "2026-10-07T20:41:52.322629+00:00",
+  "appMockTests": 10,
+  "adapterCases": 8,
+  "coordinatorIntegrationCases": 2,
+  "failures": 0,
+  "coreChanged": false,
+  "fullCoreTests": 2141,
+  "nativeDeactivationFailureRetainsOwnership": true,
+  "cancelledStopStillRetires": true,
+  "concurrentStopSharesBarrier": true,
+  "inputStopsBeforeDeactivation": true,
+  "playerReleaseBeforeDeactivation": true,
+  "failedStartRetainsOwner": true,
+  "failedActivationDoesNotDeactivate": true,
+  "latePermissionFenced": true,
+  "realCoordinatorLeaseTested": true,
+  "nativeRuntimeVerified": false,
+  "realA2DPVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Platform/TranslationAudioSession.swift",
+      "sha256": "5fa47f8722f1b2c97ff424eac09cc4542545398ac73504968f81c9dd5a33ab5e",
+      "previousCheckpointSHA256": [
+        "e2268a2b2f2c2088b58e8ca05c1560bfb78c864b9f68a3cbca10b92b996c860f"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/AppFeatures.swift",
+      "sha256": "39b5cf5242fe69f2b562247f72d4382958f5e044d10f06e9683937a7aa32308f"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveTranslationSession.swift",
+      "sha256": "30f4e780ef0bb5bcdd11aa7db8c4432212a5559a61908479d291438cd8732ae6",
+      "previousCheckpointSHA256": [
+        "53f0ce70a55ba93bd704b50b398a709ca79fc72da71863eed748666f890c7ff2"
+      ]
+    },
+    {
+      "path": "Verification/translation-audio-retirement-review/previous-source.diff",
+      "sha256": "a8c33a9e266f9c2a738e2901ba3ce2f504453a4e0c31df788e32b86095107128"
+    }
+  ],
+  "review": [
+    "TranslationAudioSession previously ignored setActive(false) failure, marked its session unowned, and allowed the real Core coordinator to release the microphone/speaker lease. It now waits and retries inside the existing shared stop task until the native adapter reports successful deactivation.",
+    "Input is stopped and generation/callbacks are invalidated before retries. Player release still precedes native deactivation. A cancelled caller cannot turn cleanup into success, and concurrent stop callers share the same physical retirement. Start remains busy during cleanup. No new capture, output route or provider behavior is introduced.",
+    "Ten exact full App adapter mock tests pass, including two actual Core LiveTranslationSession/ActivityCoordinator integration cases. Both normal stop and failed startup retain the feature lease through mocked native deactivation failure. The first fixture build lacked Foundation in the player double; that fixture import was corrected before successful final tests.",
+    "Full Core2141/290 source hashes unchanged. Four App parser settings pass. Mocks prove state/lifetime ordering only: Apple SDK typecheck, real AVAudioSession failures, A2DP routing, converter/render and hardware remain unverified."
+  ],
+  "translationWarningFollowupReference": "translation-warning-reference.json",
+  "translationWarningFollowupReview": "Saved source diff reviewed with fullCore2400/translationAudio10/frontend4; historical suite scopes/counts retained, other harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained."
+}

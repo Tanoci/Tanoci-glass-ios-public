@@ -1,0 +1,113 @@
+{
+  "staticPassed": false,
+  "checkCount": 256,
+  "swiftFiles": 492,
+  "testsAuthored": 2534,
+  "failures": [
+    {
+      "name": "Android UI references match reviewed source snapshot",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Android translation references match reviewed source snapshot",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Android navigation references match reviewed source snapshot",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Gemma image, warm-up and memo runtime exact sources pass 31 isolated mock lifecycle tests with pinned upstream evidence",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Omni protocol and 20 base tools retain prior regression evidence; persistent conversation source connected",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Personalization wire/intent contract: 20 Core cases with exact Android source references",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Personalization settings use existing Android theme and per-device non-syncing Keychain source",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Personalization voice preserves Android references and distinguishes unfinished event/onboarding/live scope",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Event composition wraps phone-flow routing and uses shared app metadata owner; native/onboarding/source-use still unverified",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Prepared search: 18 Core cases, 12 actual App search mocks and current source/reference hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Conversation memory: 23 Core and 3 new voice App cases; exact current source and Android reference hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Weather search fallback: 23 new Core and 4 App cases; source and Android reference hashes current",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Rolling conversation state: 22 Core and 7 new runtime mocks; current sources and Android reference hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Preview review and unchanged Core are current; no native/WSS success claim",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Main glasses input: 23 Core cases, exact SDK factory and Android reference source hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Main voice customer source wiring: SDK factory, output selection and current reviewed source/reference hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Independent initial routing review remains covered by current 56 App and 30 phone adapter mocks",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Response-boundary output promotion: actual App56/phone30, unchanged Core and current review/reference hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Recovered speech: App67 exact-source tests, unchanged Core2164 and reviewed source/reference hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Main startup notice assets exactly match Android originals and reviewed App79/phone31 source hashes",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "Completed button upload exact source passes14 mocked clock/send tests with reviewed project/source hashes",
+      "passed": false,
+      "detail": null
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "recordedAtUTC": "2026-10-07T01:20:54.079011+00:00",
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\ui\\GalleryScreen.kt",
+      "sha256": "f324fa8c5f9f3e0450b387bc560075ffc548b30ff88bd1a37555550100e0fd6a",
+      "readScope": "gallery header/transfer panel/3-column tiles/detail/player/findCaptures"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\ui\\VideoExportPanel.kt",
+      "sha256": "1105bdb295ccc2f5f44e5e966d4b00e5eaed484154c2ac0bfa93c8c0c1502b30",
+      "readScope": "full"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\ImportedMediaFiles.kt",
+      "sha256": "f4815a950535c31b7ed9275c78991fa85a012b8ad036a0eccb30d6130f293a0a",
+      "readScope": "full"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\ImportedVideoFiles.kt",
+      "sha256": "870952625b3ba83bbeb4b73feec400efa7b61cd04d3ba35c6b3ef69838820f8d",
+      "readScope": "full"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\ImportedVideoExportWorker.kt",
+      "sha256": "1ff50710dbbb71fa41276775603244bb9ced178563ce777cfa79f6171021fc41",
+      "readScope": "full"
+    }
+  ],
+  "customerFlowConnected": true,
+  "coreStoreTests": 16,
+  "containerTests": 6,
+  "originalBytesPreserved": true,
+  "remoteDeleteInvoked": false,
+  "durablePhotosJournal": true,
+  "opaqueOpusMayRemainUnplayable": true,
+  "photosNamedAlbumImplemented": false,
+  "backgroundExportParity": false,
+  "timeMachineSectionImplemented": false,
+  "renderedParityVerified": false,
+  "runtimeVerified": false,
+  "backgroundExportSourceImplemented": true,
+  "backgroundRuntimeVerified": false,
+  "exportCoordinatorTests": 11,
+  "galleryIntegrationMockTests": 18,
+  "backgroundOwnerMockTests": 8,
+  "updatedAtUTC": "2026-10-07T01:51:50.230481+00:00",
+  "scratchRecoverySourceImplemented": true,
+  "scratchFileIOTests": 11,
+  "byteProgressSourceImplemented": true,
+  "progressTests": 5
+}

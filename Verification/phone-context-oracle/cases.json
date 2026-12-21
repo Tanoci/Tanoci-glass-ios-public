@@ -1,0 +1,8905 @@
+[
+  {
+    "name": "empty",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "repeat-1",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "repeat-2",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "repeat-3",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "repeat-4",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 4회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 4회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "repeat-5",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.75,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 5회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.75,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 5회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "repeat-6",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.8,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 6회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.8,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 6회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "repeat-7",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 7회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 7회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 7건 중 7건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "repeat-8",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 8회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 8회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 8건 중 8건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "repeat-9",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 9회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 9회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 9건 중 9건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "repeat-10",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      },
+      {
+        "title": "필라테스",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "판교 테크원"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "필라테스",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 캘린더에 '필라테스' 일정이 10회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교 테크원",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.85,
+        "observedText": "최근 일정 장소로 '판교 테크원'이(가) 10회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 10건 중 10건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "title-11",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "제목 없는 일정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "제목 없는 일정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "제목 없는 일정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-12",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": " 새 일정 ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": " 새 일정 ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": " 새 일정 ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-13",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "일정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "일정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "일정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-14",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "미정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "미정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "미정",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-15",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "TBD",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "TBD",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "TBD",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-16",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "12345",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "12345",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "12345",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-17",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "!@#$",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "!@#$",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "!@#$",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-18",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "a",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "a",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "a",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-19",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "title-20",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-21",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "𐐀𐐁",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "𐐀𐐁",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "𐐀𐐁",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-22",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '가😀😀😀😀😀😀😀😀😀😀😀😀😀😀' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "title-23",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "title-24",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "요가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "요가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "요가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "요가",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '요가' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "title-25",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": " 요가 ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": " 요가 ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": " 요가 ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "요가",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '요가' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "place-26",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "a"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "a"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "a"
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "place-27",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "place-28",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장장"
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "place-29",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "123"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "123"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "123"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "123",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '123'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "place-30",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장소"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장소"
+      },
+      {
+        "title": "x",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "장소"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "frequency",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": " Yoga ",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "yoga",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "yoga",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "yoga",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 'yoga' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "canonical-tie",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "Yoga",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "yoga",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "YOGA",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "Yoga",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 'Yoga' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "group-tie",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "요가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "수영",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "수영",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "요가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "수영",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "요가",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "요가",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '요가' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "수영",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '수영' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "nfd-distinct",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "가족",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가족",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "가족",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "ascii-whitespace",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "Team Meet",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "Team\tMeet",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "Team\nMeet",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "Team Meet",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 'Team Meet' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "nbsp-distinct",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "Team Meet",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "Team Meet",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "Team Meet",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "slot-0-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-0-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-0-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785081600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-1-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-1-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-1-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785085200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-2-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-2-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-2-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785088800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-3-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-3-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-3-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785092400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-4-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-4-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-4-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785096000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-5-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-5-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-5-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785099600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-6-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-6-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-6-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785103200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-7-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-7-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-7-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-8-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-8-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-8-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-9-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-9-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-9-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785114000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-10-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-10-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-10-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785117600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-11-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-11-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-11-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785121200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-12-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-12-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-12-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-13-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-13-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-13-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785128400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-14-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-14-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-14-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785132000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-15-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-15-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-15-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-16-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-16-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-16-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785139200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-17-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-17-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-17-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785142800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-18-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-18-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-18-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785146400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-19-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-19-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-19-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-20-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-20-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-20-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785153600000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-21-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-21-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-21-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785157200000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-22-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-22-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-22-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "아침",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 아침 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-23-Asia/Seoul",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "밤",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 밤 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-23-UTC",
+    "nowMS": 1785121200000,
+    "zone": "UTC",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-23-America/New_York",
+    "nowMS": 1785121200000,
+    "zone": "America/New_York",
+    "events": [
+      {
+        "title": "모임 0",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 1",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 2",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 3",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 4",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임 5",
+        "startMS": 1785164400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "점심",
+        "confidence": 0.8,
+        "observedText": "일정 6건 중 6건이 점심 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-tie",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임3",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임4",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임5",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.7000000000000001,
+        "observedText": "일정 6건 중 3건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "slot-spread",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "모임0",
+        "startMS": 1785110400000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임1",
+        "startMS": 1785124800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임2",
+        "startMS": 1785135600000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임4",
+        "startMS": 1785160800000,
+        "allDay": false,
+        "location": null
+      },
+      {
+        "title": "모임5",
+        "startMS": 1785106800000,
+        "allDay": false,
+        "location": null
+      }
+    ],
+    "contacts": [],
+    "plans": []
+  },
+  {
+    "name": "all-day",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "광복절",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "판교"
+      },
+      {
+        "title": "광복절",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "판교"
+      },
+      {
+        "title": "광복절",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "판교"
+      },
+      {
+        "title": "광복절",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "판교"
+      },
+      {
+        "title": "광복절",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "판교"
+      },
+      {
+        "title": "광복절",
+        "startMS": 1785150000000,
+        "allDay": true,
+        "location": "판교"
+      }
+    ],
+    "contacts": [],
+    "plans": [
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "판교",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.8,
+        "observedText": "최근 일정 장소로 '판교'이(가) 6회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      }
+    ]
+  },
+  {
+    "name": "role-엄마",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "엄마",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-어머니",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "어머니",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "어머니",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '어머니'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-어머님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "어머님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "어머님",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '어머님'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-모친",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "모친",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "모친",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '모친'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-아빠",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "아빠",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "아빠",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '아빠'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-아버지",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "아버지",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "아버지",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '아버지'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-아버님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "아버님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "아버님",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '아버님'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-부친",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "부친",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "부친",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '부친'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-할머니",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "할머니",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "할머니",
+          "importance": 0.9,
+          "aliases": [
+            "할머니",
+            "할머님",
+            "조모"
+          ]
+        },
+        "value": "할머니",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '할머니'에서 호칭(할머니) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-할머님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "할머님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "할머님",
+          "importance": 0.9,
+          "aliases": [
+            "할머니",
+            "할머님",
+            "조모"
+          ]
+        },
+        "value": "할머니",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '할머님'에서 호칭(할머니) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-조모",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "조모",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "조모",
+          "importance": 0.9,
+          "aliases": [
+            "할머니",
+            "할머님",
+            "조모"
+          ]
+        },
+        "value": "할머니",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '조모'에서 호칭(할머니) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-할아버지",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "할아버지",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "할아버지",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '할아버지'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-할아버님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "할아버님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "할아버님",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '할아버님'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-조부",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "조부",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "조부",
+          "importance": 0.9,
+          "aliases": [
+            "할아버지",
+            "할아버님",
+            "조부"
+          ]
+        },
+        "value": "할아버지",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '조부'에서 호칭(할아버지) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-언니",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "언니",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "언니",
+          "importance": 0.9,
+          "aliases": [
+            "언니"
+          ]
+        },
+        "value": "언니",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '언니'에서 호칭(언니) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-오빠",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "오빠",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "오빠",
+          "importance": 0.9,
+          "aliases": [
+            "오빠"
+          ]
+        },
+        "value": "오빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '오빠'에서 호칭(오빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-누나",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "누나",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "누나",
+          "importance": 0.9,
+          "aliases": [
+            "누나"
+          ]
+        },
+        "value": "누나",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '누나'에서 호칭(누나) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-형",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "형",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "형",
+          "importance": 0.9,
+          "aliases": [
+            "형"
+          ]
+        },
+        "value": "형",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '형'에서 호칭(형) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-동생",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "동생",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "동생",
+          "importance": 0.9,
+          "aliases": [
+            "동생"
+          ]
+        },
+        "value": "동생",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '동생'에서 호칭(동생) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-이모",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "이모",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "이모",
+          "importance": 0.9,
+          "aliases": [
+            "이모"
+          ]
+        },
+        "value": "이모",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '이모'에서 호칭(이모) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-고모",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "고모",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "고모",
+          "importance": 0.9,
+          "aliases": [
+            "고모"
+          ]
+        },
+        "value": "고모",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '고모'에서 호칭(고모) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-삼촌",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "삼촌",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "삼촌",
+          "importance": 0.9,
+          "aliases": [
+            "삼촌"
+          ]
+        },
+        "value": "삼촌",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '삼촌'에서 호칭(삼촌) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-외삼촌",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "외삼촌",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "외삼촌",
+          "importance": 0.9,
+          "aliases": [
+            "삼촌"
+          ]
+        },
+        "value": "삼촌",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '외삼촌'에서 호칭(삼촌) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-큰아빠",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "큰아빠",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "큰아빠",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '큰아빠'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-큰아버지",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "큰아버지",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "큰아버지",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '큰아버지'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-작은아빠",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "작은아빠",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "작은아빠",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '작은아빠'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-작은아버지",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "작은아버지",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "작은아버지",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '작은아버지'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-아내",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "아내",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "아내",
+          "importance": 0.9,
+          "aliases": [
+            "아내",
+            "와이프",
+            "집사람"
+          ]
+        },
+        "value": "아내",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '아내'에서 호칭(아내) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-와이프",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "와이프",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "와이프",
+          "importance": 0.9,
+          "aliases": [
+            "아내",
+            "와이프",
+            "집사람"
+          ]
+        },
+        "value": "아내",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '와이프'에서 호칭(아내) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-집사람",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "집사람",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "집사람",
+          "importance": 0.9,
+          "aliases": [
+            "아내",
+            "와이프",
+            "집사람"
+          ]
+        },
+        "value": "아내",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '집사람'에서 호칭(아내) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-남편",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "남편",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "남편",
+          "importance": 0.9,
+          "aliases": [
+            "남편",
+            "신랑"
+          ]
+        },
+        "value": "남편",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '남편'에서 호칭(남편) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-신랑",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "신랑",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "신랑",
+          "importance": 0.9,
+          "aliases": [
+            "남편",
+            "신랑"
+          ]
+        },
+        "value": "남편",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '신랑'에서 호칭(남편) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-아들",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "아들",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "아들",
+          "importance": 0.9,
+          "aliases": [
+            "아들"
+          ]
+        },
+        "value": "아들",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '아들'에서 호칭(아들) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-딸",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "딸",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "딸",
+          "importance": 0.9,
+          "aliases": [
+            "딸"
+          ]
+        },
+        "value": "딸",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '딸'에서 호칭(딸) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-장모님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "장모님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "장모님",
+          "importance": 0.9,
+          "aliases": [
+            "장모님",
+            "장모"
+          ]
+        },
+        "value": "장모님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '장모님'에서 호칭(장모님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-장모",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "장모",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "장모",
+          "importance": 0.9,
+          "aliases": [
+            "장모님",
+            "장모"
+          ]
+        },
+        "value": "장모님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '장모'에서 호칭(장모님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-장인어른",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "장인어른",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "장인어른",
+          "importance": 0.9,
+          "aliases": [
+            "장인어른",
+            "장인"
+          ]
+        },
+        "value": "장인어른",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '장인어른'에서 호칭(장인어른) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-장인",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "장인",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "장인",
+          "importance": 0.9,
+          "aliases": [
+            "장인어른",
+            "장인"
+          ]
+        },
+        "value": "장인어른",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '장인'에서 호칭(장인어른) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-남친",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "남친",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FRIEND_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "남친",
+          "importance": 0.9,
+          "aliases": [
+            "남친",
+            "남자친구"
+          ]
+        },
+        "value": "남친",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '남친'에서 호칭(남친) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-남자친구",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "남자친구",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FRIEND_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "남자친구",
+          "importance": 0.9,
+          "aliases": [
+            "남친",
+            "남자친구"
+          ]
+        },
+        "value": "남친",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '남자친구'에서 호칭(남친) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-여친",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "여친",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FRIEND_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "여친",
+          "importance": 0.9,
+          "aliases": [
+            "여친",
+            "여자친구"
+          ]
+        },
+        "value": "여친",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '여친'에서 호칭(여친) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-여자친구",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "여자친구",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FRIEND_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "여자친구",
+          "importance": 0.9,
+          "aliases": [
+            "여친",
+            "여자친구"
+          ]
+        },
+        "value": "여친",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '여자친구'에서 호칭(여친) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-선생님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "선생님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "선생님",
+          "importance": 0.9,
+          "aliases": [
+            "선생님",
+            "쌤"
+          ]
+        },
+        "value": "선생님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '선생님'에서 호칭(선생님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-쌤",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "쌤",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "쌤",
+          "importance": 0.9,
+          "aliases": [
+            "선생님",
+            "쌤"
+          ]
+        },
+        "value": "선생님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '쌤'에서 호칭(선생님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-교수님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "교수님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "교수님",
+          "importance": 0.9,
+          "aliases": [
+            "교수님"
+          ]
+        },
+        "value": "교수님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '교수님'에서 호칭(교수님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-사장님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "사장님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "사장님",
+          "importance": 0.9,
+          "aliases": [
+            "사장님"
+          ]
+        },
+        "value": "사장님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '사장님'에서 호칭(사장님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-팀장님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "팀장님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "팀장님",
+          "importance": 0.9,
+          "aliases": [
+            "팀장님"
+          ]
+        },
+        "value": "팀장님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '팀장님'에서 호칭(팀장님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-과장님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "과장님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "과장님",
+          "importance": 0.9,
+          "aliases": [
+            "과장님"
+          ]
+        },
+        "value": "과장님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '과장님'에서 호칭(과장님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-부장님",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "부장님",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "부장님",
+          "importance": 0.9,
+          "aliases": [
+            "부장님"
+          ]
+        },
+        "value": "부장님",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '부장님'에서 호칭(부장님) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-161",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "큰이모",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "큰이모",
+          "importance": 0.9,
+          "aliases": [
+            "이모"
+          ]
+        },
+        "value": "이모",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '큰이모'에서 호칭(이모) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-162",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "우리엄마",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "우리엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '우리엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-163",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "엄마손칼국수판교점",
+        "starred": false
+      }
+    ],
+    "plans": []
+  },
+  {
+    "name": "role-boundary-164",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "김철수",
+        "starred": false
+      }
+    ],
+    "plans": []
+  },
+  {
+    "name": "role-boundary-165",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "큰아빠",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "큰아빠",
+          "importance": 0.9,
+          "aliases": [
+            "아빠",
+            "아버지",
+            "아버님",
+            "부친"
+          ]
+        },
+        "value": "아빠",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '큰아빠'에서 호칭(아빠) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-166",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "외삼촌",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "외삼촌",
+          "importance": 0.9,
+          "aliases": [
+            "삼촌"
+          ]
+        },
+        "value": "삼촌",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '외삼촌'에서 호칭(삼촌) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-167",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "우리친한엄마",
+        "starred": false
+      }
+    ],
+    "plans": []
+  },
+  {
+    "name": "role-boundary-168",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "😀엄마",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "😀엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '😀엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-169",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "😀😀엄마",
+        "starred": false
+      }
+    ],
+    "plans": []
+  },
+  {
+    "name": "role-boundary-170",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "  우리 엄마 \t",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "우리 엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '  우리 엄마 \t'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "role-boundary-171",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "우리  엄마",
+        "starred": false
+      }
+    ],
+    "plans": []
+  },
+  {
+    "name": "role-boundary-172",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "엄마",
+        "starred": false
+      }
+    ],
+    "plans": []
+  },
+  {
+    "name": "starred",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [],
+    "contacts": [
+      {
+        "displayName": "김민수",
+        "starred": true
+      },
+      {
+        "displayName": "스팸업체",
+        "starred": false
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "김민수",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '김민수'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  },
+  {
+    "name": "caps",
+    "nowMS": 1785121200000,
+    "zone": "Asia/Seoul",
+    "events": [
+      {
+        "title": "활동0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소0"
+      },
+      {
+        "title": "활동0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소0"
+      },
+      {
+        "title": "활동0",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소0"
+      },
+      {
+        "title": "활동1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소1"
+      },
+      {
+        "title": "활동1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소1"
+      },
+      {
+        "title": "활동1",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소1"
+      },
+      {
+        "title": "활동2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소2"
+      },
+      {
+        "title": "활동2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소2"
+      },
+      {
+        "title": "활동2",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소2"
+      },
+      {
+        "title": "활동3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소3"
+      },
+      {
+        "title": "활동3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소3"
+      },
+      {
+        "title": "활동3",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소3"
+      },
+      {
+        "title": "활동4",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소4"
+      },
+      {
+        "title": "활동4",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소4"
+      },
+      {
+        "title": "활동4",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소4"
+      },
+      {
+        "title": "활동5",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소5"
+      },
+      {
+        "title": "활동5",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소5"
+      },
+      {
+        "title": "활동5",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소5"
+      },
+      {
+        "title": "활동6",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소6"
+      },
+      {
+        "title": "활동6",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소6"
+      },
+      {
+        "title": "활동6",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소6"
+      },
+      {
+        "title": "활동7",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소7"
+      },
+      {
+        "title": "활동7",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소7"
+      },
+      {
+        "title": "활동7",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소7"
+      },
+      {
+        "title": "활동8",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소8"
+      },
+      {
+        "title": "활동8",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소8"
+      },
+      {
+        "title": "활동8",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소8"
+      },
+      {
+        "title": "활동9",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소9"
+      },
+      {
+        "title": "활동9",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소9"
+      },
+      {
+        "title": "활동9",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소9"
+      },
+      {
+        "title": "활동10",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소10"
+      },
+      {
+        "title": "활동10",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소10"
+      },
+      {
+        "title": "활동10",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소10"
+      },
+      {
+        "title": "활동11",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소11"
+      },
+      {
+        "title": "활동11",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소11"
+      },
+      {
+        "title": "활동11",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소11"
+      },
+      {
+        "title": "활동12",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소12"
+      },
+      {
+        "title": "활동12",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소12"
+      },
+      {
+        "title": "활동12",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소12"
+      },
+      {
+        "title": "활동13",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소13"
+      },
+      {
+        "title": "활동13",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소13"
+      },
+      {
+        "title": "활동13",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소13"
+      },
+      {
+        "title": "활동14",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소14"
+      },
+      {
+        "title": "활동14",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소14"
+      },
+      {
+        "title": "활동14",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소14"
+      },
+      {
+        "title": "활동15",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소15"
+      },
+      {
+        "title": "활동15",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소15"
+      },
+      {
+        "title": "활동15",
+        "startMS": 1785150000000,
+        "allDay": false,
+        "location": "장소15"
+      }
+    ],
+    "contacts": [
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "엄마",
+        "starred": true
+      },
+      {
+        "displayName": "지인0",
+        "starred": true
+      },
+      {
+        "displayName": "지인1",
+        "starred": true
+      },
+      {
+        "displayName": "지인2",
+        "starred": true
+      },
+      {
+        "displayName": "지인3",
+        "starred": true
+      },
+      {
+        "displayName": "지인4",
+        "starred": true
+      },
+      {
+        "displayName": "지인5",
+        "starred": true
+      },
+      {
+        "displayName": "지인6",
+        "starred": true
+      },
+      {
+        "displayName": "지인7",
+        "starred": true
+      },
+      {
+        "displayName": "지인8",
+        "starred": true
+      },
+      {
+        "displayName": "지인9",
+        "starred": true
+      },
+      {
+        "displayName": "지인10",
+        "starred": true
+      },
+      {
+        "displayName": "지인11",
+        "starred": true
+      },
+      {
+        "displayName": "지인12",
+        "starred": true
+      },
+      {
+        "displayName": "지인13",
+        "starred": true
+      },
+      {
+        "displayName": "지인14",
+        "starred": true
+      },
+      {
+        "displayName": "지인15",
+        "starred": true
+      },
+      {
+        "displayName": "지인16",
+        "starred": true
+      },
+      {
+        "displayName": "지인17",
+        "starred": true
+      },
+      {
+        "displayName": "지인18",
+        "starred": true
+      },
+      {
+        "displayName": "지인19",
+        "starred": true
+      }
+    ],
+    "plans": [
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동0",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동0' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동1",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동1' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동2",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동2' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동3",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동3' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동4",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동4' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동5",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동5' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동6",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동6' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동7",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동7' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동8",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동8' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동9",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동9' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동10",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동10' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PARTICIPATED_IN",
+        "entity": {
+          "type": "ACTIVITY",
+          "name": "활동11",
+          "importance": 0.6,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 캘린더에 '활동11' 일정이 3회 반복됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소0",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소0'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소1",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소1'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소2",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소2'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소3",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소3'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소4",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소4'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소5",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소5'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소6",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소6'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "OFTEN_VISITS",
+        "entity": {
+          "type": "PLACE",
+          "name": "장소7",
+          "importance": 0.7,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.65,
+        "observedText": "최근 일정 장소로 '장소7'이(가) 3회 등장",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": 1792897200000
+      },
+      {
+        "predicate": "PREFERS_TIME",
+        "entity": null,
+        "value": "저녁",
+        "confidence": 0.8,
+        "observedText": "일정 48건 중 48건이 저녁 시간대에 집중됨",
+        "source": "CALENDAR",
+        "scope": "RECENT",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "IS_FAMILY_OF",
+        "entity": {
+          "type": "PERSON",
+          "name": "엄마",
+          "importance": 0.9,
+          "aliases": [
+            "엄마",
+            "어머니",
+            "어머님",
+            "모친"
+          ]
+        },
+        "value": "엄마",
+        "confidence": 0.85,
+        "observedText": "연락처 이름 '엄마'에서 호칭(엄마) 확인",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인0",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인0'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인1",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인1'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인2",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인2'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인3",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인3'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인4",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인4'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인5",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인5'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인6",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인6'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인7",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인7'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인8",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인8'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인9",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인9'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인10",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인10'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인11",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인11'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인12",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인12'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인13",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인13'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      },
+      {
+        "predicate": "ASSOCIATED_WITH",
+        "entity": {
+          "type": "PERSON",
+          "name": "지인14",
+          "importance": 0.75,
+          "aliases": []
+        },
+        "value": null,
+        "confidence": 0.7,
+        "observedText": "즐겨찾기 연락처 '지인14'",
+        "source": "CONTACT",
+        "scope": "LONG_TERM",
+        "expiresMS": null
+      }
+    ]
+  }
+]

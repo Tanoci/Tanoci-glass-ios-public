@@ -1,0 +1,7 @@
+{
+  "recordedAtUTC": "2026-10-07T01:50:42.799198+00:00",
+  "exitCode": 0,
+  "source": "App/Features/Gallery/GlassesGalleryModel.swift",
+  "sha256": "aeda6d16f6ba1cf14a11611cbe821edd8d436df372a1f426f689b1da6f0ac846",
+  "scope": "Windows Swift typecheck of exact gallery controller against mock Combine and platform adapters; no execution, real Apple SDK typecheck, UI render or iOS runtime validation."
+}

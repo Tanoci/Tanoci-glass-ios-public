@@ -1,0 +1,58 @@
+{
+  "recordedAtUTC": "2026-10-07T12:59:59.540073+00:00",
+  "coreTests": 19,
+  "coreFailures": 0,
+  "regionalRoutingImplemented": true,
+  "typedCurrentRegionBoundary": true,
+  "coordinatorLocalBudgetCorrected": true,
+  "customerToolConnected": false,
+  "localProvidersConnected": false,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact regional routing Core and coordinator-to-regional composition on Windows with injected providers and typed CurrentLocationSnapshot fixtures. Verifies KR/overseas/named-place routing, distinct failure causes, no GPS on named queries, neighbourhood scope, result IDs and cancellation/deadlines. Local search survives an actual 6.1-second cold response. No live Kakao/Google/native search or customer conversation composition.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainRegionalSearch.swift",
+      "sha256": "1afb525cecdd053ac1ad66f11f9949524f439d9e9d8cad82f357d268dca6048b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainRegionalSearchTests.swift",
+      "sha256": "a54e139cd3a7c2237fd2c15cf4b1bf9af512e23b57841c78d00f24831733fdc8"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchCoordinator.swift",
+      "sha256": "15e57404d5a144b45369b6cec34ffca71f009306737eeb2839e916bfee5b53c9",
+      "previousCheckpointSHA256": [
+        "8054b71f623ffaf1fdd25f2b491745978f1b445eb55b9e24e43f078f1c1aa7d0",
+        "ef34076081798bb590b7def31c3bb9626b6559d13b3ad40884f22615d6b06f16"
+      ]
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainRegionalSearch.kt",
+      "sha256": "49846cd075a2b08238b0b5da3c2346fa0bf50b3384463eefd8524bd325882c28"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainRegionalRepairTest.kt",
+      "sha256": "3005006e10ebf54f9483e6330fd3571220b5511bbaeb1c5665b4b7573f2345e8"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+      "sha256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9"
+    }
+  ],
+  "differences": [
+    "Only a successful typed region snapshot can select a country provider; failed snapshots cannot route using an incidental country code.",
+    "Malformed/thrown regional provider failures are sanitized and all results pass the complete output budget.",
+    "Corrected previous coordinator local-route shortcut: it now defers to regional deadline ownership, matching Android, rather than imposing the shorter general-search budget."
+  ],
+  "remaining": [
+    "Kakao nearby/restaurant candidate/evidence and overseas Places native adapters, location consent and navigation candidate-store composition.",
+    "Market/general web/page reader/workflow metadata adapters and customer public_search/history/playback integration.",
+    "Apple runtime, live provider credentials/endpoints and rendered Android/iOS acceptance."
+  ],
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged."
+}

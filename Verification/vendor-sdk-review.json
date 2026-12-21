@@ -1,0 +1,27 @@
+{
+  "archives": [
+    {
+      "file": "M08E SDK 파일.zip",
+      "sha256": "700be60da71310c1ce2f2b61bdb1ee73e3f1b715956618fcf2945b0f2651e5ba",
+      "bytes": 70225465
+    },
+    {
+      "file": "MoYoung Glasses BLE SDK-0.0.6.zip",
+      "sha256": "3d8303f52c8298256459273f38d3db46974a333e188fcc5848317b7a38a4b965",
+      "bytes": 2477693
+    },
+    {
+      "file": "IOS-SDK-Glasses-1.1.5[MoYoung ].zip",
+      "sha256": "38b0e489a059655220e593a749d237dfa5e9e9bc2b0ee6bf1447170e066c0971",
+      "bytes": 67536912
+    }
+  ],
+  "review": "Docs/SDK-REVIEW-20261006.md",
+  "iOSFrameworkVersion": "1.1.5",
+  "coreBinaryArchitecture": "arm64 iOS device (Mach-O LC_BUILD_VERSION platform 2)",
+  "compiled": false,
+  "deviceTested": false,
+  "sdkIntegratedAtReview": false,
+  "integrationSourceAdded": true,
+  "implementation": "Docs/DEVICE-INTEGRATION.md"
+}

@@ -1,0 +1,240 @@
+--- search-claims/App/Services/PhoneMainPublicSearch.swift
+
++++ source-context/App/Services/PhoneMainPublicSearch.swift
+
+@@ -11,6 +11,7 @@
+
+     private let personalization: HermesConversationSession?
+     private let publicSearchConsent:PhonePerplexityConsent?,perplexity:PerplexitySearchClient?
+     private var job: Task<String, Error>?, epoch = UUID()
++    private var sourceContext=MainSearchSourceContext(),sourceContextSession:String?
+     private(set) var sources: [MainSearchSource] = []
+     private(set) var places: [RegisteredPlaceEvidence] = []
+     private(set) var completedSessionID: String?, completedTurnID: String?
+@@ -50,6 +51,8 @@
+
+         try Task.checkCancellation()
+         guard job == nil else { throw VoiceFailure.busy }
+         guard current(), PublicSearchQueryPolicy.allowed(request.query) else { throw CancellationError() }
++        if sourceContextSession != request.sessionID {sourceContext.clear();sourceContextSession=request.sessionID}
++        let previousDomains=sourceContext.domains(request.query)
+         let ticket = epoch
+         // This grant belongs only to the confirmed public lookup. It neither
+         // changes the manual navigation opt-in nor grants OS location access.
+@@ -63,13 +66,14 @@
+
+                 try Task.checkCancellation()
+                 guard admission.allowed,gate.snapshot()==admission else{return PerplexitySearchClient.failure("perplexity_consent_required",executed:false,stage:.consent)}
+                 guard await MainActor.run(body:current) else{throw CancellationError()}
+-                return try await perplexity.search(query,sourceDomains:MainSearchPricingGoal.preferredDomains(query),admission:admission)
++                let domains=MainSearchPricingGoal.preferredDomains(query)+previousDomains
++                return try await perplexity.search(query,sourceDomains:domains,admission:admission)
+             }
+             repair={query in
+                 try Task.checkCancellation()
+                 guard admission.allowed,gate.snapshot()==admission else{return PerplexitySearchClient.failure("perplexity_consent_required",executed:false,stage:.consent)}
+                 guard await MainActor.run(body:current) else{throw CancellationError()}
+-                return try await perplexity.search(query,profileOverride:"standard",expandQueries:false,admission:admission)
++                return try await perplexity.search(query,sourceDomains:previousDomains,profileOverride:"standard",expandQueries:false,admission:admission)
+             }
+         } else{parallel=nil;repair=nil}
+         let run = PhonePublicSearchRun(request:request,location:location,
+@@ -84,6 +88,8 @@
+
+             let raw = try await task.value
+             try Task.checkCancellation()
+             guard ticket == epoch, current() else { throw CancellationError() }
++            if let bytes=raw.data(using:.utf8),let result=try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] {sourceContext.remember(query:request.query,result:result)}
++            else {sourceContext.clear()}
+             if let bytes = raw.data(using:.utf8), let result = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any],
+                result["ok"] as? Bool == true {
+                 sources = MainSearchEvidence.sources(result)
+@@ -99,6 +105,7 @@
+
+ 
+     func cancel() {
+         epoch = UUID(); job?.cancel(); location.cancel()
++        sourceContext.clear();sourceContextSession=nil
+         sources = []; places = []; completedSessionID = nil; completedTurnID = nil
+     }
+ }
+--- search-claims/Sources/TanosiCore/MainSearchFollowupMerge.swift
+
++++ source-context/Sources/TanosiCore/MainSearchFollowupMerge.swift
+
+@@ -0,0 +1,21 @@
+
++import Foundation
++
++/// Previously read pages stay visibly historical and cannot repair today's search receipt.
++public enum MainSearchFollowupMerge {
++    public static func attach(query:String,current:[String:Any],previous:[String:Any],contextAgeMS:Int64,now:Date = Date())->[String:Any] {
++        guard (0...600_000).contains(contextAgeMS),SearchJSON.boolean(previous["ok"])==true,(SearchJSON.integer(previous["page_read_count"]) ?? 0)>0,
++              !(previous["evidence"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,PublicSearchQueryPolicy.allowed(query),
++              SearchJSON.boolean(current["evidence_omitted"]) != true,SearchJSON.boolean(current["tool_output_omitted"]) != true,
++              !["public_query_required","search_subject_required","football_table_unverified","search_region_unavailable","nearby_scope_too_broad"].contains(current["error"] as? String ?? "") else{return current}
++        let sources=MainSearchEvidence.sources(previous);guard !sources.isEmpty else{return current}
++        let usable=SearchJSON.boolean(current["ok"])==true && !(current["evidence"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && !MainSearchEvidence.sources(current).isEmpty
++        var result=current
++        result["historical_sources"]=sources.map {source->[String:Any] in var row=source.json;row["context_kind"]="historical_reference";return row}
++        result["historical_source_count"]=sources.count;result["source_context_used"]=true;result["source_context_age_ms"]=contextAgeMS
++        result["followup_page_read_count"]=SearchJSON.integer(previous["page_read_count"]);result["historical_context_only"] = !usable
++        result["historical_evidence"]=SearchJSON.prefix(previous["evidence"] as? String ?? "",5000)
++        result=MainSearchEvidence.annotate(query:query,result:result,now:now)
++        result["guidance"]=(result["guidance"] as? String ?? "")+" historical_evidence/historical_sources는 이전 공개 출처를 다시 읽은 참고 자료입니다. 현재 검색 성공·현재 시세·최신 규정의 증거가 아닙니다. 현재 검색이 실패해도 정적인 설명에 도움이 되는 부분은 과거 출처와 한계를 밝히고 설명하되, 새로 확인한 사실처럼 말하지 마세요."
++        return result
++    }
++}
+--- search-claims/Sources/TanosiCore/MainSearchSourceContext.swift
+
++++ source-context/Sources/TanosiCore/MainSearchSourceContext.swift
+
+@@ -0,0 +1,43 @@
+
++import Foundation
++
++/// Ten-minute session memory of public source references, never a fresh-search receipt.
++public struct MainSearchSourceContext:Sendable {
++    private struct Entry:Sendable {let identity:Set<String>,topic:String?,timeScope:Set<String>,sources:[MainSearchSource],at:Int64}
++    private var entry:Entry?
++    private let now:@Sendable()->Int64
++    public init(now:@escaping @Sendable()->Int64={Int64(Date().timeIntervalSince1970*1000)}) {self.now=now}
++    public mutating func clear(){entry=nil}
++    private static let timeScopePattern=#"(?<![0-9])20[0-9]{2}(?:\s*[-./년]\s*[0-9]{1,2}(?:\s*[-./월]\s*[0-9]{1,2}\s*일?)?)?|오늘|어제|내일|지금|현재|최신|최근|실시간|속보"#
++    private static let freshness=#"오늘|어제|내일|지금|현재|최신|최근|실시간|속보|날씨|기온|예보|주가|환율|시세|가격|요금|얼마|순위|성적|승점|경기\s*결과|일정|뉴스|재고|영업\s*(?:중|여부|시간)|운영\s*(?:중|여부)|법률|법령|규정|인증|\b(?:pricing|prices?|costs?|how\s+much)\b"#
++    private static func identity(_ query:String)->Set<String> {
++        let stripped=SearchPattern.replace(SearchPattern.replace(query,timeScopePattern," "),"낚시터|낚시|맛집|식당|카페|어종|조황|미끼|채비|입장료|입장|요금|가격|준비물|규정|법률|법령|인증|영업시간|영업|물때|날씨|뉴스|순위|성적|승점|지수|주가|시황|일정|추천|비교|도보|자동차|민물|바다"," ")
++        let excluded=Set("근처 주변 인근 여기 이곳 거기 그곳 서울 부산 인천 대구 대전 광주 울산 세종 제주 경기 강원 충북 충남 전북 전남 경북 경남 강화 한국 국내 미국 어때 알려 찾아".split(separator:" ").map(String.init))
++        return Set(PublicSearchCoverageReview.anchors(stripped).map {SearchPattern.replace($0,"[은는이가의]$","")}.filter {$0.utf16.count>=2 && !excluded.contains($0)})
++    }
++    private static func timeScope(_ query:String)->Set<String> {Set(SearchPattern.matches(query.lowercased(),timeScopePattern).map {SearchPattern.replace($0,#"\s+"#,"")})}
++    private mutating func matching(_ query:String)->(Entry,Int64)? {
++        guard let previous=entry else{return nil}
++        let age=now().subtractingReportingOverflow(previous.at)
++        guard !age.overflow,(0...600_000).contains(age.partialValue),PerplexityQueryPolicy.publicQuery(query) != nil else{clear();return nil}
++        let topic=MainSearchWorkflow.plan(query)?.topic
++        guard Self.identity(query)==previous.identity,Self.timeScope(query)==previous.timeScope,topic==nil || previous.topic==nil || topic==previous.topic else{return nil}
++        return(previous,age.partialValue)
++    }
++    public mutating func staticFollowupAllowed(_ query:String)->Bool {matching(query) != nil && !SearchPattern.has(query,Self.freshness)}
++    public mutating func ageMS(_ query:String)->Int64? {matching(query)?.1}
++    public mutating func sources(_ query:String)->[MainSearchSource] {matching(query)?.0.sources ?? []}
++    public mutating func domains(_ query:String)->[String] {Array(MainSearchGoalPlan.unique(sources(query).compactMap {URL(string:$0.url)?.host}.filter(PerplexityQueryPolicy.publicDomain)).prefix(5))}
++    public mutating func remember(query:String,result:[String:Any]) {
++        guard PerplexityQueryPolicy.publicQuery(query) != nil else{clear();return}
++        if SearchJSON.boolean(result["historical_context_only"])==true || SearchJSON.boolean(result["source_context_used"])==true {if matching(query)==nil {clear()};return}
++        guard SearchJSON.boolean(result["ok"])==true else{clear();return}
++        let sources=Array(MainSearchEvidence.sources(result).filter {Self.readableReference($0.url)}.prefix(5)),identity=Self.identity(query),timestamp=now()
++        guard !sources.isEmpty,!identity.isEmpty,timestamp>=0 else{clear();return}
++        entry = .init(identity:identity,topic:MainSearchWorkflow.plan(query)?.topic,timeScope:Self.timeScope(query),sources:sources,at:timestamp)
++    }
++    /// A URL is only a reference here. A transport must still pin a public DNS
++    /// resolution, refuse redirects and bound response bytes before reading it.
++    public static func readableReference(_ url:String)->Bool {
++        PublicSearchText.publicURL(url) != nil && (URLComponents(string:url)?.port==nil || URLComponents(string:url)?.port==443)
++    }
++}
+--- search-claims/Tests/TanosiCoreTests/MainSearchSourceContextTests.swift
+
++++ source-context/Tests/TanosiCoreTests/MainSearchSourceContextTests.swift
+
+@@ -0,0 +1,69 @@
+
++import Foundation
++import XCTest
++@testable import TanosiCore
++
++final class MainSearchSourceContextTests:XCTestCase {
++    private final class Clock:@unchecked Sendable {let lock=NSLock();private var value:Int64=1000;func read()->Int64 {lock.lock();defer{lock.unlock()};return value};func set(_ time:Int64){lock.lock();value=time;lock.unlock()}}
++    private func result(_ fields:[String:Any]=[:])->[String:Any] {
++        var r:[String:Any]=["ok":true,"provider":"kakao","evidence":"송정 낚시터 공개 자료","sources":[["url":"https://example.com/fishing","title":"송정낚시터"]],"search_executed":true,"search_count":1];r.merge(fields){_,new in new};return r
++    }
++    func testSameNamedSubjectCanReuseDomainsAcrossStaticFacets() {
++        var context=MainSearchSourceContext();context.remember(query:"송정낚시터 어종",result:result())
++        XCTAssertEqual(context.domains("송정낚시터 미끼"),["example.com"]);XCTAssertTrue(context.staticFollowupAllowed("송정낚시터 미끼"))
++        XCTAssertTrue(context.domains("청평낚시터 미끼").isEmpty);XCTAssertTrue(context.domains("송정 카페").isEmpty)
++    }
++    func testFreshnessSensitiveFollowupsNeverUseOldPagesAsStaticAnswer() {
++        var context=MainSearchSourceContext();context.remember(query:"송정낚시터 어종",result:result())
++        for facet in ["가격","요금","날씨","규정","영업시간"] {XCTAssertFalse(context.staticFollowupAllowed("송정낚시터 "+facet))}
++        XCTAssertEqual(context.domains("송정낚시터 가격"),["example.com"])
++    }
++    func testDateScopeMustMatchEvenWhenSubjectMatches() {
++        var context=MainSearchSourceContext();context.remember(query:"2026년 송정낚시터 어종",result:result())
++        XCTAssertEqual(context.domains("2026년 송정낚시터 미끼"),["example.com"])
++        XCTAssertTrue(context.domains("2025년 송정낚시터 미끼").isEmpty);XCTAssertTrue(context.domains("송정낚시터 미끼").isEmpty)
++    }
++    func testTTLBoundaryAndClockRollbackClearContext() {
++        let clock=Clock();var context=MainSearchSourceContext(now:{clock.read()});context.remember(query:"송정낚시터 어종",result:result())
++        clock.set(601_000);XCTAssertEqual(context.ageMS("송정낚시터 미끼"),600_000)
++        clock.set(601_001);XCTAssertTrue(context.sources("송정낚시터 미끼").isEmpty)
++        clock.set(1000);context.remember(query:"송정낚시터 어종",result:result());clock.set(999)
++        XCTAssertTrue(context.sources("송정낚시터 미끼").isEmpty);clock.set(1000);XCTAssertNil(context.ageMS("송정낚시터 미끼"))
++    }
++    func testHistoricalRereadCannotRefreshOriginalTTL() {
++        let clock=Clock();var context=MainSearchSourceContext(now:{clock.read()});context.remember(query:"송정낚시터 어종",result:result())
++        clock.set(500_000);context.remember(query:"송정낚시터 미끼",result:result(["source_context_used":true]))
++        XCTAssertEqual(context.ageMS("송정낚시터 미끼"),499_000);clock.set(601_001);XCTAssertTrue(context.domains("송정낚시터 미끼").isEmpty)
++    }
++    func testPrivateFailedGenericAndExplicitClearCannotKeepSources() {
++        var context=MainSearchSourceContext()
++        for query in ["서울 카페","내 메일 내용 검색"] {context.remember(query:query,result:result());XCTAssertTrue(context.sources(query).isEmpty)}
++        context.remember(query:"송정낚시터 어종",result:result());context.remember(query:"송정낚시터 미끼",result:result(["ok":false]));XCTAssertTrue(context.sources("송정낚시터 어종").isEmpty)
++        context.remember(query:"송정낚시터 어종",result:result());context.clear();XCTAssertTrue(context.sources("송정낚시터 어종").isEmpty)
++    }
++    func testSourceReferencesArePublicBoundedAndNotArbitraryPageAuthority() {
++        var context=MainSearchSourceContext();let sources=(0..<8).map {["url":"https://source\($0).example.com/a"]}
++        context.remember(query:"송정낚시터 어종",result:result(["sources":sources]));XCTAssertEqual(context.sources("송정낚시터 미끼").count,5);XCTAssertEqual(context.domains("송정낚시터 미끼").count,5)
++        for url in ["http://example.com","https://example.com:80/a","https://example.com/a?token=x","https://127.0.0.1"] {XCTAssertFalse(MainSearchSourceContext.readableReference(url))}
++    }
++    func testHistoricalAttachmentPreservesFailedCurrentSearchAndCounts() {
++        let current:[String:Any]=["ok":false,"provider":"kakao","error":"provider_failed","evidence":"","sources":[],"search_executed":NSNull(),"search_count":NSNull()]
++        let r=MainSearchFollowupMerge.attach(query:"송정낚시터 어종",current:current,previous:result(["page_read_count":1]),contextAgeMS:100)
++        XCTAssertEqual(r["ok"] as? Bool,false);XCTAssertEqual(r["error"] as? String,"provider_failed");XCTAssertTrue(r["search_count"] is NSNull);XCTAssertEqual(r["historical_context_only"] as? Bool,true)
++        XCTAssertEqual((r["sources"] as? [Any])?.count,0);XCTAssertEqual(r["historical_source_count"] as? Int,1)
++    }
++    func testHistoricalAttachmentRequiresActualReadAndValidCurrentScope() {
++        for previous in [result(),result(["page_read_count":0]),result(["page_read_count":1,"ok":false]),result(["page_read_count":1,"evidence":""])] {
++            XCTAssertNil(MainSearchFollowupMerge.attach(query:"송정낚시터 어종",current:result(),previous:previous,contextAgeMS:10)["source_context_used"])
++        }
++        for error in ["public_query_required","football_table_unverified","search_region_unavailable"] {
++            XCTAssertNil(MainSearchFollowupMerge.attach(query:"송정낚시터 어종",current:result(["error":error]),previous:result(["page_read_count":1]),contextAgeMS:10)["source_context_used"])
++        }
++        XCTAssertNil(MainSearchFollowupMerge.attach(query:"송정낚시터 어종",current:result(),previous:result(["page_read_count":1]),contextAgeMS:600_001)["source_context_used"])
++    }
++    func testHistoricalAttachmentNeverMergesOldClaimsIntoCurrentClaims() {
++        let previous=result(["page_read_count":1,"structured_claims":[["value":"old"]]])
++        let r=MainSearchFollowupMerge.attach(query:"송정낚시터 어종",current:result(),previous:previous,contextAgeMS:20)
++        XCTAssertEqual(r["historical_context_only"] as? Bool,false);XCTAssertEqual(r["search_count"] as? Int,1)
++        XCTAssertTrue((r["structured_claims"] as? [Any] ?? []).isEmpty);XCTAssertEqual(r["source_context_used"] as? Bool,true)
++    }
++}
+--- search-claims/Verification/main-public-search-harness/Tests.swift
+
++++ source-context/Verification/main-public-search-harness/Tests.swift
+
+@@ -321,4 +321,22 @@
+
+         for call in calls {let body=String(decoding:call.body,as:UTF8.self);XCTAssertFalse(body.contains("127.0001"));XCTAssertFalse(body.contains("37.5001"));XCTAssertFalse(body.contains("priorTurns"))}
+         XCTAssertTrue((result["places"] as? [[String:Any]] ?? []).allSatisfy {($0["id"] as? String)==service.places.first?.id})
+     }
+-}
++    func testSameSessionFollowupUsesOnlyReturnedPublicDomainHints() async throws {
++        setup();let choice=consent(true),remote=OptionalSearchTransport(),service=service(choice,remote,Transport(200,capital))
++        let query=try await request("대한민국 수도")
++        _=try await service.search(query,current:{true});_=try await service.search(query,current:{true})
++        let calls=await remote.requests,body=try json(String(decoding:calls.last!.body,as:UTF8.self))
++        XCTAssertEqual(Set(body["source_domains"] as? [String] ?? []),["example.org","example.net"])
++        XCTAssertEqual(Set(body.keys),["query","source_domains"]);XCTAssertEqual(body["query"] as? String,"대한민국 수도")
++        service.cancel();_=try await service.search(query,current:{true})
++        let after=await remote.requests,last=try json(String(decoding:after.last!.body,as:UTF8.self))
++        XCTAssertNil(last["source_domains"])
++    }
++    func testNewConversationCannotBorrowPreviousSessionDomains() async throws {
++        setup();let choice=consent(true),remote=OptionalSearchTransport(),service=service(choice,remote,Transport(200,capital))
++        _=try await service.search(request("대한민국 수도"),current:{true})
++        _=try await service.search(request("대한민국 수도"),current:{true})
++        let calls=await remote.requests,body=try json(String(decoding:calls.last!.body,as:UTF8.self))
++        XCTAssertNil(body["source_domains"])
++    }
++}

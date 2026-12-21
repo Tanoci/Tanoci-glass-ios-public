@@ -1,0 +1,298 @@
+--- previous/App/Services/LiveVoiceConversation.swift
+
++++ current/App/Services/LiveVoiceConversation.swift
+
+@@ -23,7 +23,11 @@
+
+     private let broker: AIAccessBroker
+     private let activities: ActivityCoordinator
+     private let walkingAudio: WalkingAudioGate
+-    private let toolExecutor: (any ConversationToolExecuting)?
++    private let baseToolExecutor: (any ConversationToolExecuting)?
++    private var toolExecutor: (any ConversationToolExecuting)?
++    private let personalization: HermesConversationSession?
++    private let personalizationPreview: @MainActor () -> Bool
++    private let personalizedTools: (@MainActor (MainPersonalizationTools) throws -> any ConversationToolExecuting)?
+     private let featureTools: MainFeatureTools?
+     private let communicationActions: MainCommunicationActions?
+     private let communicationPending: @MainActor () -> Bool
+@@ -57,10 +61,13 @@
+
+     init(activities: ActivityCoordinator, walkingAudio: WalkingAudioGate, configuration: VoiceConfiguration = .read(), tools: (any ConversationToolExecuting)? = nil, featureTools: MainFeatureTools? = nil, deviceConfirmation: DeviceConfirmationModel? = nil,
+          communicationActions: MainCommunicationActions? = nil, communicationUI: PhoneCommunicationUI? = nil,
+          communicationPending: @escaping @MainActor () -> Bool = { false }, weatherConversation: WeatherConversationContext? = nil,
+-         searchConversation: MainPublicSearchConversation? = nil) {
++         searchConversation: MainPublicSearchConversation? = nil, personalization: HermesConversationSession? = nil,
++         personalizationPreview: @escaping @MainActor () -> Bool = { false },
++         personalizedTools: (@MainActor (MainPersonalizationTools) throws -> any ConversationToolExecuting)? = nil) {
+         self.activities = activities; self.walkingAudio = walkingAudio
+         broker = AIAccessBroker(configuration: configuration)
+-        toolExecutor = tools; machine = OmniProtocol(tools: tools?.configuration)
++        baseToolExecutor = tools; toolExecutor = tools; machine = OmniProtocol(tools: tools?.configuration)
++        self.personalization = personalization; self.personalizationPreview = personalizationPreview; self.personalizedTools = personalizedTools
+         self.featureTools = featureTools
+         self.deviceConfirmation = deviceConfirmation ?? DeviceConfirmationModel()
+         self.communicationActions = communicationActions
+@@ -71,6 +78,7 @@
+
+         self.communicationUI.onMessageResult = { [weak self] result in
+             guard let self, !self.isRunning else { return }; self.message = result.message
+         }
++        personalization?.onInvalidated = { [weak self] in self?.stopForPersonalizationChange() }
+     }
+     func start() {
+         guard !isRunning else { return }
+@@ -97,12 +105,24 @@
+
+                 if self.generation == ticket { self.terminate(failure: .microphoneDenied) }; return
+             }
+             guard self.generation == ticket, !Task.isCancelled else { return }
++            do {
++                let personal = try await self.personalization?.prepare(preview:self.personalizationPreview())
++                guard self.generation == ticket, !Task.isCancelled else { return }
++                if let personal {
++                    guard let factory = self.personalizedTools else { throw VoiceFailure.invalidProtocol }
++                    self.toolExecutor = try factory(personal)
++                } else { self.toolExecutor = self.baseToolExecutor }
++                guard self.checkPersonalizationConsent() else { return }
++                self.machine = OmniProtocol(tools:self.toolExecutor?.configuration)
++            } catch {
++                if self.generation == ticket { self.terminate(failure:error as? VoiceFailure ?? .interrupted) }; return
++            }
+             await self.openTransport(ticket: ticket, transportID: self.transport, recovering: false)
+         }
+     }
+     func stop() { terminate(failure: nil) }
+     private func openTransport(ticket: UUID, transportID: UUID, recovering: Bool) async {
+-        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
++        guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+         connectionDeadline = WalkingClock.milliseconds + (recovering ? 28_000 : 25_000)
+         deadline = Task { [weak self] in
+             do { try await Task.sleep(nanoseconds: recovering ? 28_000_000_000 : 25_000_000_000) } catch { return }
+@@ -112,7 +132,7 @@
+
+         }
+         do {
+             let credentials = try await broker.access(installationID: Self.installationID())
+-            guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
++            guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+             guard checkConnectionDeadline() else { return }
+             var request = URLRequest(url: credentials.webSocketURL)
+             request.timeoutInterval = 12
+@@ -139,7 +159,7 @@
+
+         do {
+             while generation == ticket, transport == transportID, !Task.isCancelled {
+                 let packet = try await socket.receive()
+-                guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
++                guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                 guard checkConnectionDeadline(), checkResponseDeadline() else { return }
+                 let data: Data
+                 switch packet {
+@@ -210,7 +230,7 @@
+
+         }
+     }
+     private func enqueue(_ text: String, ticket: UUID, captureID: UUID? = nil) throws {
+-        guard generation == ticket, isRunning, let socket else { return }
++        guard generation == ticket, isRunning, checkPersonalizationConsent(), let socket else { return }
+         try outbound.append(text, captureID: captureID)
+         startWriter(socket: socket, ticket: ticket)
+     }
+@@ -221,9 +241,10 @@
+
+             guard let self else { return }
+             do {
+                 while self.generation == ticket, self.transport == transportID, let next = self.outbound.first {
++                    guard self.checkPersonalizationConsent() else { return }
+                     let captureID = self.outbound.firstCaptureID
+                     try await socket.send(.string(next))
+-                    guard self.generation == ticket, self.transport == transportID, !Task.isCancelled else { return }
++                    guard self.generation == ticket, self.transport == transportID, !Task.isCancelled, self.checkPersonalizationConsent() else { return }
+                     self.outbound.removeFirst()
+                     if let captureID, self.inputWatch?.sentFrame(captureID: captureID) == true,
+                        self.inputWatch?.retrying == true, !self.machine.turnInProgress,
+@@ -246,10 +267,10 @@
+
+                 let outputs = try await OmniToolBatchRunner.run(calls: calls, executor: toolExecutor,
+                     current: { [weak self] in
+                         guard let self else { return false }
+-                        return self.generation == ticket && self.transport == transportID &&
++                        return self.checkPersonalizationConsent() && self.generation == ticket && self.transport == transportID &&
+                             self.phase == .active && self.machine.toolResponseIsCurrent(responseID)
+                     }, input: { [weak self] in self?.machine.confirmedToolInput(responseID: responseID) })
+-                guard self.generation == ticket, self.transport == transportID, !Task.isCancelled,
++                guard self.generation == ticket, self.transport == transportID, !Task.isCancelled, self.checkPersonalizationConsent(),
+                       let socket = self.socket else { return }
+                 if let request = self.communicationActions?.takeConfirmed() {
+                     self.completeCommunicationHandoff(request)
+@@ -293,7 +314,7 @@
+
+             guard let self else { return }
+             do {
+                 try await DeviceReceiptPlayback.play(packets,
+-                    current:{ [weak self] in self?.generation == ticket && self?.transport == transportID && self?.phase == .active },
++                    current:{ [weak self] in self?.checkPersonalizationConsent() == true && self?.generation == ticket && self?.transport == transportID && self?.phase == .active },
+                     capacity:{ [weak self] in self?.audio.availablePlaybackBytes ?? 0 },
+                     playing:{ [weak self] in self?.audio.isPlaying ?? false },
+                     append:{ [weak self] pcm in guard let self else { throw CancellationError() };try self.audio.play(pcm) })
+@@ -385,7 +406,7 @@
+
+                   quiet: quietWindow.allowsCue(at: WalkingClock.seconds,
+                       turnInProgress: machine.turnInProgress, playing: audio.isPlaying),
+                   playing: audio.isPlaying, cueBusy: navigationHeld || walkingAudio.busy,
+-                  ownsResources: activities.owns(lease)) else { return false }
++                  ownsResources: activities.owns(lease)), checkPersonalizationConsent() else { return false }
+         toolWork?.cancel(); toolWork = nil; toolExecutor?.reset()
+         weatherConversation?.reset()
+         searchConversation?.reset()
+@@ -425,6 +446,7 @@
+
+             while !Task.isCancelled {
+                 do { try await Task.sleep(nanoseconds: 250_000_000) } catch { return }
+                 guard let self, self.generation == ticket, self.transport == transportID,
++                      self.checkPersonalizationConsent(),
+                       self.checkConnectionDeadline(), self.checkResponseDeadline(), self.checkMicrophoneInput(ticket: ticket) else { return }
+                 self.handleHeartbeat(self.heartbeat?.poll(nowMilliseconds: WalkingClock.milliseconds),
+                     socket: socket, ticket: ticket, transportID: transportID)
+@@ -454,6 +476,7 @@
+
+         else { lines.append(VoiceLine(id: id, user: user, text: text)); if lines.count > 50 { lines.removeFirst() } }
+     }
+     private func terminate(failure: VoiceFailure?) {
++        personalization?.cancel()
+         nearbyPermissionWork?.cancel(); nearbyPermissionWork = nil; nearbyLocation.cancel(); preparingNearbyLocation = false
+         weatherConversation?.reset()
+         searchConversation?.reset()
+@@ -461,6 +484,7 @@
+
+         deviceConfirmation.controller.cancelSession()
+         screenWork?.cancel(); screenWork = nil
+         toolWork?.cancel(); toolWork = nil; toolExecutor?.reset()
++        toolExecutor = baseToolExecutor
+         featureTools?.cancelPending()
+         walkingAudio.detach(owner: generation)
+         generation = UUID(); transport = UUID(); liveness.close()
+@@ -477,6 +501,14 @@
+
+         if navigationHeld { audio.stopDevicesKeepingSession() } else { retireAudio() }
+         phase = failure == nil ? .idle : .failed
+         message = failure?.message ?? "대화를 종료했어요."
++    }
++    private func checkPersonalizationConsent() -> Bool {
++        guard personalization?.consentIsCurrent != false else { stopForPersonalizationChange(); return false }; return true
++    }
++    private func stopForPersonalizationChange() {
++        guard isRunning else { return }
++        terminate(failure:nil)
++        message = "개인화 동의 또는 서버 상태가 바뀌어 대화를 종료했어요. 설정을 확인한 뒤 다시 시작해 주세요."
+     }
+     private func attachWalkingAudio(ticket: UUID) {
+         guard let lease else { return }
+--- previous/App/TanosiApp.swift
+
++++ current/App/TanosiApp.swift
+
+@@ -161,11 +161,19 @@
+
+         let tools: (any ConversationToolExecuting)?
+         if let baseTools, let communicationTools { tools = MainCommunicationRouter(base:baseTools,communication:communicationTools) }
+         else { tools = baseTools }
++        let personalization = HermesConversationSession(service:workspace.personalization.service,
++            available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation })
+         _voice = StateObject(wrappedValue: LiveVoiceConversation(activities: workspace.activities,
+             walkingAudio: workspace.walkingAudio, tools: tools, featureTools: featureTools, deviceConfirmation:deviceConfirmation,
+             communicationActions:communicationActions,communicationUI:communicationUI,
+             communicationPending:{ communicationTools?.hasPending ?? false }, weatherConversation: weatherConversation,
+-            searchConversation: searchConversation))
++            searchConversation: searchConversation, personalization:personalization, personalizationPreview:{ model.demoEnabled },
++            personalizedTools:{ personal in
++                guard let baseTools else { throw VoiceFailure.invalidProtocol }
++                let combined = try ConversationToolRouter(base:baseTools,personalization:personal,singleCallToolNames:singleCallTools)
++                if let communicationTools { return MainCommunicationRouter(base:combined,communication:communicationTools) }
++                return combined
++            }))
+         _translation = StateObject(wrappedValue: LiveTranslationModel(activities: workspace.activities,
+             currentGlasses: { !model.demoEnabled && model.live.phase == .connected ? model.live.selected : nil },
+             makeCapture: { model.makeTranslationCapture() }))
+--- previous/Sources/TanosiCore/HermesPersonalization.swift
+
++++ current/Sources/TanosiCore/HermesPersonalization.swift
+
+@@ -74,7 +74,10 @@
+
+     private var record: HermesLocalRecord?, sources: [HermesPreparedSource] = [], gate = HermesVerificationGate()
+     private var storageUnavailable = false, footprint = false, message: String?, runtimeMode: String?
+     private var owner: UUID?, cancelOwner: (() -> Void)?, retired: [CheckedContinuation<Void, Never>] = []
++    private var observers: [UUID: @MainActor () -> Void] = [:]
+     public var onChange: (@MainActor () -> Void)?
++    public func observe(_ change: @escaping @MainActor () -> Void) -> UUID { let id = UUID(); observers[id] = change; return id }
++    public func removeObserver(_ id: UUID) { observers.removeValue(forKey:id) }
+     public init(store: any HermesCredentialStoring, transport: any HermesTransport,
+                 now: @escaping @MainActor () -> Int64 = { Int64(Date().timeIntervalSince1970*1_000) }) {
+         self.store = store; self.transport = transport; self.now = now
+@@ -155,7 +158,13 @@
+
+     }
+     public func delete() async throws -> Bool { try await revoke("delete") }
+     private func revoke(_ operation: String) async throws -> Bool {
+-        guard var next = record else { cancelOwner?(); return !storageUnavailable }
++        guard var next = record else {
++            let enrollmentUncertain = owner != nil; cancelOwner?()
++            if operation == "delete", enrollmentUncertain {
++                message = "등록 처리 결과를 아직 확인할 수 없어 서버 삭제를 확인하지 못했어요."; publish(); return false
++            }
++            return !storageUnavailable
++        }
+         if next.pending == "delete" && operation == "off" { return false }
+         if next.pending != operation { next.pendingRequestID = UUID().uuidString }
+         next.pending = operation; next.enabled = false; next.generation = UUID(); next.featureCounts = [:]; next.confirmedInterests = []
+@@ -276,5 +285,5 @@
+
+         } catch is CancellationError { throw CancellationError() }
+         catch { gate.invalidate(); runtimeMode = nil; message = failure; publish(); return false }
+     }
+-    private func publish() { onChange?() }
+-}
++    private func publish() { onChange?(); Array(observers.values).forEach { $0() } }
++}
+--- previous/Tests/TanosiCoreTests/HermesPersonalizationTests.swift
+
++++ current/Tests/TanosiCoreTests/HermesPersonalizationTests.swift
+
+@@ -2,7 +2,7 @@
+
+ import XCTest
+ @testable import TanosiCore
+ 
+-@MainActor private final class HermesMemoryCredentials: HermesCredentialStoring {
++@MainActor final class HermesMemoryCredentials: HermesCredentialStoring {
+     enum Failure: Error { case storage }
+     var data: Data?, footprint = false, failRead = false, failWrite = false, failRemove = false
+     var writes = 0
+@@ -12,7 +12,7 @@
+
+     func hasFootprint() throws -> Bool { footprint }
+     func markFootprint() throws { if failWrite { throw Failure.storage }; footprint = true }
+ }
+-@MainActor private final class HermesFixtureTransport: HermesTransport {
++@MainActor final class HermesFixtureTransport: HermesTransport {
+     let now: Int64 = 1_790_000_000_000
+     let installation = "4f616d6b-4592-40d7-a8f9-d49f29ac816d"
+     let token = "hp2_"+String(repeating:"T",count:43)
+@@ -275,4 +275,14 @@
+
+         let stopped = try await off.value; XCTAssertTrue(stopped); XCTAssertFalse(service.state.enabled); XCTAssertFalse(remote.enabled)
+         XCTAssertEqual(remote.requests.map(\.endpoint),[.enroll,.consent,.consent])
+     }
++    func testDeleteDuringUnconfirmedEnrollmentCannotClaimServerDeletion() async throws {
++        let store = HermesMemoryCredentials(), remote = HermesFixtureTransport(), service = client(store,remote)
++        var held: CheckedContinuation<Void,Never>?
++        remote.override = { request in await withCheckedContinuation { held = $0 }; return try remote.normal(request) }
++        let enrolling = Task { try await service.pair() }; await wait { held != nil }
++        let deleted = try await service.delete(); XCTAssertFalse(deleted); XCTAssertTrue(service.state.message?.contains("서버 삭제를 확인하지 못") == true)
++        held?.resume(); held = nil
++        do { _ = try await enrolling.value; XCTFail() } catch is CancellationError {} catch { XCTFail() }
++        XCTAssertEqual(remote.requests.map(\.endpoint),[.enroll]); XCTAssertFalse(service.state.paired)
++    }
+ }

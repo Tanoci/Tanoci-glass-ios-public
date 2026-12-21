@@ -1,0 +1,116 @@
+{
+  "recordedAtUTC": "2026-10-07T19:46:45.408463+00:00",
+  "coreTests": 23,
+  "fullCoreTests": 2103,
+  "failures": 0,
+  "appMockTests": 16,
+  "newAppMockTests": 4,
+  "sourceConnected": true,
+  "primarySuccessSkipsSearch": true,
+  "permissionAndFixFailureExcluded": true,
+  "namedAndFutureDatesExcluded": true,
+  "explicitTodayIncluded": true,
+  "primaryFailurePreserved": true,
+  "finalAccessRechecked": true,
+  "physicalOwnershipPreserved": true,
+  "regionalQueryOnly": true,
+  "searchSourcesConnected": true,
+  "protectedReceiptExceptionScoped": true,
+  "toolDeadlineMS": 50000,
+  "currentSearchBudgetMS": 37000,
+  "todaySearchBudgetMS": 20000,
+  "periodicPrefetchConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveSearchVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneWeatherWebSearch.swift",
+      "sha256": "846b3a8ecfff4907bf4ccab0a5f736387f01779afea24e2a47c43097b6f49de6",
+      "previousCheckpointSHA256": [
+        "96d8acc35b661d6a01dde2dfb88157804dc710d74a2568216b488dc5145a0eb6"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationLiveness.swift",
+      "sha256": "087e2c7f12c55cf5ec36046449111626bd287a31e5ac5f5c3c5cf9be72fd60aa"
+    },
+    {
+      "path": "Sources/TanosiCore/MainWeatherTools.swift",
+      "sha256": "e46c76c257fbde727fcd3ea069229e0350b9a87c7f7c4106d9cbe30fca63bcec"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniProtocol.swift",
+      "sha256": "bf3433e24576bf703e1c911bd75d0f7c96e0aec739d547f7538ad8ca23222650",
+      "previousCheckpointSHA256": [
+        "b6b3db33d1beb76c9598d65bda42b70cfe00f1838ba58f41c6fb2aa43ea2d1a5"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherSearchFallback.swift",
+      "sha256": "453fd9bf8f57c3932329c0522e98cc5cbf584488e1dc986a64255ca1549cc2f0"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/WeatherSearchFallbackTests.swift",
+      "sha256": "4cd5dc00c8bd80203453078dd049f4eb9bb7caea55fd787dc65075192e549eaf"
+    },
+    {
+      "path": "Verification/weather-search-fallback-review/previous-source.diff",
+      "sha256": "74265218cdc1a839f04e73d8174ad5bb216a2599967c947667b670817b7f15a9"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainWeatherLookup.kt",
+      "sha256": "54b32cffcd077d73a339c2efe5f0fe11726676f5782bf41a19afe67111a6fc3b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniTools.kt",
+      "sha256": "4344f53da1596d0314f78704d21d6396ec4bf650c622932f59c9251a39d281b4"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    }
+  ],
+  "review": [
+    "Matches Android MainWeatherLookup current/today primary failure fallback and exclusions for missing permission/fix; named and future-date requests retain their existing explicit lookup semantics.",
+    "MainWeatherTools retains duplicate/single-owner/epoch guards through both providers. Rechecks foreground and location access before and after secondary IO; cancellation propagates and invalid secondary results retain original message/HTTP error with bounded fallback_error.",
+    "PhoneWeatherWebSearch uses its own no-prompt PhoneSearchLocation and MainRegionalSearch. Only administrative region plus the fixed query is sent to native research; existing public-search navigation places are untouched. Provider facts are untrusted evidence, not verified current observations.",
+    "Only structurally usable current_weather weather_web_evidence may bypass fixed-message playback. Ordinary weather success/failure and other protected tools preserve exact-message protection. MainSearchEvidence normalization and full-output compaction preserve citations/notices and reject missing evidence.",
+    "Android weather tool timeout is 50 seconds. Current path allows 7 seconds primary plus 37 seconds fallback; explicit today allows 28 seconds primary plus 20 seconds fallback. Physical cancelled work retains ownership until retirement.",
+    "23 new Core cases and four exact App adapter mocks pass, with full Core 2103/286 source hashes and affected harness refresh. Apple build/rendering, native location/research and periodic prefetch are not verified/implemented by this stage."
+  ],
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

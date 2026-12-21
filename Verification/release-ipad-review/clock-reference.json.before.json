@@ -1,0 +1,226 @@
+{
+  "recordedAtUTC": "2026-10-07T17:01:55.385351+00:00",
+  "coreTests": 16,
+  "coreFailures": 0,
+  "adapterMockTests": 21,
+  "customerClockSourceConnected": true,
+  "connectedToolCount": 20,
+  "nativeRuntimeVerified": false,
+  "liveAlarmVerified": false,
+  "widgetRuntimeVerified": false,
+  "UIRendered": false,
+  "clockMinimumIOS": "26.0",
+  "appMinimumIOS": "17.0",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainClockTools.swift",
+      "sha256": "ce1c5fcbd686fe84fa62c967d7112e29bf8c1831a4d17405a2e060989653cd48"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainClockTests.swift",
+      "sha256": "b7072123c78aa68e0895fbb11082008edce1bb6775b725f24cfa4d0c11af2009"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationLiveness.swift",
+      "sha256": "087e2c7f12c55cf5ec36046449111626bd287a31e5ac5f5c3c5cf9be72fd60aa"
+    },
+    {
+      "path": "App/Services/PhoneClockScheduler.swift",
+      "sha256": "4a8a951c8cbff434669c05e6cc1674ce4cb68d82735f15f1e38c8f3b40d0d229"
+    },
+    {
+      "path": "App/Platform/PhoneAlarmKitPort.swift",
+      "sha256": "f32de9654b2d018f0293ef8517c92c0eceaee2f88c1290ce40bf5803d4df7828"
+    },
+    {
+      "path": "App/Features/ClockSettingsView.swift",
+      "sha256": "5eba45efb1dc74af43cbf27e395b3c261a251dc0a15b41e6d7c5fcf0715868bc"
+    },
+    {
+      "path": "ClockShared/TanosiAlarmMetadata.swift",
+      "sha256": "5368afbe8ca8944634439e5f84d9e2be00d22ce8bb8e3256cd744b332d479f47"
+    },
+    {
+      "path": "ClockShared/TanosiClockIntents.swift",
+      "sha256": "331bc3fe41f587bb16bcf6f537a9ad3dc759bc09f92ff2099749ecb01a166381"
+    },
+    {
+      "path": "ClockWidget/TanosiClockWidget.swift",
+      "sha256": "2480fd7f5299591165f475bc8f9573cf8f493b626403d317f93bbea3f2f02f7d"
+    },
+    {
+      "path": "ClockWidget/Info.plist",
+      "sha256": "2c00d7593f3a77dfa8a8d69b941ba7736f8c8bbb981f8bba85e3a74a9bf0ce61"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741",
+      "previousCheckpointSHA256": [
+        "2b5d4a49be3410f868e55b1a629c3ec43ab602b322030f2fe8cd542be364fb4b",
+        "c4f3b79efd67aede122686ffb4a379619e664b0e0071d75554152b36b4f0d289",
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "429f16b8dc068c87050ba1a6d6be327700b9e1e00c77d8687fa981f40496a714",
+        "1f9e017143426606a53d7d1c0455ef76f9bd8b73d88be3e0b4cf9330dc326afd",
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "Config/Base.xcconfig",
+      "sha256": "a4d9445ca8b0a4a474589629c523ee7978ef62a8cf222fac714f23d42d698673"
+    },
+    {
+      "path": "Scripts/generate_project.py",
+      "sha256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3",
+      "preReleasePreparationSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a"
+    },
+    {
+      "path": "Scripts/verify-macos.sh",
+      "sha256": "61799da7b242431498dd0b7ab893cfacce9695dd8769ca12651db8e966dbbb00"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainDeviceIntentPolicy.kt",
+      "sha256": "cae936817040f18ac65d13b2c86d5f777424f2b176aab02b307401f419bcb7c4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/ChinaDeviceActionTools.kt",
+      "sha256": "c40b60292d2c56d892b55729abbb3753a8785783bb23ad259190ff9962d8dfb1"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/skill/timer/TimerLauncher.kt",
+      "sha256": "0fbd5e881421d7c2fbe7cf2d7507afcbb5fb7eed190ca1c149be1333f321896b"
+    }
+  ],
+  "appleReferences": [
+    {
+      "url": "https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit",
+      "reviewedLocalMarkdownSHA256": "85f12d723614b9f673b8b3549e3e33e530cfd6a528f21659bf28e3526709be17"
+    },
+    {
+      "url": "https://developer.apple.com/videos/play/wwdc2025/230/"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/alarmkit/alarmmanager"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/alarmkit/alarmpresentationstate",
+      "reviewedLocalMarkdownSHA256": "c0fb8d802e9d3c12ccbed49b591b6882b59653bb4bec94d97a82c89e090ea7a8"
+    }
+  ],
+  "dependentHarnesses": [
+    "capture-background-harness",
+    "corpus-http-harness",
+    "current-location-harness",
+    "gallery-integration-harness",
+    "github-http-harness",
+    "kakao-http-harness",
+    "library-crash-harness",
+    "phone-communication-ui-harness",
+    "phone-contact-search-harness",
+    "phone-location-state-harness",
+    "phone-today-schedule-harness",
+    "photo-speech-harness",
+    "rtsp-receiver-harness",
+    "stored-media-driver-harness",
+    "voice-memo-model-harness",
+    "weather-harness",
+    "search-location-harness",
+    "main-public-search-harness",
+    "conversation-walking-harness",
+    "inspect-view-harness",
+    "clock-harness"
+  ],
+  "remaining": [
+    "Three conditional Android tools remain unconnected: read_personalization, remember_interest, prepare_personalized_sources.",
+    "Main app still supports iOS 17, but public AlarmKit scheduling and its countdown extension require iOS 26. Older OS returns unsupported before scheduling. Product minimum OS is not finalized; this is not full cross-version Android parity.",
+    "public_search still lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse.",
+    "General conversation persistent memory, complete personal context graph/UI, weather web fallback/prefetch and glasses main-conversation audio parity remain incomplete.",
+    "Xcode build, real alarm authorization/scheduling/ringing, widget intents/rendering, Android/iOS screenshot comparison and physical provider/BLE/audio/iPhone acceptance remain unverified. Broker mapping/access and signing are unresolved."
+  ],
+  "scope": "All 1939 Core tests/268 exact source hashes; 16 new clock cases. Twenty-one tests compile actual scheduler/AlarmKit adapter/shared metadata against Windows AlarmKit/SwiftUI/UIKit mocks. Twenty dependent harnesses rerun. Four syntax-only App configurations (110 App + 2 shared files), two widget syntax configurations (3 files). Widget/AppIntents and management SwiftUI are syntax/source reviewed only. No Apple typechecking, system scheduling, UI or audible alarm verification.",
+  "behavior": [
+    "set_clock requires exactly kind/value/label matching the confirmed original utterance and existing Android intent grammar. Canonical 1...86400 seconds or HH:mm, default labels, one call/utterance, phone confirmation, generation and foreground checks; tool liveness is 65 seconds.",
+    "Permission preparation is separate from a single OS write. App task/OS owner remains reserved until physical retirement. Reset/cancellation discards late receipts without retrying or undoing an already accepted alarm.",
+    "iOS 26 AlarmKit receives a true countdown for a timer and a never-repeating relative local-time schedule for an alarm. A returned ID, duration/time, repetition and state must match. Permission revocation, mismatch or errors after entering schedule remain unknown rather than not-created or successful.",
+    "A dedicated iOS 26 widget extension is embedded into both app targets with shared metadata and LiveActivityIntent pause/resume/cancel. Main app minimum remains 17, public framework availability is checked; older OS never substitutes ordinary notifications or undocumented Clock URLs.",
+    "Settings > App information has one additional management button and modal, using existing theme colors. It reads actual app-owned OS reservations and cancels only a currently owned selected ID. Missing list is not inferred from an error; cancellation delivery and confirmed absence are distinct. This is an iOS-specific management surface, not a claim of pixel parity.",
+    "RootView otherwise compared exactly with previous verified ZIP; live App lifecycle and all prior Info.plist fields preserved. Shared bundle prefix uses TANOSI_APP_BUNDLE_IDENTIFIER; widget has no vendor or network SwiftPM dependencies."
+  ],
+  "clockSyntaxFollowup": "Reformatted only multiple trailing-closure line breaks for tree-sitter compatibility; actual scheduler mock 21 cases and all App/widget frontend syntax configurations rerun successfully.",
+  "hermesClientFollowupReference": "hermes-client-reference.json",
+  "hermesClientFollowupReview": "Compared previous ZIP: FeatureWorkspace adds only one personalization model property; RootView adds dependency injection and replaces the personalization placeholder/disclosure. Other prior Swift sources byte-identical. New controller full Core tests and actual HTTP fixture source pass; settings/keychain remain native-unverified.",
+  "hermesVoiceFollowupReference": "hermes-voice-reference.json",
+  "hermesVoiceFollowupReview": "Previous-source diff saved in hermes-voice-review; four existing Swift changes reviewed. Current 1999 Core tests, exact voice App source 8 mock cases and HTTP 12 fixtures pass. Original counts and native flags remain historical scope.",
+  "hermesEventsFollowupReference": "hermes-events-reference.json",
+  "hermesEventsFollowupReview": "Five existing Swift files changed: shared typed metadata queue wiring, session-generation tracking and foreground ownership/fresh-snapshot wait. Previous-source diff retained. Core 2021 and HTTP/voice mocks 13/9 pass; earlier counts and event flags are historical scope.",
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherSearchFallbackFollowupReference": "weather-search-fallback-reference.json",
+  "weatherSearchFallbackFollowupReview": "Four existing source changes reviewed against previous archive; diff retained. Regional weather evidence fallback, scoped exact-message exception and Android 50-second tool budget connected. Core 2103 and search App 16 plus affected mocks current. Historical per-stage counts remain scoped to their original runs.",
+  "weatherPrefetchFollowupReference": "weather-prefetch-reference.json",
+  "weatherPrefetchFollowupReview": "Nine existing source/plist changes reviewed against previous archive; diff retained. Forced prefetch, shared-cache compare-before-save, passive location handoff, launch registration, permitted identifier and permission disclosure updated. Core 2119 and prefetch App 23 plus affected mocks current. Historical per-stage counts and native-unverified flags retain their scope.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "independentOutputFollowupReference": "main-independent-output-reference.json",
+  "independentOutputFollowupReview": "Current App source hashes reviewed against previous packaged ZIP diff. Initial phone capture plus independently attributed A2DP output is connected, with async exact-route settlement, native retirement and echo gating. Actual App48 and exact phone adapter21 mocks plus parser4 pass. Historical stage counts/flags retain their prior scope; later response-boundary promotion remains pending and native/live execution is unverified.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review."
+}

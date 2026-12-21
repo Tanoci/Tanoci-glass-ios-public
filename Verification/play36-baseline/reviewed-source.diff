@@ -1,0 +1,281 @@
+--- before/App/RootView.swift
++++ after/App/RootView.swift
+@@ -15,7 +15,7 @@
+             Group {
+                 switch workspace.navigation.current {
+                 case .home: HomeView(model: model, workspace: workspace, openSettings: { workspace.open(.settings) }, openFeature: workspace.open)
+-                case .conversation: ConversationView(model: model, voice: voice, openSettings: { workspace.open(.settings) })
++                case .conversation: ConversationView(model: model, workspace: workspace, voice: voice, openSettings: { workspace.open(.settings) })
+                 case .settings: SettingsView(model: model, gemmaModels: workspace.gemmaModels, personalization: workspace.personalization,writeConsent:voice.deviceConfirmation.writeConsent)
+                 default: FeatureDetailView(workspace: workspace, translation: translation)
+                 }
+@@ -171,7 +171,9 @@
+ 
+ @MainActor private struct ConversationView: View {
+     @ObservedObject var model: AppModel
++    @ObservedObject var workspace: FeatureWorkspace
+     @ObservedObject var voice: LiveVoiceConversation
++    @State private var showWalkingMap = false
+     @State private var sourcesExpanded = false
+     @State private var selectedChat = false
+     @State private var chatDraft = ""
+@@ -215,13 +217,13 @@
+                 }
+                 Spacer()
+                 Menu {
+-                    Button("연결 설정", action: openSettings).disabled(active)
+-                    Button("잠금 중 주변 검색") { showLockedSearchSettings = true }.disabled(active)
++                    Button("연결 설정", action: openSettings)
+                     if !model.demoEnabled {PerplexityConsentMenu(consent:voice.deviceConfirmation.publicSearchConsent)}
++                    Button("잠금 중 주변 검색") { showLockedSearchSettings = true }
+                 } label: {
+                     MaterialIcon(icon: .more).foregroundStyle(TanosiTheme.text)
+                         .frame(width: 24, height: 24).frame(width: 48, height: 48)
+-                }.accessibilityLabel("대화 설정").disabled(scenePhase != .active)
++                }.accessibilityLabel("대화 설정").disabled(active || scenePhase != .active)
+             }
+             if !model.demoEnabled && !keyboardVisible {
+                 HStack(spacing:8) {
+@@ -230,35 +232,41 @@
+                         if active && !voice.textInput { showChatSwitchConfirmation = true }
+                         else { selectChat(true) }
+                     }.frame(maxWidth:.infinity).disabled(chatMode)
+-                }.buttonStyle(.bordered).disabled(scenePhase != .active)
++                }.buttonStyle(AndroidSettingsButtonStyle()).disabled(scenePhase != .active)
++            }
++            if !model.demoEnabled, !keyboardVisible, let walking = workspace.walking,
++               walking.phase == .running || walking.phase == .arriving {
++                ConversationWalkingPanel(session: walking, showMap: $showWalkingMap, stop: workspace.stopWalking)
+             }
+             if voice.lines.isEmpty || model.demoEnabled {
+                 Spacer(minLength: 16)
+                 VStack(spacing: 8) {
+                     MaterialIcon(icon: .mic).foregroundStyle(TanosiTheme.primary).frame(width: 40, height: 40)
+-                    Text(chatMode ? "메시지를 입력해 주세요" : "편하게 말씀해 주세요").font(.system(size: 17, weight: .semibold))
++                    Text(chatMode ? "말하기 어려울 땐 메시지로 물어보세요" : "편하게 말씀해 주세요").font(.system(size: 17, weight: .semibold))
+                     Text("궁금한 것부터 주변 맛집까지").font(.system(size: 14)).foregroundStyle(TanosiTheme.muted)
+                 }.frame(maxWidth: .infinity)
+                 Spacer(minLength: 16)
+             } else {
+-                ScrollViewReader { reader in
++                GeometryReader { geometry in
++                  ScrollViewReader { reader in
+                     ScrollView {
+                         LazyVStack(spacing: 12) {
+                             ForEach(voice.lines) { line in
+                                 HStack {
+-                                    if line.user { Spacer(minLength: 24) }
++                                    if line.user { Spacer(minLength: 0) }
+                                     VStack(alignment: .leading, spacing: 5) {
+-                                        Text(line.user ? "나" : "타노시").font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
++                                        Text(line.user ? "나" : "타노시").font(.system(size: 11)).foregroundStyle(TanosiTheme.muted)
+                                         Text(line.text).font(.system(size: 16)).textSelection(.enabled)
+-                                    }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
++                                    }.padding(14).frame(width: geometry.size.width * 0.90, alignment: .leading)
+                                         .background(line.user ? TanosiTheme.primarySoft : TanosiTheme.surfaceVariant, in: RoundedRectangle(cornerRadius: 18))
+-                                    if !line.user { Spacer(minLength: 24) }
++                                    if !line.user { Spacer(minLength: 0) }
+                                 }.id(line.id)
+                             }
+                         }
+                     }.onChange(of: voice.lines.last?.text) { _, _ in
+                         if let last = voice.lines.last { reader.scrollTo(last.id, anchor: .bottom) }
+                     }
++                  }
+                 }.frame(maxHeight: .infinity)
+             }
+             if !model.demoEnabled && !voice.searchSources.isEmpty && !keyboardVisible {
+@@ -349,10 +357,11 @@
+                     MaterialIcon(icon: active ? .stop : .mic).frame(width: 24, height: 24)
+                     Text(active ? (voice.textInput && voice.textPending ? "답변 중단 · 채팅 종료" : "대화 종료") : (selectedChat ? "채팅 연결" : "대화 시작"))
+                 }
+-            }.buttonStyle(TanosiPrimaryButtonStyle()).accessibilityIdentifier("conversation-action")
++            }.buttonStyle(TanosiPrimaryButtonStyle(minHeight: keyboardVisible ? 40 : 54)).accessibilityIdentifier("conversation-action")
+         }.padding(.horizontal, 20).padding(.vertical, 12)
+             .modifier(PerplexityConsentPresenter(consent:voice.deviceConfirmation.publicSearchConsent))
+             .onChange(of:voice.searchSources) { _,_ in sourcesExpanded = false }
++            .onChange(of: workspace.walking?.id) { _, _ in showWalkingMap = false }
+             .alert("입력 대화로 전환할까요?",isPresented:$showChatSwitchConfirmation) {
+                 Button("음성 종료 후 채팅") { selectChat(true) }
+                 Button("취소",role:.cancel) { }
+@@ -372,6 +381,36 @@
+                 if phase != .active { showChatSwitchConfirmation = false;showLockedSearchSettings = false;voice.deviceConfirmation.publicSearchConsent.dismiss() }
+                 if phase == .active && !model.demoEnabled { Task { await voice.refreshNearbyLocationState() } }
+             }
++    }
++}
++
++/// MainOmniPanel play36: retain the existing route owner while showing its status
++/// inside the conversation. The map is constructed only after an explicit tap.
++@MainActor private struct ConversationWalkingPanel: View {
++    let session: WalkingGuidanceSession
++    @Binding var showMap: Bool
++    let stop: () -> Void
++    var body: some View {
++        VStack(alignment: .leading, spacing: 0) {
++            Text("도보 안내 · \(session.destination.name)").font(.system(size: 14, weight: .medium))
++            Text(session.guidance.status).font(.system(size: 12))
++            HStack {
++                Button(showMap ? "지도 접기" : "지도 보기") { showMap.toggle() }
++                Button("길 안내 종료", action: stop)
++            }.font(.system(size: 15, weight: .semibold)).buttonStyle(.plain)
++                .foregroundStyle(TanosiTheme.primary).frame(minHeight: 48)
++            if showMap, let destination = try? NavigationPoint(latitude: session.destination.latitude,
++                                                              longitude: session.destination.longitude) {
++                // Existing iOS map includes attribution and controls. Keep those
++                // reachable within Android's 220-point expanded map region.
++                ScrollView {
++                    KakaoWalkingMap(route: session.route, destination: destination, origin: session.origin,
++                        current: session.guidance.uncertain || session.guidance.offRoute ? nil : session.lastFix?.point)
++                        .id(session.id)
++                }.frame(height: 220)
++            }
++        }.padding(10).frame(maxWidth: .infinity, alignment: .leading)
++            .background(TanosiTheme.accentSoft, in: RoundedRectangle(cornerRadius: 12))
+     }
+ }
+ 
+@@ -383,6 +422,7 @@
+     let personalization: PhoneHermesPersonalization
+     let writeConsent: PhoneToolWriteConsent
+     @Environment(\.openURL) private var openURL
++    private var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—" }
+     var body: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: 0) {
+@@ -392,7 +432,7 @@
+                         Text("안경").font(.system(size: 17, weight: .semibold))
+                         LiveGlassesPanel(model: model)
+                     }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+-                        .background(TanosiTheme.surface, in: RoundedRectangle(cornerRadius: 24))
++                        .androidSettingsSurface()
+                 }
+                 CustomerSettingsSection(title: "영상·이미지 설정", summary: "녹화 시간 · 프레임 · 촬영 크기") {
+                     MediaSettingsCard(model: model)
+@@ -403,10 +443,12 @@
+                     GlassesVoiceWakeCard(model: model)
+                 }
+                 CustomerSettingsSection(title: "개인정보와 개인화", summary: "정보 이용 · 맞춤 설정 · 기록 관리") {
++                    VStack(alignment: .leading, spacing: 0) {
+                     Text("정보 이용 안내").font(.system(size: 17, weight: .semibold))
+                     preparation("사진 사본과 읽은 글자·사진 분석 답변은 이 기기에 저장합니다. 오늘 일정 보기를 누르면 캘린더 권한을 요청하고 기기 일정만 표시하며 저장하거나 전송하지 않습니다. AI 대화 음성은 Alibaba 싱가포르로 전송하며 파일로 보관하지 않고 자막은 메모리에만 둡니다. 시작한 음성 대화는 화면을 잠가도 계속되며 앱이나 알림에서 종료할 수 있습니다. 회의 기록 질문에는 기기에 저장된 최근 5개 회의의 날짜·제목·요약을 AI에 전달할 수 있습니다. 연락처 검색을 휴대폰에서 확인하면 이름·전화번호 종류를 AI에 전달하며, 여러 후보를 고를 때 번호 끝 4자리도 전달합니다. 전체 번호는 세션 메모리에만 보관하고 최종 확인한 전화·문자 요청에 사용합니다. 전화 요청은 iOS에서 다시 확인하며 문자는 작성 화면에서 직접 전송합니다. 메모는 기기에 암호화해 보관하며 최근 메모 조회를 휴대폰에서 확인하면 최대 5개의 내용을 AI에 전달합니다. 오늘 일정은 휴대폰 확인 후 최대 10개의 제목·시간을 AI에 전달합니다. 회의는 별도 동의 후 음성·기록을 전송하고, 원본 보관 선택과 관계없이 미분석 원음은 복구를 위해 기기에 남습니다. 목적지 검색에 동의하면 검색어를 타노시 서버를 통해 카카오에 보냅니다. 경로 연결에 별도로 동의하면 경로 요청 때 목적지 이름과 정확한 출발·목적지 좌표도 같은 서버를 통해 카카오에 보냅니다. 로컬 사진 분석은 기기에서 처리합니다. AI 대화에서 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문을 Alibaba 싱가포르 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다. 서버 개인화는 아래에서 별도로 동의한 경우에만 사용합니다.")
+-                    HermesPersonalizationCard(model:personalization)
+-                    DisclosureGroup("일정·메모 등록 승인") {ToolWriteConsentCard(model:writeConsent)}
++                    }.padding(20).frame(maxWidth: .infinity, alignment: .leading).androidSettingsSurface()
++                    CustomerSettingsDetails(title: "일정·메모 등록 승인") { ToolWriteConsentCard(model:writeConsent) }
++                    CustomerSettingsDetails(title: "서버 개인화 · 동의 후 켜짐") { HermesPersonalizationCard(model:personalization) }
+                 }
+                 CustomerSettingsSection(title: "권한과 연결 유지", summary: "위치 · 앱 권한 · 배터리") {
+                     NearbyLocationAccuracyCard()
+@@ -414,23 +456,24 @@
+                     preparation("안경 검색 시 Bluetooth 권한을 요청합니다.")
+                     Button("앱 권한 관리") {
+                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+-                    }.buttonStyle(.bordered)
++                    }.buttonStyle(AndroidSettingsButtonStyle())
+                 }
+                 CustomerSettingsSection(title: "앱 정보", summary: "버전 · AI 서비스 · 문제 확인") {
+                     BugReportCard(glassesConnected:model.demoEnabled ? nil : model.live.phase == .connected)
+-                    VStack(alignment: .leading, spacing: 12) {
++                    Button("처음 사용 안내") { showingGuide = true }.buttonStyle(AndroidSettingsButtonStyle())
++                    VStack(alignment: .leading, spacing: 0) {
+                         Text("TANOCI").font(.system(size: 17, weight: .semibold))
+-                        Text("버전 0.6.0").font(.system(size: 12))
+-                        Button("처음 사용 안내") { showingGuide = true }.buttonStyle(.bordered)
+-                        Button("알람·타이머 확인") { showingClock = true }.buttonStyle(.bordered)
++                        Text("버전 \(appVersion)").font(.system(size: 12))
++                        Spacer().frame(height: 12)
+                         Text("AI 서비스 설정").font(.system(size: 17, weight: .semibold))
+                         preparation((VoiceConfiguration.read().approvedBrokerVersion ?? 0) >= 2_026_100_212
+                             ? "대화·번역 설정 완료" : "초기 설정이 필요해요. 구매처에 문의해 주세요.")
+-                        #if DEBUG
++                        preparation("실시간 연결 상태는 확인하지 않습니다.")
++                    }.padding(20).frame(maxWidth: .infinity, alignment: .leading).androidSettingsSurface()
++                        #if DEBUG && TANOSI_DEVELOPER_TOOLS
++                        Button("알람·타이머 확인") { showingClock = true }.buttonStyle(AndroidSettingsButtonStyle())
+                         KakaoMapConfiguration()
+-                        #if TANOSI_DEVELOPER_TOOLS
+                         GemmaModelSettingsCard(model: gemmaModels)
+-                        #endif
+                         DisclosureGroup("개발용 연결 체험") {
+                             Toggle("체험 모드", isOn: Binding(get: { model.demoEnabled }, set: model.setDemo))
+                                 .accessibilityIdentifier("demo-mode").padding(.vertical, 10)
+@@ -442,9 +485,9 @@
+                             }
+                         }
+                         #endif
+-                    }
+-                }
+-                Text("TANOCI · 0.6.0").font(.system(size: 12, weight: .medium))
++                }
++                Text("TANOCI · \(appVersion)").font(.system(size: 12, weight: .medium))
++                Spacer().frame(height: 20)
+             }.padding(.horizontal, 20).padding(.vertical, 24)
+         }
+         .fullScreenCover(isPresented: $showingGuide) {
+@@ -454,6 +497,26 @@
+     }
+     private func preparation(_ text: String) -> some View {
+         Text(text).font(.system(size: 12)).foregroundStyle(TanosiTheme.muted).fixedSize(horizontal: false, vertical: true)
++    }
++}
++
++/// Matches CustomerSettingsDetails: closed content has no view lifecycle and
++/// therefore cannot issue refresh requests until the user opens it.
++@MainActor private struct CustomerSettingsDetails<Content: View>: View {
++    let title: String
++    @ViewBuilder let content: () -> Content
++    @State private var expanded = false
++    var body: some View {
++        VStack(alignment: .leading, spacing: 0) {
++            Button { expanded.toggle() } label: {
++                HStack(spacing: 12) {
++                    Text(title).frame(maxWidth: .infinity, alignment: .leading)
++                    Text(expanded ? "접기" : "보기")
++                }.font(.system(size: 15, weight: .semibold)).padding(.horizontal, 12)
++                    .frame(minHeight: 48).foregroundStyle(TanosiTheme.primary).contentShape(Rectangle())
++            }.buttonStyle(.plain).accessibilityValue(expanded ? "펼쳐짐" : "접힘")
++            if expanded { VStack(alignment: .leading, spacing: 8) { content() } }
++        }
+     }
+ }
+ 
+--- before/Sources/TanosiCore/OmniProtocol.swift
++++ after/Sources/TanosiCore/OmniProtocol.swift
+@@ -36,6 +36,11 @@
+     private var updateSent = false
+     private var activeResponse: String?
+     private var pendingUserTurn = false
++    /// Play36: response.created is not proof that the user has finished speaking.
++    /// Keep the endpoint identity separate from tool-context validation, which
++    /// may discard an input after a conflicting provider event.
++    public private(set) var userSpeaking = false
++    private var speakingItemID: String?
+     public var turnInProgress: Bool { pendingUserTurn || activeResponse != nil || tools.busy }
+     private var seen = Set<String>()
+     private var outputText = ""
+@@ -291,9 +296,13 @@
+             requiredTool = communicationPending && toolConfiguration?.names.contains("phone_action") == true ? "phone_action" : nil
+             evidenceTools = []; repairUsed = false
+             inputItemID = (event["item_id"] as? String).flatMap { validID($0) ? $0 : nil }
++            userSpeaking = true; speakingItemID = inputItemID
+             inputFinal = nil; inputConflict = false; responseInputID = nil; toolResponseID = nil; completedResponseID = nil
+             return [.interruptOutput, .speechStarted]
+         case "input_audio_buffer.speech_stopped":
++            if speakingItemID == nil || event["item_id"] as? String == speakingItemID {
++                userSpeaking = false; speakingItemID = nil
++            }
+             if let id = event["item_id"] as? String, id != inputItemID {
+                 // A missing/mismatched onset cannot inherit the previous
+                 // utterance's final text as permission for an action.
+--- before/App/Services/LiveVoiceConversation.swift
++++ after/App/Services/LiveVoiceConversation.swift
+@@ -43,7 +43,7 @@
+         guard let self else{return .init(owner:.init(session:"",turn:""),active:false)}
+         return .init(owner:self.searchProgressOwner,active:self.phase == .active && !self.personalizationPreview(),
+             voiceEnabled:!self.textInput || self.speakTextReplies,
+-            audioBusy:self.navigationHeld || self.walkingAudio.busy || self.choosingOutput || self.receiptPlayback != nil,
++            audioBusy:self.machine.userSpeaking || self.navigationHeld || self.walkingAudio.busy || self.choosingOutput || self.receiptPlayback != nil,
+             answerPlaying:self.audio.isPlaying && !ownPlayback)
+     })
+     private var searchProgressOwner:MainSearchProgressPolicy.Owner {.init(session:generation.uuidString,turn:machine.currentTurnItemID ?? "")}

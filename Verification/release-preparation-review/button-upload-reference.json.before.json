@@ -1,0 +1,105 @@
+{
+  "recordedAtUTC": "2026-10-07T22:06:56.287659+00:00",
+  "testsExecuted": 14,
+  "failures": 0,
+  "fullCoreTests": 2164,
+  "coreChanged": false,
+  "completedUtteranceUploaderImplemented": true,
+  "hardwareButtonConnected": false,
+  "mainSessionConsumerConnected": false,
+  "SDKUtteranceCompletionVerified": false,
+  "nativeRuntimeVerified": false,
+  "liveWSSVerified": false,
+  "packagedVoiceEnabled": false,
+  "maxUtteranceSeconds": 45,
+  "sampleRate": 16000,
+  "pcmChunkBytes": 3200,
+  "chunkIntervalMS": 100,
+  "trailingSilencePackets": 10,
+  "readyDeadlineMS": 28000,
+  "floatScale": 32767,
+  "clippedTruncatedLittleEndian": true,
+  "nonFiniteInputRejected": true,
+  "oneSubmissionPerOwnedTurn": true,
+  "preparingAfterCompletedInput": true,
+  "awaitedSendBeforePacing": true,
+  "lateReadyRejected": true,
+  "failedPacketNeverRetried": true,
+  "retainedBufferClearedOnExit": true,
+  "cancelWaitsForPendingSendBeforeReset": true,
+  "scope": "Upload component only. Deterministic clock/send closures; no SDK collection, main consumer, native transport, hardware or live provider test.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/ConversationButtonUpload.swift",
+      "sha256": "aa90e3c20b3236684a76b84a510d9c7bd1a56133191d4c27dd47ac9231b64d6c"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "previousCheckpointSHA256": [
+        "afbcebca4b8eb50e9fbf7b0ef9e960f4a6ebc26bf95613e643fc39d63efbadaf",
+        "32b55ec915912df106ff80a7d6003ac1547dab6ac2dedc145c76e0c5ea1f7dce",
+        "b438be6c4c11cc5904171bc8a4f2a5534b1798b0a00a93c50d8a8f57954bb253",
+        "08e39bf4ec7a019b3487f7c57b53dfd31807be3cd3108d677734af5dc5bb75f2",
+        "3abdd0a9a8990d92ad1be1250d23c91b62c6492139633a1ca40c94a166c7b654",
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ],
+      "executedSourceSHA256": "afbcebca4b8eb50e9fbf7b0ef9e960f4a6ebc26bf95613e643fc39d63efbadaf"
+    },
+    {
+      "path": "Verification/button-upload-harness/Tests.swift",
+      "sha256": "f2e9a75337a5f0c9edbd3c23472f8e1d3cad55228498df2bf213e8cc32afd793"
+    },
+    {
+      "path": "Verification/button-upload-review/previous-source.diff",
+      "sha256": "17f231d22acf19f7a4e0704bf919a364072d764f7b043a425077d88614d417e8"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\KeiOneApp.kt",
+      "sha256": "c32c6395e3e70a0a35a7ee42d4307cc67bf72a68f499bcf39921e8a3072b3e58"
+    },
+    {
+      "path": "outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12"
+    }
+  ],
+  "review": [
+    "Android MainOmniSession beginButtonTurn bypasses ordinary startup notices and suppresses live PCM. submitButtonAudio accepts completed SDK samples up to720000, retains a copy, plays preparation only after that completion, waits socket28s, converts clipped float*32767 by truncation, sends3200bytes/100ms then ten zero frames, and clears retained samples in finally.",
+    "New exact App uploader implements the completed-input send portion only, including bounded validation, owned-copy buffer, notice-before-ready-wait, strict28s readiness deadline, actual awaited sends, no retry, duplicate consumption, owner/cancellation checks after suspensions, and wipe/release of its owned buffer on exit. Copies retained by caller/network are outside this local wipe claim.",
+    "The hardware adapter and LiveVoiceConversation do not call it yet. iOS exported audioStart1/audioStop0/audioCancel2 and decoded dialogue callbacks have no request/decoder-drained receipt. SDK stopAudio static path at0x9aabc stops its processing flag, calls opusFileToPCMFile, then clears data fields; this does not prove an authoritative completed utterance callback. Quiet/stop observation must not be mislabeled as that guarantee.",
+    "Fourteen deterministic tests cover conversion, bounds/max duration, exact packet/silence/timing sequence, readiness deadline including late readiness, notice ordering, duplicate and explicit reset, native send late completion/cancel, failures and owner loss. Windows XCTest compiler fixture actor/discovery issues were fixed before the final14 pass. Four frontend parses pass; old App/Core sources are unchanged. Actual SDK/transport/device integration remains pending."
+  ],
+  "buttonSessionFollowupReference": "button-session-reference.json",
+  "buttonSessionFollowupReview": "Historical scope/count retained. Updated shared source hashes are covered by reviewed previous-source.diff and current89 main-loop/14 uploader tests; native and physical SDK acceptance remain unverified.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained."
+}

@@ -1,0 +1,978 @@
+--- market-source/App/Services/PhoneMainPublicSearch.swift
+
++++ source-pages/App/Services/PhoneMainPublicSearch.swift
+
+@@ -10,6 +10,7 @@
+
+     private let research: Provider, corpus: Provider?, specialist: Provider?
+     private let personalization: HermesConversationSession?
+     private let publicSearchConsent:PhonePerplexityConsent?,perplexity:PerplexitySearchClient?
++    private let pageReader:MainSearchPageReader?
+     private var job: Task<String, Error>?, epoch = UUID()
+     private var sourceContext=MainSearchSourceContext(),sourceContextSession:String?
+     private(set) var sources: [MainSearchSource] = []
+@@ -22,11 +23,13 @@
+
+     init(location: PhoneSearchLocation, research: @escaping Provider, corpus: Provider? = nil,
+          specialist: Provider? = nil, personalization: HermesConversationSession? = nil,
+          publicSearchConsent:PhonePerplexityConsent?=nil,perplexity:PerplexitySearchClient?=nil,
++         pageReader:MainSearchPageReader?=nil,
+          transport: @escaping (NavigationConsentGate, NavigationConsentGate) -> any KakaoEvidenceTransport = {
+              PhoneKakaoEvidenceTransport(searchConsent:$0,coordinateConsent:$1)
+          }) {
+         self.location = location; self.research = research; self.personalization = personalization
+         self.publicSearchConsent=publicSearchConsent;self.perplexity=perplexity
++        self.pageReader=pageReader
+         if let corpus {
+             self.corpus = { query in
+                 if let prepared = await personalization?.preparedEvidence(query) { return prepared }
+@@ -42,9 +45,10 @@
+
+         let github = try MainPublicGithubSearch(transport:PhoneGithubPublicTransport())
+         let consent=publicSearchConsent ?? PhonePerplexityConsent()
+         let perplexity=PerplexitySearchClient(consent:consent.gate,transport:PhonePerplexitySearchTransport())
++        let pages=PhonePublicSourcePageTransport.live
+         return .init(location:PhoneSearchLocation(),research:{ try await native.search($0,installationID:installationID).json() },
+                      corpus:{ try await corpus.search($0) },specialist:{ try await github.search($0) },personalization:personalization,
+-                     publicSearchConsent:consent,perplexity:perplexity)
++                     publicSearchConsent:consent,perplexity:perplexity,pageReader:.init(fetch:{try await pages.read($0)}))
+     }
+ 
+     func search(_ request: MainPublicSearchRequest, current: @escaping @MainActor () -> Bool) async throws -> String {
+@@ -53,6 +57,10 @@
+
+         guard current(), PublicSearchQueryPolicy.allowed(request.query) else { throw CancellationError() }
+         if sourceContextSession != request.sessionID {sourceContext.clear();sourceContextSession=request.sessionID}
+         let previousDomains=sourceContext.domains(request.query)
++        let knownSources=sourceContext.sources(request.query),contextAge=sourceContext.ageMS(request.query)
++        let rereadPrevious=sourceContext.staticFollowupAllowed(request.query) && !knownSources.isEmpty
++        let previousSeed=rereadPrevious ? try OmniProtocol.json(["ok":true,"provider":"previous_public_sources","evidence":"",
++            "sources":knownSources.map(\.json),"search_executed":false,"search_count":0]) : nil
+         let ticket = epoch
+         // This grant belongs only to the confirmed public lookup. It neither
+         // changes the manual navigation opt-in nor grants OS location access.
+@@ -77,11 +85,18 @@
+
+             }
+         } else{parallel=nil;repair=nil}
+         let run = PhonePublicSearchRun(request:request,location:location,
+-            transport:transport(queryGrant,coordinateGrant),research:research,corpus:corpus,specialist:specialist,parallel:parallel,repair:repair)
++            transport:transport(queryGrant,coordinateGrant),research:research,corpus:corpus,specialist:specialist,parallel:parallel,repair:repair,pageReader:pageReader)
+         sources = []; places = []; completedSessionID = nil; completedTurnID = nil
+         let task = Task {
+-            if let personalization { return try await personalization.withSearchContext { try await run.search() } }
+-            return try await run.search()
++            let lookup:Provider={[personalization] _ in
++                if let personalization {return try await personalization.withSearchContext {try await run.search()}}
++                return try await run.search()
++            }
++            if let previousSeed,let contextAge,let pageReader {
++                return try await MainSearchFollowupMerge.search(query:request.query,contextAgeMS:contextAge,current:lookup,
++                    previous:{query in try await pageReader.enrich(query:query,raw:previousSeed,forceRead:true)})
++            }
++            return try await lookup(request.query)
+         }; job = task
+         defer { queryGrant.revoke(); coordinateGrant.revoke(); job = nil }
+         return try await withTaskCancellationHandler {
+@@ -115,12 +130,14 @@
+
+     let local: KakaoLocalEvidenceClient, web: KakaoWebEvidenceClient
+     let research: MainSearchCoordinator.Provider, corpus: MainSearchCoordinator.Provider?, specialist: MainSearchCoordinator.Provider?
+     let parallel:MainSearchCoordinator.Provider?,repair:MainSearchCoordinator.Provider?
++    let pageReader:MainSearchPageReader?
+     var snapshot: PhoneSearchLocation.Snapshot?, places: [RegisteredPlaceEvidence] = []
+     init(request: MainPublicSearchRequest, location: PhoneSearchLocation, transport: any KakaoEvidenceTransport,
+-         research: @escaping MainSearchCoordinator.Provider, corpus: MainSearchCoordinator.Provider?, specialist: MainSearchCoordinator.Provider?,parallel:MainSearchCoordinator.Provider?=nil,repair:MainSearchCoordinator.Provider?=nil) {
++         research: @escaping MainSearchCoordinator.Provider, corpus: MainSearchCoordinator.Provider?, specialist: MainSearchCoordinator.Provider?,parallel:MainSearchCoordinator.Provider?=nil,repair:MainSearchCoordinator.Provider?=nil,pageReader:MainSearchPageReader?=nil) {
+         self.request = request; self.location = location; local = .init(transport:transport); web = .init(transport:transport)
+         self.research = research; self.corpus = corpus; self.specialist = specialist
+         self.parallel=parallel;self.repair=repair
++        self.pageReader=pageReader
+     }
+     func search() async throws -> String {
+         let regional = try MainRegionalSearch(localConfigured:{ true },localSearch:{ try await self.localPlaces($0) },
+@@ -128,7 +145,9 @@
+
+         let coordinator = try MainSearchCoordinator(localSearch:{ query in
+             if MainSearchPolicy.route(query) == .local { return try await regional.search(query) }
+             return try await self.documents(query)
+-        },research:research,corpusSearch:corpus,specialistSearch:specialist,parallelSearch:parallel,parallelRepairSearch:repair)
++        },research:research,readPages:{[pageReader] query,raw in
++            guard let pageReader else{return raw};return try await pageReader.enrich(query:query,raw:raw)
++        },corpusSearch:corpus,specialistSearch:specialist,parallelSearch:parallel,parallelRepairSearch:repair)
+         return try await coordinator.search(request.query)
+     }
+     func clearPlaces() { places = [] }
+--- market-source/App/Services/PhonePublicSourcePageTransport.swift
+
++++ source-pages/App/Services/PhonePublicSourcePageTransport.swift
+
+@@ -0,0 +1,172 @@
+
++import Foundation
++import TanosiCore
++
++protocol SourcePageCancellation:AnyObject,Sendable {func cancel()}
++protocol SourcePageConnection:SourcePageCancellation {
++    func start(_ completion:@escaping @Sendable(Result<Void,Error>)->Void)
++    func send(_ bytes:Data,completion:@escaping @Sendable(Result<Void,Error>)->Void)
++    func receive(maximum:Int,completion:@escaping @Sendable(Data?,Bool,Error?)->Void)
++}
++
++/// One deadline covers resolution, TLS and body reads. Factories must return
++/// promptly; callbacks may arrive late and are serialized before touching state.
++struct PhonePublicSourcePageTransport:Sendable {
++    typealias Resolver=@Sendable(String,DispatchQueue,@escaping @Sendable(Result<[[UInt8]],Error>)->Void)throws->any SourcePageCancellation
++    typealias Connector=@Sendable(PublicSourceAddress,String,DispatchQueue)throws->any SourcePageConnection
++    let resolve:Resolver,connect:Connector
++    func read(_ request:PublicSourcePageRequest) async throws->String? {
++        let operation=SourcePageOperation(request:request,resolve:resolve,connect:connect)
++        return try await withTaskCancellationHandler {
++            try Task.checkCancellation()
++            let text=try await operation.run()
++            try Task.checkCancellation();return text
++        } onCancel:{operation.cancel()}
++    }
++}
++
++private final class SourcePageOperation:@unchecked Sendable {
++    private let queue=DispatchQueue(label:"com.tanoci.public-source"),request:PublicSourcePageRequest
++    private let resolve:PhonePublicSourcePageTransport.Resolver,connect:PhonePublicSourcePageTransport.Connector
++    private var dns:(any SourcePageCancellation)?,connection:(any SourcePageConnection)?
++    private var continuation:CheckedContinuation<String?,Error>?,finished=false,dnsReceived=false,ready=false,sent=false
++    private var buffer=Data()
++    init(request:PublicSourcePageRequest,resolve:@escaping PhonePublicSourcePageTransport.Resolver,connect:@escaping PhonePublicSourcePageTransport.Connector) {
++        self.request=request;self.resolve=resolve;self.connect=connect
++    }
++    func run() async throws->String? {
++        try await withCheckedThrowingContinuation { callback in queue.async {
++            guard !self.finished,self.continuation==nil else{callback.resume(throwing:CancellationError());return}
++            self.continuation=callback
++            self.queue.asyncAfter(deadline:.now()+2.5) {[weak self] in self?.finish(.failure(PublicSearchFailure.timeout))}
++            do {
++                self.dns=try self.resolve(self.request.host,self.queue) {[weak self] result in
++                    guard let self else{return};self.queue.async{self.resolved(result)}
++                }
++            } catch {self.finish(.failure(error))}
++        }}
++    }
++    func cancel(){queue.async{self.finish(.failure(CancellationError()))}}
++    private func resolved(_ result:Result<[[UInt8]],Error>) {
++        guard !finished,!dnsReceived else{return};dnsReceived=true;dns?.cancel();dns=nil
++        do {
++            let bytes=try result.get()
++            guard !bytes.isEmpty,bytes.count<=64 else{throw PublicSearchFailure.invalidResponse}
++            // Admit every address in the resolved batch, then pin exactly one.
++            let addresses=try bytes.map(PublicSourceAddress.init)
++            let socket=try connect(addresses[0],request.host,queue);connection=socket
++            socket.start {[weak self] result in guard let self else{return};self.queue.async{self.started(result)}}
++        } catch {finish(.failure(error))}
++    }
++    private func started(_ result:Result<Void,Error>) {
++        guard !finished else{return}
++        do {
++            try result.get();guard !ready else{return};ready=true
++            connection?.send(request.httpRequest) {[weak self] result in guard let self else{return};self.queue.async{self.sentRequest(result)}}
++        } catch {finish(.failure(error))}
++    }
++    private func sentRequest(_ result:Result<Void,Error>) {
++        guard !finished,!sent else{return}
++        do {try result.get();sent=true;receive()}catch{finish(.failure(error))}
++    }
++    private func receive() {
++        guard !finished else{return}
++        connection?.receive(maximum:min(16_384,PublicSourcePageRequest.maximumWireBytes-buffer.count+1)) {[weak self] data,ended,error in
++            guard let self else{return};self.queue.async{self.received(data,ended:ended,error:error)}
++        }
++    }
++    private func received(_ data:Data?,ended:Bool,error:Error?) {
++        guard !finished else{return}
++        if let error {finish(.failure(error));return}
++        do {
++            if let data {
++                guard data.count<=PublicSourcePageRequest.maximumWireBytes-buffer.count else{throw PublicSearchFailure.limit}
++                buffer.append(data)
++            }
++            if let text=try PublicSourceHTTPResponse.text(buffer,ended:ended) {finish(.success(text))}
++            else if data?.isEmpty != false {finish(.failure(PublicSearchFailure.invalidResponse))}
++            else {receive()}
++        } catch {finish(.failure(error))}
++    }
++    private func finish(_ result:Result<String?,Error>) {
++        guard !finished else{return};finished=true
++        let callback=continuation;continuation=nil
++        dns?.cancel();dns=nil;connection?.cancel();connection=nil;buffer=Data()
++        callback?.resume(with:result)
++    }
++}
++
++#if canImport(Network) && canImport(dnssd)
++import Network
++import Security
++import Darwin
++import dnssd
++
++extension PhonePublicSourcePageTransport {
++    static var live:Self {.init(resolve:{host,queue,callback in try SourcePageDNS(host:host,queue:queue,callback:callback)},
++        connect:{address,host,queue in try SourcePageTLS(address:address,host:host,queue:queue)})}
++}
++
++/// DNSServiceRef and its unretained callback context live on the operation queue.
++/// Deallocation on that same queue stops delivery before this object is released.
++private final class SourcePageDNS:SourcePageCancellation,@unchecked Sendable {
++    private var service:DNSServiceRef?,addresses:[[UInt8]]=[],completed=false
++    private let callback:@Sendable(Result<[[UInt8]],Error>)->Void
++    init(host:String,queue:DispatchQueue,callback:@escaping @Sendable(Result<[[UInt8]],Error>)->Void) throws {
++        self.callback=callback
++        let status=host.withCString {name in
++            DNSServiceGetAddrInfo(&service,0,0,0,name,{_,flags,_,error,_,address,_,context in
++                guard let context else{return}
++                let owner=Unmanaged<SourcePageDNS>.fromOpaque(context).takeUnretainedValue()
++                owner.received(flags:flags,error:error,address:address)
++            },Unmanaged.passUnretained(self).toOpaque())
++        }
++        guard status==kDNSServiceErr_NoError,let service else{cancel();throw PublicSearchFailure.connection}
++        guard DNSServiceSetDispatchQueue(service,queue)==kDNSServiceErr_NoError else{cancel();throw PublicSearchFailure.connection}
++    }
++    private func received(flags:DNSServiceFlags,error:DNSServiceErrorType,address:UnsafePointer<sockaddr>?) {
++        guard !completed else{return}
++        guard error==kDNSServiceErr_NoError,let address,flags & UInt32(kDNSServiceFlagsAdd) != 0 else {
++            completed=true;callback(.failure(PublicSearchFailure.connection));return
++        }
++        let bytes:[UInt8]
++        switch Int32(address.pointee.sa_family) {
++        case AF_INET:
++            bytes=address.withMemoryRebound(to:sockaddr_in.self,capacity:1) {pointer in var ip=pointer.pointee.sin_addr;return withUnsafeBytes(of:&ip){Array($0)}}
++        case AF_INET6:
++            bytes=address.withMemoryRebound(to:sockaddr_in6.self,capacity:1) {pointer in var ip=pointer.pointee.sin6_addr;return withUnsafeBytes(of:&ip){Array($0)}}
++        default:completed=true;callback(.failure(PublicSearchFailure.invalidResponse));return
++        }
++        guard addresses.count<64,(try? PublicSourceAddress(bytes)) != nil else{completed=true;callback(.failure(PublicSearchFailure.invalidResponse));return}
++        if !addresses.contains(bytes) {addresses.append(bytes)}
++        if flags & UInt32(kDNSServiceFlagsMoreComing)==0 {completed=true;callback(.success(addresses))}
++    }
++    func cancel(){if let service {DNSServiceRefDeallocate(service);self.service=nil};completed=true}
++}
++
++private final class SourcePageTLS:SourcePageConnection,@unchecked Sendable {
++    private let connection:NWConnection,queue:DispatchQueue
++    init(address:PublicSourceAddress,host:String,queue:DispatchQueue) throws {
++        let endpoint:NWEndpoint.Host
++        if address.bytes.count==4,let ip=IPv4Address(address.literal) {endpoint = .ipv4(ip)}
++        else if let ip=IPv6Address(address.literal) {endpoint = .ipv6(ip)}
++        else {throw PublicSearchFailure.invalidResponse}
++        let tls=NWProtocolTLS.Options()
++        host.withCString {sec_protocol_options_set_tls_server_name(tls.securityProtocolOptions,$0)}
++        sec_protocol_options_add_tls_application_protocol(tls.securityProtocolOptions,"http/1.1")
++        sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions,.TLSv12)
++        // System certificate verification stays enabled for the original hostname.
++        connection=NWConnection(host:endpoint,port:443,using:NWParameters(tls:tls,tcp:NWProtocolTCP.Options()));self.queue=queue
++    }
++    func start(_ completion:@escaping @Sendable(Result<Void,Error>)->Void) {
++        connection.stateUpdateHandler={state in switch state {case .ready:completion(.success(Void()));case .failed(let error):completion(.failure(error));default:break}}
++        connection.start(queue:queue)
++    }
++    func send(_ bytes:Data,completion:@escaping @Sendable(Result<Void,Error>)->Void) {
++        connection.send(content:bytes,completion:.contentProcessed {error in if let error {completion(.failure(error))}else{completion(.success(Void()))}})
++    }
++    func receive(maximum:Int,completion:@escaping @Sendable(Data?,Bool,Error?)->Void) {
++        connection.receive(minimumIncompleteLength:1,maximumLength:maximum) {data,_,ended,error in completion(data,ended,error)}
++    }
++    func cancel(){connection.stateUpdateHandler=nil;connection.cancel()}
++}
++#endif
+--- market-source/Sources/TanosiCore/MainSearchFollowupRun.swift
+
++++ source-pages/Sources/TanosiCore/MainSearchFollowupRun.swift
+
+@@ -0,0 +1,38 @@
+
++import Foundation
++
++extension MainSearchFollowupMerge {
++    /// Runs the old-source reread concurrently. A healthy current result waits
++    /// at most500ms for it; all exits cancel and drain the reread before return.
++    public static func search(query:String,contextAgeMS:Int64,current:@escaping MainSearchCoordinator.Provider,
++                              previous:@escaping MainSearchCoordinator.Provider) async throws->String {
++        try Task.checkCancellation()
++        guard PublicSearchQueryPolicy.allowed(query),(0...600_000).contains(contextAgeMS) else{return try await current(query)}
++        let reading=Task<String?,Error> {
++            do {return try await searchBounded(3_000){try await previous(query)}}
++            catch is CancellationError {throw CancellationError()}
++            catch {return nil}
++        }
++        return try await withTaskCancellationHandler {
++            do {
++                let raw=try await current(query)
++                try Task.checkCancellation()
++                guard var result=SearchJSON.parse(raw) else {reading.cancel();_=try? await reading.value;return raw}
++                let sufficient=SearchJSON.boolean(result["ok"])==true && !(result["evidence"] as? String ?? "").isEmpty
++                    && !MainSearchEvidence.sources(result).isEmpty && MainSearchEvidence.missingForRepair(query:query,result:result).isEmpty
++                let old:String?
++                if sufficient {
++                    let bounded:String??=try await searchBounded(500) {
++                        try await withTaskCancellationHandler {try await reading.value} onCancel:{reading.cancel()}
++                    }
++                    if bounded==nil {result["historical_reference_wait_limited"]=true}
++                    old=bounded ?? nil
++                } else {old=try await reading.value}
++                try Task.checkCancellation()
++                if let old,let previous=SearchJSON.parse(old) {result=attach(query:query,current:result,previous:previous,contextAgeMS:contextAgeMS)}
++                return MainToolOutputBudget.fitSearch(SearchJSON.encode(result) ?? raw)
++            } catch {
++                reading.cancel();_=try? await reading.value;throw error
++            }
++        } onCancel:{reading.cancel()}
++    }
++}
+--- market-source/Sources/TanosiCore/MainSearchPageReader.swift
+
++++ source-pages/Sources/TanosiCore/MainSearchPageReader.swift
+
+@@ -0,0 +1,49 @@
+
++import Foundation
++
++public struct MainSearchPageReader:Sendable {
++    public typealias Fetch=@Sendable(PublicSourcePageRequest) async throws->String?
++    private let fetch:Fetch
++    public init(fetch:@escaping Fetch){self.fetch=fetch}
++    public func enrich(query:String,raw:String,forceRead:Bool=false) async throws->String {
++        try Task.checkCancellation()
++        guard PublicSearchQueryPolicy.allowed(query),var result=SearchJSON.parse(raw),SearchJSON.boolean(result["ok"])==true,
++              forceRead || !MainSearchEvidence.missingForRepair(query:query,result:result).isEmpty else{return raw}
++        let sources=Array(MainSearchEvidence.sources(result).filter {(try? PublicSourcePageRequest($0.url)) != nil}.prefix(2))
++        let fetched=try await withThrowingTaskGroup(of:(Int,String?).self) {group in
++            for (index,source) in sources.enumerated() {group.addTask {
++                do {
++                    let request=try PublicSourcePageRequest(source.url)
++                    let raw=try await searchBounded(3000) {try await fetch(request)}
++                    guard let body=raw ?? nil,body.utf16.count<=PublicSourcePageRequest.maximumBodyBytes else{return(index,nil)}
++                    let text=Self.excerpt(body,query:query);return(index,text.utf16.count>=80 ? text : nil)
++                } catch is CancellationError {throw CancellationError()}catch{return(index,nil)}
++            }}
++            var collected:[(Int,String)]=[]
++            for try await (index,text) in group {if let text {collected.append((index,text))}}
++            return collected.sorted {$0.0<$1.0}
++        }
++        try Task.checkCancellation()
++        result["page_read_count"]=fetched.count;result["page_attempt_count"]=sources.count
++        if !fetched.isEmpty {
++            result["evidence"]=SearchJSON.prefix(result["evidence"] as? String ?? "",7000)+"\n"+fetched.map {index,text in
++                "[원문 일부: \(sources[index].title) | \(sources[index].url); 사실 검증 완료를 뜻하지 않음]\n"+text
++            }.joined(separator:"\n")
++        }
++        return SearchJSON.encode(result) ?? raw
++    }
++    public static func excerpt(_ raw:String,query:String)->String {
++        let stripped=SearchPattern.replace(SearchPattern.replace(SearchJSON.prefix(raw,PublicSourcePageRequest.maximumBodyBytes),#"(?is)<(script|style|noscript|nav|footer|header)\b[^>]*>.*?</\1\s*>"#," "),#"(?s)<!--.*?-->"#," ")
++        let text=PublicSearchText.clean(stripped,limit:PublicSourcePageRequest.maximumBodyBytes),terms=PublicSearchCoverageReview.anchors(query)
++        let offsets=Array(Set(terms.compactMap {term in text.range(of:term,options:.caseInsensitive).map {NSRange($0,in:text).location}})).sorted().prefix(3)
++        if !terms.isEmpty && offsets.isEmpty {return ""}
++        var starts:[Int]=[]
++        for offset in offsets.isEmpty ? [0] : Array(offsets) {let start=max(0,offset-180);if !starts.contains(where:{abs($0-start)<600}) {starts.append(start)}}
++        let excerpts=starts.compactMap {start->String? in
++            var end=min(text.utf16.count,start+1000),start=start
++            while start<end && Range(NSRange(location:start,length:0),in:text)==nil {start+=1}
++            while end>start && Range(NSRange(location:end,length:0),in:text)==nil {end-=1}
++            guard let range=Range(NSRange(location:start,length:end-start),in:text) else{return nil};return String(text[range])
++        }
++        return SearchJSON.prefix(excerpts.joined(separator:" … "),2600)
++    }
++}
+--- market-source/Sources/TanosiCore/PublicSourceHTTPResponse.swift
+
++++ source-pages/Sources/TanosiCore/PublicSourceHTTPResponse.swift
+
+@@ -0,0 +1,86 @@
+
++import Foundation
++#if canImport(CoreFoundation)
++import CoreFoundation
++#endif
++
++/// Bounded HTTP/1 text response decoder for the pinned TLS transport. Redirects,
++/// compressed bodies and ambiguous framing are never followed or interpreted.
++public enum PublicSourceHTTPResponse {
++    public static func text(_ bytes:Data,ended:Bool) throws ->String? {
++        guard bytes.count<=PublicSourcePageRequest.maximumWireBytes else{throw PublicSearchFailure.limit}
++        guard let boundary=bytes.range(of:Data("\r\n\r\n".utf8)) else {
++            guard !ended,bytes.count<=PublicSourcePageRequest.maximumHeaderBytes else{throw PublicSearchFailure.invalidResponse};return nil
++        }
++        guard boundary.lowerBound<=PublicSourcePageRequest.maximumHeaderBytes,let header=String(data:bytes[..<boundary.lowerBound],encoding:.ascii) else{throw PublicSearchFailure.invalidResponse}
++        let lines=header.components(separatedBy:"\r\n"),status=lines[0].split(separator:" ",omittingEmptySubsequences:false)
++        guard status.count>=2,["HTTP/1.0","HTTP/1.1"].contains(String(status[0])),status[1].count==3,let code=Int(status[1]),(200...299).contains(code) else{throw PublicSearchFailure.invalidResponse}
++        var fields:[String:String]=[:]
++        for line in lines.dropFirst() {
++            guard !line.hasPrefix(" "),!line.hasPrefix("\t"),let colon=line.firstIndex(of:":") else{throw PublicSearchFailure.invalidResponse}
++            let key=String(line[..<colon]).lowercased(),value=String(line[line.index(after:colon)...]).trimmingCharacters(in:.whitespaces)
++            guard SearchPattern.full(key,#"[!#$%&'*+.^_`|~0-9a-z-]+"#),!value.unicodeScalars.contains(where:{$0.value<32 && $0.value != 9 || $0.value==127}) else{throw PublicSearchFailure.invalidResponse}
++            if fields[key] != nil && ["content-length","transfer-encoding","content-type","content-encoding"].contains(key) {throw PublicSearchFailure.invalidResponse}
++            fields[key]=value
++        }
++        let contentType=(fields["content-type"] ?? "").lowercased().split(separator:";").map {$0.trimmingCharacters(in:.whitespaces)}
++        guard let type=contentType.first,["text/html","text/plain"].contains(type),fields["content-encoding"]==nil || fields["content-encoding"]?.lowercased()=="identity" else{throw PublicSearchFailure.invalidResponse}
++        let charset=contentType.dropFirst().first {$0.hasPrefix("charset=")}.map {String($0.dropFirst(8)).trimmingCharacters(in:CharacterSet(charactersIn:"\"'"))}
++        let encoding=try textEncoding(charset)
++        let body=Data(bytes[boundary.upperBound...]),payload:Data?
++        if let transfer=fields["transfer-encoding"] {
++            guard transfer.lowercased()=="chunked",fields["content-length"]==nil else{throw PublicSearchFailure.invalidResponse}
++            payload=try chunks(body,ended:ended)
++        } else if let length=fields["content-length"] {
++            guard SearchPattern.full(length,#"[0-9]{1,10}"#),let count=Int(length),count<=PublicSourcePageRequest.maximumBodyBytes,body.count<=count else{throw PublicSearchFailure.invalidResponse}
++            guard body.count==count else {if ended {throw PublicSearchFailure.invalidResponse};return nil};payload=body
++        } else {
++            guard body.count<=PublicSourcePageRequest.maximumBodyBytes else{throw PublicSearchFailure.limit}
++            guard ended else{return nil};payload=body
++        }
++        guard let payload else{return nil}
++        guard let text=String(data:payload,encoding:encoding) else{throw PublicSearchFailure.invalidResponse};return text
++    }
++    private static func textEncoding(_ charset:String?) throws->String.Encoding {
++        guard let charset else{return .utf8}
++        #if canImport(CoreFoundation)
++        guard SearchPattern.full(charset,#"[a-z0-9._-]{1,64}"#),
++              let name=CFStringCreateWithCString(nil,charset,CFStringBuiltInEncodings.UTF8.rawValue) else{throw PublicSearchFailure.invalidResponse}
++        let value=CFStringConvertIANACharSetNameToEncoding(name)
++        guard value != kCFStringEncodingInvalidId else{throw PublicSearchFailure.invalidResponse}
++        return .init(rawValue:CFStringConvertEncodingToNSStringEncoding(value))
++        #else
++        // Portable Foundation exposes NSString encodings without the CF module.
++        // iOS uses the full system IANA mapping above; these are the fixture set.
++        switch charset {
++        case "utf-8","utf8":return .utf8
++        case "us-ascii","ascii":return .ascii
++        case "iso-8859-1":return .isoLatin1
++        default:throw PublicSearchFailure.invalidResponse
++        }
++        #endif
++    }
++    private static func chunks(_ data:Data,ended:Bool) throws->Data? {
++        var offset=0,result=Data(),trailerBytes=0
++        func incomplete() throws->Data? {if ended {throw PublicSearchFailure.invalidResponse};return nil}
++        while true {
++            guard let line=data.range(of:Data("\r\n".utf8),in:offset..<data.count) else{return try incomplete()}
++            guard line.lowerBound-offset<=128,let text=String(data:data[offset..<line.lowerBound],encoding:.ascii) else{throw PublicSearchFailure.invalidResponse}
++            guard let value=text.split(separator:";",maxSplits:1,omittingEmptySubsequences:false).first else{throw PublicSearchFailure.invalidResponse}
++            guard SearchPattern.full(String(value),#"[0-9a-fA-F]{1,8}"#),let size=Int(value,radix:16),size<=PublicSourcePageRequest.maximumBodyBytes-result.count else{throw PublicSearchFailure.limit}
++            offset=line.upperBound
++            if size==0 {
++                while true {
++                    guard let end=data.range(of:Data("\r\n".utf8),in:offset..<data.count) else{return try incomplete()}
++                    trailerBytes+=end.upperBound-offset;guard trailerBytes<=PublicSourcePageRequest.maximumHeaderBytes else{throw PublicSearchFailure.limit}
++                    if end.lowerBound==offset {guard end.upperBound==data.count else{throw PublicSearchFailure.invalidResponse};return result}
++                    guard let trailer=String(data:data[offset..<end.lowerBound],encoding:.ascii),let colon=trailer.firstIndex(of:":"),!trailer.hasPrefix(" "),!trailer.hasPrefix("\t") else{throw PublicSearchFailure.invalidResponse}
++                    let key=String(trailer[..<colon]).lowercased();guard !["content-length","transfer-encoding","content-type","content-encoding"].contains(key) else{throw PublicSearchFailure.invalidResponse}
++                    offset=end.upperBound
++                }
++            }
++            guard data.count-offset>=size+2 else{return try incomplete()}
++            guard data[offset+size]==13,data[offset+size+1]==10 else{throw PublicSearchFailure.invalidResponse}
++            result.append(data[offset..<offset+size]);offset+=size+2
++        }
++    }
++}
+--- market-source/Sources/TanosiCore/PublicSourcePageRequest.swift
+
++++ source-pages/Sources/TanosiCore/PublicSourcePageRequest.swift
+
+@@ -0,0 +1,39 @@
+
++import Foundation
++
++/// Lexical request admission is separate from DNS/public-address verification.
++public struct PublicSourcePageRequest:Sendable {
++    public let url:URL,host:String
++    public static let maximumBodyBytes=131_072,maximumHeaderBytes=16_384,maximumWireBytes=163_840
++    public init(_ raw:String) throws {
++        guard MainSearchSourceContext.readableReference(raw),!MainMarketSourceDirectory.providerExcerptOnly(raw),
++              let safe=PublicSearchText.publicURL(raw),let url=URL(string:safe),let host=url.host,
++              host.utf8.allSatisfy({$0>32 && $0<127}) else{throw PublicSearchFailure.invalidResponse}
++        self.url=url;self.host=host
++    }
++    public var httpRequest:Data {
++        let parts=URLComponents(url:url,resolvingAgainstBaseURL:false)!
++        let path=parts.percentEncodedPath.isEmpty ? "/" : parts.percentEncodedPath
++        let target=path+(parts.percentEncodedQuery.map {"?"+$0} ?? "")
++        return Data("GET \(target) HTTP/1.1\r\nHost: \(host)\r\nAccept: text/html,text/plain\r\nAccept-Encoding: identity\r\nUser-Agent: TANOCI-SourceReader/1.0\r\nConnection: close\r\n\r\n".utf8)
++    }
++}
++
++/// An admitted numeric endpoint is pinned for the lifetime of one connection.
++public struct PublicSourceAddress:Equatable,Sendable {
++    public let bytes:[UInt8]
++    public init(_ bytes:[UInt8]) throws {
++        let allowed:Bool
++        if bytes.count==4 {
++            let a=Int(bytes[0]),b=Int(bytes[1])
++            allowed = ![0,10,127].contains(a) && a<224 && !(a==100 && (64...127).contains(b)) && !(a==169 && b==254) && !(a==172 && (16...31).contains(b)) && !(a==192 && [0,168].contains(b)) && !(a==198 && (18...19).contains(b))
++        } else if bytes.count==16 {
++            allowed=(0x20...0x3f).contains(bytes[0]) && !(bytes[0]==0x20 && bytes[1]==0x02)
++                && !(bytes[0]==0x20 && bytes[1]==0x01 && (bytes[2]==0 && bytes[3]==0 || bytes[2]==0x0d && bytes[3]==0xb8))
++        } else {allowed=false}
++        guard allowed else{throw PublicSearchFailure.invalidResponse};self.bytes=bytes
++    }
++    public var literal:String {
++        if bytes.count==4 {return bytes.map(String.init).joined(separator:".")}
++        return stride(from:0,to:16,by:2).map {String(UInt16(bytes[$0])<<8 | UInt16(bytes[$0+1]),radix:16)}.joined(separator:":")
++    }
++}
+--- market-source/Tanosi.xcodeproj/project.pbxproj
+
++++ source-pages/Tanosi.xcodeproj/project.pbxproj
+
+@@ -1125,6 +1125,16 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "B4AEE27D80A7DAE04CD7458F";
+ 		};
++		"243C0C68929DF51D6E691B22" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Services/PhonePublicSourcePageTransport.swift";
++			"sourceTree" = "<group>";
++		};
++		"12603F537D1542F88E0FF089" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "243C0C68929DF51D6E691B22";
++		};
+ 		"DD9744C8236A46801E503828" = {
+ 			"isa" = "PBXFileReference";
+ 			"lastKnownFileType" = "sourcecode.swift";
+@@ -1345,7 +1355,7 @@
+
+ 		};
+ 		"FC233BDA2344D97687F5A251" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
++			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
+ 			"path" = "App";
+ 			"sourceTree" = "<group>";
+ 		};
+@@ -1431,7 +1441,7 @@
+
+ 		"878A52FC5FF6A57D50B7B870" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
++			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"E2AA269EB967A8853A258BFA" = {
+@@ -2115,6 +2125,10 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "B4AEE27D80A7DAE04CD7458F";
+ 		};
++		"C2E38FE100A7B3FFA0F08E8F" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "243C0C68929DF51D6E691B22";
++		};
+ 		"700E364FFC3130843E8D342F" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "DD9744C8236A46801E503828";
+@@ -2198,7 +2212,7 @@
+
+ 		"8CAACECCEBCEC40D7B76C839" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
++			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"8452107819A961804D047ECC" = {
+--- market-source/Tests/TanosiCoreTests/MainSearchFollowupRunTests.swift
+
++++ source-pages/Tests/TanosiCoreTests/MainSearchFollowupRunTests.swift
+
+@@ -0,0 +1,45 @@
+
++import Foundation
++import XCTest
++@testable import TanosiCore
++
++final class MainSearchFollowupRunTests:XCTestCase {
++    private static let good="{\"ok\":true,\"evidence\":\"대한민국 수도 서울\",\"sources\":[{\"title\":\"수도\",\"url\":\"https://example.org/current\"}],\"search_count\":1,\"search_executed\":true}"
++    private static let old="{\"ok\":true,\"evidence\":\"대한민국 수도에 대한 예전 출처의 설명\",\"sources\":[{\"title\":\"이전 출처\",\"url\":\"https://example.org/old\"}],\"page_read_count\":1,\"search_count\":0,\"search_executed\":false}"
++    private actor Probe {var started=false,stopped=false;func read() async throws->String {started=true;do{try await Task.sleep(nanoseconds:10_000_000_000)}catch{stopped=true;throw error};return MainSearchFollowupRunTests.old}}
++    func testCompletedHistoricalReadKeepsCurrentSearchReceipt() async throws {
++        let raw=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:123,current:{_ in Self.good},previous:{_ in Self.old}),r=SearchJSON.parse(raw)!
++        XCTAssertEqual(r["search_count"] as? Int,1);XCTAssertEqual(r["evidence"] as? String,"대한민국 수도 서울");XCTAssertEqual(r["source_context_used"] as? Bool,true);XCTAssertEqual(r["historical_context_only"] as? Bool,false)
++    }
++    func testHealthyCurrentWaitsOnlyGraceThenDrainsPrevious() async throws {
++        let p=Probe(),start=Date(),raw=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:1,current:{_ in Self.good},previous:{_ in try await p.read()})
++        let r=SearchJSON.parse(raw)!,stopped=await p.stopped;XCTAssertTrue(stopped);XCTAssertEqual(r["historical_reference_wait_limited"] as? Bool,true);XCTAssertNil(r["historical_evidence"])
++        XCTAssertLessThan(Date().timeIntervalSince(start),2);XCTAssertEqual(r["search_count"] as? Int,1)
++    }
++    func testFailedCurrentKeepsFailureAlongsideHistoricalContext() async throws {
++        let raw=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:2,current:{_ in "{\"ok\":false,\"error\":\"search_failed\",\"search_count\":null}"},previous:{_ in Self.old}),r=SearchJSON.parse(raw)!
++        XCTAssertEqual(r["ok"] as? Bool,false);XCTAssertEqual(r["error"] as? String,"search_failed");XCTAssertTrue(r["search_count"] is NSNull);XCTAssertEqual(r["historical_context_only"] as? Bool,true)
++    }
++    func testCurrentThrownFailureDrainsPreviousBeforeThrowing() async throws {
++        let p=Probe()
++        do{_=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:1,current:{_ in
++            while !(await p.started){try await Task.sleep(nanoseconds:1_000_000)};throw PublicSearchFailure.connection
++        },previous:{_ in try await p.read()});XCTFail("throw missing")}catch{XCTAssertEqual(error as? PublicSearchFailure,.connection)}
++        let stopped=await p.stopped;XCTAssertTrue(stopped)
++    }
++    func testExternalCancellationDrainsReread() async throws {
++        let p=Probe(),task=Task{try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:1,current:{_ in try await Task.sleep(nanoseconds:10_000_000_000);return Self.good},previous:{_ in try await p.read()})}
++        for _ in 0..<1000 {let started=await p.started;if started{break};try await Task.sleep(nanoseconds:1_000_000)};task.cancel()
++        do{_=try await task.value;XCTFail("cancelled result")}catch is CancellationError{}catch{XCTFail("wrong error")};let stopped=await p.stopped;XCTAssertTrue(stopped)
++    }
++    func testExpiredContextDoesNotReadOldPages() async throws {
++        let raw=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:600_001,current:{_ in Self.good},previous:{_ in XCTFail("expired read");return Self.old});XCTAssertEqual(raw,Self.good)
++    }
++    func testHistoricalFailureDoesNotInvalidateHealthyCurrent() async throws {
++        let raw=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:1,current:{_ in Self.good},previous:{_ in throw PublicSearchFailure.connection}),r=SearchJSON.parse(raw)!
++        XCTAssertEqual(r["ok"] as? Bool,true);XCTAssertNil(r["source_context_used"]);XCTAssertEqual(r["search_count"] as? Int,1)
++    }
++    func testFailedCurrentStillBoundsSlowHistoricalRead() async throws {
++        let p=Probe(),start=Date(),raw=try await MainSearchFollowupMerge.search(query:"대한민국 수도",contextAgeMS:1,current:{_ in "{\"ok\":false,\"error\":\"search_failed\"}"},previous:{_ in try await p.read()}),stopped=await p.stopped
++        XCTAssertTrue(stopped);XCTAssertLessThan(Date().timeIntervalSince(start),4.5);XCTAssertEqual(SearchJSON.parse(raw)?["ok"] as? Bool,false)
++    }
++}
+--- market-source/Tests/TanosiCoreTests/PublicSourcePageTests.swift
+
++++ source-pages/Tests/TanosiCoreTests/PublicSourcePageTests.swift
+
+@@ -0,0 +1,136 @@
+
++import Foundation
++import XCTest
++@testable import TanosiCore
++
++final class PublicSourcePageTests:XCTestCase {
++    private func response(_ body:String="text",headers:String="Content-Type: text/plain\r\n",status:String="200 OK")->Data {Data(("HTTP/1.1 "+status+"\r\n"+headers+"\r\n"+body).utf8)}
++    private func raw(_ urls:[String]=["https://example.org/a"],evidence:String="짧은 검색 발췌")->String {SearchJSON.encode(["ok":true,"provider":"kakao","evidence":evidence,"sources":urls.map {["title":"공개 자료","url":$0]},"search_executed":true,"search_count":1])!}
++    private actor Probe {
++        var calls:[String]=[],stopped=0
++        func fetch(_ r:PublicSourcePageRequest)->String {calls.append(r.url.absoluteString);return "<main>대한민국 수도 서울 "+String(repeating:"공개 자료 내용입니다. ",count:30)+"</main>"}
++        func slow(_ r:PublicSourcePageRequest) async throws->String? {calls.append(r.url.absoluteString);do{try await Task.sleep(nanoseconds:10_000_000_000)}catch{stopped+=1;throw error};return "late"}
++    }
++    func testRequestPreservesEncodedTargetAndOriginalHost() throws {
++        let request=try PublicSourcePageRequest("https://example.org/a%20b?q=public#fragment"),text=String(decoding:request.httpRequest,as:UTF8.self)
++        XCTAssertTrue(text.hasPrefix("GET /a%20b?q=public HTTP/1.1\r\n"));XCTAssertTrue(text.contains("Host: example.org\r\n"));XCTAssertFalse(text.contains("fragment"))
++    }
++    func testRequestRejectsLocalCredentialsPortsAndExcerptOnlyPublishers() {
++        for url in ["http://example.org/a","https://localhost/a","https://127.0.0.1/a","https://example.org:80/a","https://example.org/a?token=x","https://user:pass@example.org/a","https://mk.co.kr/news/stock/1","https://news.yna.co.kr/a","https://example.org/a\r\nInjected: x"] {XCTAssertThrowsError(try PublicSourcePageRequest(url),url)}
++    }
++    func testRequestCarriesNoCookiesAuthenticationOrCompressionRequest() throws {
++        let text=String(decoding:try PublicSourcePageRequest("https://example.org").httpRequest,as:UTF8.self)
++        XCTAssertTrue(text.contains("Accept-Encoding: identity\r\n"));XCTAssertTrue(text.contains("Connection: close\r\n"))
++        XCTAssertFalse(text.contains("Authorization"));XCTAssertFalse(text.contains("Cookie"));XCTAssertFalse(text.contains("gzip"))
++    }
++    func testPublicIPv4IsPinnedAsNumericEndpoint() throws {
++        XCTAssertEqual(try PublicSourceAddress([8,8,8,8]).literal,"8.8.8.8")
++        XCTAssertEqual(try PublicSourceAddress([1,1,1,1]).bytes,[1,1,1,1])
++    }
++    func testPrivateSpecialAndMalformedIPv4AreRejected() {
++        for bytes:[UInt8] in [[0,1,1,1],[10,0,0,1],[127,0,0,1],[100,64,1,1],[169,254,1,1],[172,16,0,1],[192,168,1,1],[192,0,0,1],[198,18,0,1],[224,0,0,1],[255,255,255,255],[1,2,3]] {XCTAssertThrowsError(try PublicSourceAddress(bytes))}
++    }
++    func testPublicIPv6PinnedAndPrivateTransitionRangesRejected() throws {
++        let publicBytes:[UInt8]=[0x26,0x06,0x47,0x00,0x47,0x00,0,0,0,0,0,0,0,0,0x11,0x11]
++        XCTAssertEqual(try PublicSourceAddress(publicBytes).literal,"2606:4700:4700:0:0:0:0:1111")
++        for prefix:[UInt8] in [[0,0],[0xfc,0],[0xfe,0x80],[0xff,0],[0x20,2],[0x20,1,0,0],[0x20,1,0x0d,0xb8]] {XCTAssertThrowsError(try PublicSourceAddress(prefix+Array(repeating:0,count:16-prefix.count)))}
++    }
++    func testFixedLengthResponseWaitsForAllBytes() throws {
++        let full=response("hello",headers:"Content-Type: text/plain\r\nContent-Length: 5\r\n")
++        for size in 0..<full.count {XCTAssertNil(try PublicSourceHTTPResponse.text(Data(full.prefix(size)),ended:false))}
++        XCTAssertEqual(try PublicSourceHTTPResponse.text(full,ended:false),"hello")
++    }
++    func testConnectionDelimitedResponseRequiresEOF() throws {
++        let data=response("안녕하세요")
++        XCTAssertNil(try PublicSourceHTTPResponse.text(data,ended:false));XCTAssertEqual(try PublicSourceHTTPResponse.text(data,ended:true),"안녕하세요")
++    }
++    func testChunkedResponseSupportsIncrementalFramesExtensionsAndSafeTrailer() throws {
++        let data=response("2;test=x\r\nhe\r\n3\r\nllo\r\n0\r\nX-Trace: public\r\n\r\n",headers:"Content-Type: text/html; charset=utf-8\r\nTransfer-Encoding: chunked\r\n")
++        for size in 0..<data.count {XCTAssertNil(try PublicSourceHTTPResponse.text(Data(data.prefix(size)),ended:false))}
++        XCTAssertEqual(try PublicSourceHTTPResponse.text(data,ended:false),"hello")
++    }
++    func testRedirectAndUnsuccessfulStatusesCannotProducePageText() {
++        for status in ["301 Redirect","302 Redirect","401 Denied","500 Error","101 Switching Protocols"] {XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(status:status),ended:true))}
++    }
++    func testUnexpectedMimeEncodingAndCharsetAreRejected() {
++        for header in ["Content-Type: image/png\r\n","Content-Type: application/json\r\n","Content-Type: text/html\r\nContent-Encoding: gzip\r\n","Content-Type: text/plain; charset=unknown-charset\r\n",""] {XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(headers:header),ended:true))}
++    }
++    func testKoreanLegacyCharsetRequiresAvailableSystemDecoder() throws {
++        var data=response("",headers:"Content-Type: text/plain; charset=EUC-KR\r\nContent-Length: 4\r\n")
++        data.append(contentsOf:[0xc7,0xd1,0xb1,0xdb])
++        #if canImport(CoreFoundation)
++        XCTAssertEqual(try PublicSourceHTTPResponse.text(data,ended:true),"한글")
++        #else
++        // Windows has no CoreFoundation IANA decoder. Never treat undecodable
++        // Korean bytes as UTF8 evidence; the Apple success branch needs Xcode.
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(data,ended:true))
++        #endif
++    }
++    func testWesternDeclaredCharsetAndInvalidASCIIAreNotMisdecoded() throws {
++        var data=response("",headers:"Content-Type: text/plain; charset=iso-8859-1\r\nContent-Length: 4\r\n")
++        data.append(contentsOf:[0x63,0x61,0x66,0xe9]);XCTAssertEqual(try PublicSourceHTTPResponse.text(data,ended:true),"café")
++        var ascii=response("",headers:"Content-Type: text/plain; charset=us-ascii\r\n");ascii.append(0xff)
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(ascii,ended:true))
++    }
++    func testAmbiguousLengthAndTransferFramingAreRejected() {
++        for header in ["Content-Length: 4\r\nContent-Length: 4\r\n","Content-Length: 4\r\nTransfer-Encoding: chunked\r\n","Content-Length: -1\r\n","Content-Length: 4, 4\r\n","Transfer-Encoding: gzip, chunked\r\n"] {XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(headers:"Content-Type: text/plain\r\n"+header),ended:true))}
++    }
++    func testTruncatedOrExtraBodyAndMalformedChunksFail() {
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response("hi",headers:"Content-Type: text/plain\r\nContent-Length: 3\r\n"),ended:true))
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response("hello",headers:"Content-Type: text/plain\r\nContent-Length: 3\r\n"),ended:true))
++        for body in ["\r\n","Z\r\nhi\r\n0\r\n\r\n","2\r\nhiXX0\r\n\r\n","2\r\nhi\r\n0\r\nContent-Length: 2\r\n\r\n","0\r\n\r\nextra"] {XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(body,headers:"Content-Type: text/plain\r\nTransfer-Encoding: chunked\r\n"),ended:true))}
++    }
++    func testResponseLimitsCoverDeclaredStreamingHeaderAndWireBytes() {
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(headers:"Content-Type: text/plain\r\nContent-Length: 131073\r\n"),ended:false))
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(String(repeating:"x",count:131073)),ended:false))
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(Data(repeating:65,count:16385),ended:false))
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(Data(repeating:65,count:163841),ended:false))
++    }
++    func testInvalidUTF8AndFoldedCriticalHeadersFail() {
++        var invalid=response("");invalid.append(0xff);XCTAssertThrowsError(try PublicSourceHTTPResponse.text(invalid,ended:true))
++        XCTAssertThrowsError(try PublicSourceHTTPResponse.text(response(headers:"Content-Type: text/plain\r\n Content-Length: 4\r\n"),ended:true))
++    }
++    func testExcerptRemovesScriptsNavigationCommentsAndPreservesRelevantText() {
++        let html="<script>BAD_SCRIPT</script><nav>BAD_NAV</nav><!--BAD_COMMENT--><main>대한민국 수도 서울 "+String(repeating:"유용한 공개 내용 ",count:30)+"</main>"
++        let text=MainSearchPageReader.excerpt(html,query:"대한민국 수도")
++        XCTAssertTrue(text.contains("대한민국 수도 서울"));XCTAssertFalse(text.contains("BAD_"));XCTAssertLessThanOrEqual(text.utf16.count,2600)
++    }
++    func testUnrelatedPageCannotBecomeQueryEvidence() {
++        XCTAssertEqual(MainSearchPageReader.excerpt(String(repeating:"다른 나라 자료 ",count:100),query:"대한민국 수도"),"")
++    }
++    func testDecodedKoreanTextIsBoundedInCharactersNotReencodedUTF8Bytes() async throws {
++        // A bounded EUC-KR wire body expands when represented as UTF8 in Swift.
++        let body="대한민국 수도 서울 "+String(repeating:"한",count:50_000)
++        XCTAssertGreaterThan(body.utf8.count,PublicSourcePageRequest.maximumBodyBytes)
++        let reader=MainSearchPageReader(fetch:{_ in body})
++        let result=SearchJSON.parse(try await reader.enrich(query:"대한민국 수도",raw:raw(),forceRead:true))!
++        XCTAssertEqual(result["page_read_count"] as? Int,1)
++    }
++    func testReaderFetchesAtMostTwoReturnedAllowedSourcesInOriginalOrder() async throws {
++        let probe=Probe(),reader=MainSearchPageReader(fetch:{await probe.fetch($0)})
++        let r=SearchJSON.parse(try await reader.enrich(query:"대한민국 수도",raw:raw(["https://mk.co.kr/news/1","https://example.org/a","https://example.org/b","https://example.org/c"]),forceRead:true))!,calls=await probe.calls
++        XCTAssertEqual(Set(calls),["https://example.org/a","https://example.org/b"]);XCTAssertEqual(r["page_read_count"] as? Int,2);XCTAssertEqual(r["page_attempt_count"] as? Int,2)
++        let text=r["evidence"] as! String;XCTAssertLessThan(text.range(of:"https://example.org/a")!.lowerBound,text.range(of:"https://example.org/b")!.lowerBound)
++        XCTAssertEqual(r["search_count"] as? Int,1)
++    }
++    func testFetchFailureIsAnAttemptNotASuccessfulRead() async throws {
++        let reader=MainSearchPageReader(fetch:{_ in throw PublicSearchFailure.connection}),r=SearchJSON.parse(try await reader.enrich(query:"대한민국 수도",raw:raw(),forceRead:true))!
++        XCTAssertEqual(r["page_attempt_count"] as? Int,1);XCTAssertEqual(r["page_read_count"] as? Int,0);XCTAssertEqual(r["evidence"] as? String,"짧은 검색 발췌")
++    }
++    func testHealthyReceiptDoesNotReadWithoutExplicitFollowup() async throws {
++        let reader=MainSearchPageReader(fetch:{_ in XCTFail("unneeded page read");return nil}),original=raw(evidence:"대한민국 수도 서울")
++        let result=try await reader.enrich(query:"대한민국 수도",raw:original)
++        XCTAssertEqual(result,original)
++    }
++    func testPrivateInputNeverReadsReturnedPages() async throws {
++        let reader=MainSearchPageReader(fetch:{_ in XCTFail("private page read");return nil}),original=raw()
++        let result=try await reader.enrich(query:"내 메일 내용 검색",raw:original,forceRead:true)
++        XCTAssertEqual(result,original)
++    }
++    func testCancellationRetiresBothPhysicalFetchFixtures() async throws {
++        let probe=Probe(),reader=MainSearchPageReader(fetch:{try await probe.slow($0)}),original=raw(["https://example.org/a","https://example.org/b"])
++        let task=Task{try await reader.enrich(query:"대한민국 수도",raw:original,forceRead:true)}
++        for _ in 0..<1000 {let count=await probe.calls.count;if count==2 {break};try await Task.sleep(nanoseconds:1_000_000)}
++        task.cancel();do{_=try await task.value;XCTFail("late read")}catch is CancellationError{}catch{XCTFail("wrong cancellation")}
++        let stopped=await probe.stopped;XCTAssertEqual(stopped,2)
++    }
++}
+--- market-source/Verification/main-public-search-harness/NativeResearchStub.swift
+
++++ source-pages/Verification/main-public-search-harness/NativeResearchStub.swift
+
+@@ -5,3 +5,7 @@
+
+     let configuration: VoiceConfiguration
+     func search(_ query: String, installationID: String) async throws -> PublicResearchResult { throw VoiceFailure.configuration }
+ }
++struct PhonePublicSourcePageTransport:Sendable {
++    static var live:Self {.init()}
++    func read(_ request:PublicSourcePageRequest) async throws->String? {throw PublicSearchFailure.connection}
++}
+--- market-source/Verification/main-public-search-harness/Tests.swift
+
++++ source-pages/Verification/main-public-search-harness/Tests.swift
+
+@@ -4,6 +4,17 @@
+
+ import UIKit
+ @testable import TanosiCore
+ @testable import MainPublicSearchHarness
++
++private actor SourcePageProbe {
++    var calls:[String]=[],stopped=0
++    let slow:Bool
++    init(slow:Bool=false){self.slow=slow}
++    func read(_ request:PublicSourcePageRequest) async throws->String? {
++        calls.append(request.url.absoluteString)
++        if slow {do{try await Task.sleep(nanoseconds:10_000_000_000)}catch{stopped+=1;throw error}}
++        return "<main>대한민국 수도 서울 건립 역사 "+String(repeating:"수도에 대한 공개 역사 설명입니다. ",count:20)+"</main>"
++    }
++}
+ 
+ private actor Transport: KakaoEvidenceTransport {
+     var requests: [KakaoSearchRequest] = [], response: KakaoSearchResponse
+@@ -253,6 +264,50 @@
+
+     func release(){held=nil}
+ }
+ extension MainPublicSearchTests {
++    private func pageService(_ probe:SourcePageProbe,_ body:String?=nil)->PhoneMainPublicSearch {
++        let transport=Transport(200,body ?? capital)
++        return .init(location:.init(),research:{_ in "{\"ok\":false}"},pageReader:.init(fetch:{try await probe.read($0)}),transport:{_,_ in transport})
++    }
++    func testFollowupRereadsReturnedSourceWithoutInflatingCurrentReceipt() async throws {
++        setup();let probe=SourcePageProbe(),service=pageService(probe),query=try await request("대한민국 수도")
++        _=try await service.search(query,current:{true});let result=try json(await service.search(query,current:{true})),calls=await probe.calls
++        XCTAssertEqual(calls,["https://example.org/capital"]);XCTAssertEqual(result["source_context_used"] as? Bool,true)
++        XCTAssertEqual(result["search_count"] as? Int,1);XCTAssertEqual(result["historical_context_only"] as? Bool,false);XCTAssertEqual(result["followup_page_read_count"] as? Int,1)
++        XCTAssertEqual(service.sources.map(\.url),["https://example.org/capital"]);XCTAssertTrue(service.places.isEmpty)
++    }
++    func testNewSessionCannotRereadPriorSessionSourcePages() async throws {
++        setup();let probe=SourcePageProbe(),service=pageService(probe)
++        _=try await service.search(request("대한민국 수도"),current:{true});let result=try json(await service.search(request("대한민국 수도"),current:{true})),calls=await probe.calls
++        XCTAssertTrue(calls.isEmpty);XCTAssertNil(result["source_context_used"])
++    }
++    func testStoppingConversationClearsPreviousPageReferences() async throws {
++        setup();let probe=SourcePageProbe(),service=pageService(probe),query=try await request("대한민국 수도")
++        _=try await service.search(query,current:{true});service.cancel();let result=try json(await service.search(query,current:{true})),calls=await probe.calls
++        XCTAssertTrue(calls.isEmpty);XCTAssertNil(result["source_context_used"])
++    }
++    func testHealthyAppSearchLimitsHistoricalWaitAndDrainsRead() async throws {
++        setup();let probe=SourcePageProbe(slow:true),service=pageService(probe),query=try await request("대한민국 수도")
++        _=try await service.search(query,current:{true});let start=Date(),result=try json(await service.search(query,current:{true})),stopped=await probe.stopped
++        XCTAssertEqual(stopped,1);XCTAssertEqual(result["historical_reference_wait_limited"] as? Bool,true);XCTAssertEqual(result["ok"] as? Bool,true);XCTAssertLessThan(Date().timeIntervalSince(start),2)
++    }
++    func testAppStopDuringHistoricalReadRetiresItAndDropsPublication() async throws {
++        setup();let probe=SourcePageProbe(slow:true),service=pageService(probe),query=try await request("대한민국 수도")
++        _=try await service.search(query,current:{true});let task=Task{try await service.search(query,current:{true})}
++        try await wait{await probe.calls.count==1};service.cancel()
++        do{_=try await task.value;XCTFail("cancelled historical search published")}catch is CancellationError{}catch{XCTFail("wrong cancellation")}
++        let stopped=await probe.stopped;XCTAssertEqual(stopped,1);XCTAssertTrue(service.sources.isEmpty);XCTAssertNil(service.completedTurnID)
++    }
++    func testCurrentCoverageGapReadsOnlyReturnedURLThroughApp() async throws {
++        setup();let probe=SourcePageProbe(),service=pageService(probe)
++        let result=try json(await service.search(request("대한민국 수도 비교"),current:{true})),calls=await probe.calls
++        XCTAssertEqual(calls,["https://example.org/capital"]);XCTAssertEqual(result["page_read_count"] as? Int,1)
++        XCTAssertTrue((result["evidence"] as? String ?? "").contains("공개 역사 설명"))
++        // The native fallback failed without an execution receipt. A page read
++        // cannot turn that unknown total into a fabricated count of one.
++        XCTAssertTrue(result["search_count"] is NSNull)
++        let receipts=result["retrieval_receipts"] as? [[String:Any]] ?? []
++        XCTAssertEqual(receipts.count,2);XCTAssertEqual(receipts.first?["search_count"] as? Int,1);XCTAssertTrue(receipts.last?["search_count"] is NSNull)
++    }
+     private var capital:String {"{\"documents\":[{\"title\":\"대한민국 수도\",\"contents\":\"대한민국 수도 서울\",\"url\":\"https://example.org/capital\",\"datetime\":\"2026-10-09T10:00:00+09:00\"}]}"}
+     private func consent(_ allowed:Bool?=nil)->PhonePerplexityConsent {
+         let defaults=UserDefaults(suiteName:"SearchIntegration-"+UUID().uuidString)!
+--- market-source/Verification/source-page-http-harness/Tests.swift
+
++++ source-pages/Verification/source-page-http-harness/Tests.swift
+
+@@ -0,0 +1,108 @@
+
++import Foundation
++import XCTest
++import TanosiCore
++@testable import SourcePageHTTPHarness
++
++private final class Fixture:@unchecked Sendable {
++    struct State {var dns=0,connections=0,sends=0,reads=0,dnsStops=0,socketStops=0;var ip="",host="",request=Data()}
++    let lock=NSLock()
++    private var state=State()
++    var addresses:[[UInt8]]=[[8,8,8,8]],dnsFails=false,connectFails=false,sendFails=false,holdDNS=false,holdTLS=false,holdRead=false,repeatDNS=false
++    var frames:[Data]=[Data("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 5\r\n\r\nhello".utf8)]
++    private var dnsCallback:(@Sendable(Result<[[UInt8]],Error>)->Void)?,readCallback:(@Sendable(Data?,Bool,Error?)->Void)?
++    func inspect()->State {lock.withLock{state}}
++    func change(_ operation:(inout State)->Void){lock.withLock{operation(&state)}}
++    func lateDNS(){let callback=lock.withLock{dnsCallback};callback?(.success([[8,8,8,8]]))}
++    func lateRead(){let callback=lock.withLock{readCallback};callback?(Data("late".utf8),true,nil)}
++    var transport:PhonePublicSourcePageTransport {.init(resolve:{[self] host,_,callback in
++        lock.withLock{state.dns+=1;state.host=host;dnsCallback=callback}
++        if !holdDNS {callback(dnsFails ? .failure(PublicSearchFailure.connection):.success(addresses));if repeatDNS{callback(.success(addresses))}}
++        return Token{[self] in change{$0.dnsStops+=1}}
++    },connect:{[self] ip,host,_ in
++        change{$0.connections+=1;$0.ip=ip.literal;$0.host=host}
++        return Socket(self)
++    })}
++    final class Token:SourcePageCancellation,@unchecked Sendable {
++        let stop:@Sendable()->Void
++        init(_ stop:@escaping @Sendable()->Void){self.stop=stop}
++        func cancel(){stop()}
++    }
++    final class Socket:SourcePageConnection,@unchecked Sendable {
++        let owner:Fixture
++        init(_ owner:Fixture){self.owner=owner}
++        func start(_ completion:@escaping @Sendable(Result<Void,Error>)->Void){if !owner.holdTLS{completion(owner.connectFails ? .failure(PublicSearchFailure.connection):.success(()))}}
++        func send(_ bytes:Data,completion:@escaping @Sendable(Result<Void,Error>)->Void){owner.change{$0.sends+=1;$0.request=bytes};completion(owner.sendFails ? .failure(PublicSearchFailure.connection):.success(()))}
++        func receive(maximum:Int,completion:@escaping @Sendable(Data?,Bool,Error?)->Void){
++            let index=owner.lock.withLock{owner.state.reads+=1;owner.readCallback=completion;return owner.state.reads-1}
++            if !owner.holdRead {if index<owner.frames.count {completion(owner.frames[index],index==owner.frames.count-1,nil)}else{completion(nil,true,nil)}}
++        }
++        func cancel(){owner.change{$0.socketStops+=1}}
++    }
++}
++final class SourcePageHTTPTests:XCTestCase {
++    private let request=try! PublicSourcePageRequest("https://example.org/a%20b?q=public")
++    private func wait(_ condition:()->Bool) async throws {for _ in 0..<2000 {if condition(){return};try await Task.sleep(nanoseconds:1_000_000)};XCTFail("operation not started")}
++    private func fails(_ fixture:Fixture) async {do{_=try await fixture.transport.read(request);XCTFail("unexpected page")}catch{}}
++    func testPinsAdmittedNumericAddressAndPreservesTLSHostnameAndRequest() async throws {
++        let f=Fixture(),text=try await f.transport.read(request),s=f.inspect()
++        XCTAssertEqual(text,"hello");XCTAssertEqual(s.ip,"8.8.8.8");XCTAssertEqual(s.host,"example.org");XCTAssertEqual(s.request,request.httpRequest);XCTAssertEqual(s.dnsStops,1);XCTAssertEqual(s.socketStops,1)
++    }
++    func testIPv6UsesAdmittedNumericEndpoint() async throws {
++        let f=Fixture();f.addresses=[[0x26,6,0x47,0,0x47,0,0,0,0,0,0,0,0,0,0x11,0x11]]
++        _=try await f.transport.read(request);XCTAssertEqual(f.inspect().ip,"2606:4700:4700:0:0:0:0:1111")
++    }
++    func testAnyPrivateAddressInDNSBatchPreventsConnection() async {
++        let f=Fixture();f.addresses=[[8,8,8,8],[127,0,0,1]];await fails(f);XCTAssertEqual(f.inspect().connections,0);XCTAssertEqual(f.inspect().dnsStops,1)
++    }
++    func testEmptyAndExcessiveDNSResultsCannotConnect() async {
++        for addresses:[[UInt8]] in [[],Array(repeating:[8,8,8,8],count:65)] {let f=Fixture();f.addresses=addresses;await fails(f);XCTAssertEqual(f.inspect().connections,0)}
++    }
++    func testDNSFailureDoesNotRetryOrConnect() async {let f=Fixture();f.dnsFails=true;await fails(f);XCTAssertEqual(f.inspect().dns,1);XCTAssertEqual(f.inspect().connections,0)}
++    func testIncrementalBodyWaitsAndPreservesUTF8AcrossReads() async throws {
++        let f=Fixture(),data=Data("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 6\r\n\r\n한국".utf8)
++        f.frames=[Data(data.dropLast(2)),Data(data.suffix(2))];let text=try await f.transport.read(request)
++        XCTAssertEqual(text,"한국");XCTAssertEqual(f.inspect().reads,2)
++    }
++    func testRedirectHasNoSecondDNSOrConnection() async {
++        let f=Fixture();f.frames=[Data("HTTP/1.1 302 Redirect\r\nLocation: https://127.0.0.1\r\n\r\n".utf8)];await fails(f)
++        XCTAssertEqual(f.inspect().dns,1);XCTAssertEqual(f.inspect().connections,1);XCTAssertEqual(f.inspect().socketStops,1)
++    }
++    func testCompressedPayloadCannotBecomeText() async {let f=Fixture();f.frames=[Data("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Encoding: gzip\r\n\r\nx".utf8)];await fails(f)}
++    func testUnboundedWirePayloadClosesConnection() async {let f=Fixture();f.frames=[Data(repeating:65,count:163841)];await fails(f);XCTAssertEqual(f.inspect().socketStops,1)}
++    func testTLSFailureNeverSendsHTTPRequest() async {let f=Fixture();f.connectFails=true;await fails(f);XCTAssertEqual(f.inspect().sends,0);XCTAssertEqual(f.inspect().socketStops,1)}
++    func testSendFailureNeverReadsBody() async {let f=Fixture();f.sendFails=true;await fails(f);XCTAssertEqual(f.inspect().reads,0);XCTAssertEqual(f.inspect().socketStops,1)}
++    func testCancellationDuringDNSRetiresResolverAndRejectsLateResult() async throws {
++        let f=Fixture();f.holdDNS=true;let task=Task{try await f.transport.read(request)};try await wait{f.inspect().dns==1};task.cancel()
++        do{_=try await task.value;XCTFail("cancelled page")}catch is CancellationError{}catch{XCTFail("wrong error")}
++        f.lateDNS();try await Task.sleep(nanoseconds:20_000_000);XCTAssertEqual(f.inspect().dnsStops,1);XCTAssertEqual(f.inspect().connections,0)
++    }
++    func testCancellationDuringTLSRetiresConnectionWithoutSending() async throws {
++        let f=Fixture();f.holdTLS=true;let task=Task{try await f.transport.read(request)};try await wait{f.inspect().connections==1};task.cancel()
++        do{_=try await task.value;XCTFail("cancelled page")}catch is CancellationError{}catch{XCTFail("wrong error")}
++        XCTAssertEqual(f.inspect().socketStops,1);XCTAssertEqual(f.inspect().sends,0)
++    }
++    func testCancellationDuringReadDiscardsLateBytes() async throws {
++        let f=Fixture();f.holdRead=true;let task=Task{try await f.transport.read(request)};try await wait{f.inspect().reads==1};task.cancel()
++        do{_=try await task.value;XCTFail("cancelled page")}catch is CancellationError{}catch{XCTFail("wrong error")}
++        f.lateRead();try await Task.sleep(nanoseconds:20_000_000);XCTAssertEqual(f.inspect().socketStops,1);XCTAssertEqual(f.inspect().reads,1)
++    }
++    func testTotalDeadlineIncludesDNSAndPhysicallyCancelsIt() async {
++        let f=Fixture();f.holdDNS=true;let start=Date();await fails(f)
++        XCTAssertGreaterThanOrEqual(Date().timeIntervalSince(start),2.4);XCTAssertLessThan(Date().timeIntervalSince(start),4);XCTAssertEqual(f.inspect().dnsStops,1)
++    }
++    func testTotalDeadlineIncludesStalledBodyAndClosesSocket() async {
++        let f=Fixture();f.holdRead=true;let start=Date();await fails(f)
++        XCTAssertGreaterThanOrEqual(Date().timeIntervalSince(start),2.4);XCTAssertLessThan(Date().timeIntervalSince(start),4);XCTAssertEqual(f.inspect().socketStops,1)
++    }
++    func testDuplicateDNSCompletionCannotConnectTwice() async throws {let f=Fixture();f.repeatDNS=true;_=try await f.transport.read(request);XCTAssertEqual(f.inspect().connections,1);XCTAssertEqual(f.inspect().sends,1)}
++    func testCancelledOperationCannotAlterNextRequest() async throws {
++        let old=Fixture();old.holdDNS=true;let task=Task{try await old.transport.read(request)};try await wait{old.inspect().dns==1};task.cancel();_=try? await task.value
++        let fresh=Fixture(),text=try await fresh.transport.read(request);old.lateDNS();try await Task.sleep(nanoseconds:20_000_000)
++        XCTAssertEqual(text,"hello");XCTAssertEqual(fresh.inspect().socketStops,1);XCTAssertEqual(old.inspect().connections,0)
++    }
++    func testAlreadyCancelledTaskDoesNotResolve() async throws {
++        let f=Fixture(),gate=Gate();let task=Task{await gate.wait();return try await f.transport.read(request)};task.cancel();await gate.open()
++        do{_=try await task.value;XCTFail("cancelled page")}catch is CancellationError{}catch{XCTFail("wrong error")};XCTAssertEqual(f.inspect().dns,0)
++    }
++    private actor Gate {var opened=false,callback:CheckedContinuation<Void,Never>?;func wait() async {if opened{return};await withCheckedContinuation{callback=$0}};func open(){opened=true;callback?.resume();callback=nil}}
++}

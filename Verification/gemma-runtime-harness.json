@@ -1,0 +1,48 @@
+{
+  "recordedAtUTC": "2026-10-09T20:41:17.724529+00:00",
+  "testsExecuted": 38,
+  "failures": 0,
+  "scope": "Exact App GemmaPhotoRuntime and catalog with mock LiteRTLM and injected file verifier, isolated Windows Swift build. Tests lifecycle, GPU-to-CPU fallback, E4B/E2B routing, generation/output rejection and cancellation ownership. Seven rolling-state cases cover E2B-only admission, no foreground interference, scoped native cancellation, physical retirement, invalid output and the actual Core updater/runtime/store pipeline. Does NOT execute actual model files, CryptoKit verifier, C engine, Metal/CPU inference, Apple APIs, UI or native package integration.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/GemmaPhotoRuntime.swift",
+      "sha256": "cf1a9aca40bc361c7ae0017710998b62b2fa27982d4f03949e8f9755f4772236"
+    },
+    {
+      "path": "App/Services/GemmaModelCatalog.swift",
+      "sha256": "b979de36b51564c6ceb305996329a44d9cfdad5409ead7949338c40b0e3d4f96"
+    },
+    {
+      "path": "App/Services/GemmaModelManaging.swift",
+      "sha256": "2ff38b84d31553005e92ca84ac0a7be51135c07f4b6a848bd1810238b56194f7"
+    },
+    {
+      "path": "Sources/TanosiCore/PhotoAnalysis.swift",
+      "sha256": "086088d7811b6f6dd6097654102c8ff8c3365624f684839a3d8e7f0a16d46b79"
+    },
+    {
+      "path": "Sources/TanosiCore/VoiceMemoStore.swift",
+      "sha256": "2acb703bb81877554a897550436880e92b4a37c00b63820293dfdf78e4ed74a3"
+    },
+    {
+      "path": "Sources/TanosiCore/RollingConversationState.swift",
+      "sha256": "e9a9be00c52ce5615cad94390bb88a5548554fe25e138e02ea2e65b35aaabd49"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationMemory.swift",
+      "sha256": "2bbe6a7918f7aeae675317984f0474918eb78c2d70f6f7bc4c80b386f71f11c8"
+    },
+    {
+      "path": "Verification/gemma-runtime-harness/LiteRTLM.swift",
+      "sha256": "64e5f83f93c0219aa15905952796cd0f290c850da84dfa890060eddc116d61b9"
+    },
+    {
+      "path": "Verification/gemma-runtime-harness/FileVerifier.swift",
+      "sha256": "61b32ab0f3625101b00dc6ddf1f2cea8763f3892d70600aed50cda013aa9bf1b"
+    },
+    {
+      "path": "Verification/gemma-runtime-harness/Tests.swift",
+      "sha256": "622b7d52f4a7b6871d68ab3da11bd66b19067ea51127392718245bba4bfc45b6"
+    }
+  ]
+}

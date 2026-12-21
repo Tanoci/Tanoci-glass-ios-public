@@ -1,0 +1,37 @@
+{
+  "recordedAtUTC": "2026-10-09T21:14:30.305587+00:00",
+  "testsExecuted": 1,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact ConversationBackgroundNotifications including canImport(UserNotifications) factory and exact WalkingNotifications delegate compiled/executed with synthetic UserNotifications/UIKit and walking-session types. One end-to-end lifecycle case verifies category registration precedes authorization, preserves other categories, removes stale alerts, emits only fixed local text, current voice open/stop, duplicate old voice action rejection after replacement, and independent walking stop through the same delegate. No Apple typecheck/link, OS delivery/permission behavior, actual walking Core execution in this fixture or physical background claim.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/ConversationBackgroundNotifications.swift",
+      "sha256": "f55ed1de89872259649813b1e303df2ffc4d2ac6af9c2b768598e6617b2d85d9"
+    },
+    {
+      "path": "App/Services/WalkingNotifications.swift",
+      "sha256": "8bae5d8932a3f3cd74332318c831cfe65ba834f2bd4e0354b7c382f33d28f99d"
+    },
+    {
+      "path": "Verification/background-notification-bridge/Stubs.swift",
+      "sha256": "38dc47209a0544c568abaf53e03113979354c0e5e3719e2a18131ecfaff0654c"
+    },
+    {
+      "path": "Verification/background-notification-bridge/TanosiCore.swift",
+      "sha256": "80133e9c9d5a27202bfcc42cfb60867718b8b9856d09640ead7c31665a1f0539"
+    },
+    {
+      "path": "Verification/background-notification-bridge/Tests.swift",
+      "sha256": "42028204cea124957afe03f29fb702553045a9eb2511e466d77c15a1016d8ee9"
+    },
+    {
+      "path": "Verification/background-notification-bridge/UIKit.swift",
+      "sha256": "05f022932d906e51bacf93136acce733955515afe37072a00907e124c1abd062"
+    },
+    {
+      "path": "Verification/background-notification-bridge/UserNotifications.swift",
+      "sha256": "0cb6c5a36d927f00cc72d3c3d704e85c6fe3b3d89dfe4fa4261e0aed5cadc8cf"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "format": "PCM16 signed little-endian mono 24000Hz; Android ChinaOmniPcmPlayer.RATE",
+  "runtimePlaybackVerified": false,
+  "assets": [
+    {
+      "source": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\translation_preparing.pcm",
+      "path": "App/Assets.xcassets/translation_preparing.dataset/translation_preparing.pcm",
+      "sha256": "aa55aa4acef29eb2ba183097ba63a7db454ab716f88ab8d158ca256e1fc8f9f3",
+      "bytes": 96000
+    },
+    {
+      "source": "E:\\project\\workspace\\app\\src\\main\\assets\\main_notices\\translation_ready.pcm",
+      "path": "App/Assets.xcassets/translation_ready.dataset/translation_ready.pcm",
+      "sha256": "d7c0deeb9c9b1a1e30392475d956551bd781ea6e5e6390c8cee7ce6830aef445",
+      "bytes": 72960
+    }
+  ]
+}

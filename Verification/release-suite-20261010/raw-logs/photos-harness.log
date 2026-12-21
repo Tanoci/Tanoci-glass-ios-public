@@ -1,0 +1,933 @@
+[0/1] Planning build
+Building for debugging...
+[0/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\UniformTypeIdentifiers.build\sources
+[1/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\UIKit.build\sources
+[2/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[3/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\Photos.build\sources
+[4/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\PhonePhotosTests.build\sources
+[5/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\PhonePhotosHarness.build\sources
+[6/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\CryptoKit.build\sources
+[7/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[9/25] Emitting module UniformTypeIdentifiers
+[10/25] Compiling UniformTypeIdentifiers UT.swift
+[11/26] Emitting module UIKit
+[12/26] Compiling UIKit UIKit.swift
+[15/53] Emitting module Photos
+[16/53] Compiling Photos Photos.swift
+[18/55] Emitting module CryptoKit
+[19/55] Compiling CryptoKit CryptoKit.swift
+[21/55] Compiling TanosiCore CalendarEventRequest.swift
+[22/55] Compiling TanosiCore ConversationLiveness.swift
+[23/55] Compiling TanosiCore ConversationMemory.swift
+[24/55] Compiling TanosiCore ConversationPlaceContext.swift
+[25/55] Compiling TanosiCore ConversationReadAccess.swift
+[26/55] Compiling TanosiCore ConversationTextInput.swift
+[27/55] Compiling TanosiCore ConversationToolRouter.swift
+[28/55] Compiling TanosiCore CorpusQueryRelevance.swift
+[29/55] Compiling TanosiCore CorpusSearchClient.swift
+[30/55] Compiling TanosiCore CorpusSearchContract.swift
+[31/55] Compiling TanosiCore DeviceActionConfirmation.swift
+[32/55] Compiling TanosiCore GithubPublicQuery.swift
+[33/55] Compiling TanosiCore GlassesSpeechLoudness.swift
+[34/55] Compiling TanosiCore GlassesStoredMediaPolicy.swift
+[35/55] Compiling TanosiCore GlassesVisualPhoto.swift
+[36/55] Compiling TanosiCore GlassesVoiceWake.swift
+[37/55] Compiling TanosiCore HermesConversationSession.swift
+[38/55] Compiling TanosiCore HermesFeatureEvents.swift
+[39/55] Compiling TanosiCore HermesPersonalization.swift
+[40/55] Compiling TanosiCore HermesPreparedEvidence.swift
+[41/55] Compiling TanosiCore HermesProtocol.swift
+[42/55] Compiling TanosiCore JapanTravelIntent.swift
+[43/55] Compiling TanosiCore KakaoGenericPlaceLookup.swift
+[44/55] Compiling TanosiCore KakaoLocalEvidence.swift
+[45/55] Compiling TanosiCore KakaoRestaurantFoodEvidence.swift
+[46/55] Emitting module TanosiCore
+[47/105] Compiling TanosiCore MainNavigationTools.swift
+[48/105] Compiling TanosiCore MainNewsDigestPolicy.swift
+[49/105] Compiling TanosiCore MainParallelSearch.swift
+[50/105] Compiling TanosiCore MainPersonalizationIntent.swift
+[51/105] Compiling TanosiCore MainPersonalizationTools.swift
+[52/105] Compiling TanosiCore MainPublicGithubSearch.swift
+[53/105] Compiling TanosiCore MainPublicSearchTools.swift
+[54/105] Compiling TanosiCore MainRegionalSearch.swift
+[55/105] Compiling TanosiCore MainSearchClaimEvidence.swift
+[56/105] Compiling TanosiCore MainSearchContext.swift
+[57/105] Compiling TanosiCore MainSearchCoordinator.swift
+[58/105] Compiling TanosiCore MainSearchEvidence.swift
+[59/105] Compiling TanosiCore MainSearchFollowupMerge.swift
+[60/105] Compiling TanosiCore MainSearchFollowupRun.swift
+[61/105] Compiling TanosiCore MainSearchGoalPlan.swift
+[62/105] Compiling TanosiCore MainSearchObservation.swift
+[63/105] Compiling TanosiCore MainSearchPageReader.swift
+[64/105] Compiling TanosiCore MainSearchPolicy.swift
+[65/105] Compiling TanosiCore MainSearchPricingGoal.swift
+[66/105] Compiling TanosiCore MainSearchProgressPolicy.swift
+[67/105] Compiling TanosiCore MainSearchRequirement.swift
+[68/105] Compiling TanosiCore MainSearchSourceContext.swift
+[69/105] Compiling TanosiCore MainSearchWorkflow.swift
+[70/105] Compiling TanosiCore MainStockTickerPolicy.swift
+[71/105] Compiling TanosiCore MainToolEvidence.swift
+[72/105] Compiling TanosiCore KakaoRestaurantLookup.swift
+[73/105] Compiling TanosiCore KakaoSearchRequest.swift
+[74/105] Compiling TanosiCore KakaoWebEvidence.swift
+[75/105] Compiling TanosiCore LibraryModels.swift
+[76/105] Compiling TanosiCore LiveTranslationSession.swift
+[77/105] Compiling TanosiCore MainAppScreenTools.swift
+[78/105] Compiling TanosiCore MainCalendarTools.swift
+[79/105] Compiling TanosiCore MainClockTools.swift
+[80/105] Compiling TanosiCore MainCommunicationActions.swift
+[81/105] Compiling TanosiCore MainCommunicationRouter.swift
+[82/105] Compiling TanosiCore MainCommunicationTools.swift
+[83/105] Compiling TanosiCore MainContactTools.swift
+[84/105] Compiling TanosiCore MainContextTools.swift
+[85/105] Compiling TanosiCore MainConversationCapture.swift
+[86/105] Compiling TanosiCore MainCurrentLocation.swift
+[87/105] Compiling TanosiCore MainDeviceClarificationTools.swift
+[88/105] Compiling TanosiCore MainDeviceIntentPolicy.swift
+[89/105] Compiling TanosiCore MainDeviceReceipt.swift
+[90/105] Compiling TanosiCore MainFeatureTools.swift
+[91/105] Compiling TanosiCore MainGlassesTools.swift
+[92/105] Compiling TanosiCore MainInspectViewTools.swift
+[93/105] Compiling TanosiCore MainLocationState.swift
+[94/105] Compiling TanosiCore MainMarketSourceDirectory.swift
+[95/105] Compiling TanosiCore MainMemoTools.swift
+[96/105] Compiling TanosiCore MainNavigatePlaceTools.swift
+[97/153] Compiling TanosiCore PublicSearchCoverage.swift
+[98/153] Compiling TanosiCore PublicSearchEvidence.swift
+[99/153] Compiling TanosiCore PublicSearchPolicy.swift
+[100/153] Compiling TanosiCore PublicSourceHTTPResponse.swift
+[101/153] Compiling TanosiCore PublicSourceIdentifier.swift
+[102/153] Compiling TanosiCore PublicSourcePageRequest.swift
+[103/153] Compiling TanosiCore RegisteredPlaceEvidence.swift
+[104/153] Compiling TanosiCore RestaurantCandidates.swift
+[105/153] Compiling TanosiCore RestaurantReviewReason.swift
+[106/153] Compiling TanosiCore ReviewedPublicSources.swift
+[107/153] Compiling TanosiCore RollingConversationState.swift
+[108/153] Compiling TanosiCore StrictToolStringObject.swift
+[109/153] Compiling TanosiCore SupportDiagnostics.swift
+[110/153] Compiling TanosiCore SupportReportStore.swift
+[111/153] Compiling TanosiCore TranslationRouter.swift
+[112/153] Compiling TanosiCore TranslationSourceAdmission.swift
+[113/153] Compiling TanosiCore TranslationSourceWarnings.swift
+[114/153] Compiling TanosiCore VisualAnalysisProtocol.swift
+[115/153] Compiling TanosiCore VoiceMemoStore.swift
+[116/153] Compiling TanosiCore Weather.swift
+[117/153] Compiling TanosiCore WeatherConversationContext.swift
+[118/153] Compiling TanosiCore WeatherPrefetch.swift
+[119/153] Compiling TanosiCore WeatherRequest.swift
+[120/153] Compiling TanosiCore WeatherSearchFallback.swift
+[121/175] Compiling TanosiCore MainToolFailureMessage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[122/175] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[123/175] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[124/175] Compiling TanosiCore MainWeatherTools.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[125/175] Compiling TanosiCore NamedWeatherPlace.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[126/175] Compiling TanosiCore NavigationLandmarks.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[127/175] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[128/175] Compiling TanosiCore OmniToolBatchRunner.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[129/175] Compiling TanosiCore OmniToolExchange.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[130/175] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[131/175] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[132/175] Compiling TanosiCore PersonalConstraints.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[133/175] Compiling TanosiCore PersonalMemoStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[134/175] Compiling TanosiCore PersonalizationConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[135/175] Compiling TanosiCore PersonalizedPlaceQuery.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[136/175] Compiling TanosiCore PersonalizedPlaceRanking.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[137/175] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[138/175] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[139/175] Compiling TanosiCore PlaceMenuEvidence.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[140/175] Compiling TanosiCore PlaceProviderPlan.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[141/175] Compiling TanosiCore PlaceRegionEvidence.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[142/175] Compiling TanosiCore PlaceSearchEvidenceStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[143/175] Compiling TanosiCore PlaceSearchQuery.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[144/175] Compiling TanosiCore PublicResearchProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\NamedWeatherPlace.swift:23:28: warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 21 |         let locales = [Locale(identifier: "ko_KR"), Locale(identifier: "en_US")]
+
+ 22 |         var names: [(String, String)] = []
+ 23 |         for code in Locale.isoRegionCodes {
+    |                            `- warning: 'isoRegionCodes' is deprecated: Use `Locale.Region.isoRegions` instead
+ 24 |             for locale in locales {
+ 25 |                 if let name = locale.localizedString(forRegionCode: code), name.utf16.count >= 2 { names.append((name, code)) }
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[145/196] Compiling TanosiCore AppFeatures.swift
+[146/196] Compiling TanosiCore CameraController.swift
+[147/196] Compiling TanosiCore CaptureExportCoordinator.swift
+[148/196] Compiling TanosiCore CaptureScratchSpace.swift
+[149/196] Compiling TanosiCore CompleteMediaContainer.swift
+[150/196] Compiling TanosiCore ConnectionManager.swift
+[151/196] Compiling TanosiCore ConsentGate.swift
+[152/196] Compiling TanosiCore ConversationInputWatchdog.swift
+[153/196] Compiling TanosiCore ConversationSession.swift
+[154/196] Compiling TanosiCore FeatureServices.swift
+[155/196] Compiling TanosiCore FirstUseGuide.swift
+[156/196] Compiling TanosiCore GlassesCapturePolicy.swift
+[157/196] Compiling TanosiCore GlassesFileLink.swift
+[158/196] Compiling TanosiCore GlassesHotspotPolicy.swift
+[159/196] Compiling TanosiCore GlassesLiveLink.swift
+[160/196] Compiling TanosiCore GlassesMediaIndex.swift
+[161/196] Compiling TanosiCore GlassesMediaSettings.swift
+[162/196] Compiling TanosiCore GlassesPCMInbox.swift
+[163/196] Compiling TanosiCore GlassesRTSPSession.swift
+[164/196] Compiling TanosiCore GlassesRTSPWire.swift
+[165/196] Compiling TanosiCore GlassesSDP.swift
+[166/196] Compiling TanosiCore GlassesTransferProgress.swift
+[167/217] Compiling TanosiCore PhotoAnalysis.swift
+[168/217] Compiling TanosiCore PhotoExport.swift
+[169/217] Compiling TanosiCore PhotoSpeech.swift
+[170/217] Compiling TanosiCore ServiceContract.swift
+[171/217] Compiling TanosiCore ToolExecutionLedger.swift
+[172/217] Compiling TanosiCore TranslationKoreanSpeechGate.swift
+[173/217] Compiling TanosiCore TranslationKoreanTarget.swift
+[174/217] Compiling TanosiCore TranslationLanguageGate.swift
+[175/217] Compiling TanosiCore TranslationOutputConfirmation.swift
+[176/217] Compiling TanosiCore TranslationOutputQueue.swift
+[177/217] Compiling TanosiCore TranslationPlaybackEchoGuard.swift
+[178/217] Compiling TanosiCore TranslationRecoveryPolicy.swift
+[179/217] Compiling TanosiCore TranslationStartupNotices.swift
+[180/217] Compiling TanosiCore TranslationTranscript.swift
+[181/217] Compiling TanosiCore VendorAudioScratch.swift
+[182/217] Compiling TanosiCore WalkingAudioGate.swift
+[183/217] Compiling TanosiCore WalkingGeometry.swift
+[184/217] Compiling TanosiCore WalkingGuidanceEngine.swift
+[185/217] Compiling TanosiCore WalkingGuidanceSession.swift
+[186/217] Compiling TanosiCore WalkingSpeechPolicy.swift
+[187/217] Compiling TanosiCore WebSocketHeartbeat.swift
+[188/217] Compiling TanosiCore GlassesTranslationCapture.swift
+[189/217] Compiling TanosiCore H264RTPAssembler.swift
+[190/217] Compiling TanosiCore ImportedCapture.swift
+[191/217] Compiling TanosiCore ImportedCaptureStore.swift
+[192/217] Compiling TanosiCore KakaoPlaces.swift
+[193/217] Compiling TanosiCore KakaoStaticMap.swift
+[194/217] Compiling TanosiCore LibraryMutation.swift
+[195/217] Compiling TanosiCore LiveFacePrivacy.swift
+[196/217] Compiling TanosiCore LiveGlassesController.swift
+[197/217] Compiling TanosiCore LiveHFPAudio.swift
+[198/217] Compiling TanosiCore LivePrivacyRaster.swift
+[199/217] Compiling TanosiCore LiveStreamTarget.swift
+[200/217] Compiling TanosiCore LiveTranslateProtocol.swift
+[201/217] Compiling TanosiCore LiveTranslationRun.swift
+[202/217] Compiling TanosiCore LocalLibrary.swift
+[203/217] Compiling TanosiCore MeetingJournal.swift
+[204/217] Compiling TanosiCore MeetingProtocol.swift
+[205/217] Compiling TanosiCore MeetingRecordPolicy.swift
+[206/217] Compiling TanosiCore MicrophoneMailbox.swift
+[207/217] Compiling TanosiCore NavigationRoutePlanner.swift
+[208/217] Compiling TanosiCore NavigationRoutes.swift
+[209/218] Wrapping AST for TanosiCore for debugging
+[211/220] Compiling PhonePhotosHarness CapturePhotosReceiptLookup.swift
+[212/220] Emitting module PhonePhotosHarness
+[213/221] Compiling PhonePhotosHarness PhonePhotoLibrary.swift
+[215/223] Compiling PhonePhotosTests Tests.swift
+[216/223] Emitting module PhonePhotosTests
+[217/219] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\PhonePhotosCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC038testAudioCaptureCannotPromptOrSubmitToB0yyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC038testAudioCaptureCannotPromptOrSubmitToB0yyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC49testAutomaticAddOnlyGrantDoesNotUpgradePermissionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC49testAutomaticAddOnlyGrantDoesNotUpgradePermissionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC40testBackgroundNeverShowsPermissionPromptyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC40testBackgroundNeverShowsPermissionPromptyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC47testCancellationAfterSubmissionKeepsRealReceiptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC47testCancellationAfterSubmissionKeepsRealReceiptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC51testCancellationWhileQueuedDoesNotSubmitSecondAssetyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC51testCancellationWhileQueuedDoesNotSubmitSecondAssetyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC36testDeniedAccessDoesNotQueryOrSubmityyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC36testDeniedAccessDoesNotQueryOrSubmityyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC61testDifferentWriterInstancesSerializeAlbumCreationUntilCommityyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC61testDifferentWriterInstancesSerializeAlbumCreationUntilCommityyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC47testFailedTransactionDoesNotPublishAlbumOrAssetyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC47testFailedTransactionDoesNotPublishAlbumOrAssetyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC52testLimitedPermissionWritesAssetWithoutAnyAlbumQueryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC52testLimitedPermissionWritesAssetWithoutAnyAlbumQueryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC43testManualForegroundRequestsAlbumPermissionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC43testManualForegroundRequestsAlbumPermissionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC45testManualLimitedAnswerStillSavesWithoutAlbumyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC45testManualLimitedAnswerStillSavesWithoutAlbumyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC60testNonPendingCaptureCannotTriggerPermissionOrResourceLookupyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC60testNonPendingCaptureCannotTriggerPermissionOrResourceLookupyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC62testPendingLookupCancellationRetiresRequestAndIgnoresLateMatchyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC62testPendingLookupCancellationRetiresRequestAndIgnoresLateMatchyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC64testPendingLookupDataErrorCannotBecomeSavedEvenWithMatchingBytesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC64testPendingLookupDataErrorCannotBecomeSavedEvenWithMatchingBytesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC57testPendingLookupLimitedAccessDoesNotScanOrRequestUpgradeyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC57testPendingLookupLimitedAccessDoesNotScanOrRequestUpgradeyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC44testPendingLookupNeverReadsUnrelatedFilenameyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC44testPendingLookupNeverReadsUnrelatedFilenameyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC59testPendingLookupOverBudgetCancelsAndDiscardsFollowingBytesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC59testPendingLookupOverBudgetCancelsAndDiscardsFollowingBytesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC56testPendingLookupProgressCanContinueBeyondFifteenSecondsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC56testPendingLookupProgressCanContinueBeyondFifteenSecondsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC41testPendingLookupRejectsTruncatedResourceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC41testPendingLookupRejectsTruncatedResourceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC54testPendingLookupRejectsWrongOriginalKindBeforeReadingyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC54testPendingLookupRejectsWrongOriginalKindBeforeReadingyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC63testPendingLookupSameNameAndSizeWithDifferentDigestStaysUnknownyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC63testPendingLookupSameNameAndSizeWithDifferentDigestStaysUnknownyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC58testPendingLookupTimeoutLeavesUnknownAndDiscardsLateResultyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC58testPendingLookupTimeoutLeavesUnknownAndDiscardsLateResultyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC66testPendingLookupVerifiesStreamedOriginalAndReturnsExistingReceiptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC66testPendingLookupVerifiesStreamedOriginalAndReturnsExistingReceiptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC038testPendingMissingAlbumDoesNotCreateAnG12OrRetryAssetyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC038testPendingMissingAlbumDoesNotCreateAnG12OrRetryAssetyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC04testA41JPEGKeepsAddOnlyPathAndDoesNotCreateAlbumyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC04testA41JPEGKeepsAddOnlyPathAndDoesNotCreateAlbumyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC49testPhotoCreatesTANOCIAndMembershipInSingleCommityyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC49testPhotoCreatesTANOCIAndMembershipInSingleCommityyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC48testSuccessfulCommitWithoutIdentifierIsUncertainyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC48testSuccessfulCommitWithoutIdentifierIsUncertainyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC45testUnmodifiableAlbumFailsBeforeCreatingAssetyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC45testUnmodifiableAlbumFailsBeforeCreatingAssetyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC042testVideoReusesExistingAlbumWithoutReadingB0yyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAAC042testVideoReusesExistingAlbumWithoutReadingB0yyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\PhonePhotosTests.swift.o: locally defined symbol imported: $s16PhonePhotosTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s38PhonePhotosCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO12maximumBytess5Int64Vvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos7PHAssetC11fetchAssets2in7optionsAA13PHFetchResultCyACGAA0B10CollectionC_AA0G7OptionsCSgtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s10TanosiCore15ImportedCaptureV8filenameSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO7isVideoSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos13PHFetchResultC5countSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos13PHFetchResultC6object2atxSi_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos15PHAssetResourceC14assetResources3forSayACGAA0B0C_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos19PHAssetResourceTypeO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptV15localIdentifier12alreadySavedACSS_SbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256VACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos29PHAssetResourceRequestOptionsCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos22PHAssetResourceManagerC7defaultACyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos22PHAssetResourceManagerC11requestData3for7options19dataReceivedHandler010completionK0s5Int32VAA0bC0C_AA0bC14RequestOptionsCSgy20FoundationEssentials0F0Vcys5Error_pSgctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256V6update4datay20FoundationEssentials4DataV_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256V8finalizeSays5UInt8VGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos22PHAssetResourceManagerC17cancelDataRequestyys5Int32VF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s6Photos15PHAssetResourceCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\CapturePhotosReceiptLookup.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256VMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos14PHPhotoLibraryC19authorizationStatus3forAA015PHAuthorizationE0OAA13PHAccessLevelO_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos21PHAuthorizationStatusO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO18exportableToPhotosSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos14PHPhotoLibraryC20requestAuthorization3forAA21PHAuthorizationStatusOAA13PHAccessLevelO_tYaFZTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos14PHPhotoLibraryC20requestAuthorization3forAA21PHAuthorizationStatusOAA13PHAccessLevelO_tYaFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos17PHAssetCollectionC21fetchAssetCollections4with7subtype7optionsAA13PHFetchResultCyACGAA0bC4TypeO_AA0bC7SubtypeOAA0J7OptionsCSgtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos13PHFetchResultC5countSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos13PHFetchResultC6object2atxSi_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos14PHPhotoLibraryC6sharedACyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos14PHPhotoLibraryC14performChanges_17completionHandleryyyXE_ySb_s5Error_pSgtctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos30PHAssetCollectionChangeRequestC08creatione8ForAssetC09withTitleACSS_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos30PHAssetCollectionChangeRequestC3forACSgAA0bC0C_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos22PHAssetCreationRequestC8forAssetACyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos30PHAssetResourceCreationOptionsCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO8rawValueSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s22UniformTypeIdentifiers6UTTypeV17filenameExtensionACSgSS_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UniformTypeIdentifiers.build\\UT.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore15ImportedCaptureV8filenameSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO7isVideoSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos22PHAssetCreationRequestC11addResource4with7fileURL7optionsyAA0bF4TypeO_20FoundationEssentials0I0VAA0bfC7OptionsCSgtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos30PHAssetCollectionChangeRequestC9addAssetsyy10Foundation7NSArrayCF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptV15localIdentifier12alreadySavedACSS_SbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18CaptureExportStateON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s6Photos22PHAssetCreationRequestC11addResource4with4data7optionsyAA0bF4TypeO_20FoundationEssentials4DataVAA0bfC7OptionsCSgtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18CaptureExportStateOSYAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore19PhotoLibraryWritingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore20CapturePhotosWritingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CaptureExportCoordinator.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256VACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256V6update4datay20FoundationEssentials4DataV_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s9CryptoKit6SHA256V8finalizeSays5UInt8VGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CryptoKit.build\\CryptoKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15ImportedCaptureV2id10importedAt10sourceName6format6sha2569byteCount14durationMillis13playbackReadyAC20FoundationEssentials4UUIDV_AL4DateVSSAA0D6FormatOSSs5Int64VATSgSbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15ImportedCaptureV8filenameSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos15PHAssetResourceC4type4name6chunks7failureAcA0bC4TypeO_SSSay20FoundationEssentials4DataVGSbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos17PHAssetCollectionC5titleACSS_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos7PHAssetC2id9resourcesACSS_SayAA0B8ResourceCGtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos0A4MockO6accessyxxAA05PhotoB5StateCXElFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s18PhonePhotosHarness0A12PhotoLibraryCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos0A4MockO5resetyyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptV15localIdentifier12alreadySavedACSS_SbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptVSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos0A4MockO15deliverResourceyys5Int32VFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos14PhotoMockStateC15heldResourceIDsSays5Int32VGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos0A4MockO13resourceChunk_2idy20FoundationEssentials4DataV_s5Int32VtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO8rawValueSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13CaptureFormatO7isVideoSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s18PhonePhotosHarness0A12PhotoLibraryC11saveCapture_4file24allowAuthorizationPrompt10TanosiCore0D13ExportReceiptVAG08ImportedG0V_20FoundationEssentials3URLVSbtYaKFfA1_ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosHarness.build\\PhonePhotoLibrary.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos8ResourceVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos13PHAccessLevelON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos0A4MockO6finishyyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos14PhotoMockStateC12pendingCountSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos13PHAccessLevelOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos19PHAssetResourceTypeOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos19PHAssetResourceTypeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportReceiptVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15ImportedCaptureVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\ImportedCapture.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18PhotoExportFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoExport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos13PHAccessLevelOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos8ResourceVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos17PHAssetCollectionCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhonePhotosTests.build\\Tests.swift.o: locally defined symbol imported: $s6Photos19PHAssetResourceTypeOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\photos-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Photos.build\\Photos.swift.o) [LNK4217]
+[218/219] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\photos-check\.build\x86_64-unknown-windows-msvc\debug\PhonePhotosCheckPackageTests.xctest
+Build complete! (96.34s)
+Test Suite 'Selected tests' started at 2026-10-09 21:03:59.167
+Test Suite 'PhonePhotosTests' started at 2026-10-09 21:03:59.169
+Test Case 'PhonePhotosTests.testAudioCaptureCannotPromptOrSubmitToPhotos' started at 2026-10-09 21:03:59.169
+Test Case 'PhonePhotosTests.testAudioCaptureCannotPromptOrSubmitToPhotos' passed (0.003 seconds)
+Test Case 'PhonePhotosTests.testAutomaticAddOnlyGrantDoesNotUpgradePermission' started at 2026-10-09 21:03:59.172
+Test Case 'PhonePhotosTests.testAutomaticAddOnlyGrantDoesNotUpgradePermission' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testBackgroundNeverShowsPermissionPrompt' started at 2026-10-09 21:03:59.172
+Test Case 'PhonePhotosTests.testBackgroundNeverShowsPermissionPrompt' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testCancellationAfterSubmissionKeepsRealReceipt' started at 2026-10-09 21:03:59.172
+Test Case 'PhonePhotosTests.testCancellationAfterSubmissionKeepsRealReceipt' passed (0.251 seconds)
+Test Case 'PhonePhotosTests.testCancellationWhileQueuedDoesNotSubmitSecondAsset' started at 2026-10-09 21:03:59.423
+Test Case 'PhonePhotosTests.testCancellationWhileQueuedDoesNotSubmitSecondAsset' passed (0.009 seconds)
+Test Case 'PhonePhotosTests.testDeniedAccessDoesNotQueryOrSubmit' started at 2026-10-09 21:03:59.432
+Test Case 'PhonePhotosTests.testDeniedAccessDoesNotQueryOrSubmit' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testDifferentWriterInstancesSerializeAlbumCreationUntilCommit' started at 2026-10-09 21:03:59.432
+Test Case 'PhonePhotosTests.testDifferentWriterInstancesSerializeAlbumCreationUntilCommit' passed (0.062 seconds)
+Test Case 'PhonePhotosTests.testFailedTransactionDoesNotPublishAlbumOrAsset' started at 2026-10-09 21:03:59.494
+Test Case 'PhonePhotosTests.testFailedTransactionDoesNotPublishAlbumOrAsset' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testLimitedPermissionWritesAssetWithoutAnyAlbumQuery' started at 2026-10-09 21:03:59.495
+Test Case 'PhonePhotosTests.testLimitedPermissionWritesAssetWithoutAnyAlbumQuery' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testManualForegroundRequestsAlbumPermission' started at 2026-10-09 21:03:59.495
+Test Case 'PhonePhotosTests.testManualForegroundRequestsAlbumPermission' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testManualLimitedAnswerStillSavesWithoutAlbum' started at 2026-10-09 21:03:59.495
+Test Case 'PhonePhotosTests.testManualLimitedAnswerStillSavesWithoutAlbum' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testNonPendingCaptureCannotTriggerPermissionOrResourceLookup' started at 2026-10-09 21:03:59.495
+Test Case 'PhonePhotosTests.testNonPendingCaptureCannotTriggerPermissionOrResourceLookup' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupCancellationRetiresRequestAndIgnoresLateMatch' started at 2026-10-09 21:03:59.495
+Test Case 'PhonePhotosTests.testPendingLookupCancellationRetiresRequestAndIgnoresLateMatch' passed (0.015 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupDataErrorCannotBecomeSavedEvenWithMatchingBytes' started at 2026-10-09 21:03:59.511
+Test Case 'PhonePhotosTests.testPendingLookupDataErrorCannotBecomeSavedEvenWithMatchingBytes' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupLimitedAccessDoesNotScanOrRequestUpgrade' started at 2026-10-09 21:03:59.511
+Test Case 'PhonePhotosTests.testPendingLookupLimitedAccessDoesNotScanOrRequestUpgrade' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupNeverReadsUnrelatedFilename' started at 2026-10-09 21:03:59.511
+Test Case 'PhonePhotosTests.testPendingLookupNeverReadsUnrelatedFilename' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupOverBudgetCancelsAndDiscardsFollowingBytes' started at 2026-10-09 21:03:59.512
+Test Case 'PhonePhotosTests.testPendingLookupOverBudgetCancelsAndDiscardsFollowingBytes' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupProgressCanContinueBeyondFifteenSeconds' started at 2026-10-09 21:03:59.512
+Test Case 'PhonePhotosTests.testPendingLookupProgressCanContinueBeyondFifteenSeconds' passed (16.023 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupRejectsTruncatedResource' started at 2026-10-09 21:04:15.535
+Test Case 'PhonePhotosTests.testPendingLookupRejectsTruncatedResource' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupRejectsWrongOriginalKindBeforeReading' started at 2026-10-09 21:04:15.535
+Test Case 'PhonePhotosTests.testPendingLookupRejectsWrongOriginalKindBeforeReading' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupSameNameAndSizeWithDifferentDigestStaysUnknown' started at 2026-10-09 21:04:15.536
+Test Case 'PhonePhotosTests.testPendingLookupSameNameAndSizeWithDifferentDigestStaysUnknown' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupTimeoutLeavesUnknownAndDiscardsLateResult' started at 2026-10-09 21:04:15.536
+Test Case 'PhonePhotosTests.testPendingLookupTimeoutLeavesUnknownAndDiscardsLateResult' passed (15.109 seconds)
+Test Case 'PhonePhotosTests.testPendingLookupVerifiesStreamedOriginalAndReturnsExistingReceipt' started at 2026-10-09 21:04:30.645
+Test Case 'PhonePhotosTests.testPendingLookupVerifiesStreamedOriginalAndReturnsExistingReceipt' passed (0.001 seconds)
+Test Case 'PhonePhotosTests.testPendingMissingAlbumDoesNotCreateAnAlbumOrRetryAsset' started at 2026-10-09 21:04:30.645
+Test Case 'PhonePhotosTests.testPendingMissingAlbumDoesNotCreateAnAlbumOrRetryAsset' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPhoneJPEGKeepsAddOnlyPathAndDoesNotCreateAlbum' started at 2026-10-09 21:04:30.645
+Test Case 'PhonePhotosTests.testPhoneJPEGKeepsAddOnlyPathAndDoesNotCreateAlbum' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testPhotoCreatesTANOCIAndMembershipInSingleCommit' started at 2026-10-09 21:04:30.646
+Test Case 'PhonePhotosTests.testPhotoCreatesTANOCIAndMembershipInSingleCommit' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testSuccessfulCommitWithoutIdentifierIsUncertain' started at 2026-10-09 21:04:30.646
+Test Case 'PhonePhotosTests.testSuccessfulCommitWithoutIdentifierIsUncertain' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testUnmodifiableAlbumFailsBeforeCreatingAsset' started at 2026-10-09 21:04:30.646
+Test Case 'PhonePhotosTests.testUnmodifiableAlbumFailsBeforeCreatingAsset' passed (0.0 seconds)
+Test Case 'PhonePhotosTests.testVideoReusesExistingAlbumWithoutReadingPhotos' started at 2026-10-09 21:04:30.646
+Test Case 'PhonePhotosTests.testVideoReusesExistingAlbumWithoutReadingPhotos' passed (0.0 seconds)
+Test Suite 'PhonePhotosTests' passed at 2026-10-09 21:04:30.646
+	 Executed 29 tests, with 0 failures (0 unexpected) in 31.477 (31.477) seconds
+Test Suite 'Selected tests' passed at 2026-10-09 21:04:30.646
+	 Executed 29 tests, with 0 failures (0 unexpected) in 31.477 (31.477) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

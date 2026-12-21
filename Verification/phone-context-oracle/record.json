@@ -1,0 +1,27 @@
+{
+  "cases": 175,
+  "sourceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\model\\ContextModels.kt",
+      "sha256": "5d8cc53a95b9fa3929aad3924814db7257b8dd5dee262b4cb2bbd2f9bb44ade5"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextIngestionModels.kt",
+      "sha256": "b5e536cc508b8e8310b8265418414c74ed7f241ab3166f650dbdeefb0cc10f05"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextDerivation.kt",
+      "sha256": "48c4cf62415fdc9bff03249c0272ef55be8bce5debe3e2c913b576c7814e01c6"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\extraction\\KoreanRoleLexicon.kt",
+      "sha256": "4a9f998248cefc186264a704f5bf88e6ec0968e0c67b93f95d03c00319e98c7d"
+    },
+    {
+      "path": "work\\PhoneContextOracle.kt",
+      "sha256": "4f08724ae95ce4b060ce82a04d816a0dc044094870c913bf78f4b780e0556987"
+    }
+  ],
+  "compiler": "Kotlin 2.3.21 cached compiler; JVM17; exact Android source files compiled without modification",
+  "casesSHA256": "6104e7cd6a0e41a472867a9e33922bfe1001349a5be882772ef1df1148d92e23"
+}

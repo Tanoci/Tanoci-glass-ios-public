@@ -1,0 +1,640 @@
+{
+  "recordedAtUTC": "2026-10-09T20:44:53.447794+00:00",
+  "compiler": "Swift 6.0.2",
+  "operation": "swiftc -frontend -parse ONLY; no import resolution, typechecking or framework linking",
+  "runs": [
+    {
+      "target": "arm64-apple-ios17.0",
+      "defines": [
+        "-D",
+        "TANOSI_VENDOR_SDK"
+      ],
+      "exitCode": 0,
+      "diagnostics": ""
+    },
+    {
+      "target": "arm64-apple-ios17.0-simulator",
+      "defines": [],
+      "exitCode": 0,
+      "diagnostics": ""
+    },
+    {
+      "target": "arm64-apple-ios17.0",
+      "defines": [
+        "-D",
+        "TANOSI_VENDOR_SDK",
+        "-D",
+        "DEBUG",
+        "-D",
+        "TANOSI_DEVELOPER_TOOLS"
+      ],
+      "exitCode": 0,
+      "diagnostics": ""
+    },
+    {
+      "target": "arm64-apple-ios17.0-simulator",
+      "defines": [
+        "-D",
+        "DEBUG",
+        "-D",
+        "TANOSI_DEVELOPER_TOOLS"
+      ],
+      "exitCode": 0,
+      "diagnostics": ""
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "App/AndroidIcons.swift",
+      "sha256": "0fe618e49fc328cedff7317e9053894ffeabe967e4c232452b9a1c31a0296e25"
+    },
+    {
+      "path": "App/AndroidTheme.swift",
+      "sha256": "30d2796ca5855ee42f41f853d46685829280246b5a49c328bff5c87c3e2a2fed"
+    },
+    {
+      "path": "App/AppModel.swift",
+      "sha256": "6f5191669e7baba23a8c413eb338200d07725edcb2df4b592f3898696f3dcef6"
+    },
+    {
+      "path": "App/DesignSystem/FeatureComponents.swift",
+      "sha256": "febeb6865280fc2953061200eb92394064dd5f0c03047c6cf073c384695e1b52"
+    },
+    {
+      "path": "App/Features/Camera/CameraFeatureView.swift",
+      "sha256": "aeeb0c78d445c06e9970c48f232475898bc5584ffa4ae42c41ffff5835106222"
+    },
+    {
+      "path": "App/Features/Camera/TodayCalendarView.swift",
+      "sha256": "e0bf5d84261bd04d0c93c60f7c93964e9791443ce88e90130619e10c920143f4"
+    },
+    {
+      "path": "App/Features/ClockSettingsView.swift",
+      "sha256": "5eba45efb1dc74af43cbf27e395b3c261a251dc0a15b41e6d7c5fcf0715868bc"
+    },
+    {
+      "path": "App/Features/DeviceActionConfirmationOverlay.swift",
+      "sha256": "4abe832f7e3ec9b63c4fba212345ea07e358308b47f20145561f4b75c11896fc"
+    },
+    {
+      "path": "App/Features/FeatureNavigation.swift",
+      "sha256": "faac58688f6e5987ca7a96bb25c923eec568ad5bcfcbb2240e9197badaf35608"
+    },
+    {
+      "path": "App/Features/FeatureWorkspace.swift",
+      "sha256": "8143f2ea7ab70117df1386c5bfdf4178a28a4dad50bdbc1468a52f8121e322c2"
+    },
+    {
+      "path": "App/Features/Gallery/CaptureDetailView.swift",
+      "sha256": "a488e9db4c13c62e41773bbb8e95c0d1e11e0fc403cb369cad4b8812c7bed5b9"
+    },
+    {
+      "path": "App/Features/Gallery/GalleryFeatureView.swift",
+      "sha256": "6ee68ecb3dd4238bc8a6ffb8567addbb123012ef3f5a7cb4f8cf45cfa638b038"
+    },
+    {
+      "path": "App/Features/Gallery/GlassesGalleryModel.swift",
+      "sha256": "aeda6d16f6ba1cf14a11611cbe821edd8d436df372a1f426f689b1da6f0ac846"
+    },
+    {
+      "path": "App/Features/Live/LiveFeatureView.swift",
+      "sha256": "a738e2a3770bf0c52ea79b856a55ca066392033597ebbcda461590ffa7b3abe2"
+    },
+    {
+      "path": "App/Features/Navigation/KakaoWalkingMap.swift",
+      "sha256": "ca6e17cfbcf9f9e3bcb3cc98d1704015dbedf648fe47e72f7d0ea329f8db1df6"
+    },
+    {
+      "path": "App/Features/Navigation/NavigationFeatureView.swift",
+      "sha256": "cd8807671113c831fbe04701063660f1f52d16e51cac68608e80e04871b00fa2"
+    },
+    {
+      "path": "App/Features/Navigation/WalkingGuidancePanel.swift",
+      "sha256": "0503c367c00bf886d2bcc276886596b685688603b70c3791798a4285142f0f6d"
+    },
+    {
+      "path": "App/Features/Navigation/WalkingRouteOverview.swift",
+      "sha256": "54bb82e42150d4937cdbc99cc85b3b352cecdb3b86d85a00b750d0c67fcfe22b"
+    },
+    {
+      "path": "App/Features/Onboarding/FirstUseGuideView.swift",
+      "sha256": "a588c0cf4720b29983d96fb3d1cc26be0ff8acfe32798773afd94d96de74640e"
+    },
+    {
+      "path": "App/Features/Onboarding/PersonalizationConsentGate.swift",
+      "sha256": "1cc69407dc89e3e950faab2d652d2a3f44cf87b842ea33071a32e730c8a394f0"
+    },
+    {
+      "path": "App/Features/PerplexityConsentMenu.swift",
+      "sha256": "3d2228f3337fdf68fd6153505bb821f6c3ec8b585b8c621eb586c1580734e5cb"
+    },
+    {
+      "path": "App/Features/Records/MeetingConsentDialog.swift",
+      "sha256": "e11dbd9281622c8e83787c59e0372531f5aefbc8f2ca54ffe4eb6b90374a3806"
+    },
+    {
+      "path": "App/Features/Records/RecordsFeatureView.swift",
+      "sha256": "74f9dfba2e76bd4e355f43654238e534b7ae33215ca7a6ad97126e2ce020bec2"
+    },
+    {
+      "path": "App/Features/Settings/AndroidSettingsControls.swift",
+      "sha256": "4a468bf41ad6fcba791cba9fb0ca3bb1464e1fedb6a1c3d53f1a843ac13d80f2"
+    },
+    {
+      "path": "App/Features/Settings/BugReportCard.swift",
+      "sha256": "5bf53243fdb87dc3b78f5c456f2cb672ce5c5542d56e017de47304dd2979caba"
+    },
+    {
+      "path": "App/Features/Settings/GemmaModelSettingsCard.swift",
+      "sha256": "28abb37c5907ba1ffc7673d317e294c5f4e969ec64667a70c64da1b0aff1d811"
+    },
+    {
+      "path": "App/Features/Settings/GlassesSpeechOutputCard.swift",
+      "sha256": "1006ee128a06d0eae28902d5eedcdc7b0ba26bacc4fbfea5723f5071db9f3107"
+    },
+    {
+      "path": "App/Features/Settings/GlassesVoiceWakeCard.swift",
+      "sha256": "dc5e0d009b88126ac4ed9c65bd916439adf0db102689687066a7c06b5461f977"
+    },
+    {
+      "path": "App/Features/Settings/HermesPersonalizationCard.swift",
+      "sha256": "49ddb57302b2d83dfc03cd115d60507707ca5e07681e389644c428eb670a485e"
+    },
+    {
+      "path": "App/Features/Settings/MediaSettingsCard.swift",
+      "sha256": "541cb997d1dc034192d7323f353c70f26f68c7c7bf1d1f930243b2ea646a617c"
+    },
+    {
+      "path": "App/Features/Settings/NearbyLocationAccuracyCard.swift",
+      "sha256": "8adcb4e4768977ae6140237a90ee4662dc020317acd6965fd3153fddb41cb343"
+    },
+    {
+      "path": "App/Features/Settings/PhoneActionPermissionCard.swift",
+      "sha256": "6321fe9842ab4ad2ec566eea9fab348e925850b78f9fad36ed67210b2a15608b"
+    },
+    {
+      "path": "App/Features/ToolWriteConsentCard.swift",
+      "sha256": "a047c8e09ba50d5e9815ab0153bc27dff194c040223d4e0886735fb5fde38a1e"
+    },
+    {
+      "path": "App/Features/Translation/TranslationFeatureView.swift",
+      "sha256": "f3fe921a8c499e9e3207d3ad10c6bf501128788aa3f3af0955cf3d7ed23543df"
+    },
+    {
+      "path": "App/LiveGlassesPanel.swift",
+      "sha256": "613544fc90a36cf1879b69a1ff64e1ccf424c55a12e6289e76fd9b26f8b6685d"
+    },
+    {
+      "path": "App/Platform/CaptureExportBackground.swift",
+      "sha256": "ffa39748816064622a91ac6cdd34e73e3b26e73fb9cd9e478b029a569dd14d39"
+    },
+    {
+      "path": "App/Platform/CaptureFileDigest.swift",
+      "sha256": "72d148f171f717e68b12cbfabf840dc4ac68bf3171e3f7340cdcc04d1d3feac7"
+    },
+    {
+      "path": "App/Platform/CaptureMediaInspector.swift",
+      "sha256": "c50b14221512b505ac51426135b28acf1ae56d4f9f7f717afed4366b3aff1d75"
+    },
+    {
+      "path": "App/Platform/CapturePhotosReceiptLookup.swift",
+      "sha256": "9b84ac2ecd8802b049f97bcb7a8b097c2c1f5efde18f5391ba45a9ed4aad2b20"
+    },
+    {
+      "path": "App/Platform/CapturePreview.swift",
+      "sha256": "917ba44dc2a0730192ae9ba24ed57b59a1b56cfba583a95b9b111c5aea164759"
+    },
+    {
+      "path": "App/Platform/ConversationAudioRouter.swift",
+      "sha256": "7f84717c567cbb160cc6871fe74f2083f7abb8f6169692892cc63086f1ba9239"
+    },
+    {
+      "path": "App/Platform/ConversationBackgroundNotifications.swift",
+      "sha256": "f55ed1de89872259649813b1e303df2ffc4d2ac6af9c2b768598e6617b2d85d9"
+    },
+    {
+      "path": "App/Platform/ConversationGlassesOutput.swift",
+      "sha256": "29fe580ee7c01c78a0f69a9b3876f4236901ad50a30dc6234ddb3415f5a843cd"
+    },
+    {
+      "path": "App/Platform/ConversationNoticeAssets.swift",
+      "sha256": "09d4f4d939c2bdec0831ff20be2eb118bacf1cecba3c3522615390d6c212a621"
+    },
+    {
+      "path": "App/Platform/ConversationSearchNoticeAssets.swift",
+      "sha256": "3cfec46fcb26f69328bccad4b7dc9c75988891aefb88023c844e88e9018e1e50"
+    },
+    {
+      "path": "App/Platform/ConversationSearchProgress.swift",
+      "sha256": "cb485873f2e2352fa9f523551ff7d31b8323598531aca4cc05249a1330197205"
+    },
+    {
+      "path": "App/Platform/ConversationStartupNotice.swift",
+      "sha256": "dded2f75ed03dd8e7d4f350edb263b92bd8483d4fa1dd5e7c7da7f1f45a21b89"
+    },
+    {
+      "path": "App/Platform/GemmaModelFileVerifier.swift",
+      "sha256": "9092de0e077fcef30312af6bf05fde7ab39665464c5b29e7e87f3c608990c1b9"
+    },
+    {
+      "path": "App/Platform/GemmaModelHTTPTransport.swift",
+      "sha256": "70566ae08f006e9a490a48e057da2cac81d0cb9b471d18b8633fd028b297cbcb"
+    },
+    {
+      "path": "App/Platform/GemmaPhotoRuntime.swift",
+      "sha256": "cf1a9aca40bc361c7ae0017710998b62b2fa27982d4f03949e8f9755f4772236"
+    },
+    {
+      "path": "App/Platform/GlassesH264Decoder.swift",
+      "sha256": "2b9637e891e71e38c1b627c47a03d4d1d0beb64161fae59df053429c4fdd88bd"
+    },
+    {
+      "path": "App/Platform/GlassesHotspot.swift",
+      "sha256": "b362ad6468bb89044ee00c847a6f6b0484445950dd94f883a01d912016f07721"
+    },
+    {
+      "path": "App/Platform/GlassesLiveAudio.swift",
+      "sha256": "2817c7a3b729c48bfe57090801790ae17bd83188e6ea7ad775aba3efa7c66016"
+    },
+    {
+      "path": "App/Platform/GlassesRTSPReceiver.swift",
+      "sha256": "b6f771815011dcd694d520a5833183ab61dc4676c41186665bd690c689cda997"
+    },
+    {
+      "path": "App/Platform/LiveCPUBitmap.swift",
+      "sha256": "e24dbc24e89a36992c6eef27d6092326afcd23b301b80203b17d88ca1fae6c9d"
+    },
+    {
+      "path": "App/Platform/LivePrivacyProcessor.swift",
+      "sha256": "f58b2444cd5a9e0eee3c9c3f8556de915ba48f328c297a2d07c22175cd51eec3"
+    },
+    {
+      "path": "App/Platform/LiveRTMPSPublisher.swift",
+      "sha256": "b2c4774278e1843a1d7482d6b088c84a143194bfd4c822619935554cb5bd063b"
+    },
+    {
+      "path": "App/Platform/LocalPhotoProcessor.swift",
+      "sha256": "39ae77a88f7dfc8e2e04abba057824e13b2d95c8f144ca34c827a16eb547fafe"
+    },
+    {
+      "path": "App/Platform/PhoneAlarmKitPort.swift",
+      "sha256": "f32de9654b2d018f0293ef8517c92c0eceaee2f88c1290ce40bf5803d4df7828"
+    },
+    {
+      "path": "App/Platform/PhoneCamera.swift",
+      "sha256": "d86d91a4f73b35615b0c990bd97c15fed44ebe82fb1202cd686afe6fb9cd73db"
+    },
+    {
+      "path": "App/Platform/PhoneConversationAudio.swift",
+      "sha256": "031e1f2205d60df1d5a152916dcc34d118d79ba60acbece92b703add464c3552"
+    },
+    {
+      "path": "App/Platform/PhoneMeetingAudio.swift",
+      "sha256": "afc08cd96085f72e4b541ea1d9d36af4f3d74a44e9e4700340fc83990806ea19"
+    },
+    {
+      "path": "App/Platform/PhonePhotoLibrary.swift",
+      "sha256": "ad0948d1ae48efafa4c047c03a29a922de95fd03a081c6b0309d7d713439bb80"
+    },
+    {
+      "path": "App/Platform/PhoneVisualImage.swift",
+      "sha256": "3cbbf386492889a966a37d2281dcc85fffd3f18e3e4019ee1922db331e622a10"
+    },
+    {
+      "path": "App/Platform/PhoneVoiceMemoAudio.swift",
+      "sha256": "082134c267e04870a9407054650f821fb5210965cdfffc8904248475ba5ccc53"
+    },
+    {
+      "path": "App/Platform/TranslationAudioSession.swift",
+      "sha256": "5fa47f8722f1b2c97ff424eac09cc4542545398ac73504968f81c9dd5a33ab5e"
+    },
+    {
+      "path": "App/Platform/TranslationNoticeAssets.swift",
+      "sha256": "2223a5466cefec7fe8cc27d2d7b6570fa0705e3a5d088b84ad5ff905495e4f3f"
+    },
+    {
+      "path": "App/Platform/TranslationPCMPlayer.swift",
+      "sha256": "c12531f59fd3e7dbd9510352d2de6693a630f582ce7a779e0d42d659969c2a20"
+    },
+    {
+      "path": "App/Platform/TranslationRoutePicker.swift",
+      "sha256": "a3b478df958bd1bcbb8db22942a899682b456ca34577b8750e42a0e05be97624"
+    },
+    {
+      "path": "App/Platform/VendorCaptureRelay.swift",
+      "sha256": "daa377954ac5e25dfe1f712f4b14efb720d673c36f8e0dd91d080675e5894d9c"
+    },
+    {
+      "path": "App/Platform/VendorPCMRelay.swift",
+      "sha256": "83a3191ba9db5ca76fe0f4a0411b83f122fa394106edb6065ab69ed92bb6606d"
+    },
+    {
+      "path": "App/Platform/VendorVisualPhotoRelay.swift",
+      "sha256": "f56b0d8d1cb8feab5510a7508d3a080673d7341af16f7c16d16ee9ec6cd569fc"
+    },
+    {
+      "path": "App/Platform/VoiceMemoSaveWindow.swift",
+      "sha256": "f467a91288b7c4920e508f15c57cbef37c2ad1b14f6c6de4d0d879cf231538a9"
+    },
+    {
+      "path": "App/Platform/WeatherPrefetchBackground.swift",
+      "sha256": "04cf09fade6373abe190f95a672dca288ad1d20d16849f1af7b1f2403f897955"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821"
+    },
+    {
+      "path": "App/Services/AIAccessBroker.swift",
+      "sha256": "1b063d981e6500065073b940e1f1bb4eee282c370e39de2dfb01bd1218477dbc"
+    },
+    {
+      "path": "App/Services/CaptureLibrary.swift",
+      "sha256": "0728ac67165ac44b268755c56e4d01e57ab1ff280d27c8fdc903c22dd4cb4cdf"
+    },
+    {
+      "path": "App/Services/ConversationButtonUpload.swift",
+      "sha256": "aa90e3c20b3236684a76b84a510d9c7bd1a56133191d4c27dd47ac9231b64d6c"
+    },
+    {
+      "path": "App/Services/DeviceConfirmationModel.swift",
+      "sha256": "9ead02cde1cf08b8542bb652f67a044749c667d711dfa18366969071d5e97c4a"
+    },
+    {
+      "path": "App/Services/GemmaModelCatalog.swift",
+      "sha256": "b979de36b51564c6ceb305996329a44d9cfdad5409ead7949338c40b0e3d4f96"
+    },
+    {
+      "path": "App/Services/GemmaModelController.swift",
+      "sha256": "f958c9000a555cfc019b76c4a2b2e89c51cb434a490e8f0f2715a9da593b2aac"
+    },
+    {
+      "path": "App/Services/GemmaModelManaging.swift",
+      "sha256": "2ff38b84d31553005e92ca84ac0a7be51135c07f4b6a848bd1810238b56194f7"
+    },
+    {
+      "path": "App/Services/GemmaModelStore.swift",
+      "sha256": "8c63de1585d61f7cedc8976004cabace26a5383899e69d12544787cfbdcb0246"
+    },
+    {
+      "path": "App/Services/GlassesLiveConnection.swift",
+      "sha256": "a9cac4b86810114b9bc3ba1fe78396a98726d02c358d6c8ae8f259c344a3c18a"
+    },
+    {
+      "path": "App/Services/GlassesLiveVideoSource.swift",
+      "sha256": "2f7afa9620732741736bb19f9222cab57f99f5b9a9bf8e4d053227ca23ff0d3a"
+    },
+    {
+      "path": "App/Services/GlassesMediaConnection.swift",
+      "sha256": "d8fa5321b2965585008338c0b779df9faeb40ee6b520b392c1f9a2ed80b891a6"
+    },
+    {
+      "path": "App/Services/GlassesMediaHTTP.swift",
+      "sha256": "dfce832baeb309095f7110035849fcecf6be1dc54209e58c7658ce8d79192e08"
+    },
+    {
+      "path": "App/Services/GlassesProtectedLiveSource.swift",
+      "sha256": "d571ef9be0805c38e4587ae863eb0549cb42c6d22e9a2857e21bf399dc1ae2e2"
+    },
+    {
+      "path": "App/Services/KakaoLandmarkClient.swift",
+      "sha256": "b8c0ed7524273ac56e1e080ee6e7c2aabb51485451464b1287788a3acaef984f"
+    },
+    {
+      "path": "App/Services/KakaoMapSettings.swift",
+      "sha256": "dd6b8541abfc54c3032282fb82789d25f952fa748efb79750759189a97a4827d"
+    },
+    {
+      "path": "App/Services/KakaoPlaceSearch.swift",
+      "sha256": "dbf4eeaed1eba4fdebc4f662af346850bbf723d9b6a5df549ccdb7d84cf554c4"
+    },
+    {
+      "path": "App/Services/KakaoStaticMapClient.swift",
+      "sha256": "6c75ab5cb83307b7b2269ae9fc2335202d935a11ded75fafa15bed8c46a175f4"
+    },
+    {
+      "path": "App/Services/LiveBroadcastModel.swift",
+      "sha256": "d02e45f6a6ee6d3e9277f489a05572f4ddba17c037b343734134f93e620e2005"
+    },
+    {
+      "path": "App/Services/LiveStreamSettings.swift",
+      "sha256": "9c8ae16c3fc474b4ad2a9e92c9bee61ed5ae3b466043a929489fa83eae1ed37a"
+    },
+    {
+      "path": "App/Services/LiveTranslationModel.swift",
+      "sha256": "3bfe358534d49a386683a802562ab033cce11b6f9829f2c3ea11b32d0cd6d991"
+    },
+    {
+      "path": "App/Services/LiveTranslationSocket.swift",
+      "sha256": "4cb35b2e05b8426aba4c14455c1037a33e3a6c95f9e72eab740628155a6f50d8"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c"
+    },
+    {
+      "path": "App/Services/M08LiveEndpoint.swift",
+      "sha256": "41683936d4d4f85e4fbbffaa0a6b1d1376e48ef406cd521dd8731ba3cc563e73"
+    },
+    {
+      "path": "App/Services/MeetingRecorderModel.swift",
+      "sha256": "365160b8678687dcdaa682db6eebd587b9af2d501ac844a1ba616f890db9e431"
+    },
+    {
+      "path": "App/Services/NavigationLocation.swift",
+      "sha256": "41f50a0abd6657e69a194990f1dca096d4defbc7bc66d626bdb19e83497594b8"
+    },
+    {
+      "path": "App/Services/OpenMeteoWeatherClient.swift",
+      "sha256": "9d7bf8857df96ad79e29cbf52d07d6f27d225c3af0c1dddaee9023ea153efbb9"
+    },
+    {
+      "path": "App/Services/PersonalMemoCrypto.swift",
+      "sha256": "3c3dd218352f4d0cefebf11fc52a6ba21133e71e2d96f3adcf9db434e1078a61"
+    },
+    {
+      "path": "App/Services/PhoneClockScheduler.swift",
+      "sha256": "4a8a951c8cbff434669c05e6cc1674ce4cb68d82735f15f1e38c8f3b40d0d229"
+    },
+    {
+      "path": "App/Services/PhoneCommunicationAnchor.swift",
+      "sha256": "af1ae888bbdd3a87e13b7165d0eaaad5a55a028f05ae8c6744160440671d3075"
+    },
+    {
+      "path": "App/Services/PhoneCommunicationUI.swift",
+      "sha256": "a2fc6a5c72903ebc45bd7635bf18dab6b5c3425e1b940b1bb506aed9b9781764"
+    },
+    {
+      "path": "App/Services/PhoneContactPermissionSettings.swift",
+      "sha256": "7d614a42d72474e4e0535c9a3140959914f9860cd5fc212de2431fd07a26f8f4"
+    },
+    {
+      "path": "App/Services/PhoneContactSearch.swift",
+      "sha256": "3cd7adc9105290b74c0b3ed96e6f6a095114b29f10cef5379808b46935f847eb"
+    },
+    {
+      "path": "App/Services/PhoneContextBootstrapController.swift",
+      "sha256": "99d05bdc65257c073c46f01fd01a3b37ed3d49b4449cf74dc933c401c22018c0"
+    },
+    {
+      "path": "App/Services/PhoneContextCrypto.swift",
+      "sha256": "13589b61ccf084111651352a6a9124ad03d1a4cea54f8153d3dafabc0dca2839"
+    },
+    {
+      "path": "App/Services/PhoneContextDataReader.swift",
+      "sha256": "643c5f7cf717fc24207ed0ffd028451a1dc429a2910c53adb0ec161333f7ee99"
+    },
+    {
+      "path": "App/Services/PhoneConversationWalking.swift",
+      "sha256": "9fad0d1c0308594f076a24aa9d98b6ba46d032028a4d93e6423eac0332f54ef7"
+    },
+    {
+      "path": "App/Services/PhoneCorpusSearchTransport.swift",
+      "sha256": "b3471d7dc48fbb3a825e1b9fce4ae9658a66172dbbf06c213223e11e72e7b26f"
+    },
+    {
+      "path": "App/Services/PhoneCurrentLocation.swift",
+      "sha256": "8d9e5bb7bc827199e7a8053bc0b61107aa6bd1e5c7ab19d9c88222df5aedb742"
+    },
+    {
+      "path": "App/Services/PhoneGithubPublicTransport.swift",
+      "sha256": "3c7fef6d15afb9db55265a00873dad60e41993f26e6ec6c59b8c380b80744ded"
+    },
+    {
+      "path": "App/Services/PhoneHermesCredentials.swift",
+      "sha256": "f1cebef2ed85fe0e2d39b3e77b7867624b05aa62afd4948b1fe11badf86d1fd4"
+    },
+    {
+      "path": "App/Services/PhoneHermesPersonalization.swift",
+      "sha256": "acb60ccbe37fda68476b628ead411fa96a0ce2f848a844b3efecb7234bf929bf"
+    },
+    {
+      "path": "App/Services/PhoneHermesTransport.swift",
+      "sha256": "f3d006cb7985e3ccba04f883749d50516fc17f5fe39767216732f5dec7819030"
+    },
+    {
+      "path": "App/Services/PhoneInspectView.swift",
+      "sha256": "c90386ae044e88ea7d47ced5989f642f0fb3d816908ab75bbb0f4ed3bf23d6d2"
+    },
+    {
+      "path": "App/Services/PhoneKakaoEvidenceTransport.swift",
+      "sha256": "ffcfed684a44f974db89944b4a45c1b07501b09acfd9874f6b8e390be750a130"
+    },
+    {
+      "path": "App/Services/PhoneLocationSettings.swift",
+      "sha256": "cadf29de6243d87125a3eb5fd2a95c7ecb3451a82033d5b35b5f4cbd9863a490"
+    },
+    {
+      "path": "App/Services/PhoneLocationState.swift",
+      "sha256": "cc6c860eeebddbb12920164dfaa0de0762caf0da1af8fcb8d613a186e9d95d2c"
+    },
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8"
+    },
+    {
+      "path": "App/Services/PhonePerplexityConsent.swift",
+      "sha256": "039c818fd089392e0613f824b433594a9ccd1defdff7ea138cc6494a586d0b3f"
+    },
+    {
+      "path": "App/Services/PhonePerplexitySearchTransport.swift",
+      "sha256": "ded01d311d8d059ad64cb103af1dd5a824b773db0d9a08a7f396830a40d45ac6"
+    },
+    {
+      "path": "App/Services/PhonePersonalizationConsent.swift",
+      "sha256": "8d246d12935d9ee8414d0cb6de0ea343c1f896a315be470dd0c199e8d3cae10c"
+    },
+    {
+      "path": "App/Services/PhonePublicResearch.swift",
+      "sha256": "8ceac1afaa70c2d61dee04270f4b775daa7daa300aa1071b1490bdbb11b946c3"
+    },
+    {
+      "path": "App/Services/PhonePublicSourcePageTransport.swift",
+      "sha256": "394531df42fceb5c15e5d21c22c70faa980d1929eefe28211257dc13479c91f2"
+    },
+    {
+      "path": "App/Services/PhoneSearchLocation.swift",
+      "sha256": "d24d45bb7cbb76bb137c6bcab30125d017c4ae4419aa9d5692637f957b6b4228"
+    },
+    {
+      "path": "App/Services/PhoneSupportDiagnostics.swift",
+      "sha256": "fc9debafb1fbdc8f27426e0d4d14c7cd5a48d94d82dcbc8c88b67e21f5ab8f61"
+    },
+    {
+      "path": "App/Services/PhoneTodaySchedule.swift",
+      "sha256": "6661844bb3bd53ab6dd6f657664b79e02bf12cd595228cdd5ad0487597f0c705"
+    },
+    {
+      "path": "App/Services/PhoneToolWriteConsent.swift",
+      "sha256": "216b10858f94f6371f03aa3686c59df7a617d7a9c97d13185150db2f8ede47a6"
+    },
+    {
+      "path": "App/Services/PhoneVisualAnalysis.swift",
+      "sha256": "97ce9390e5dfa86656c6f86b1de02a69d0e8680b094dfca04b9604b451f98383"
+    },
+    {
+      "path": "App/Services/PhoneWeatherCityAlias.swift",
+      "sha256": "86e4ffa567ce25818d0e539a311c48bf421e24293f8c41f6a845f8d949c03009"
+    },
+    {
+      "path": "App/Services/PhoneWeatherLastLocation.swift",
+      "sha256": "933f5f594fe58fcb071dbfba7117c0c6db02fae76d98e93583c2e1a53783e0ff"
+    },
+    {
+      "path": "App/Services/PhoneWeatherLocation.swift",
+      "sha256": "a2aeee054f6c98fc38c302c41ab21830ddbf1c39043dbfa008b76691d40a41b6"
+    },
+    {
+      "path": "App/Services/PhoneWeatherPrefetch.swift",
+      "sha256": "a7ab26f98a70d3daaf3403035aa2c648d2fe9030356b45636f10207302544406"
+    },
+    {
+      "path": "App/Services/PhoneWeatherService.swift",
+      "sha256": "8db6ff1b9b8d463a2b24445b796bff0e13ee4cc862b8cd1ad2f093404bbc9e3e"
+    },
+    {
+      "path": "App/Services/PhoneWeatherWebSearch.swift",
+      "sha256": "846b3a8ecfff4907bf4ccab0a5f736387f01779afea24e2a47c43097b6f49de6"
+    },
+    {
+      "path": "App/Services/PhotoResultSpeech.swift",
+      "sha256": "d739950484b2d3afc8edaf695a3ead965973621a56199477ffbd19a053b0c708"
+    },
+    {
+      "path": "App/Services/SilentMeetingClient.swift",
+      "sha256": "aecda5876e529bb1c159ed8284a223057b088d047210cb2020d0db8b196121bc"
+    },
+    {
+      "path": "App/Services/VoiceMemoRecorderModel.swift",
+      "sha256": "272116801b34907faf24c30c1872c86ddfe7290fd46169c897b47733a3c15abe"
+    },
+    {
+      "path": "App/Services/WalkingLocation.swift",
+      "sha256": "7f4b6125fb09b9fcca6a3f6d80a87121d94128af5d6530c928874071cfd8d568"
+    },
+    {
+      "path": "App/Services/WalkingNotifications.swift",
+      "sha256": "8bae5d8932a3f3cd74332318c831cfe65ba834f2bd4e0354b7c382f33d28f99d"
+    },
+    {
+      "path": "App/Services/WalkingSpeech.swift",
+      "sha256": "be561bdefa62d98ae530c501300ad775f10212990d5b4b2eb8c34576f3b92f21"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6"
+    },
+    {
+      "path": "App/VendorGlassesDriver.swift",
+      "sha256": "63bcd8d7f2150a864d84c69d4a9934a017452e97fae73eed26ef353baf59df64"
+    },
+    {
+      "path": "ClockShared/TanosiAlarmMetadata.swift",
+      "sha256": "5368afbe8ca8944634439e5f84d9e2be00d22ce8bb8e3256cd744b332d479f47"
+    },
+    {
+      "path": "ClockShared/TanosiClockIntents.swift",
+      "sha256": "331bc3fe41f587bb16bcf6f537a9ad3dc759bc09f92ff2099749ecb01a166381"
+    }
+  ]
+}

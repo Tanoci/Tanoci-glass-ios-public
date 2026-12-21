@@ -1,0 +1,482 @@
+[0/1] Planning build
+Building for debugging...
+[0/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Emitting module TanosiCore
+[4/33] Compiling TanosiCore CalendarEventRequest.swift
+[5/33] Compiling TanosiCore ConversationReadAccess.swift
+[6/33] Compiling TanosiCore ConversationTextInput.swift
+[7/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[8/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[9/33] Compiling TanosiCore GlassesVoiceWake.swift
+[10/33] Compiling TanosiCore LiveTranslationSession.swift
+[11/33] Compiling TanosiCore MainConversationCapture.swift
+[12/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[13/33] Compiling TanosiCore MainMemoTools.swift
+[14/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[15/33] Compiling TanosiCore MainParallelSearch.swift
+[16/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[17/33] Compiling TanosiCore MainSearchCoordinator.swift
+[18/33] Compiling TanosiCore MainSearchEvidence.swift
+[19/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[20/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[21/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[22/33] Compiling TanosiCore MainSearchObservation.swift
+[23/33] Compiling TanosiCore MainSearchPageReader.swift
+[24/33] Compiling TanosiCore MainSearchPolicy.swift
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/94] Compiling TanosiCore MainNavigationTools.swift
+[58/94] Compiling TanosiCore MainPersonalizationTools.swift
+[59/94] Compiling TanosiCore MainPublicGithubSearch.swift
+[60/94] Compiling TanosiCore MainPublicSearchTools.swift
+[61/94] Compiling TanosiCore MainToolFailureMessage.swift
+[62/94] Compiling TanosiCore MainWeatherTools.swift
+[63/94] Compiling TanosiCore MeetingJournal.swift
+[64/94] Compiling TanosiCore MeetingProtocol.swift
+[65/94] Compiling TanosiCore OmniToolBatchRunner.swift
+[66/94] Compiling TanosiCore OmniToolExchange.swift
+[67/94] Compiling TanosiCore PublicResearchProtocol.swift
+[68/94] Compiling TanosiCore PublicSearchEvidence.swift
+[69/94] Compiling TanosiCore VisualAnalysisProtocol.swift
+[70/94] Compiling TanosiCore WeatherConversationContext.swift
+[71/94] Compiling TanosiCore ConversationMemory.swift
+[72/94] Compiling TanosiCore ConversationToolRouter.swift
+[73/94] Compiling TanosiCore CorpusSearchClient.swift
+[74/94] Compiling TanosiCore HermesConversationSession.swift
+[75/94] Compiling TanosiCore HermesProtocol.swift
+[76/94] Compiling TanosiCore LiveTranslateProtocol.swift
+[77/94] Compiling TanosiCore LiveTranslationRun.swift
+[78/94] Compiling TanosiCore MainCommunicationRouter.swift
+[79/94] Compiling TanosiCore MainContextTools.swift
+[80/94] Compiling TanosiCore MainCurrentLocation.swift
+[81/94] Compiling TanosiCore MainDeviceClarificationTools.swift
+[82/94] Compiling TanosiCore MainFeatureTools.swift
+[83/94] Compiling TanosiCore MainInspectViewTools.swift
+[84/94] Compiling TanosiCore MainLocationState.swift
+[85/94] Compiling TanosiCore MainNavigatePlaceTools.swift
+[86/95] Wrapping AST for TanosiCore for debugging
+[88/97] Compiling PhoneContactSearchHarness PhoneContactSearch.swift
+[89/97] Emitting module PhoneContactSearchHarness
+[91/99] Compiling PhoneContactSearchTests Tests.swift
+[92/99] Emitting module PhoneContactSearchTests
+[93/95] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\.build\x86_64-unknown-windows-msvc\debug\PhoneContactSearchCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB68DirectSpokenNumberDoesNotReadOrRequestContactsButRejectsDialControlsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB68DirectSpokenNumberDoesNotReadOrRequestContactsButRejectsDialControlsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB52RevalidationCannotRunInBackgroundEvenForSpokenNumberyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB52RevalidationCannotRunInBackgroundEvenForSpokenNumberyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB53SelectionRechecksPermissionInsteadOfUsingCachedNumberyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB53SelectionRechecksPermissionInsteadOfUsingCachedNumberyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB45SelectionRemovedFromLimitedSubsetCannotBeUsedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB45SelectionRemovedFromLimitedSubsetCannotBeUsedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB48SelectionRequiresFreshIdentityNameNumberAndLabelyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC04testB48SelectionRequiresFreshIdentityNameNumberAndLabelyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC45testContactsBackgroundCannotPromptOrEnumerateyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC45testContactsBackgroundCannotPromptOrEnumerateyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC48testContactsDeniedAndRestrictedNeverPromptOrReadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC48testContactsDeniedAndRestrictedNeverPromptOrReadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC69testContactsExistingAuthorizationDoesNotPromptOrReadDuringPreparationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC69testContactsExistingAuthorizationDoesNotPromptOrReadDuringPreparationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC67testContactsFullToLimitedDuringReadDiscardsPreviouslyAccessibleRowsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC67testContactsFullToLimitedDuringReadDiscardsPreviouslyAccessibleRowsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC050testContactsIgnoresBlankNumbersAndUsesFallbackNameJ4TypeyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC050testContactsIgnoresBlankNumbersAndUsesFallbackNameJ4TypeyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC028testContactsKeepsFiftySortedA27RowsAcrossEntireEnumerationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC028testContactsKeepsFiftySortedA27RowsAcrossEntireEnumerationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC041testContactsLimitedAccessUsesOnlyReturnedF26WithoutExpandingPermissionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC041testContactsLimitedAccessUsesOnlyReturnedF26WithoutExpandingPermissionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC58testContactsNativeEnumerationErrorCannotBecomeEmptySuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC58testContactsNativeEnumerationErrorCannotBecomeEmptySuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC51testContactsRevocationDuringEnumerationDropsResultsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC51testContactsRevocationDuringEnumerationDropsResultsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC55testContactsStoreChangeDuringReadDiscardsStaleSelectionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC55testContactsStoreChangeDuringReadDiscardsStaleSelectionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC021testContactsSubstringc7RetainsA34LabelsAndRequestsNoUnrelatedFieldsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC021testContactsSubstringc7RetainsA34LabelsAndRequestsNoUnrelatedFieldsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC66testContactsUndeterminedRequestsOnceAndRechecksActualAuthorizationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC66testContactsUndeterminedRequestsOnceAndRechecksActualAuthorizationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC64testContactsWorkerCancellationStopsEnumerationAndDiscardsResultsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAAC64testContactsWorkerCancellationStopsEnumerationAndDiscardsResultsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\PhoneContactSearchTests.swift.o: locally defined symbol imported: $s23PhoneContactSearchTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s45PhoneContactSearchCheckPackageDiscoveredTests05__allfG0Say6XCTest0I4CaseCm04testJ5Class_SaySS_yAEKctG0hG0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC19authorizationStatus3forAA015CNAuthorizationE0OAA12CNEntityTypeO_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts21CNAuthorizationStatusON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts21CNAuthorizationStatusOSYAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC13requestAccess3forSbAA12CNEntityTypeO_tYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC13requestAccess3forSbAA12CNEntityTypeO_tYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore20ContactAccessFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore20ContactAccessFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts21CNAuthorizationStatusO8rawValueSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10Foundation14NSNotificationC4NameV8ContactsE23CNContactStoreDidChangeAEvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts18CNContactFormatterO25descriptorForRequiredKeys3forAA15CNKeyDescriptor_pAA0bC5StyleO_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts22CNContactIdentifierKeySSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts24CNContactPhoneNumbersKeySSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts21CNContactFetchRequestC06keysToC0ACSayAA15CNKeyDescriptor_pG_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC09enumerateA04with10usingBlockyAA0B12FetchRequestC_yAA0B0C_Spy10Foundation8ObjCBoolVGtXEtKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $sSS8Contacts15CNKeyDescriptorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore22MainCommunicationToolsC10safeNumberySbSSFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore22MainCommunicationToolsC22directNumberIdentifierSSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts18CNContactFormatterO6string4from5styleSSSgAA0B0C_AA0bC5StyleOtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneV10identifier4name6number5labelACSS_S3StcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNLabeledValueC15localizedString8forLabelS2S_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneVSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts15CNKeyDescriptorMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts14CNLabeledValueCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o: locally defined symbol imported: $s8Contacts13CNPhoneNumberCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC5resetyyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts13CNPhoneNumberCyACSScfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNLabeledValueC_5labelACyxGx_SSSgtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts9CNContactC2id4name6phonesACSS_SSSgSayAA14CNLabeledValueCyAA13CNPhoneNumberCGGtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O13prepareAccessyyYaKFZTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O13prepareAccessyyYaKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC8requestsSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC5readsSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC6statusAA21CNAuthorizationStatusOvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC9onRequestSbyYaKcSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20ContactAccessFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC4rowsSayAA0B0CGvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O6searchySay10TanosiCore0bA0VGSSYaKFZTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O6searchySay10TanosiCore0bA0VGSSYaKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O13limitedAccessSbvgZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts21CNAuthorizationStatusON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC11lastRequestAA0b5FetchE0CSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNContactStoreC6onReadyyKcSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10Foundation14NSNotificationC4NameV8ContactsE23CNContactStoreDidChangeAEvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O10revalidateySb10TanosiCore0bA0VYaKFZTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneContactSearchHarness0abC0O10revalidateySb10TanosiCore0bA0VYaKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchHarness.build\\PhoneContactSearch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22MainCommunicationToolsC22directNumberIdentifierSSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCommunicationTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneV10identifier4name6number5labelACSS_S3StcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20ContactAccessFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts14CNLabeledValueCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts13CNPhoneNumberCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts21CNAuthorizationStatusOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts9CNContactCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ContactPhoneVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainContactTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneContactSearchTests.build\\Tests.swift.o: locally defined symbol imported: $s8Contacts15CNKeyDescriptorMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-contact-search-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Contacts.build\\Contacts.swift.o) [LNK4217]
+[94/95] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-contact-search-check\.build\x86_64-unknown-windows-msvc\debug\PhoneContactSearchCheckPackageTests.xctest
+Build complete! (69.98s)
+Test Suite 'All tests' started at 2026-10-09 20:58:06.086
+Test Suite 'debug.xctest' started at 2026-10-09 20:58:06.088
+Test Suite 'PhoneContactSearchTests' started at 2026-10-09 20:58:06.088
+Test Case 'PhoneContactSearchTests.testContactDirectSpokenNumberDoesNotReadOrRequestContactsButRejectsDialControls' started at 2026-10-09 20:58:06.088
+Test Case 'PhoneContactSearchTests.testContactDirectSpokenNumberDoesNotReadOrRequestContactsButRejectsDialControls' passed (0.004 seconds)
+Test Case 'PhoneContactSearchTests.testContactRevalidationCannotRunInBackgroundEvenForSpokenNumber' started at 2026-10-09 20:58:06.092
+Test Case 'PhoneContactSearchTests.testContactRevalidationCannotRunInBackgroundEvenForSpokenNumber' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactSelectionRechecksPermissionInsteadOfUsingCachedNumber' started at 2026-10-09 20:58:06.092
+Test Case 'PhoneContactSearchTests.testContactSelectionRechecksPermissionInsteadOfUsingCachedNumber' passed (0.001 seconds)
+Test Case 'PhoneContactSearchTests.testContactSelectionRemovedFromLimitedSubsetCannotBeUsed' started at 2026-10-09 20:58:06.093
+Test Case 'PhoneContactSearchTests.testContactSelectionRemovedFromLimitedSubsetCannotBeUsed' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactSelectionRequiresFreshIdentityNameNumberAndLabel' started at 2026-10-09 20:58:06.093
+Test Case 'PhoneContactSearchTests.testContactSelectionRequiresFreshIdentityNameNumberAndLabel' passed (0.001 seconds)
+Test Case 'PhoneContactSearchTests.testContactsBackgroundCannotPromptOrEnumerate' started at 2026-10-09 20:58:06.094
+Test Case 'PhoneContactSearchTests.testContactsBackgroundCannotPromptOrEnumerate' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsDeniedAndRestrictedNeverPromptOrRead' started at 2026-10-09 20:58:06.094
+Test Case 'PhoneContactSearchTests.testContactsDeniedAndRestrictedNeverPromptOrRead' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsExistingAuthorizationDoesNotPromptOrReadDuringPreparation' started at 2026-10-09 20:58:06.094
+Test Case 'PhoneContactSearchTests.testContactsExistingAuthorizationDoesNotPromptOrReadDuringPreparation' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsFullToLimitedDuringReadDiscardsPreviouslyAccessibleRows' started at 2026-10-09 20:58:06.094
+Test Case 'PhoneContactSearchTests.testContactsFullToLimitedDuringReadDiscardsPreviouslyAccessibleRows' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsIgnoresBlankNumbersAndUsesFallbackNameAndType' started at 2026-10-09 20:58:06.095
+Test Case 'PhoneContactSearchTests.testContactsIgnoresBlankNumbersAndUsesFallbackNameAndType' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsKeepsFiftySortedPhoneRowsAcrossEntireEnumeration' started at 2026-10-09 20:58:06.095
+Test Case 'PhoneContactSearchTests.testContactsKeepsFiftySortedPhoneRowsAcrossEntireEnumeration' passed (0.008 seconds)
+Test Case 'PhoneContactSearchTests.testContactsLimitedAccessUsesOnlyReturnedContactsWithoutExpandingPermission' started at 2026-10-09 20:58:06.102
+Test Case 'PhoneContactSearchTests.testContactsLimitedAccessUsesOnlyReturnedContactsWithoutExpandingPermission' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsNativeEnumerationErrorCannotBecomeEmptySuccess' started at 2026-10-09 20:58:06.103
+Test Case 'PhoneContactSearchTests.testContactsNativeEnumerationErrorCannotBecomeEmptySuccess' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsRevocationDuringEnumerationDropsResults' started at 2026-10-09 20:58:06.103
+Test Case 'PhoneContactSearchTests.testContactsRevocationDuringEnumerationDropsResults' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsStoreChangeDuringReadDiscardsStaleSelection' started at 2026-10-09 20:58:06.103
+Test Case 'PhoneContactSearchTests.testContactsStoreChangeDuringReadDiscardsStaleSelection' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsSubstringSearchRetainsPhoneLabelsAndRequestsNoUnrelatedFields' started at 2026-10-09 20:58:06.103
+Test Case 'PhoneContactSearchTests.testContactsSubstringSearchRetainsPhoneLabelsAndRequestsNoUnrelatedFields' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsUndeterminedRequestsOnceAndRechecksActualAuthorization' started at 2026-10-09 20:58:06.104
+Test Case 'PhoneContactSearchTests.testContactsUndeterminedRequestsOnceAndRechecksActualAuthorization' passed (0.0 seconds)
+Test Case 'PhoneContactSearchTests.testContactsWorkerCancellationStopsEnumerationAndDiscardsResults' started at 2026-10-09 20:58:06.104
+Test Case 'PhoneContactSearchTests.testContactsWorkerCancellationStopsEnumerationAndDiscardsResults' passed (0.0 seconds)
+Test Suite 'PhoneContactSearchTests' passed at 2026-10-09 20:58:06.104
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:58:06.104
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:58:06.104
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

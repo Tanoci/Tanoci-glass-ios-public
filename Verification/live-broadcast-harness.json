@@ -1,0 +1,44 @@
+{
+  "recordedAtUTC": "2026-10-09T20:50:22.972166+00:00",
+  "testsExecuted": 55,
+  "failures": 0,
+  "scope": "Exact App LiveBroadcastModel compiled/executed on Windows with mock video, HFP, RTMPS and Combine. Tests orchestration, first readiness/preflight, no synthetic success, generation cancellation, preview protection and retirement. No Apple SDK typecheck, native media, RTMPS connection, UI or background runtime verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/LiveBroadcastModel.swift",
+      "sha256": "d02e45f6a6ee6d3e9277f489a05572f4ddba17c037b343734134f93e620e2005"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveBroadcastPreflight.swift",
+      "sha256": "04bc6acf32570b8701c32a9d75d4c57c2a008a9f7ae3d33d487fa5c5c312af08"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveHFPAudio.swift",
+      "sha256": "463da60233d6c7107d85fa46d7c230569d604b98fe64551683366d1f8d8edb75"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveFacePrivacy.swift",
+      "sha256": "8cae6d39c15a73b02ad8e8f8505a49c71f3c8706b4526bc86a18fa69521bd5e3"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveStreamTarget.swift",
+      "sha256": "1d491c2a7384cbf347ca2062d32160aa71fe8325d015eac4b74703f12a51a493"
+    },
+    {
+      "path": "Sources/TanosiCore/AppFeatures.swift",
+      "sha256": "39b5cf5242fe69f2b562247f72d4382958f5e044d10f06e9683937a7aa32308f"
+    },
+    {
+      "path": "Verification/live-broadcast-harness/gallery-combine-stub.swift",
+      "sha256": "1410662c57cd730d61c5fe3e0a3e421970c2d2dccc7b57b979ee80fd3bde4828"
+    },
+    {
+      "path": "Verification/live-broadcast-harness/live-broadcast-stubs.swift",
+      "sha256": "73c71bb7a3b9c68121134882bdac62099abcd2d69b03dc41829861e106267962"
+    },
+    {
+      "path": "Verification/live-broadcast-harness/live-broadcast-tests.swift",
+      "sha256": "1e7185e2f371ee7f432b823b16e51cd16c35ad4a41876ac4c4b2ac86eed4558e"
+    }
+  ]
+}

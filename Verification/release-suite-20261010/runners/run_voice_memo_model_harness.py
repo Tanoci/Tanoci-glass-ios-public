@@ -1,0 +1,42 @@
+from harness_copy import copy_if_changed
+from pathlib import Path
+import subprocess,shutil,hashlib,json,re
+from datetime import datetime,timezone
+scope={'__file__':str(Path('work/run_core_tests.py').resolve())}
+exec(compile(Path('work/run_core_tests.py').read_text(encoding='utf-8').split('records=[]')[0],'work/run_core_tests.py','exec'),scope,scope)
+product=scope['product'];scratch=Path('work/voice-memo-check').resolve();scratch.mkdir(exist_ok=True)
+shutil.copytree(product/'Sources/TanosiCore',scratch/'Sources/TanosiCore',dirs_exist_ok=True)
+core_files=list(sorted((product/'Sources').rglob('*.swift')))
+sources=[product/'App/Services/VoiceMemoRecorderModel.swift',product/'App/Platform/VoiceMemoSaveWindow.swift']
+fixtures=[('voice-memo-model-stubs.swift','Sources/VoiceMemoModelHarness/Stubs.swift'),
+    ('gallery-combine-stub.swift','Sources/Combine/Combine.swift'),('voice-memo-uikit.swift','Sources/UIKit/UIKit.swift'),
+    ('voice-memo-model-tests.swift','Tests/VoiceMemoModelHarnessTests/Tests.swift')]
+copies=[(p,scratch/'Sources/VoiceMemoModelHarness'/p.name) for p in sources]+[(Path('work')/a,scratch/b) for a,b in fixtures]
+for a,b in copies:b.parent.mkdir(parents=True,exist_ok=True);copy_if_changed(a,b)
+(scratch/'Package.swift').write_text('''// swift-tools-version: 5.9
+import PackageDescription
+let package=Package(name:"VoiceMemoCheck",targets:[.target(name:"TanosiCore"),.target(name:"Combine"),.target(name:"UIKit"),
+.target(name:"VoiceMemoModelHarness",dependencies:["TanosiCore","Combine","UIKit"]),
+.testTarget(name:"VoiceMemoModelHarnessTests",dependencies:["TanosiCore","VoiceMemoModelHarness","Combine","UIKit"])])
+''',encoding='utf-8')
+command=[str(scope['binpath']/'swift.exe'),'test','--package-path',str(scratch),'--cache-path',str(scratch/'cache'),'--jobs','2',
+    '-Xswiftc','-vfsoverlay','-Xswiftc',str(scope['overlay']),'-Xcc','-D_WINSOCKAPI_']
+process=subprocess.Popen(command,env=scope['env'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+logpath=Path('work/voice-memo-model-harness.log')
+with logpath.open('wb') as log:
+    for raw in process.stdout:
+        log.write(raw);log.flush();line=raw.decode('utf-8',errors='replace').strip()
+        if any(x in line for x in ['error:','Fatal error','Executed','Build complete']):print(line,flush=True)
+result=process.wait();log=logpath.read_text(encoding='utf-8',errors='replace')
+if result:raise SystemExit(result)
+count=len(re.findall(r'func test\w+\(',Path('work/voice-memo-model-tests.swift').read_text(encoding='utf-8')))
+assert f'Executed {count} tests, with 0 failures' in log
+assert all(a.read_bytes()==b.read_bytes() for a,b in copies)
+verification=product/'Verification/voice-memo-model-harness';verification.mkdir(exist_ok=True)
+files=[*sources,*core_files]
+for name,_ in fixtures:
+    target=verification/name;copy_if_changed(Path('work')/name,target);files.append(target)
+record=dict(recordedAtUTC=datetime.now(timezone.utc).isoformat(),testsExecuted=count,failures=0,
+    scope='Exact App VoiceMemoRecorderModel and VoiceMemoSaveWindow with real Core stores, non-cryptographic digest, mock Combine/UIKit/audio/summary. Isolated Windows build; lifecycle/expiration/file preservation tests. No actual AVFoundation/Speech/UIKit typecheck, background execution, locked-device protection, AAC encoding, Apple servers or native model inference.',
+    sourceFiles=[dict(path=p.relative_to(product).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in files])
+(product/'Verification/voice-memo-model-harness.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')

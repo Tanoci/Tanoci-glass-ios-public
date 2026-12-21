@@ -1,0 +1,25 @@
+{
+  "name": "tanosi-functions",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint --ext .ts src"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.1.0",
+    "google-auth-library": "^10.6.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.18.0",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

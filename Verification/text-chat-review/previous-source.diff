@@ -1,0 +1,886 @@
+--- button-checkpoint/App/Platform/ConversationAudioRouter.swift
+
++++ text-chat/App/Platform/ConversationAudioRouter.swift
+
+@@ -18,9 +18,9 @@
+
+     var fromGlasses: Bool { if case .glasses = selected { return true }; return false }
+     var requiresEchoSuppression: Bool { fromGlasses || glassesExpected || phone.outputNeedsResolution }
+     var canChoosePhoneOutput: Bool { choosingOutput && !fromGlasses && !glassesExpected }
+-    var inputEchoTailUntil: Double { fromGlasses ? glasses.inputResumeAfter : phone.inputResumeAfter }
+-    var isPlaying: Bool { promoting || (fromGlasses ? glasses.isPlaying : phone.isPlaying) }
+-    var availablePlaybackBytes: Int { fromGlasses ? glasses.availablePlaybackBytes : phone.availablePlaybackBytes }
++    var inputEchoTailUntil: Double { fromGlasses || textOutputOnly ? glasses.inputResumeAfter : phone.inputResumeAfter }
++    var isPlaying: Bool { promoting || (fromGlasses || textOutputOnly ? glasses.isPlaying : phone.isPlaying) }
++    var availablePlaybackBytes: Int { fromGlasses || textOutputOnly ? glasses.availablePlaybackBytes : phone.availablePlaybackBytes }
+     var inputReady: Bool { !promoting && (fromGlasses ? input?.phase == .active && !toolPaused : started) }
+     var allowsBorrowedOutput: Bool { inputReady && !phone.outputNeedsResolution }
+     var inputSuspended: Bool { toolPaused }
+@@ -34,6 +34,7 @@
+
+     private var input: MainConversationGlassesInput?
+     private var uid: String?
+     private var started = false, toolPaused = false, suppressed = false
++    private var textOutputOnly = false
+     private var glassesExpected = false, promoting = false
+     private var generation = UUID()
+     private var receive: (@MainActor (Data)->Void)?, failure: (@MainActor (VoiceFailure)->Void)?
+@@ -220,6 +221,27 @@
+
+             throw error
+         }
+     }
++    /// Text replies use only playback; no microphone permission, SDK capture,
++    /// input node or tap is requested. Attribution is frozen for each answer.
++    func beginTextResponse(onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
++        guard !started, !promoting, input == nil, startupNotice.retired else { throw VoiceFailure.busy }
++        let ticket = generation
++        textOutputOnly = true; promoting = true
++        defer { if generation == ticket { promoting = false; onChange?() } }
++        while !glasses.stop() { try await Task.sleep(nanoseconds:100_000_000); try requireCurrent(ticket) }
++        try requireCurrent(ticket)
++        let hasCandidate = AVAudioSession.sharedInstance().currentRoute.outputs.contains { $0.portType == .bluetoothA2DP }
++        if glassesExpected || link() != .phone || hasCandidate {
++            glassesExpected = true
++            let route = AVAudioSession.sharedInstance().currentRoute.outputs
++            let stillAttributed = uid != nil && route.count == 1 && route[0].portType == .bluetoothA2DP && route[0].uid == uid
++            if !stillAttributed { uid = try await chooseOutput(ticket:ticket,responseBoundary:true) }
++            try requireCurrent(ticket)
++            guard let uid else { throw VoiceFailure.audioUnavailable }
++            try await glasses.start(outputUID:uid,onFailure:onFailure)
++        } else { try await glasses.startPhone(onFailure:onFailure) }
++        try requireCurrent(ticket)
++    }
+     func suspendForTools(_ calls: [OmniToolCall]) async throws {
+         guard fromGlasses, let input, calls.contains(where:{call in
+             if call.name == "inspect_view" { return true }
+@@ -231,8 +253,8 @@
+
+         await input.suspend(); try requireCurrent(ticket)
+     }
+     func suppressMicrophone(_ value: Bool) { suppressed = value; phone.suppressMicrophone(value); input?.suppress(value) }
+-    func play(_ data: Data) throws { if fromGlasses { try glasses.play(data) } else { try phone.play(data) } }
+-    func interruptOutput() { if fromGlasses { glasses.interruptOutput() } else { phone.interruptOutput() } }
++    func play(_ data: Data) throws { if fromGlasses || textOutputOnly { try glasses.play(data) } else { try phone.play(data) } }
++    func interruptOutput() { if fromGlasses || textOutputOnly { glasses.interruptOutput() } else { phone.interruptOutput() } }
+     func stopDevicesKeepingSession() {
+         generation = UUID(); receive = nil; failure = nil; started = false; toolPaused = false; promoting = false
+         finishChoice(.failure(CancellationError()))
+@@ -247,7 +269,7 @@
+
+         if let ticket = choiceGeneration { _ = releaseChoice(ticket:ticket) }
+         let phoneClosed = phone.stop(), glassesClosed = glasses.stop()
+         guard phoneClosed, glassesClosed, startupNotice.retired, !choiceOwnsSession, choiceRetirement == nil, inputRetirement == nil else { return false }
+-        selected = .phone; uid = nil; suppressed = false; glassesExpected = false; onChange?(); return true
++        selected = .phone; uid = nil; suppressed = false; glassesExpected = false; textOutputOnly = false; onChange?(); return true
+     }
+     private func requireCurrent(_ ticket: UUID) throws {
+         try Task.checkCancellation(); guard generation == ticket else { throw VoiceFailure.interrupted }
+--- button-checkpoint/App/Platform/ConversationGlassesOutput.swift
+
++++ text-chat/App/Platform/ConversationGlassesOutput.swift
+
+@@ -22,8 +22,15 @@
+
+     var availablePlaybackBytes: Int { max(0,192_000-queuedBytes) }
+ 
+     func start(outputUID: String,onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
++        guard !outputUID.isEmpty, outputUID.utf8.count <= 1024 else { throw VoiceFailure.audioUnavailable }
++        try await startResolved(outputUID:outputUID,onFailure:onFailure)
++    }
++    /// Playback-only text reply. A non-speaker OS route is never substituted.
++    func startPhone(onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
++        try await startResolved(outputUID:nil,onFailure:onFailure)
++    }
++    private func startResolved(outputUID: String?,onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
+         guard phase == .idle, !ownsSession else { throw VoiceFailure.busy }
+-        guard !outputUID.isEmpty, outputUID.utf8.count <= 1024 else { throw VoiceFailure.audioUnavailable }
+         try Task.checkCancellation()
+         phase = .preparing; generation = UUID(); let ticket = generation
+         self.outputUID = outputUID; self.onFailure = onFailure
+@@ -111,8 +118,9 @@
+
+         outputUID = nil; phase = .idle; return true
+     }
+     private var routeMatches: Bool {
+-        guard ownsSession, let outputUID else { return false }
++        guard ownsSession else { return false }
+         let outputs = AVAudioSession.sharedInstance().currentRoute.outputs
++        if outputUID == nil { return outputs.count == 1 && outputs[0].portType == .builtInSpeaker }
+         return outputs.count == 1 && outputs[0].portType == .bluetoothA2DP && outputs[0].uid == outputUID
+     }
+     private func requireCurrent(_ ticket: UUID) throws {
+--- button-checkpoint/App/RootView.swift
+
++++ text-chat/App/RootView.swift
+
+@@ -170,6 +170,12 @@
+
+     @ObservedObject var model: AppModel
+     @ObservedObject var voice: LiveVoiceConversation
+     @State private var sourcesExpanded = false
++    @State private var selectedChat = false
++    @State private var chatDraft = ""
++    @State private var chatReplyAudio = false
++    @State private var showChatSwitchConfirmation = false
++    @State private var keyboardVisible = false
++    @FocusState private var composerFocused: Bool
+     @Environment(\.openURL) private var openURL
+     @Environment(\.scenePhase) private var scenePhase
+     let openSettings: () -> Void
+@@ -177,8 +183,27 @@
+
+     private var active: Bool {
+         model.demoEnabled ? (model.conversation != .idle && model.conversation != .failed) : voice.isRunning
+     }
++    private var chatMode: Bool { active ? voice.textInput : selectedChat }
++    private var composerAction: ConversationTextInput.Action {
++        ConversationTextInput.action(draft:chatDraft,foreground:scenePhase == .active && !model.demoEnabled,
++            active:active,textInput:voice.textInput,ready:voice.textReady,reconnecting:voice.phase == .reconnecting,pending:voice.textPending)
++    }
++    private func startChat() { selectedChat = true; voice.startTextChat(speakReplies:chatReplyAudio) }
++    private func selectChat(_ typed: Bool) {
++        guard scenePhase == .active else { return }
++        selectedChat = typed
++        Task { await voice.switchInputMode(typed:typed,speakReplies:chatReplyAudio) }
++    }
++    private func sendChat() {
++        switch composerAction {
++        case .connect: startChat()
++        case .confirmVoiceSwitch: showChatSwitchConfirmation = true
++        case .send: if voice.submitText(chatDraft) { chatDraft = "" }
++        case .disabled: break
++        }
++    }
+     var body: some View {
+-        VStack(alignment: .leading, spacing: 12) {
++        VStack(alignment: .leading, spacing: keyboardVisible ? 6 : 12) {
+             HStack {
+                 VStack(alignment: .leading, spacing: 2) {
+                     Text("AI 대화").font(.system(size: 24))
+@@ -194,11 +219,20 @@
+
+                         .frame(width: 24, height: 24).frame(width: 48, height: 48)
+                 }.accessibilityLabel("대화 설정").disabled(active)
+             }
++            if !model.demoEnabled && !keyboardVisible {
++                HStack(spacing:8) {
++                    Button("음성 대화") { selectChat(false) }.frame(maxWidth:.infinity).disabled(!chatMode)
++                    Button("텍스트 채팅") {
++                        if active && !voice.textInput { showChatSwitchConfirmation = true }
++                        else { selectChat(true) }
++                    }.frame(maxWidth:.infinity).disabled(chatMode)
++                }.buttonStyle(.bordered).disabled(scenePhase != .active)
++            }
+             if voice.lines.isEmpty || model.demoEnabled {
+                 Spacer(minLength: 16)
+                 VStack(spacing: 8) {
+                     MaterialIcon(icon: .mic).foregroundStyle(TanosiTheme.primary).frame(width: 40, height: 40)
+-                    Text("편하게 말씀해 주세요").font(.system(size: 17, weight: .semibold))
++                    Text(chatMode ? "메시지를 입력해 주세요" : "편하게 말씀해 주세요").font(.system(size: 17, weight: .semibold))
+                     Text("궁금한 것부터 주변 맛집까지").font(.system(size: 14)).foregroundStyle(TanosiTheme.muted)
+                 }.frame(maxWidth: .infinity)
+                 Spacer(minLength: 16)
+@@ -223,7 +257,7 @@
+
+                     }
+                 }.frame(maxHeight: .infinity)
+             }
+-            if !model.demoEnabled && !voice.searchSources.isEmpty {
++            if !model.demoEnabled && !voice.searchSources.isEmpty && !keyboardVisible {
+                 Button("답변 출처 \(voice.searchSources.count)개") { sourcesExpanded.toggle() }
+                     .font(.system(size:14))
+                 if sourcesExpanded {
+@@ -260,8 +294,8 @@
+
+             }
+             Text(model.demoEnabled ? model.message : voice.message)
+                 .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+-            if !active && !model.demoEnabled {
+-                Text("시작하면 연결된 안경 또는 휴대폰의 음성을 Alibaba 싱가포르 AI로 전송합니다. 회의 질문에는 저장된 날짜·제목·요약도 전달할 수 있습니다. 앱을 벗어나거나 종료하면 멈춥니다. 검색 요청은 공개 검색어를 검색 서비스로 보내며, 주변 검색은 허용된 위치를 해당 조회에만 사용합니다. 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문도 같은 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다.")
++            if !active && !model.demoEnabled && !keyboardVisible {
++                Text("음성 대화는 연결된 안경 또는 휴대폰의 음성을, 텍스트 채팅은 전송한 질문을 Alibaba 싱가포르 AI로 보냅니다. 회의 질문에는 저장된 날짜·제목·요약도 전달할 수 있습니다. 앱을 벗어나거나 종료하면 멈춥니다. 검색 요청은 공개 검색어를 검색 서비스로 보내며, 주변 검색은 허용된 위치를 해당 조회에만 사용합니다. 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문도 같은 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다.")
+                     .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+             }
+             if model.demoEnabled {
+@@ -277,21 +311,48 @@
+
+                     } else { voice.prepareNearbyLocation() }
+                 }.font(.system(size:14)).padding(.vertical,8).disabled(active || voice.preparingNearbyLocation)
+             }
++            if !model.demoEnabled {
++                if chatMode && !keyboardVisible {
++                    Toggle("답변 음성 읽기",isOn:Binding(get:{ active ? voice.speakTextReplies : chatReplyAudio },set:{ value in
++                        if !active || voice.setTextReplyAudio(value) { chatReplyAudio = value }
++                    })).font(.system(size:14)).disabled(voice.textPending)
++                }
++                HStack(alignment:.bottom,spacing:8) {
++                    TextField("궁금한 내용을 입력하세요",text:Binding(get:{chatDraft},set:{ if $0.utf16.count <= ConversationTextInput.maximumCharacters { chatDraft = $0 } }),axis:.vertical)
++                        .lineLimit(1...3).textFieldStyle(.roundedBorder).focused($composerFocused)
++                        .accessibilityLabel("질문 직접 입력").submitLabel(.send).onSubmit(sendChat)
++                        .disabled(scenePhase != .active || voice.textPending)
++                    Button(composerAction == .connect ? "채팅 연결" : composerAction == .confirmVoiceSwitch ? "채팅 전환" : "전송",action:sendChat)
++                        .disabled(composerAction == .disabled)
++                }
++                if !active || !voice.textInput || !voice.textReady {
++                    Text(active && !voice.textInput ? "음성 중에도 입력할 수 있어요. 채팅 전환 시 음성 대화를 종료해요." : "채팅에 연결한 뒤 전송을 눌러 주세요. 입력한 글은 자동 전송하지 않아요.")
++                        .font(.system(size:12)).foregroundStyle(TanosiTheme.muted)
++                }
++            }
+             Button {
+                 if active { model.stopConversation(); voice.stop() }
+                 else if model.demoEnabled && model.connection.audio == .connected { model.startConversation() }
+                 else if model.demoEnabled { openFeature("안경 연결 체험") }
++                else if selectedChat { startChat() }
+                 else { voice.start() }
+             } label: {
+                 HStack(spacing: 8) {
+                     MaterialIcon(icon: active ? .stop : .mic).frame(width: 24, height: 24)
+-                    Text(active ? "대화 종료" : "대화 시작")
++                    Text(active ? (voice.textInput && voice.textPending ? "답변 중단 · 채팅 종료" : "대화 종료") : (selectedChat ? "채팅 연결" : "대화 시작"))
+                 }
+             }.buttonStyle(TanosiPrimaryButtonStyle()).accessibilityIdentifier("conversation-action")
+         }.padding(.horizontal, 20).padding(.vertical, 12)
+             .onChange(of:voice.searchSources) { _,_ in sourcesExpanded = false }
++            .alert("입력 대화로 전환할까요?",isPresented:$showChatSwitchConfirmation) {
++                Button("음성 종료 후 채팅") { selectChat(true) }
++                Button("취소",role:.cancel) { }
++            } message: { Text("현재 음성 대화와 진행 중인 답변을 종료하고 채팅에 연결해요. 입력한 글은 유지되며, 연결 후 전송을 누르면 보냅니다.") }
++            .onReceive(NotificationCenter.default.publisher(for:UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
++            .onReceive(NotificationCenter.default.publisher(for:UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
+             .task { if !model.demoEnabled { await voice.refreshNearbyLocationState() } }
+             .onChange(of:scenePhase) { _,phase in
++                if phase != .active { showChatSwitchConfirmation = false }
+                 if phase == .active && !model.demoEnabled { Task { await voice.refreshNearbyLocationState() } }
+             }
+     }
+--- button-checkpoint/App/Services/LiveVoiceConversation.swift
+
++++ text-chat/App/Services/LiveVoiceConversation.swift
+
+@@ -19,6 +19,10 @@
+
+     @Published private(set) var choosingOutput = false
+     @Published private(set) var outputCandidate: ConversationOutputCandidate?
+     @Published private(set) var canChoosePhoneOutput = false
++    @Published private(set) var textInput = false
++    @Published private(set) var speakTextReplies = false
++    @Published private(set) var textPending = false
++    var textReady: Bool { textInput && phase == .active && machine.ready }
+     @Published private(set) var audioRouteLabel = "폰 마이크 · 폰 스피커"
+     var isRunning: Bool { phase == .preparing || phase == .active || phase == .reconnecting }
+     private let audio: ConversationAudioRouter
+@@ -104,13 +108,62 @@
+
+             self.choosingOutput = self.audio.choosingOutput
+             self.outputCandidate = self.audio.candidate
+             self.canChoosePhoneOutput = self.audio.canChoosePhoneOutput
+-            self.audioRouteLabel = self.audio.routeLabel
++            self.audioRouteLabel = self.textInput ? "텍스트 채팅" : self.audio.routeLabel
+             if self.choosingOutput { self.message = "안경으로 소리를 보낼 기기를 선택해 주세요." }
+         }
+         personalization?.onInvalidated = { [weak self] in self?.stopForPersonalizationChange() }
+     }
+     func start() { start(buttonOwner:nil) }
+-    private func start(buttonOwner: UUID?) {
++    func startTextChat(speakReplies: Bool = false) { start(buttonOwner:nil,typed:true,speakReplies:speakReplies) }
++    func switchInputMode(typed: Bool,speakReplies: Bool = false) async {
++        let restart = isRunning
++        terminate(failure:nil); let ticket = generation
++        await cleanup?.value; await buttonRetirement?.value
++        while navigationHeld, generation == ticket, !Task.isCancelled {
++            do { try await Task.sleep(nanoseconds:20_000_000) } catch { return }
++        }
++        await cleanup?.value
++        guard restart, generation == ticket, !Task.isCancelled else { return }
++        start(buttonOwner:nil,typed:typed,speakReplies:speakReplies)
++    }
++    @discardableResult func setTextReplyAudio(_ enabled: Bool) -> Bool {
++        guard textInput, isRunning, !textPending, !machine.turnInProgress, !audio.isPlaying,
++              !navigationHeld, !walkingAudio.busy, cleanup == nil else { return false }
++        if enabled == speakTextReplies { return true }
++        if enabled {
++            do { lease = try activities.acquire(.conversation,resources:[.speaker]) } catch { return false }
++        } else {
++            guard audio.stop() else { terminate(failure:.audioUnavailable); return false }
++            releaseAudioLease()
++        }
++        speakTextReplies = enabled
++        return true
++    }
++    @discardableResult func submitText(_ value: String) -> Bool {
++        guard textReady, !textPending, !machine.turnInProgress, !audio.isPlaying, receiptPlayback == nil,
++              !navigationHeld, !walkingAudio.busy, checkPersonalizationConsent(), let socket else { return false }
++        guard ConversationTextInput.normalize(value) != nil else { return false }
++        do {
++            machine.communicationPending = communicationPending()
++            machine.searchPriorUserTurns = searchConversation?.guardPriorUserTurns ?? []
++            let actions = try machine.submitText(value,itemID:"typed-"+UUID().uuidString.lowercased())
++            let messages = actions.compactMap { if case .send(let value) = $0 { return value }; return nil }
++            try outbound.appendBatch(messages)
++            featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession()
++            textPending = true; searchSources = []
++            for action in actions {
++                liveness.observe(action,now:WalkingClock.milliseconds)
++                if case .inputText(let id,let text) = action { updateLine(id:transport.uuidString+"-user-"+id,user:true,text:text) }
++            }
++            weatherConversation?.receive(actions,from:machine,playbackBusy:false)
++            searchConversation?.receive(from:machine)
++            conversationMemory?.receive(actions,from:machine,playbackBusy:false,communicationPending:communicationPending())
++            message = "답변 준비 중이에요."
++            startWriter(socket:socket,ticket:generation)
++            return true
++        } catch { terminate(failure:.network); return false }
++    }
++    private func start(buttonOwner: UUID?,typed: Bool = false,speakReplies: Bool = false) {
+         guard !isRunning else { return }
+         guard !preparingNearbyLocation else { message = "위치 확인이 끝나면 대화를 시작해 주세요."; return }
+         guard !communicationUI.busy else { message = "전화·문자 화면의 처리가 끝나면 다시 시작해 주세요."; return }
+@@ -123,13 +176,15 @@
+
+         terminate(failure: nil)
+         searchSources = []
+         guard cleanup == nil else { return }
+-        do { lease = try activities.acquire(.conversation, resources: [.microphone, .speaker]) }
++        do { if !typed || speakReplies { lease = try activities.acquire(.conversation, resources: typed ? [.speaker] : [.microphone, .speaker]) } }
+         catch { terminate(failure: .busy); return }
+         // Freeze preview once, before any permission/restore suspension. Android
+         // previews never declare tools or read persistent conversation/profile.
+-        let preview = buttonOwner == nil && personalizationPreview()
++        let preview = !typed && buttonOwner == nil && personalizationPreview()
++        textInput = typed; speakTextReplies = typed && speakReplies; textPending = false
++        if typed { audioRouteLabel = "텍스트 채팅" }
+         self.buttonOwner = buttonOwner; buttonPrepared = false
+-        announceStartup = !preview && buttonOwner == nil
++        announceStartup = !typed && !preview && buttonOwner == nil
+         if buttonOwner != nil { awaitingRecoveredSpeech = true }
+         let ticket = generation
+         quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+@@ -138,7 +193,7 @@
+
+         startup = Task { [weak self] in
+             guard let self else { return }
+             do {
+-                try await self.audio.prepare()
++                if !typed { try await self.audio.prepare() }
+                 guard self.generation == ticket, !Task.isCancelled else { return }
+                 self.buttonPrepared = true
+                 self.message = "대화를 준비하고 있어요."
+@@ -156,7 +211,7 @@
+
+                     self.toolExecutor = try factory(personal)
+                 } else { self.toolExecutor = preview ? nil : self.baseToolExecutor }
+                 guard self.checkPersonalizationConsent() else { return }
+-                self.machine = OmniProtocol(tools:self.toolExecutor?.configuration,pastConversation:self.conversationMemory?.reference ?? "")
++                self.machine = OmniProtocol(tools:self.toolExecutor?.configuration,pastConversation:self.conversationMemory?.reference ?? "",textInput:typed)
+             } catch {
+                 if self.generation == ticket { self.terminate(failure:error as? VoiceFailure ?? .interrupted) }; return
+             }
+@@ -322,6 +377,11 @@
+
+                     switch action {
+                     case .send(let text): try enqueue(text, ticket: ticket)
+                     case .ready:
++                        if textInput {
++                            deadline?.cancel(); deadline = nil; connectionDeadline = nil
++                            phase = .active; message = "메시지를 입력해 주세요."
++                            continue
++                        }
+                         if phase == .reconnecting {
+                             guard let lease, activities.owns(lease), !walkingAudio.busy,
+                                   let captureID = inputWatch?.captureID else { throw VoiceFailure.busy }
+@@ -355,12 +415,12 @@
+
+                         deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                     case .audio(_, let pcm):
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+-                        try audio.play(pcm)
++                        if !textInput || speakTextReplies { try audio.play(pcm) }
+                     case .interruptOutput: receiptPlayback?.cancel(); receiptPlayback=nil; audio.interruptOutput()
+                     case .responseProgress: break
+                     case .verifiedReceiptAudio(_, let packets):
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+-                        beginReceiptPlayback(packets,ticket:ticket,transportID:transportID)
++                        if !textInput || speakTextReplies { beginReceiptPlayback(packets,ticket:ticket,transportID:transportID) }
+                     case .receiptRejected(let text): featureTools?.cancelPending();message=text
+                     case .inputText(let id, let text): updateLine(id: transportID.uuidString + "-user-" + id, user: true, text: text)
+                     case .outputText(let id, let text): updateLine(id: transportID.uuidString + "-assistant-" + id, user: false, text: text)
+@@ -375,7 +435,14 @@
+
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                         await captureWork?.value
+                         guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+-                        try await audio.beginResponse()
++                        if textInput {
++                            if speakTextReplies {
++                                try await audio.beginTextResponse { [weak self] failure in
++                                    guard let self, self.generation == ticket, self.transport == transportID else { return }
++                                    self.terminate(failure:failure)
++                                }
++                            }
++                        } else { try await audio.beginResponse() }
+                         guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                         message = "답변 준비 중이에요."
+                     case .speechStopped: message = "답변 준비 중이에요."
+@@ -387,6 +454,7 @@
+
+                     }
+                 }
+                 conversationMemory?.poll(playbackBusy:audio.isPlaying || receiptPlayback != nil)
++                refreshTextPending()
+             }
+         } catch {
+             if generation == ticket, transport == transportID { terminate(failure: error as? VoiceFailure ?? .network) }
+@@ -607,6 +675,7 @@
+
+         }
+     }
+     private func resumeInputAfterTools(ticket: UUID) {
++        guard !textInput else { return }
+         guard buttonOwner == nil else { return }
+         guard phase == .active, audio.needsResume, captureWork == nil, toolWork == nil,
+               receiptPlayback == nil, !machine.turnInProgress, writer == nil, outbound.first == nil,
+@@ -614,6 +683,7 @@
+
+         scheduleCapture(ticket:ticket,resumed:true)
+     }
+     private func checkMicrophoneInput(ticket: UUID) -> Bool {
++        guard !textInput else { return true }
+         guard buttonOwner == nil else { return true }
+         // A native SDK restart can take seconds. Keep heartbeat supervision alive
+         // without consuming/resetting the watchdog's one permitted capture retry.
+@@ -632,6 +702,7 @@
+
+         }
+     }
+     private func beginIdleRecovery(ticket: UUID) -> Bool {
++        guard !textInput else { return false }
+         guard buttonOwner == nil, buttonWork == nil, phase == .active, audio.inputReady, captureWork == nil, receiptPlayback == nil, let lease,
+               liveness.beginIdleRecovery(now: WalkingClock.milliseconds,
+                   quiet: quietWindow.allowsCue(at: WalkingClock.seconds,
+@@ -685,6 +756,7 @@
+
+                     socket: socket, ticket: ticket, transportID: transportID)
+                 if self.generation == ticket, self.transport == transportID {
+                     self.conversationMemory?.poll(playbackBusy:self.audio.isPlaying || self.receiptPlayback != nil)
++                    self.refreshTextPending()
+                     _ = self.glassesInputAllowed()
+                     self.completeScreenHandoff()
+                     if self.generation == ticket { self.resumeInputAfterTools(ticket:ticket) }
+@@ -712,6 +784,12 @@
+
+         guard !text.isEmpty else { if !user { lines.removeAll { $0.id == id } }; return }
+         if let index = lines.firstIndex(where: { $0.id == id }) { lines[index].text = text }
+         else { lines.append(VoiceLine(id: id, user: user, text: text)); if lines.count > 50 { lines.removeFirst() } }
++    }
++    private func refreshTextPending() {
++        guard textInput else { return }
++        textPending = machine.turnInProgress || toolWork != nil || receiptPlayback != nil || audio.isPlaying ||
++            (speakTextReplies && WalkingClock.seconds < audio.inputEchoTailUntil)
++        if !textPending, phase == .active { message = "메시지를 입력해 주세요." }
+     }
+     private func terminate(failure: VoiceFailure?) {
+         let usedGlasses = audio.fromGlasses
+@@ -737,6 +815,7 @@
+
+         walkingAudio.detach(owner: generation)
+         generation = UUID(); transport = UUID(); liveness.close()
+         announceStartup = false
++        textInput = false; speakTextReplies = false; textPending = false
+         awaitingRecoveredSpeech = false; transportHasSentAudio = false; transportAudioInFlight = false
+         inputWatch?.close(); inputWatch = nil
+         captureWork?.cancel(); captureWork = nil; captureRecheckAfter = 0; glassesInputAfter = 0
+--- button-checkpoint/Sources/TanosiCore/ConversationTextInput.swift
+
++++ text-chat/Sources/TanosiCore/ConversationTextInput.swift
+
+@@ -0,0 +1,23 @@
+
++import Foundation
++
++/// Exact Android typed intent: UTF-16 bound, no truncation or hidden controls.
++public enum ConversationTextInput {
++    public static let maximumCharacters = 4_000
++    public static func normalize(_ value: String) -> String? {
++        let text = value.trimmingCharacters(in: .whitespacesAndNewlines)
++        guard !text.isEmpty, text.utf16.count <= maximumCharacters,
++              !text.unicodeScalars.contains(where: {
++                  ($0.value < 32 || (127...159).contains($0.value)) && $0.value != 10 && $0.value != 9
++              }) else { return nil }
++        return text
++    }
++    public enum Action: Equatable, Sendable { case disabled, connect, confirmVoiceSwitch, send }
++    public static func action(draft: String, foreground: Bool, active: Bool,
++                              textInput: Bool, ready: Bool, reconnecting: Bool, pending: Bool) -> Action {
++        guard foreground, normalize(draft) != nil else { return .disabled }
++        guard active else { return .connect }
++        guard textInput else { return .confirmVoiceSwitch }
++        guard ready, !reconnecting, !pending else { return .disabled }
++        return .send
++    }
++}
+--- button-checkpoint/Sources/TanosiCore/OmniProtocol.swift
+
++++ text-chat/Sources/TanosiCore/OmniProtocol.swift
+
+@@ -80,10 +80,31 @@
+
+     }
+     private let toolConfiguration: OmniToolConfiguration?
+     private let pastConversation: String
++    private let textInput: Bool
+     private var tools: OmniToolExchange
+-    public init(tools configuration: OmniToolConfiguration? = nil, pastConversation: String = "") {
++    public init(tools configuration: OmniToolConfiguration? = nil, pastConversation: String = "", textInput: Bool = false) {
+         toolConfiguration = configuration; tools = OmniToolExchange(names: configuration?.names ?? [])
+         self.pastConversation = ConversationMemorySnapshot.reference(pastConversation)
++        self.textInput = textInput
++    }
++
++    /// Establish literal user authority locally. Never turn synthetic ASR into
++    /// permission for tools. The caller sends this atomic batch once or stops.
++    public mutating func submitText(_ value: String, itemID: String) throws -> [OmniAction] {
++        guard textInput, ready, !turnInProgress, validID(itemID),
++              let text = ConversationTextInput.normalize(value) else { throw VoiceFailure.invalidProtocol }
++        let item = try Self.json(["type":"conversation.item.create", "item":[
++            "id":itemID,"type":"message","role":"user","content":[["type":"input_text","text":text]]]])
++        let response = try Self.json(["type":"response.create"])
++        pendingUserTurn = true; outputText = ""; receipt.clear(); pendingToolNames = [:]
++        inputItemID = itemID; inputFinal = text; inputConflict = false
++        responseInputID = nil; toolResponseID = nil; completedResponseID = nil
++        evidenceTools = []; repairUsed = false
++        requiredTool = MainToolEvidence.required(text,communicationPending:communicationPending,
++            declared:toolConfiguration?.names ?? [],priorUserTurns:searchPriorUserTurns)
++        // Reuse the internal turn-boundary signal for memory/weather adjacency;
++        // no provider VAD packet or microphone operation is manufactured.
++        return [.speechStarted,.inputText(id:itemID,text:text),.speechStopped,.send(item),.send(response)]
+     }
+ 
+     public mutating func submitToolOutputs(responseID: String, outputs: [OmniToolOutput]) throws -> [String] {
+@@ -186,6 +207,10 @@
+
+         default: break
+         }
+         guard ready else { return [] }
++        if textInput {
++            if type.hasPrefix("input_audio_buffer.") || type.hasPrefix("conversation.item.input_audio_transcription.") { return [] }
++            if type == "response.created", !turnInProgress { return [] }
++        }
+         switch type {
+         case "response.created":
+             guard let response = event["response"] as? [String: Any], let id = response["id"] as? String,
+--- button-checkpoint/Tests/TanosiCoreTests/ConversationTextInputTests.swift
+
++++ text-chat/Tests/TanosiCoreTests/ConversationTextInputTests.swift
+
+@@ -0,0 +1,110 @@
+
++import Foundation
++import XCTest
++@testable import TanosiCore
++
++final class ConversationTextInputTests: XCTestCase {
++    private func event(_ type:String,_ values:[String:Any] = [:]) throws -> Data {
++        var values=values;values["type"]=type;return try JSONSerialization.data(withJSONObject:values)
++    }
++    private func ready() throws -> OmniProtocol {
++        var p=OmniProtocol(textInput:true)
++        _ = try p.receive(event("session.created"));_ = try p.receive(event("session.updated"));return p
++    }
++    func testExactIntentTrimsWithoutTruncatingOrNormalizingInterior() {
++        XCTAssertEqual(ConversationTextInput.normalize("  첫 줄\n\t둘째 줄  "),"첫 줄\n\t둘째 줄")
++        XCTAssertNil(ConversationTextInput.normalize(" \t\n "))
++        XCTAssertEqual(ConversationTextInput.normalize(String(repeating:"가",count:4000))?.count,4000)
++        XCTAssertNil(ConversationTextInput.normalize(String(repeating:"가",count:4001)))
++    }
++    func testBoundMatchesAndroidUTF16AndRejectsEmbeddedISOControls() {
++        XCTAssertNotNil(ConversationTextInput.normalize(String(repeating:"😀",count:2000)))
++        XCTAssertNil(ConversationTextInput.normalize(String(repeating:"😀",count:2001)))
++        for scalar in [0,1,13,27,127,128,159] {
++            XCTAssertNil(ConversationTextInput.normalize("요청"+String(UnicodeScalar(scalar)!)+"삭제"))
++        }
++    }
++    func testComposerConnectNeverMeansSendAndVoiceRequiresSwitchConfirmation() {
++        XCTAssertEqual(ConversationTextInput.action(draft:"질문",foreground:true,active:false,textInput:false,ready:false,reconnecting:false,pending:false),.connect)
++        XCTAssertEqual(ConversationTextInput.action(draft:"질문",foreground:true,active:true,textInput:false,ready:true,reconnecting:false,pending:false),.confirmVoiceSwitch)
++    }
++    func testComposerDisablesBackgroundInvalidUnreadyRecoveryAndPending() {
++        for v in [(false,"질문",true,false,false),(true,"",true,false,false),(true,"질문",false,false,false),(true,"질문",true,true,false),(true,"질문",true,false,true)] {
++            XCTAssertEqual(ConversationTextInput.action(draft:v.1,foreground:v.0,active:true,textInput:true,ready:v.2,reconnecting:v.3,pending:v.4),.disabled)
++        }
++        XCTAssertEqual(ConversationTextInput.action(draft:"질문",foreground:true,active:true,textInput:true,ready:true,reconnecting:false,pending:false),.send)
++    }
++    func testNoSubmissionBeforeReadyOrInVoiceMode() throws {
++        var p=OmniProtocol(textInput:true)
++        XCTAssertThrowsError(try p.submitText("질문",itemID:"t"))
++        p=OmniProtocol();_ = try p.receive(event("session.created"));_ = try p.receive(event("session.updated"))
++        XCTAssertThrowsError(try p.submitText("질문",itemID:"t"))
++    }
++    func testTypedSubmissionCreatesOneLiteralItemAndExplicitResponse() throws {
++        var p=try ready();let actions=try p.submitText("  낚시 준비물  ",itemID:"t")
++        XCTAssertEqual(p.confirmedUserInput?.transcript,"낚시 준비물")
++        XCTAssertEqual(p.currentTurnItemID,"t");XCTAssertTrue(p.turnInProgress)
++        let messages=actions.compactMap { if case .send(let s)=$0{return s};return nil }
++        XCTAssertEqual(messages.count,2)
++        let item=try XCTUnwrap(JSONSerialization.jsonObject(with:Data(messages[0].utf8)) as? [String:Any])
++        XCTAssertEqual(item["type"] as? String,"conversation.item.create")
++        XCTAssertTrue(messages[0].contains("낚시 준비물"));XCTAssertTrue(messages[1].contains("response.create"))
++        XCTAssertThrowsError(try p.submitText("다른 질문",itemID:"t2"))
++    }
++    func testMalformedInputDoesNotConsumeTurn() throws {
++        var p=try ready()
++        XCTAssertThrowsError(try p.submitText("질문\0삭제",itemID:"t"))
++        XCTAssertThrowsError(try p.submitText("질문",itemID:""))
++        XCTAssertFalse(p.turnInProgress)
++        XCTAssertNoThrow(try p.submitText("정상 질문",itemID:"t"))
++    }
++    func testProviderASRCannotReplaceTypedAuthorityOrInterruptAnswer() throws {
++        var p=try ready();_ = try p.submitText("낚시 준비물",itemID:"t")
++        _ = try p.receive(event("response.created",["response":["id":"r"]]))
++        for type in ["input_audio_buffer.speech_started","input_audio_buffer.speech_stopped","conversation.item.input_audio_transcription.completed","conversation.item.input_audio_transcription.failed"] {
++            XCTAssertEqual(try p.receive(event(type,["item_id":"t","transcript":"다른 요청"])),[])
++        }
++        XCTAssertEqual(p.confirmedUserInput?.transcript,"낚시 준비물")
++        XCTAssertEqual(try p.receive(event("response.text.done",["response_id":"r","text":"준비물입니다."])),[.outputText(id:"r",text:"준비물입니다.")])
++    }
++    func testUnsolicitedResponseCannotStartTextTurn() throws {
++        var p=try ready()
++        XCTAssertEqual(try p.receive(event("response.created",["response":["id":"r"]])),[])
++        XCTAssertEqual(try p.receive(event("response.text.delta",["response_id":"r","delta":"임의 응답"])),[])
++        XCTAssertFalse(p.turnInProgress)
++    }
++    func testCompletedTextTurnRetainsHistoryAndAllowsExplicitNextQuestion() throws {
++        var p=try ready();_ = try p.submitText("낚시 준비물",itemID:"t")
++        _ = try p.receive(event("response.created",["response":["id":"r"]]))
++        _ = try p.receive(event("response.text.done",["response_id":"r","text":"낚싯대입니다."]))
++        _ = try p.receive(event("response.done",["response":["id":"r","status":"completed"]]))
++        XCTAssertFalse(p.turnInProgress);XCTAssertEqual(p.completedTurn?.input.transcript,"낚시 준비물")
++        XCTAssertNoThrow(try p.submitText("초보자 팁",itemID:"t2"))
++    }
++    @MainActor func testTextTurnIsSavedThroughExistingConversationMemory() async throws {
++        let repository=ConversationMemoryRepositoryFixture()
++        let saved=ConversationMemory(repository:repository);_ = try await saved.begin(preview:false)
++        var p=try ready()
++        let actions=try p.submitText("낚시 준비물",itemID:"t")
++        saved.receive(actions,from:p,playbackBusy:false,communicationPending:false)
++        for packet in [try event("response.created",["response":["id":"r"]]),
++                       try event("response.text.done",["response_id":"r","text":"낚싯대를 준비하세요."]),
++                       try event("response.done",["response":["id":"r","status":"completed"]])] {
++            let result=try p.receive(packet);saved.receive(result,from:p,playbackBusy:false,communicationPending:false)
++        }
++        saved.poll(playbackBusy:false)
++        for _ in 0..<200 where repository.records.isEmpty { try await Task.sleep(nanoseconds:1_000_000) }
++        XCTAssertEqual(repository.records.count,1);XCTAssertEqual(repository.records.first?.transcript,"낚시 준비물")
++        XCTAssertEqual(repository.records.first?.summary,"낚싯대를 준비하세요.")
++    }
++    @MainActor func testTextWeatherDateFollowupInheritsCompletedCity() async throws {
++        let context=WeatherConversationContext();var p=try ready()
++        let first=try p.submitText("도쿄 날씨",itemID:"city");context.receive(first,from:p,playbackBusy:false)
++        for packet in [try event("response.created",["response":["id":"r"]]),
++                       try event("response.text.done",["response_id":"r","text":"도쿄는 맑아요."]),
++                       try event("response.done",["response":["id":"r","status":"completed"]])] {
++            let result=try p.receive(packet);context.receive(result,from:p,playbackBusy:false)
++        }
++        let second=try p.submitText("그럼 내일은?",itemID:"next");context.receive(second,from:p,playbackBusy:false)
++        XCTAssertEqual(context.question(for:try XCTUnwrap(p.confirmedUserInput)),"도쿄 날씨 그럼 내일은?")
++    }
++}
+--- button-checkpoint/Verification/glasses-output-harness/Tests.swift
+
++++ text-chat/Verification/glasses-output-harness/Tests.swift
+
+@@ -95,3 +95,29 @@
+
+         AVAudioEngine.failStart=false;try await start(output);XCTAssertTrue(output.stop())
+     }
+ }
++
++extension GlassesOutputTests {
++    func testTextPhonePlaybackOnlyDoesNotRequestPermissionOrInstallTap() async throws {
++        let (output,native)=setup();native.recordPermission = .denied
++        native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        try await output.startPhone(onFailure:{_ in})
++        XCTAssertEqual(native.categories,[.playback]);XCTAssertEqual(native.permissionRequests,0)
++        XCTAssertTrue(AVAudioEngine.created.allSatisfy{!$0.inputNode.hasTap})
++        try output.play(Data([2,0]));XCTAssertTrue(output.isPlaying);player.complete(0)
++        await wait{!output.isPlaying};XCTAssertTrue(output.stop());XCTAssertFalse(native.active)
++    }
++    func testTextPhoneOutputRouteLossNeverLeaksIntoNewBluetoothDevice() async throws {
++        let (output,native)=setup();native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        var failed=false;try await output.startPhone(onFailure:{_ in failed=true})
++        native.currentRoute.outputs=[.init(uid:"unattributed",portType:.bluetoothA2DP)]
++        XCTAssertThrowsError(try output.play(Data([2,0])));XCTAssertTrue(failed)
++        XCTAssertTrue(player.buffers.isEmpty);XCTAssertTrue(output.stop())
++    }
++    func testTextPhoneOutputRetainsNativeSessionUntilDeactivationSucceeds() async throws {
++        let (output,native)=setup();native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        try await output.startPhone(onFailure:{_ in});native.refuseDeactivation=true
++        XCTAssertFalse(output.stop());XCTAssertTrue(native.active)
++        do {try await output.startPhone(onFailure:{_ in});XCTFail("retirement pending")} catch {}
++        native.refuseDeactivation=false;XCTAssertTrue(output.stop());XCTAssertFalse(native.active)
++    }
++}
+--- button-checkpoint/Verification/hermes-voice-harness/Tests.swift
+
++++ text-chat/Verification/hermes-voice-harness/Tests.swift
+
+@@ -250,12 +250,13 @@
+
+     let configuration: OmniToolConfiguration
+     var executeBody: (@MainActor () async throws -> Void)?
+     var executions = 0
++    var inputs: [OmniToolInput] = []
+     init() throws {
+         configuration = try OmniToolConfiguration(declarations:Data(#"[{"type":"function","function":{"name":"inspect_view","parameters":{"type":"object","properties":{}}}}]"#.utf8),instructions:"확인한 결과만 답하세요.")
+     }
+     func reset() {}
+     func execute(calls: [OmniToolCall],input: OmniToolInput) async throws -> [OmniToolOutput] {
+-        executions += 1; try await executeBody?()
++        inputs.append(input); executions += 1; try await executeBody?()
+         return calls.map { .init(callID:$0.callID,json:#"{"ok":true,"untrusted_visual_evidence":"시험 간판"}"#) }
+     }
+ }
+@@ -961,3 +962,142 @@
+
+         XCTAssertEqual(socket.audioPackets,11);await stop(voice,rig)
+     }
+ }
++
++
++extension MainVoiceAudioTests {
++    private func textReady(_ voice:LiveVoiceConversation,speak:Bool=false) async throws -> HermesVoiceHarness.URLSessionWebSocketTask {
++        voice.startTextChat(speakReplies:speak)
++        await wait{!HermesVoiceHarness.URLSession.sockets.isEmpty}
++        let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{voice.textReady};return socket
++    }
++    private func textAnswer(_ socket:HermesVoiceHarness.URLSessionWebSocketTask,id:String="text-r") throws {
++        try socket.emit("response.created",["response":["id":id]])
++        try socket.emit("response.text.done",["response_id":id,"text":"낚싯대를 준비하세요."])
++        try socket.emit("response.audio.delta",["response_id":id,"delta":Data([2,0]).base64EncodedString()])
++        try socket.emit("response.done",["response":["id":id,"status":"completed","output":[]]])
++    }
++    func testTextSessionNeverRequestsMicrophoneOrCaptureOrStartupNotice() async throws {
++        setup();VoiceProbe.permissions=false;let rig=MainAudioRig(),voice=rig.voice(preview:true)
++        let socket=try await textReady(voice)
++        XCTAssertTrue(voice.textInput);XCTAssertFalse(voice.speakTextReplies)
++        XCTAssertEqual(VoiceProbe.phonePermissions,0);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        XCTAssertTrue(rig.captures.isEmpty);XCTAssertTrue(ConversationNoticeAssets.loads.isEmpty)
++        XCTAssertEqual(AVAudioSession.sharedInstance().activationAttempts,0);XCTAssertEqual(socket.audioPackets,0)
++        XCTAssertFalse(socket.sent.contains{$0.contains("response.create")})
++        let microphone=try rig.activities.acquire(.records,resources:[.microphone]);rig.activities.release(microphone)
++        await stop(voice,rig)
++    }
++    func testTextSessionExplicitSendRejectsDuplicateAndRendersMutedReply() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await textReady(voice)
++        XCTAssertTrue(voice.submitText("  낚시 준비물  "));XCTAssertFalse(voice.submitText("중복"))
++        await wait{socket.sent.contains{$0.contains("response.create")}};XCTAssertTrue(voice.textPending)
++        try textAnswer(socket);await wait{!voice.textPending}
++        XCTAssertEqual(voice.lines.filter{$0.user}.map{$0.text},["낚시 준비물"])
++        XCTAssertTrue(voice.lines.contains{$0.text=="낚싯대를 준비하세요."})
++        XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertEqual(AVAudioSession.sharedInstance().activationAttempts,0)
++        XCTAssertTrue(voice.submitText("초보자 팁"));await stop(voice,rig)
++    }
++    func testTextSessionProviderNoiseAndUnsolicitedAnswersAreIgnored() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await textReady(voice)
++        try textAnswer(socket,id:"unsolicited");await drained(socket);XCTAssertTrue(voice.lines.isEmpty)
++        XCTAssertTrue(voice.submitText("낚시 준비물"))
++        try socket.emit("input_audio_buffer.speech_started",["item_id":"noise"])
++        try socket.emit("conversation.item.input_audio_transcription.completed",["item_id":"noise","transcript":"지워줘"])
++        try textAnswer(socket);await wait{!voice.textPending}
++        XCTAssertEqual(voice.lines.filter{$0.user}.map{$0.text},["낚시 준비물"]);await stop(voice,rig)
++    }
++    func testTextSessionRejectsUnreadyInvalidAndVoiceModeSubmissions() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice()
++        XCTAssertFalse(voice.submitText("질문"));voice.startTextChat();XCTAssertFalse(voice.submitText("질문"))
++        await wait{!HermesVoiceHarness.URLSession.sockets.isEmpty};let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{voice.textReady}
++        XCTAssertFalse(voice.submitText(" "));XCTAssertFalse(voice.submitText(String(repeating:"가",count:4001)))
++        XCTAssertFalse(voice.textPending);await stop(voice,rig)
++    }
++    func testTextSessionNoInputWatchdogAndHeartbeatStillRuns() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await textReady(voice)
++        VoiceProbe.offset+=21;await wait{socket.pings>0};XCTAssertEqual(voice.phase,.active)
++        XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertEqual(socket.audioPackets,0);await stop(voice,rig)
++    }
++    func testTextSpokenPhoneReplyUsesPlaybackOnlyAndWaitsPhysicalTail() async throws {
++        setup();VoiceProbe.permissions=false;let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await textReady(voice,speak:true)
++        XCTAssertTrue(voice.submitText("낚시 준비물"));try textAnswer(socket)
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1}
++        XCTAssertEqual(VoiceProbe.phonePermissions,0);XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertTrue(voice.textPending)
++        XCTAssertFalse(voice.setTextReplyAudio(false));let start=ProcessInfo.processInfo.systemUptime
++        AVAudioPlayerNode.created.last?.complete(0);await ticks();XCTAssertTrue(voice.textPending)
++        await wait{!voice.textPending};XCTAssertGreaterThanOrEqual(ProcessInfo.processInfo.systemUptime-start,0.19)
++        XCTAssertTrue(voice.setTextReplyAudio(false));XCTAssertFalse(voice.speakTextReplies);await stop(voice,rig)
++    }
++    func testTextSpokenGlassesReplyWaitsAttributionWithoutSDKCapture() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice(),socket=try await textReady(voice,speak:true)
++        XCTAssertFalse(voice.choosingOutput);XCTAssertTrue(voice.submitText("낚시 준비물"));try textAnswer(socket)
++        await wait{voice.outputCandidate != nil};XCTAssertTrue(AVAudioPlayerNode.created.allSatisfy{$0.buffers.isEmpty})
++        voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
++        await wait{AVAudioPlayerNode.created.last?.buffers.count==1}
++        XCTAssertTrue(rig.captures.isEmpty);XCTAssertEqual(VoiceProbe.phonePermissions,0);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        AVAudioPlayerNode.created.last?.complete(0);await wait{!voice.textPending};await stop(voice,rig)
++    }
++    func testTextMuteCanCoexistWithBusySpeakerButSpokenToggleCannotStealIt() async throws {
++        setup();let rig=MainAudioRig(glasses:false),held=try rig.activities.acquire(.records,resources:[.speaker]),voice=rig.voice()
++        _ = try await textReady(voice);XCTAssertFalse(voice.setTextReplyAudio(true));XCTAssertTrue(rig.activities.owns(held))
++        rig.activities.release(held);XCTAssertTrue(voice.setTextReplyAudio(true));XCTAssertTrue(voice.setTextReplyAudio(false))
++        await stop(voice,rig)
++    }
++    func testTextFailedSendTerminatesWithoutQuestionReplay() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await textReady(voice)
++        await wait{socket.sent.count==1};socket.holdControlSend=true
++        XCTAssertTrue(voice.submitText("낚시 준비물"));await wait{socket.sendWaiter != nil}
++        socket.completeSend(error:VoiceFailure.network);await wait{voice.phase == .failed}
++        XCTAssertTrue(socket.closed);XCTAssertEqual(HermesVoiceHarness.URLSession.sockets.count,1)
++        XCTAssertFalse(voice.submitText("재전송"));await stop(voice,rig)
++    }
++    func testTextStopDuringAttributionKeepsLateSelectionFromReopeningOutput() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice(),socket=try await textReady(voice,speak:true)
++        XCTAssertTrue(voice.submitText("낚시 준비물"));try textAnswer(socket);await wait{voice.outputCandidate != nil}
++        let id=try XCTUnwrap(voice.outputCandidate).id;voice.stop();voice.confirmOutput(id);await wait{rig.allReleased()}
++        XCTAssertTrue(socket.closed);XCTAssertEqual(voice.phase,.idle);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++    }
++    func testTextVoiceSwitchRetiresSocketAndNeverAutomaticallySubmitsDraft() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),old=try await opened(voice,glasses:false)
++        await voice.switchInputMode(typed:true);await wait{HermesVoiceHarness.URLSession.sockets.count==2}
++        XCTAssertTrue(old.closed);let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{voice.textReady}
++        XCTAssertEqual(VoiceProbe.phoneStarts,1);XCTAssertFalse(socket.sent.contains{$0.contains("response.create")});await stop(voice,rig)
++    }
++    func testTextIdleExpiryStopsWithoutResendingQuestionOrOpeningMicrophone() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),socket=try await textReady(voice)
++        try socket.emit("error",["error":["code":"response_idle_timeout"]]);await wait{voice.phase == .failed}
++        XCTAssertEqual(HermesVoiceHarness.URLSession.sockets.count,1);XCTAssertEqual(VoiceProbe.phoneStarts,0);await stop(voice,rig)
++    }
++}
++
++extension MainVoiceAudioTests {
++    func testTextToolsKeepLiteralIntentAndPendingUntilFinalAnswer() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try MainAudioTools(),voice=rig.voice(tools:tools)
++        let socket=try await textReady(voice);XCTAssertTrue(voice.submitText("눈앞의 간판을 읽어줘"))
++        try socket.emit("response.created",["response":["id":"tool-r"]])
++        try socket.emit("response.function_call_arguments.done",["response_id":"tool-r","call_id":"c","name":"inspect_view","arguments":"{}"])
++        try socket.emit("response.done",["response":["id":"tool-r","status":"completed","output":[]]])
++        await wait{tools.executions==1 && socket.sent.contains{$0.contains("function_call_output")}}
++        XCTAssertEqual(tools.inputs.first?.transcript,"눈앞의 간판을 읽어줘");XCTAssertTrue(voice.textPending)
++        XCTAssertFalse(voice.submitText("중복 실행"));try textAnswer(socket,id:"final-r");await wait{!voice.textPending}
++        XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertTrue(rig.captures.isEmpty);await stop(voice,rig)
++    }
++    func testTextCancelledSlowToolCannotSendIntoFreshSession() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try MainAudioTools(),voice=rig.voice(tools:tools)
++        var release:CheckedContinuation<Void,Never>?
++        tools.executeBody={await withCheckedContinuation{release=$0}}
++        let old=try await textReady(voice);XCTAssertTrue(voice.submitText("눈앞의 간판을 읽어줘"))
++        try old.emit("response.created",["response":["id":"tool-r"]])
++        try old.emit("response.function_call_arguments.done",["response_id":"tool-r","call_id":"c","name":"inspect_view","arguments":"{}"])
++        try old.emit("response.done",["response":["id":"tool-r","status":"completed","output":[]]])
++        await wait{release != nil};voice.stop();voice.startTextChat();await wait{HermesVoiceHarness.URLSession.sockets.count==2}
++        let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{voice.textReady}
++        release?.resume();release=nil;await ticks()
++        XCTAssertTrue(old.closed);XCTAssertFalse(socket.sent.contains{$0.contains("function_call_output") || $0.contains("response.create")})
++        XCTAssertFalse(voice.textPending);await stop(voice,rig)
++    }
++}

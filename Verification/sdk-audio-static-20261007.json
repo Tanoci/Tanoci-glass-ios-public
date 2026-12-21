@@ -1,0 +1,88 @@
+{
+  "checkedAtUTC": "2026-10-06T22:30:34.437899+00:00",
+  "scope": "Read-only arm64 disassembly of user-provided SDK 1.1.5; successful Opus decode to two delegate callbacks. No runtime or hardware observation.",
+  "tool": "Official Swift 6.0.2 llvm-objdump --macho --arch=arm64 --disassemble --no-show-raw-insn; selected methods only retained",
+  "binaries": [
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/CRPSmartGlasses",
+      "sha256": "3d88284b05b59e54d2eb4f99428c442d472a0de57c3e4233efae70942ba9e871"
+    },
+    {
+      "path": "Vendor/Frameworks/SpeexKit.framework/SpeexKit",
+      "sha256": "267ce38ef14475c0b9151c0058dea9123eba6b881bd66b22130a766882db7779"
+    }
+  ],
+  "selectedDisassembly": [
+    {
+      "path": "Verification/speex-arm64-audio-methods.txt",
+      "sha256": "8ba208ea0b82a72f7ef02ba187b2c2d775d77260b8ff201d41d7e7c75e6bf011"
+    },
+    {
+      "path": "Verification/crp-audio-methods.txt",
+      "sha256": "0023fb8d25f68020f896663f62f9f0503a5d531ac2c0a9f01b339a09d2646479"
+    },
+    {
+      "path": "Verification/android-translation-audio-control.txt",
+      "sha256": "fbeb568c8ce9b821c9f45f4289b20c0dd464fab140a3f36c7f529f820ad52fa4"
+    },
+    {
+      "path": "Verification/ios-audio-control-methods.txt",
+      "sha256": "b4c3d70f51752bbf5ccde8263b7699f72207f1548dc130aaaef5450ced087cad"
+    },
+    {
+      "path": "Verification/ios-audio-receive-excerpts.txt",
+      "sha256": "b7f1fb3f73f431ee85c9f5a77373e1a6a557a9577c200cdedb3ec63a8a8ee6d2"
+    }
+  ],
+  "inferredDecodedFormat": {
+    "sampleRate": 16000,
+    "channels": 1,
+    "bits": 16,
+    "signed": true,
+    "byteOrder": "little-endian"
+  },
+  "addresses": {
+    "decoderCreate": "SpeexKit 0x3230c-0x32314",
+    "integerDecodeAndData": "SpeexKit 0x32578-0x325bc",
+    "notificationRegistration": "CRPSmartGlasses 0x9aa20-0x9aa40",
+    "callbackSelectors": [
+      "0x9b738",
+      "0x9b790"
+    ],
+    "callbackInvocation": "0x9b7a0",
+    "indexIncrement": "0x9b7bc"
+  },
+  "realDeviceVerified": false,
+  "captureCommandMappingVerified": false,
+  "untaggedCallbackGenerationProven": false,
+  "callbackRelaySourceImplemented": true,
+  "customerFlowConnected": true,
+  "controlReviewAtUTC": "2026-10-06T22:43:24.690825+00:00",
+  "controlReviewSources": [
+    {
+      "path": "E:\\project\\workspace\\app\\libs\\my_galsses_sdk_1.0.0_20260724_release.aar",
+      "sha256": "f9a27c9fca3f811bcb8f11eb87e30347e510af639e8d925fd52ea1f718699068"
+    }
+  ],
+  "androidTranslationActionMappingObserved": {
+    "start": "AudioDnsStreamStart",
+    "pause": "AudioDnsStreamPause",
+    "stop": "AudioDnsStreamStop"
+  },
+  "iOSStopHasConditionalLocalAudioWritePath": true,
+  "iOSControlReviewNote": "setAudioCtrl converts action raw value to protobuf and queues AI command. DNS stop index 5 branches via table at 0x16e130 to 0x4b578, calling opusFileToPCMFile at 0x4b5a0. If internal data is nonempty, that routine creates Documents/Audio, writes Audio.opus and invokes Opus decoder for Audio.pcm. Static path only; callback channel/ack/start-stop provenance and SDK buffering lifecycle still require investigation. No audio command invoked.",
+  "rawActionIndexCheck": "0x6b374-0x6b380 retains raw values 0...8 unchanged; 9 or larger maps to tag 9. DNS stop raw 5 therefore indexes jump table slot 5.",
+  "receiveReviewAtUTC": "2026-10-06T22:54:36.223151+00:00",
+  "receiveReview": "Normal and translation frame branches set a shared mode flag. A missing/zero hardware frame index calls stopAudio, clears compressed data and resets callback frameIndex before saveAudio. Decoder completion uses the shared mode flag; callback indices are not hardware packet indices or session IDs. No decoder-drained receipt established.",
+  "captureSourceConnectedAtUTC": "2026-10-06T23:02:54.338045+00:00",
+  "captureCommandsImplemented": [
+    3,
+    5
+  ],
+  "capturePolicyTests": 16,
+  "captureMockPortTests": 4,
+  "captureRuntimeVerified": false,
+  "stopReceiptScope": "Matching SDK state 5 and 300ms observed callback quiet, bounded by 5s. Not proof of private decoder completion; no stop-time scratch purge connected.",
+  "customerFlowRuntimeVerified": false,
+  "customerFlowSourceConnectedAtUTC": "2026-10-06T23:14:33.885634+00:00"
+}

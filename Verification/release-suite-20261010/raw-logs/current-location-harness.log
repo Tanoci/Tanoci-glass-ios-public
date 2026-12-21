@@ -1,0 +1,527 @@
+[0/1] Planning build
+Building for debugging...
+[0/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\CoreLocation.build\sources
+[2/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[4/37] Compiling CoreLocation CoreLocation.swift
+[5/37] Emitting module CoreLocation
+[6/38] Wrapping AST for CoreLocation for debugging
+[8/38] Emitting module TanosiCore
+[9/38] Compiling TanosiCore CalendarEventRequest.swift
+[10/38] Compiling TanosiCore ConversationReadAccess.swift
+[11/38] Compiling TanosiCore ConversationTextInput.swift
+[12/38] Compiling TanosiCore DeviceActionConfirmation.swift
+[13/38] Compiling TanosiCore GlassesSpeechLoudness.swift
+[14/38] Compiling TanosiCore GlassesVoiceWake.swift
+[15/38] Compiling TanosiCore LiveTranslationSession.swift
+[16/38] Compiling TanosiCore MainConversationCapture.swift
+[17/38] Compiling TanosiCore MainMarketSourceDirectory.swift
+[18/38] Compiling TanosiCore MainMemoTools.swift
+[19/38] Compiling TanosiCore MainNewsDigestPolicy.swift
+[20/38] Compiling TanosiCore MainParallelSearch.swift
+[21/38] Compiling TanosiCore MainSearchClaimEvidence.swift
+[22/38] Compiling TanosiCore MainSearchCoordinator.swift
+[23/38] Compiling TanosiCore MainSearchEvidence.swift
+[24/38] Compiling TanosiCore MainSearchFollowupMerge.swift
+[25/38] Compiling TanosiCore MainSearchFollowupRun.swift
+[26/38] Compiling TanosiCore MainSearchGoalPlan.swift
+[27/38] Compiling TanosiCore MainSearchObservation.swift
+[28/38] Compiling TanosiCore MainSearchPageReader.swift
+[29/38] Compiling TanosiCore MainSearchPolicy.swift
+[30/64] Compiling TanosiCore CorpusSearchContract.swift
+[31/64] Compiling TanosiCore KakaoWebEvidence.swift
+[32/64] Compiling TanosiCore MainAppScreenTools.swift
+[33/64] Compiling TanosiCore MainCalendarTools.swift
+[34/64] Compiling TanosiCore MainClockTools.swift
+[35/64] Compiling TanosiCore MainCommunicationActions.swift
+[36/70] Compiling TanosiCore MainContactTools.swift
+[37/70] Compiling TanosiCore MainGlassesTools.swift
+[38/70] Compiling TanosiCore MainRegionalSearch.swift
+[39/70] Compiling TanosiCore MainSearchContext.swift
+[40/70] Compiling TanosiCore MainSearchWorkflow.swift
+[41/70] Compiling TanosiCore WeatherSearchFallback.swift
+[42/70] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/70] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/70] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/70] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/70] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/70] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/70] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/70] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/70] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/70] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/70] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/70] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/70] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/70] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/70] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/70] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[58/70] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[59/70] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[60/70] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[61/70] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[62/99] Compiling TanosiCore ConversationMemory.swift
+[63/99] Compiling TanosiCore ConversationToolRouter.swift
+[64/99] Compiling TanosiCore CorpusSearchClient.swift
+[65/99] Compiling TanosiCore HermesConversationSession.swift
+[66/99] Compiling TanosiCore HermesProtocol.swift
+[67/99] Compiling TanosiCore LiveTranslateProtocol.swift
+[68/99] Compiling TanosiCore LiveTranslationRun.swift
+[69/99] Compiling TanosiCore MainCommunicationRouter.swift
+[70/99] Compiling TanosiCore MainContextTools.swift
+[71/99] Compiling TanosiCore MainCurrentLocation.swift
+[72/99] Compiling TanosiCore MainDeviceClarificationTools.swift
+[73/99] Compiling TanosiCore MainFeatureTools.swift
+[74/99] Compiling TanosiCore MainInspectViewTools.swift
+[75/99] Compiling TanosiCore MainLocationState.swift
+[76/99] Compiling TanosiCore MainNavigatePlaceTools.swift
+[77/99] Compiling TanosiCore MainNavigationTools.swift
+[78/99] Compiling TanosiCore MainPersonalizationTools.swift
+[79/99] Compiling TanosiCore MainPublicGithubSearch.swift
+[80/99] Compiling TanosiCore MainPublicSearchTools.swift
+[81/99] Compiling TanosiCore MainToolFailureMessage.swift
+[82/99] Compiling TanosiCore MainWeatherTools.swift
+[83/99] Compiling TanosiCore MeetingJournal.swift
+[84/99] Compiling TanosiCore MeetingProtocol.swift
+[85/99] Compiling TanosiCore OmniToolBatchRunner.swift
+[86/99] Compiling TanosiCore OmniToolExchange.swift
+[87/99] Compiling TanosiCore PublicResearchProtocol.swift
+[88/99] Compiling TanosiCore PublicSearchEvidence.swift
+[89/99] Compiling TanosiCore VisualAnalysisProtocol.swift
+[90/99] Compiling TanosiCore WeatherConversationContext.swift
+[91/100] Wrapping AST for TanosiCore for debugging
+[93/102] Compiling CurrentLocationHarness PhoneCurrentLocation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\CurrentLocationHarness\PhoneCurrentLocation.swift:59:50: warning: reference to property 'ticket' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 57 |         }, onCancel: { [weak self] in
+
+ 58 |             flag.cancel()
+
+ 59 |             Task { @MainActor in guard let self, ticket == id else { return }; cancel() }
+
+    |                                                  `- warning: reference to property 'ticket' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 60 |         })
+
+ 61 |         try Task.checkCancellation()
+
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\CurrentLocationHarness\PhoneCurrentLocation.swift:59:80: warning: implicit use of 'self' in closure; use 'self.' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 57 |         }, onCancel: { [weak self] in
+
+ 58 |             flag.cancel()
+
+ 59 |             Task { @MainActor in guard let self, ticket == id else { return }; cancel() }
+
+    |                                                                                `- warning: implicit use of 'self' in closure; use 'self.' to make capture semantics explicit; this is an error in the Swift 6 language mode
+ 60 |         })
+
+ 61 |         try Task.checkCancellation()
+
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\Sources\CurrentLocationHarness\PhoneCurrentLocation.swift:59:44: warning: immutable value 'self' was never used; consider replacing with '_' or removing it
+ 57 |         }, onCancel: { [weak self] in
+
+ 58 |             flag.cancel()
+
+ 59 |             Task { @MainActor in guard let self, ticket == id else { return }; cancel() }
+
+    |                                            `- warning: immutable value 'self' was never used; consider replacing with '_' or removing it
+ 60 |         })
+
+ 61 |         try Task.checkCancellation()
+
+[94/102] Emitting module CurrentLocationHarness
+[95/103] Compiling CurrentLocationHarness PhoneWeatherLastLocation.swift
+[97/105] Emitting module CurrentLocationTests
+[98/105] Compiling CurrentLocationTests Tests.swift
+[99/105] C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\CurrentLocationCheckPackageDiscoveredTests.derived\all-discovered-tests.swift
+[100/106] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\CurrentLocationCheckPackageDiscoveredTests.build\sources
+[102/108] Emitting module CurrentLocationCheckPackageDiscoveredTests
+[103/108] Compiling CurrentLocationCheckPackageDiscoveredTests CurrentLocationTests.swift
+[104/109] Compiling CurrentLocationCheckPackageDiscoveredTests all-discovered-tests.swift
+[105/107] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\CurrentLocationCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC47testBackgroundAndRevocationDiscardGeocodedPlaceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC47testBackgroundAndRevocationDiscardGeocodedPlaceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC55testCancelDuringServiceProbeCannotLaterPromptOrStartGPSyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC55testCancelDuringServiceProbeCannotLaterPromptOrStartGPSyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC39testDeniedAndDisabledNeverPromptOrStartyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC39testDeniedAndDisabledNeverPromptOrStartyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC27testFixTimeoutStopsUpdatingyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC27testFixTimeoutStopsUpdatingyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC041testFreshRegionUsesKoreanGeocoderAndStopsB0yyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC041testFreshRegionUsesKoreanGeocoderAndStopsB0yyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC43testGeocodeFailureKeepsValidatedFixEvidenceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC43testGeocodeFailureKeepsValidatedFixEvidenceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC44testGeocodeTimeoutDoesNotWaitForLateCallbackyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC44testGeocodeTimeoutDoesNotWaitForLateCallbackyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC39testOldCallbackCannotCompleteNewRequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC39testOldCallbackCannotCompleteNewRequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC45testOverlappingReadCannotReplaceActiveManageryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC45testOverlappingReadCannotReplaceActiveManageryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC43testPermissionRequestedOnlyWhenUndeterminedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC43testPermissionRequestedOnlyWhenUndeterminedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC42testPermissionSheetDismissalWaitsForActiveyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC42testPermissionSheetDismissalWaitsForActiveyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC37testPermissionTimeoutHasNoCoordinatesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC37testPermissionTimeoutHasNoCoordinatesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC52testReducedAccuracyAllowedButBadFixesWaitForValidOneyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC52testReducedAccuracyAllowedButBadFixesWaitForValidOneyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC47testServiceProbeIsPartOfExclusiveQueryOwnershipyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC47testServiceProbeIsPartOfExclusiveQueryOwnershipyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC61testTaskCancellationBeforeQueuedGeocodeCallbackDiscardsResultyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC61testTaskCancellationBeforeQueuedGeocodeCallbackDiscardsResultyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC013testTransientB39UnknownContinuesButTerminalFailureStopsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAAC013testTransientB39UnknownContinuesButTerminalFailureStopsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\CurrentLocationTests.swift.o: locally defined symbol imported: $s20CurrentLocationTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s42CurrentLocationCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotV5state6region7failure9checkedAtAcA04MainD5StateV_AA0C6RegionVSgAC7FailureOSg20FoundationEssentials4DateVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC23locationServicesEnabledSbyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC012stopUpdatingB0yyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation10CLGeocoderC13cancelGeocodeyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation23CLAccuracyAuthorizationO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation21CLAuthorizationStatusO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10permission15servicesEnabled10foreground17backgroundGranted12sessionReady20canRequestPermissionA2C0P0O_SbSgS4btcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC29requestWhenInUseAuthorizationyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation32kCLLocationAccuracyHundredMetersSdvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation21kCLDistanceFilterNoneSdvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC013startUpdatingB0yyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV11accessIssueSSSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation10CLGeocoderCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation10CLGeocoderC014reverseGeocodeB0_15preferredLocale17completionHandleryAA10CLLocationC_20FoundationEssentials0G0VSgySayAA11CLPlacemarkCGSg_s5Error_pSgtctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore22CurrentRegionFixPolicyO7accepts8latitude9longitude8accuracy3ageSbSd_S3dtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore13CurrentRegionV11countryCode5areas11subLocality6streetACSSSg_SayAHGA2HtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorV4CodeO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation10CLLocationCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation25CLLocationManagerDelegateMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation10CLGeocoderCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o: locally defined symbol imported: $s12CoreLocation11CLPlacemarkCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore24WeatherLastKnownLocationCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\WeatherPrefetch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore17WeatherCoordinateV8latitude9longitudeACSd_SdtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\Weather.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore24WeatherLastKnownLocationC3FixV5point9timestampAeA0C10CoordinateV_20FoundationEssentials4DateVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\WeatherPrefetch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore24WeatherLastKnownLocationC6record_3nowyAC3FixV_20FoundationEssentials4DateVtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\WeatherPrefetch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC7enabledSbvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC6statusAA21CLAuthorizationStatusOvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC8accuracyAA23CLAccuracyAuthorizationOvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC12serviceProbeyycSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC9instancesSayACGvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation10CLGeocoderC9instancesSayACGvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVyA2C4CodeOcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s22CurrentLocationHarness05PhoneaB0C5sleepACys6UInt64VYaYbKc_tcfcfA_ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s22CurrentLocationHarness05PhoneaB0C5sleepACys6UInt64VYaYbKc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation10CLLocationC8latitude9longitude8accuracy3ageACSd_S3dtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC4sendyySayAA0C0CGF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation11CLPlacemarkCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s22CurrentLocationHarness05PhoneaB0C4read10TanosiCore0aB8SnapshotVyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s22CurrentLocationHarness05PhoneaB0C4read10TanosiCore0aB8SnapshotVyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC9authorizeyyAA21CLAuthorizationStatusOF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s22CurrentLocationHarness05PhoneaB0C6cancelyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV11accessIssueSSSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotV7FailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotV7FailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotV4jsonSSyKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13CurrentRegionVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s22CurrentLocationHarness05PhoneaB0CMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationHarness.build\\PhoneCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation10CLGeocoderCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23CurrentLocationSnapshotV7FailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CurrentLocationTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13CurrentRegionVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\current-location-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCurrentLocation.swift.o) [LNK4217]
+[106/107] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\current-location-check\.build\x86_64-unknown-windows-msvc\debug\CurrentLocationCheckPackageTests.xctest
+Build complete! (71.54s)
+Test Suite 'All tests' started at 2026-10-09 20:39:13.055
+Test Suite 'debug.xctest' started at 2026-10-09 20:39:13.063
+Test Suite 'CurrentLocationTests' started at 2026-10-09 20:39:13.063
+Test Case 'CurrentLocationTests.testBackgroundAndRevocationDiscardGeocodedPlace' started at 2026-10-09 20:39:13.063
+Test Case 'CurrentLocationTests.testBackgroundAndRevocationDiscardGeocodedPlace' passed (0.027 seconds)
+Test Case 'CurrentLocationTests.testCancelDuringServiceProbeCannotLaterPromptOrStartGPS' started at 2026-10-09 20:39:13.090
+Test Case 'CurrentLocationTests.testCancelDuringServiceProbeCannotLaterPromptOrStartGPS' passed (0.001 seconds)
+Test Case 'CurrentLocationTests.testDeniedAndDisabledNeverPromptOrStart' started at 2026-10-09 20:39:13.091
+Test Case 'CurrentLocationTests.testDeniedAndDisabledNeverPromptOrStart' passed (0.0 seconds)
+Test Case 'CurrentLocationTests.testFixTimeoutStopsUpdating' started at 2026-10-09 20:39:13.091
+Test Case 'CurrentLocationTests.testFixTimeoutStopsUpdating' passed (0.015 seconds)
+Test Case 'CurrentLocationTests.testFreshRegionUsesKoreanGeocoderAndStopsLocation' started at 2026-10-09 20:39:13.106
+Test Case 'CurrentLocationTests.testFreshRegionUsesKoreanGeocoderAndStopsLocation' passed (0.021 seconds)
+Test Case 'CurrentLocationTests.testGeocodeFailureKeepsValidatedFixEvidence' started at 2026-10-09 20:39:13.127
+Test Case 'CurrentLocationTests.testGeocodeFailureKeepsValidatedFixEvidence' passed (0.016 seconds)
+Test Case 'CurrentLocationTests.testGeocodeTimeoutDoesNotWaitForLateCallback' started at 2026-10-09 20:39:13.143
+Test Case 'CurrentLocationTests.testGeocodeTimeoutDoesNotWaitForLateCallback' passed (0.025 seconds)
+Test Case 'CurrentLocationTests.testOldCallbackCannotCompleteNewRequest' started at 2026-10-09 20:39:13.168
+Test Case 'CurrentLocationTests.testOldCallbackCannotCompleteNewRequest' passed (0.03 seconds)
+Test Case 'CurrentLocationTests.testOverlappingReadCannotReplaceActiveManager' started at 2026-10-09 20:39:13.199
+Test Case 'CurrentLocationTests.testOverlappingReadCannotReplaceActiveManager' passed (0.015 seconds)
+Test Case 'CurrentLocationTests.testPermissionRequestedOnlyWhenUndetermined' started at 2026-10-09 20:39:13.214
+Test Case 'CurrentLocationTests.testPermissionRequestedOnlyWhenUndetermined' passed (0.018 seconds)
+Test Case 'CurrentLocationTests.testPermissionSheetDismissalWaitsForActive' started at 2026-10-09 20:39:13.231
+Test Case 'CurrentLocationTests.testPermissionSheetDismissalWaitsForActive' passed (0.094 seconds)
+Test Case 'CurrentLocationTests.testPermissionTimeoutHasNoCoordinates' started at 2026-10-09 20:39:13.326
+Test Case 'CurrentLocationTests.testPermissionTimeoutHasNoCoordinates' passed (0.014 seconds)
+Test Case 'CurrentLocationTests.testReducedAccuracyAllowedButBadFixesWaitForValidOne' started at 2026-10-09 20:39:13.340
+Test Case 'CurrentLocationTests.testReducedAccuracyAllowedButBadFixesWaitForValidOne' passed (0.015 seconds)
+Test Case 'CurrentLocationTests.testServiceProbeIsPartOfExclusiveQueryOwnership' started at 2026-10-09 20:39:13.355
+Test Case 'CurrentLocationTests.testServiceProbeIsPartOfExclusiveQueryOwnership' passed (0.001 seconds)
+Test Case 'CurrentLocationTests.testTaskCancellationBeforeQueuedGeocodeCallbackDiscardsResult' started at 2026-10-09 20:39:13.356
+Test Case 'CurrentLocationTests.testTaskCancellationBeforeQueuedGeocodeCallbackDiscardsResult' passed (0.016 seconds)
+Test Case 'CurrentLocationTests.testTransientLocationUnknownContinuesButTerminalFailureStops' started at 2026-10-09 20:39:13.371
+Test Case 'CurrentLocationTests.testTransientLocationUnknownContinuesButTerminalFailureStops' passed (0.016 seconds)
+Test Suite 'CurrentLocationTests' passed at 2026-10-09 20:39:13.387
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.324 (0.324) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:39:13.387
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.324 (0.324) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:39:13.387
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.324 (0.324) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

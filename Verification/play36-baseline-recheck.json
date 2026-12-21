@@ -1,0 +1,19 @@
+{
+  "checkedAtUTC": "2026-10-09T20:42:51.021463+00:00",
+  "targetVersion": "1.0.0-test.20261009.live101.play36",
+  "versionCode": 2026100247,
+  "referenceSHA256": "4ec37284ea256cabbe4bd7534793ae1414404e4efa38128773edba2ae88d9fe4",
+  "appInputs": 1519,
+  "treesCompared": [
+    "current",
+    "releaseSnapshot",
+    "frozenZip"
+  ],
+  "mismatches": [],
+  "aabSHA256": "250ad3581ab59bf33457f3d0f6ddc531f409fe3f3042a7b870413aa62e433cc2",
+  "frozenArchiveSHA256": "3d90ab5c3510ee53c49c39e35b19fdfff9586ad7b16f24601b9e11f7742f471a",
+  "androidBuildRerun": false,
+  "androidTestRerun": false,
+  "iOSParityVerified": false,
+  "baselineIdentityPassed": true
+}

@@ -1,0 +1,95 @@
+{
+  "recordedAtUTC": "2026-10-07T02:09:02.789772+00:00",
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\ui\\TimeMachineGallerySection.kt",
+      "sha256": "09d02e6529d57ae456232fce266506beffa529cf503d2bddf582e03cf794068d",
+      "readScope": "section/card/dialog/recent six clips/MediaStore album"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\ui\\TimeMachineSection.kt",
+      "sha256": "14b7a7994c720e66ee66b3dfc8c0346c947c586f8fd3dddd57cffb0817271047",
+      "readScope": "full video-only control surface"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\RollingClipBuffer.kt",
+      "sha256": "6d03af23936c58a7037e5013052ae1e546aa6a74fa4ec7dbe5968f459461d60b",
+      "readScope": "full 15-second keyframe-aligned buffer"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\ClipSession.kt",
+      "sha256": "a88611e64fb83b0f60e809fcf45e6c0a63f3eb60a061ceaf5fa2780ea3d4d9da",
+      "readScope": "timestamp rebasing and keyframe-required video/AV initialization"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\TimeMachineController.kt",
+      "sha256": "e590c0f514d201ef3879149a4e4951d525221be4080f821c8f93a55165c1825c",
+      "readScope": "startup/lifecycle/first-frame and forwarded-frame deadlines, state fields"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\TimeMachineRecorder.kt",
+      "sha256": "f26e22ce171bc5535e1775be970c7e435d3bdadaaf411f2f85c4fd78b9467a05",
+      "readScope": "codec setup/output defaults and frame-gap policy"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\TimeMachineFrameBridge.kt",
+      "sha256": "4f964b6357cd4597ba9ea39f99fa0bb8a44b12c96a44a8d6d3fdd4bcab30e0f4",
+      "readScope": "1280x720@15 constants and frame bridge scope"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\TimeMachineLifecyclePolicy.kt",
+      "sha256": "9a6666b208db1840d74cdf828db254c8694a7f6864496d6bfa75b700115f2b70",
+      "readScope": "full lifecycle gates"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\timemachine\\GlassesRtspBridge.kt",
+      "sha256": "fe28408c8f47edf7d8fc7c3d86ba3d1264988a6edb29e5597bc240dacb884911",
+      "readScope": "startup and TCP/UDP preference/retry design"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12",
+      "readScope": "setLiveStreamEnter/Exit, CRPFileUrlBase, CRPWifiCtrl and running status livingMode"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\navigation\\CustomerExperiencePolicy.kt",
+      "sha256": "75a9191524d6367ccba9e16acdbeffaef23b7aab82deadea4b871002ac4c00ab",
+      "readScope": "full current policy: timeMachine=false, independent of debug flags"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\camera\\ui\\CameraScreen.kt",
+      "sha256": "355c9e70186a25a7ba64ea7188f9291df452576044955a9bfe28af5d1035908d",
+      "readScope": "TimeMachineSection and its companion gallery guarded by CustomerExperiencePolicy.timeMachine"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\ui\\GalleryScreen.kt",
+      "sha256": "f324fa8c5f9f3e0450b387bc560075ffc548b30ff88bd1a37555550100e0fd6a",
+      "readScope": "standalone gallery still includes TimeMachineGallerySection without policy guard"
+    }
+  ],
+  "rtspWireCoreImplemented": true,
+  "rtspWireTests": 16,
+  "customerFlowConnected": false,
+  "runtimeVerified": false,
+  "sdkLiveURLFormatVerified": false,
+  "rtpH264DepacketizerImplemented": true,
+  "rollingBufferImplemented": true,
+  "iosMuxerImplemented": false,
+  "androidVideoOnly": true,
+  "androidWindowSeconds": 15,
+  "androidOutputWidth": 1280,
+  "androidOutputHeight": 720,
+  "androidOutputFPS": 15,
+  "androidRecentGalleryCount": 6,
+  "standards": [
+    "https://www.rfc-editor.org/rfc/rfc2326.html",
+    "https://www.rfc-editor.org/rfc/rfc6184.html",
+    "https://www.rfc-editor.org/rfc/rfc3550.html"
+  ],
+  "rtpH264Tests": 18,
+  "rollingBufferTests": 12,
+  "androidCaptureControlsVisible": false,
+  "androidLegacyGalleryVisible": true,
+  "androidKeyframeIntervalSeconds": 1,
+  "androidVideoBitrate": 1728000
+}

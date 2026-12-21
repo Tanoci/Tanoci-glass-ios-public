@@ -1,0 +1,481 @@
+import SwiftUI
+import TanosiCore
+
+// Routed Android screens: DiscoveryScreen, MainOmniPanel, customer SettingsScreen.
+// HomeScreen and DeviceHubScreen exist in Android but are not the active routes.
+@MainActor struct RootView: View {
+    @ObservedObject var model: AppModel
+    @ObservedObject var workspace: FeatureWorkspace
+    @ObservedObject var voice: LiveVoiceConversation
+    @ObservedObject var translation: LiveTranslationModel
+    private let tabs: [(String, AndroidIcon)] = [("홈", .home), ("AI 대화", .assistant), ("설정", .settings)]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Group {
+                switch workspace.navigation.current {
+                case .home: HomeView(model: model, workspace: workspace, openSettings: { workspace.open(.settings) }, openFeature: workspace.open)
+                case .conversation: ConversationView(model: model, voice: voice, openSettings: { workspace.open(.settings) })
+                case .settings: SettingsView(model: model, gemmaModels: workspace.gemmaModels, personalization: workspace.personalization,writeConsent:voice.deviceConfirmation.writeConsent)
+                default: FeatureDetailView(workspace: workspace, translation: translation)
+                }
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            HStack(spacing: 0) {
+                ForEach(tabs.indices, id: \.self) { index in
+                    Button {
+                        workspace.open(AppFeature.primaryTabs[index])
+                    } label: {
+                        VStack(spacing: 6) {
+                            MaterialIcon(icon: tabs[index].1).frame(width: 24, height: 24)
+                            Text(tabs[index].0).font(.system(size: 12, weight: .medium))
+                        }.frame(maxWidth: .infinity, minHeight: 80)
+                            .foregroundStyle(workspace.navigation.current.primaryTab == AppFeature.primaryTabs[index] ? TanosiTheme.primary : TanosiTheme.muted)
+                            .contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityIdentifier("tab-\(index)")
+                        .accessibilityAddTraits(workspace.navigation.current.primaryTab == AppFeature.primaryTabs[index] ? .isSelected : [])
+                }
+            }
+        }
+        .foregroundStyle(TanosiTheme.text)
+        .background(TanosiTheme.background.ignoresSafeArea())
+        .background(PhoneCommunicationAnchor(communication:voice.communicationUI).frame(width:0,height:0))
+        .overlay { DeviceActionConfirmationOverlay(model:voice.deviceConfirmation) }
+        .onChange(of: workspace.navigation.current) { previous, current in
+            if previous == .conversation && current != .conversation { model.stopConversation(); voice.stop() }
+            if previous == .translation && current != .translation { Task { await translation.stop(drain: false) } }
+        }
+        .onChange(of: workspace.translationSessionOpen) { _, open in if !open { Task { await translation.stop(drain: false) } } }
+        .onChange(of: model.live.phase) { _, phase in
+            SupportRing.shared.record(.app,"event=5 ok=\(phase == .connected)")
+            translation.connectionChanged()
+        }
+        .onChange(of: model.live.selected?.id) { _, _ in translation.connectionChanged() }
+        .onChange(of: model.demoEnabled) { _, _ in voice.stop(); translation.connectionChanged() }
+        .alert("안내", isPresented: Binding(get: { workspace.notice != nil }, set: { if !$0 { workspace.notice = nil } })) {
+            Button("확인", role: .cancel) { workspace.notice = nil }
+        } message: {
+            Text(workspace.notice ?? "")
+        }
+    }
+}
+
+private struct HomeFeature: Identifiable {
+    let feature: AppFeature
+    var title: String { feature.title }
+    var icon: AndroidIcon { feature.icon }
+    var id: AppFeature { feature }
+    // DiscoveryScreen.homeFeatureCards after CustomerExperiencePolicy filtering.
+    static let customerCards = AppFeature.homeCards.map { HomeFeature(feature: $0) }
+}
+
+@MainActor private struct HomeView: View {
+    @ObservedObject var model: AppModel
+    @ObservedObject var workspace: FeatureWorkspace
+    let openSettings: () -> Void
+    let openFeature: (AppFeature) -> Void
+    @ScaledMetric(relativeTo: .subheadline) private var cardFont = 15.0
+    private var connected: Bool { !model.demoEnabled && model.live.phase == .connected }
+    private var battery: String {
+        guard connected else { return "배터리 정보 없음" }
+        guard let information = model.live.information else { return "배터리 확인 중" }
+        return "배터리 \(information.batteryPercent)%"
+    }
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 10) {
+                HStack {
+                    Text("TANOCI").font(.system(size: 24, weight: .bold))
+                    Spacer()
+                    Button(action: openSettings) {
+                        MaterialIcon(icon: .settings).frame(width: 24, height: 24)
+                            .foregroundStyle(TanosiTheme.muted).frame(width: 48, height: 48)
+                    }.accessibilityLabel("앱 설정")
+                }
+                Button(action: openSettings) {
+                    VStack(spacing: 0) {
+                        HStack(spacing: 7) {
+                            Circle().frame(width: 6, height: 6)
+                            Text(connected ? "연결됨" : "연결 안 됨").font(.system(size: 12, weight: .medium))
+                        }
+                        .foregroundStyle(connected ? TanosiTheme.primary : TanosiTheme.muted)
+                        .padding(.horizontal, 13).padding(.vertical, 7)
+                        .background(connected ? TanosiTheme.primarySoft : TanosiTheme.surface, in: Capsule())
+                        .overlay(Capsule().strokeBorder(connected ? TanosiTheme.primary.opacity(0.42) : TanosiTheme.outline, lineWidth: 1))
+                        GeometryReader { geometry in
+                            ZStack {
+                                Ellipse().fill(RadialGradient(colors: [TanosiTheme.primary.opacity(0.6), .clear],
+                                                            center: .center, startRadius: 0, endRadius: geometry.size.width / 2))
+                                    .frame(width: geometry.size.width, height: geometry.size.width)
+                                    .scaleEffect(x: 1, y: 146 / max(geometry.size.width, 1))
+                                Image("tanoci_glasses_front").resizable().scaledToFit().padding(.horizontal, 2)
+                            }.frame(width: geometry.size.width, height: 146)
+                        }.frame(height: 146).accessibilityLabel("TANOCI 스마트 안경 실제 제품")
+                        HStack(spacing: 7) {
+                            Text(battery).font(.system(size: 13))
+                            MaterialIcon(icon: .battery).foregroundStyle(connected ? TanosiTheme.primary : TanosiTheme.muted)
+                                .frame(width: 22, height: 22)
+                        }.foregroundStyle(TanosiTheme.muted)
+                        if connected {
+                            // BLE alone does not establish the separate audio route.
+                            Text("음성 연결 확인하기 ›").font(.system(size: 11)).foregroundStyle(TanosiTheme.muted).padding(.top, 5)
+                        }
+                    }.contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("home-glasses")
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(HomeFeature.customerCards) { feature in
+                        Button { openFeature(feature.feature) } label: {
+                            Group {
+                                if cardFont >= 19.5 {
+                                    VStack(alignment: .leading, spacing: 9) { featureIcon(feature); featureTitle(feature) }
+                                        .frame(maxWidth: .infinity, minHeight: 82, alignment: .leading)
+                                } else {
+                                    HStack(spacing: 10) { featureIcon(feature); featureTitle(feature); Spacer(minLength: 0) }
+                                        .frame(maxWidth: .infinity, minHeight: 53, alignment: .leading)
+                                }
+                            }
+                            .padding(.horizontal, 12).padding(.vertical, 15)
+                            .background(TanosiTheme.surface.opacity(0.7), in: RoundedRectangle(cornerRadius: 22))
+                            .overlay(RoundedRectangle(cornerRadius: 22).fill(LinearGradient(colors: [.white.opacity(0.025), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(TanosiTheme.outline.opacity(0.75), lineWidth: 1))
+                        }.buttonStyle(.plain)
+                    }
+                }
+                if !workspace.library.photos.isEmpty {
+                    HStack {
+                        Text("최근 장면").font(.system(size: 15, weight: .medium)).foregroundStyle(TanosiTheme.muted)
+                        Spacer()
+                        Button("모두 보기") { workspace.open(.gallery) }.font(.system(size: 12))
+                    }.padding(.top, 3)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(Array(workspace.library.photos.prefix(8))) { photo in
+                                Button { workspace.selectPhoto(photo) } label: {
+                                    LibraryThumbnail(photo: photo, repository: workspace.repository)
+                                        .frame(width: 112, height: 86).clipShape(RoundedRectangle(cornerRadius: 16))
+                                }.buttonStyle(.plain).disabled(workspace.isBusy).accessibilityLabel("최근 장면")
+                            }
+                        }
+                    }
+                }
+            }.padding(.horizontal, 18).padding(.vertical, 18)
+        }
+    }
+    private func featureIcon(_ feature: HomeFeature) -> some View {
+        MaterialIcon(icon: feature.icon).foregroundStyle(TanosiTheme.accent).frame(width: 26, height: 26)
+    }
+    private func featureTitle(_ feature: HomeFeature) -> some View {
+        Text(feature.title).font(.system(size: cardFont, weight: .semibold))
+            .foregroundStyle(TanosiTheme.text).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+@MainActor private struct ConversationView: View {
+    @ObservedObject var model: AppModel
+    @ObservedObject var voice: LiveVoiceConversation
+    @State private var sourcesExpanded = false
+    @State private var selectedChat = false
+    @State private var chatDraft = ""
+    @State private var chatReplyAudio = false
+    @State private var showChatSwitchConfirmation = false
+    @State private var showLockedSearchSettings = false
+    @State private var keyboardVisible = false
+    @FocusState private var composerFocused: Bool
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    let openSettings: () -> Void
+    private var active: Bool {
+        model.demoEnabled ? (model.conversation != .idle && model.conversation != .failed) : voice.isRunning
+    }
+    private var chatMode: Bool { active ? voice.textInput : selectedChat }
+    private var composerAction: ConversationTextInput.Action {
+        ConversationTextInput.action(draft:chatDraft,foreground:scenePhase == .active && !model.demoEnabled,
+            active:active,textInput:voice.textInput,ready:voice.textReady,reconnecting:voice.phase == .reconnecting,pending:voice.textPending)
+    }
+    private func startChat() { selectedChat = true; voice.startTextChat(speakReplies:chatReplyAudio) }
+    private func selectChat(_ typed: Bool) {
+        guard scenePhase == .active else { return }
+        selectedChat = typed
+        Task { await voice.switchInputMode(typed:typed,speakReplies:chatReplyAudio) }
+    }
+    private func sendChat() {
+        switch composerAction {
+        case .connect: startChat()
+        case .confirmVoiceSwitch: showChatSwitchConfirmation = true
+        case .send: if voice.submitText(chatDraft) { chatDraft = "" }
+        case .disabled: break
+        }
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: keyboardVisible ? 6 : 12) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("AI 대화").font(.system(size: 24))
+                    Text(model.demoEnabled ? "연결 흐름 체험" : voice.audioRouteLabel)
+                        .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+                }
+                Spacer()
+                Menu {
+                    Button("연결 설정", action: openSettings).disabled(active)
+                    Button("잠금 중 주변 검색") { showLockedSearchSettings = true }.disabled(active)
+                    if !model.demoEnabled {PerplexityConsentMenu(consent:voice.deviceConfirmation.publicSearchConsent)}
+                } label: {
+                    MaterialIcon(icon: .more).foregroundStyle(TanosiTheme.text)
+                        .frame(width: 24, height: 24).frame(width: 48, height: 48)
+                }.accessibilityLabel("대화 설정").disabled(scenePhase != .active)
+            }
+            if !model.demoEnabled && !keyboardVisible {
+                HStack(spacing:8) {
+                    Button("음성 대화") { selectChat(false) }.frame(maxWidth:.infinity).disabled(!chatMode)
+                    Button("텍스트 채팅") {
+                        if active && !voice.textInput { showChatSwitchConfirmation = true }
+                        else { selectChat(true) }
+                    }.frame(maxWidth:.infinity).disabled(chatMode)
+                }.buttonStyle(.bordered).disabled(scenePhase != .active)
+            }
+            if voice.lines.isEmpty || model.demoEnabled {
+                Spacer(minLength: 16)
+                VStack(spacing: 8) {
+                    MaterialIcon(icon: .mic).foregroundStyle(TanosiTheme.primary).frame(width: 40, height: 40)
+                    Text(chatMode ? "메시지를 입력해 주세요" : "편하게 말씀해 주세요").font(.system(size: 17, weight: .semibold))
+                    Text("궁금한 것부터 주변 맛집까지").font(.system(size: 14)).foregroundStyle(TanosiTheme.muted)
+                }.frame(maxWidth: .infinity)
+                Spacer(minLength: 16)
+            } else {
+                ScrollViewReader { reader in
+                    ScrollView {
+                        LazyVStack(spacing: 12) {
+                            ForEach(voice.lines) { line in
+                                HStack {
+                                    if line.user { Spacer(minLength: 24) }
+                                    VStack(alignment: .leading, spacing: 5) {
+                                        Text(line.user ? "나" : "타노시").font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+                                        Text(line.text).font(.system(size: 16)).textSelection(.enabled)
+                                    }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(line.user ? TanosiTheme.primarySoft : TanosiTheme.surfaceVariant, in: RoundedRectangle(cornerRadius: 18))
+                                    if !line.user { Spacer(minLength: 24) }
+                                }.id(line.id)
+                            }
+                        }
+                    }.onChange(of: voice.lines.last?.text) { _, _ in
+                        if let last = voice.lines.last { reader.scrollTo(last.id, anchor: .bottom) }
+                    }
+                }.frame(maxHeight: .infinity)
+            }
+            if !model.demoEnabled && !voice.searchSources.isEmpty && !keyboardVisible {
+                Button("답변 출처 \(voice.searchSources.count)개") { sourcesExpanded.toggle() }
+                    .font(.system(size:14))
+                if sourcesExpanded {
+                    ScrollView {
+                        VStack(alignment:.leading,spacing:8) {
+                            ForEach(voice.searchSources,id:\.url) { source in
+                                if let url = URL(string:source.url) {
+                                    Link(source.title,destination:url).font(.system(size:12)).lineLimit(2)
+                                }
+                                if let attribution = source.attribution { Text(attribution).font(.system(size:12)).foregroundStyle(TanosiTheme.muted) }
+                                if let notice = source.licenseNotice { Text(notice).font(.system(size:12)).foregroundStyle(TanosiTheme.muted) }
+                            }
+                        }.frame(maxWidth:.infinity,alignment:.leading)
+                    }.frame(maxHeight:160)
+                }
+            }
+            if !model.demoEnabled && voice.choosingOutput {
+                VStack(alignment:.leading,spacing:8) {
+                    HStack {
+                        Text("안경 오디오 선택").font(.system(size:14,weight:.semibold))
+                        Spacer()
+                        TranslationRoutePicker().frame(width:44,height:44)
+                    }
+                    Text("오디오 기기 목록에서 안경을 선택한 뒤 확인해 주세요.")
+                        .font(.system(size:12)).foregroundStyle(TanosiTheme.muted)
+                    if voice.canChoosePhoneOutput {
+                        Button("폰 스피커로 듣기") { voice.choosePhoneOutput() }.font(.system(size:14))
+                    }
+                    if let candidate = voice.outputCandidate {
+                        Button("\(candidate.name)이 안경입니다") { voice.confirmOutput(candidate.id) }
+                            .font(.system(size:14))
+                    }
+                }.padding(12).background(TanosiTheme.surfaceVariant,in:RoundedRectangle(cornerRadius:12))
+            }
+            Text(model.demoEnabled ? model.message : voice.message)
+                .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+            if active && voice.backgroundControlsUnavailable {
+                Text("대화 종료 알림을 표시할 수 없어요. 이 화면의 대화 종료 버튼으로 멈출 수 있어요.")
+                    .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+            }
+            if !active && !model.demoEnabled && !keyboardVisible {
+                Text("음성 대화는 연결된 안경 또는 휴대폰의 음성을, 텍스트 채팅은 전송한 질문을 Alibaba 싱가포르 AI로 보냅니다. 회의 질문에는 저장된 날짜·제목·요약도 전달할 수 있습니다. 시작한 음성 대화는 화면을 잠가도 계속되며 앱이나 알림에서 종료할 수 있습니다. 텍스트 채팅은 앱을 벗어나면 멈춥니다. 검색 요청은 공개 검색어를 검색 서비스로 보내며, 주변 검색은 허용된 위치를 해당 조회에만 사용합니다. 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문도 같은 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다.")
+                    .font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
+            }
+            if model.demoEnabled {
+                Button("주변 검색을 위한 위치 허용", action: openSettings)
+                    .font(.system(size:14)).padding(.vertical,8).disabled(active)
+            } else if voice.nearbyLocationState?.servicesEnabled == false {
+                Button("휴대폰 위치 서비스 켜기") { if let url = URL(string:UIApplication.openSettingsURLString) { openURL(url) } }
+                    .font(.system(size:14)).padding(.vertical,8).disabled(active)
+            } else if voice.nearbyLocationState == nil || voice.nearbyLocationState?.permission == .notGranted || voice.nearbyLocationState?.permission == .unknown {
+                Button(voice.preparingNearbyLocation ? "위치 확인 중…" : "주변 검색을 위한 위치 허용") {
+                    if voice.nearbyLocationState?.canRequestPermission == false {
+                        if let url = URL(string:UIApplication.openSettingsURLString) { openURL(url) }
+                    } else { voice.prepareNearbyLocation() }
+                }.font(.system(size:14)).padding(.vertical,8).disabled(active || voice.preparingNearbyLocation)
+            }
+            if !model.demoEnabled {
+                if chatMode && !keyboardVisible {
+                    Toggle("답변 음성 읽기",isOn:Binding(get:{ active ? voice.speakTextReplies : chatReplyAudio },set:{ value in
+                        if !active || voice.setTextReplyAudio(value) { chatReplyAudio = value }
+                    })).font(.system(size:14)).disabled(voice.textPending)
+                }
+                HStack(alignment:.bottom,spacing:8) {
+                    TextField("궁금한 내용을 입력하세요",text:Binding(get:{chatDraft},set:{ if $0.utf16.count <= ConversationTextInput.maximumCharacters { chatDraft = $0 } }),axis:.vertical)
+                        .lineLimit(1...3).textFieldStyle(.roundedBorder).focused($composerFocused)
+                        .accessibilityLabel("질문 직접 입력").submitLabel(.send).onSubmit(sendChat)
+                        .disabled(scenePhase != .active || voice.textPending)
+                    Button(composerAction == .connect ? "채팅 연결" : composerAction == .confirmVoiceSwitch ? "채팅 전환" : "전송",action:sendChat)
+                        .disabled(composerAction == .disabled)
+                }
+                if !active || !voice.textInput || !voice.textReady {
+                    Text(active && !voice.textInput ? "음성 중에도 입력할 수 있어요. 채팅 전환 시 음성 대화를 종료해요." : "채팅에 연결한 뒤 전송을 눌러 주세요. 입력한 글은 자동 전송하지 않아요.")
+                        .font(.system(size:12)).foregroundStyle(TanosiTheme.muted)
+                }
+            }
+            Button {
+                if active { model.stopConversation(); voice.stop() }
+                else if model.demoEnabled && model.connection.audio == .connected { model.startConversation() }
+                else if model.demoEnabled { openSettings() }
+                else if selectedChat { startChat() }
+                else { voice.start() }
+            } label: {
+                HStack(spacing: 8) {
+                    MaterialIcon(icon: active ? .stop : .mic).frame(width: 24, height: 24)
+                    Text(active ? (voice.textInput && voice.textPending ? "답변 중단 · 채팅 종료" : "대화 종료") : (selectedChat ? "채팅 연결" : "대화 시작"))
+                }
+            }.buttonStyle(TanosiPrimaryButtonStyle()).accessibilityIdentifier("conversation-action")
+        }.padding(.horizontal, 20).padding(.vertical, 12)
+            .modifier(PerplexityConsentPresenter(consent:voice.deviceConfirmation.publicSearchConsent))
+            .onChange(of:voice.searchSources) { _,_ in sourcesExpanded = false }
+            .alert("입력 대화로 전환할까요?",isPresented:$showChatSwitchConfirmation) {
+                Button("음성 종료 후 채팅") { selectChat(true) }
+                Button("취소",role:.cancel) { }
+            } message: { Text("현재 음성 대화와 진행 중인 답변을 종료하고 채팅에 연결해요. 입력한 글은 유지되며, 연결 후 전송을 누르면 보냅니다.") }
+            .alert("잠금 중 주변 검색",isPresented:$showLockedSearchSettings) {
+                Button("iPhone 설정 열기") {
+                    if let url = URL(string:UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                Button("닫기",role:.cancel) { }
+            } message: {
+                Text("앱에서 시작한 음성 대화 중에 주변 장소나 현재 날씨를 물으면 위치를 한 번 확인해요. 잠금 상태의 새 위치 조회에는 위치 접근 ‘항상’ 허용이 필요해요. iPhone 설정에서 타노시의 위치 접근을 확인해 주세요. 위치 확인이 안 되면 앱을 열거나 동네·도시 이름을 말씀해 주세요. 이 설정만으로 음성 대화가 시작되지는 않아요.")
+            }
+            .onReceive(NotificationCenter.default.publisher(for:UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
+            .onReceive(NotificationCenter.default.publisher(for:UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
+            .task { if !model.demoEnabled { await voice.refreshNearbyLocationState() } }
+            .onChange(of:scenePhase) { _,phase in
+                if phase != .active { showChatSwitchConfirmation = false;showLockedSearchSettings = false;voice.deviceConfirmation.publicSearchConsent.dismiss() }
+                if phase == .active && !model.demoEnabled { Task { await voice.refreshNearbyLocationState() } }
+            }
+    }
+}
+
+@MainActor private struct SettingsView: View {
+    @State private var showingGuide = false
+    @State private var showingClock = false
+    @ObservedObject var model: AppModel
+    let gemmaModels: GemmaModelController
+    let personalization: PhoneHermesPersonalization
+    let writeConsent: PhoneToolWriteConsent
+    @Environment(\.openURL) private var openURL
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("설정").font(.system(size: 26, weight: .bold)).padding(.bottom, 24)
+                CustomerSettingsSection(title: "안경 연결", summary: "기기 찾기 · 오디오 연결") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("안경").font(.system(size: 17, weight: .semibold))
+                        LiveGlassesPanel(model: model)
+                    }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(TanosiTheme.surface, in: RoundedRectangle(cornerRadius: 24))
+                }
+                CustomerSettingsSection(title: "영상·이미지 설정", summary: "녹화 시간 · 프레임 · 촬영 크기") {
+                    MediaSettingsCard(model: model)
+                }
+                CustomerSettingsSection(title: "음성과 호출어", summary: "AI 음성 · 안경 조작") {
+                    Text("AI 음성 · Tina").font(.system(size: 14))
+                    GlassesSpeechOutputCard()
+                    GlassesVoiceWakeCard(model: model)
+                }
+                CustomerSettingsSection(title: "개인정보와 개인화", summary: "정보 이용 · 맞춤 설정 · 기록 관리") {
+                    Text("정보 이용 안내").font(.system(size: 17, weight: .semibold))
+                    preparation("사진 사본과 읽은 글자·사진 분석 답변은 이 기기에 저장합니다. 오늘 일정 보기를 누르면 캘린더 권한을 요청하고 기기 일정만 표시하며 저장하거나 전송하지 않습니다. AI 대화 음성은 Alibaba 싱가포르로 전송하며 파일로 보관하지 않고 자막은 메모리에만 둡니다. 시작한 음성 대화는 화면을 잠가도 계속되며 앱이나 알림에서 종료할 수 있습니다. 회의 기록 질문에는 기기에 저장된 최근 5개 회의의 날짜·제목·요약을 AI에 전달할 수 있습니다. 연락처 검색을 휴대폰에서 확인하면 이름·전화번호 종류를 AI에 전달하며, 여러 후보를 고를 때 번호 끝 4자리도 전달합니다. 전체 번호는 세션 메모리에만 보관하고 최종 확인한 전화·문자 요청에 사용합니다. 전화 요청은 iOS에서 다시 확인하며 문자는 작성 화면에서 직접 전송합니다. 메모는 기기에 암호화해 보관하며 최근 메모 조회를 휴대폰에서 확인하면 최대 5개의 내용을 AI에 전달합니다. 오늘 일정은 휴대폰 확인 후 최대 10개의 제목·시간을 AI에 전달합니다. 회의는 별도 동의 후 음성·기록을 전송하고, 원본 보관 선택과 관계없이 미분석 원음은 복구를 위해 기기에 남습니다. 목적지 검색에 동의하면 검색어를 타노시 서버를 통해 카카오에 보냅니다. 경로 연결에 별도로 동의하면 경로 요청 때 목적지 이름과 정확한 출발·목적지 좌표도 같은 서버를 통해 카카오에 보냅니다. 로컬 사진 분석은 기기에서 처리합니다. AI 대화에서 눈앞의 물건·글자를 확인해 달라고 요청하면 새 안경 사진 한 장과 질문을 Alibaba 싱가포르 AI로 전송합니다. 이 사진은 갤러리에 자동 저장하지 않습니다. 서버 개인화는 아래에서 별도로 동의한 경우에만 사용합니다.")
+                    HermesPersonalizationCard(model:personalization)
+                    DisclosureGroup("일정·메모 등록 승인") {ToolWriteConsentCard(model:writeConsent)}
+                }
+                CustomerSettingsSection(title: "권한과 연결 유지", summary: "위치 · 앱 권한 · 배터리") {
+                    NearbyLocationAccuracyCard()
+                    PhoneActionPermissionCard()
+                    preparation("안경 검색 시 Bluetooth 권한을 요청합니다.")
+                    Button("앱 권한 관리") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }.buttonStyle(.bordered)
+                }
+                CustomerSettingsSection(title: "앱 정보", summary: "버전 · AI 서비스 · 문제 확인") {
+                    BugReportCard(glassesConnected:model.demoEnabled ? nil : model.live.phase == .connected)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("TANOCI").font(.system(size: 17, weight: .semibold))
+                        Text("버전 0.6.0").font(.system(size: 12))
+                        Button("처음 사용 안내") { showingGuide = true }.buttonStyle(.bordered)
+                        Button("알람·타이머 확인") { showingClock = true }.buttonStyle(.bordered)
+                        Text("AI 서비스 설정").font(.system(size: 17, weight: .semibold))
+                        preparation((VoiceConfiguration.read().approvedBrokerVersion ?? 0) >= 2_026_100_212
+                            ? "대화·번역 설정 완료" : "초기 설정이 필요해요. 구매처에 문의해 주세요.")
+                        #if DEBUG
+                        KakaoMapConfiguration()
+                        #if TANOSI_DEVELOPER_TOOLS
+                        GemmaModelSettingsCard(model: gemmaModels)
+                        #endif
+                        DisclosureGroup("개발용 연결 체험") {
+                            Toggle("체험 모드", isOn: Binding(get: { model.demoEnabled }, set: model.setDemo))
+                                .accessibilityIdentifier("demo-mode").padding(.vertical, 10)
+                            preparation("실제 안경·마이크를 사용하지 않는 시뮬레이션입니다.")
+                            if model.demoEnabled {
+                                Button(model.connection.control == .connected ? "체험 연결 중지" : "연결 체험") {
+                                    if model.connection.control == .connected { model.disconnect() } else { model.connect() }
+                                }.buttonStyle(.bordered).disabled(model.connection.control == .connecting)
+                            }
+                        }
+                        #endif
+                    }
+                }
+                Text("TANOCI · 0.6.0").font(.system(size: 12, weight: .medium))
+            }.padding(.horizontal, 20).padding(.vertical, 24)
+        }
+        .fullScreenCover(isPresented: $showingGuide) {
+            FirstUseGuideView { showingGuide = false }
+        }
+        .sheet(isPresented: $showingClock) { ClockSettingsView() }
+    }
+    private func preparation(_ text: String) -> some View {
+        Text(text).font(.system(size: 12)).foregroundStyle(TanosiTheme.muted).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+@MainActor private struct CustomerSettingsSection<Content: View>: View {
+    let title: String
+    let summary: String
+    @ViewBuilder let content: () -> Content
+    @State private var expanded = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button { expanded.toggle() } label: {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title).font(.system(size: 17, weight: .semibold))
+                        Text(summary).font(.system(size: 12))
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    Text(expanded ? "접기" : "열기").font(.system(size: 14, weight: .medium))
+                }.foregroundStyle(TanosiTheme.primary).padding(.horizontal, 24).padding(.vertical, 16)
+                    .overlay(Capsule().strokeBorder(TanosiTheme.outline, lineWidth: 1))
+                    .contentShape(Capsule())
+            }.buttonStyle(.plain).accessibilityValue(expanded ? "펼쳐짐" : "접힘")
+            if expanded { content() }
+        }.padding(.bottom, 12)
+    }
+}

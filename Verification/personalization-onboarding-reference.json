@@ -1,0 +1,128 @@
+{
+  "recordedAtUTC": "2026-10-07T18:34:07.514978+00:00",
+  "coreTests": 18,
+  "fullCoreTests": 2039,
+  "failures": 0,
+  "voiceAppMockTests": 9,
+  "onboardingAppModelMockTests": 2,
+  "combinedAppMockTests": 11,
+  "httpFixtureTests": 13,
+  "onboardingConsentConnected": true,
+  "afterFirstUseGuide": true,
+  "sharedPersonalizationOwner": true,
+  "renderingStartsNetwork": false,
+  "workspaceCreatedBeforeDecision": false,
+  "declineRequiresDurableLocalOff": true,
+  "matchedParagraphs": [
+    "동의하면 이 휴대폰 설치에 별도 서버 공간을 만들고 자동으로 켭니다. 사람 계정이나 다른 휴대폰과는 연결되지 않습니다.",
+    "접수된 기능 요청 횟수와 직접 확인한 관심 분야만 암호화해 저장합니다. 서버는 이를 복호화해 처리하고, 관련 정보는 타노시 AI 서버의 답변에 참고로 쓰입니다. 횟수는 실제 기능 성공이나 취향·보유의 증거가 아닙니다.",
+    "검색 분야는 휴대폰에서 스포츠·낚시·음악·GitHub로 분류해 분야별 횟수만 함께 저장합니다. 이 신호는 관심 후보이며, 질문 한 번으로 확정된 취미나 주식 보유를 판단하지 않습니다.",
+    "이 개인화 기능은 대화 원문·음성·질문·사진·GPS 위치값·메일·연락처를 보내지 않습니다. 기존 AI 대화 기능에서 음성·질문·사진이 별도로 서버에 전송될 수 있는 것과는 구분됩니다.",
+    "기능 횟수·관심 분야는 설치 자격 만료까지 최대 90일, 준비한 공개 자료는 최대 1시간 또는 원자료의 더 빠른 만료 시각까지 보관됩니다. 설정에서 끄거나 서버 기억 삭제를 요청할 수 있습니다.",
+    "허용된 분야별 일부 공개 자료가 부족하거나 최신 확인이 필요하면 기존 실시간 검색을 사용합니다. 이 안내만 보거나 앞 화면을 건너뛰어도 연결·마이크·촬영은 시작되지 않습니다."
+  ],
+  "headlineSize": 26,
+  "headlineWeight": "bold",
+  "horizontalPadding": 24,
+  "verticalPadding": 28,
+  "sectionSpacing": 16,
+  "buttonMinimumHeight": 52,
+  "nativeRuntimeVerified": false,
+  "UIRendered": false,
+  "liveServerVerified": false,
+  "liveServerRequests": 0,
+  "backupExclusionRuntimeVerified": false,
+  "preparedSourcesUsedBySearch": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/FeatureWorkspace.swift",
+      "sha256": "8143f2ea7ab70117df1386c5bfdf4178a28a4dad50bdbc1468a52f8121e322c2"
+    },
+    {
+      "path": "App/Features/Onboarding/PersonalizationConsentGate.swift",
+      "sha256": "1cc69407dc89e3e950faab2d652d2a3f44cf87b842ea33071a32e730c8a394f0"
+    },
+    {
+      "path": "App/Services/PhoneHermesPersonalization.swift",
+      "sha256": "acb60ccbe37fda68476b628ead411fa96a0ce2f848a844b3efecb7234bf929bf"
+    },
+    {
+      "path": "App/Services/PhonePersonalizationConsent.swift",
+      "sha256": "8d246d12935d9ee8414d0cb6de0ea343c1f896a315be470dd0c199e8d3cae10c"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPersonalization.swift",
+      "sha256": "1deedae7d58c04baf01f8933aa7d259f9524181d7268c326f5bf5bc9ed66119e"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizationConsent.swift",
+      "sha256": "3443ce9e2bd6a7210c619d77a5eca93d411dbf6e57a97d1acbfe51db531bfef0"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PersonalizationConsentTests.swift",
+      "sha256": "b85e8160c2be9e302f0f06c9e79e9603c96c9c08cf64b4abbc66f24b18491c19"
+    },
+    {
+      "path": "Verification/personalization-onboarding-review/previous-source.diff",
+      "sha256": "f6e6ae2a5434d584d8a68a76d02c66e2a82e9bb54794a97180f52c6f27501ff9"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\onboarding\\PersonalizationConsentGate.kt",
+      "sha256": "477430227b7af7144d1e2e3052cfabb49c66a7db30ffff86b48396b9829e0e7f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Type.kt",
+      "sha256": "d326c07c2d70662c191232b36ff1973f5522dfe54c467a2465bf48a759fda307"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Theme.kt",
+      "sha256": "e1fab7b137a2cddd60219b7d3022c90e1a254da7f38e0b37bc01c36de1608ad2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\MainActivity.kt",
+      "sha256": "d44bf2e0c37603055fef82b661e39b380e19e4f1d927f44e0160f6c143102a48"
+    }
+  ],
+  "review": [
+    "FirstUseGate now constructs PersonalizationConsentGate, which creates the main workspace only after a resolved choice. Guide/settings navigation and other feature logic unchanged; injected personal service/events are shared by onboarding, settings and voice.",
+    "Android decision states and six disclosure paragraphs match. Per-install atomic marker is bounded, read-back verified and source-excluded from iOS backup. Missing is undecided; existing corrupt/unreadable is declined. Prior footprint/paired/unavailable state never silently enrolls.",
+    "Only explicit accept persists accepted_pending before IO, enables expanded search-domain consent, then persists accepted after verified receipt. Explicit retry reconciles OFF before ON. Final choice write failure stops local use and stays on retry. Repeated button taps are serialized.",
+    "Skip never enrolls. Partially paired skip stops local use first and can continue while server OFF remains pending only if stored credential proves local OFF survives restart. This adds a persistence check to avoid reviving stale enabled credentials after a failed Keychain write.",
+    "Core 18 cases include actual Windows marker IO and lifecycle/cancellation/storage failures. Exact phone model source passes 2 new Combine/Keychain/transport-mocked cases alongside 9 voice cases. Native SwiftUI/Keychain/backup exclusion, iOS build, screenshots and live enrollment remain unverified."
+  ],
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherSearchFallbackFollowupReference": "weather-search-fallback-reference.json",
+  "weatherSearchFallbackFollowupReview": "Four existing source changes reviewed against previous archive; diff retained. Regional weather evidence fallback, scoped exact-message exception and Android 50-second tool budget connected. Core 2103 and search App 16 plus affected mocks current. Historical per-stage counts remain scoped to their original runs.",
+  "rollingConversationStateFollowupReference": "rolling-conversation-state-reference.json",
+  "rollingConversationStateFollowupReview": "Three existing source changes reviewed against previous archive; diff retained. Accepted-turn quiet summary, versioned TTL state and E2B-only scoped native generation connected. Core2141, Gemma App38 and affected mocks current. Main online prompt remains unchanged; local voice consumer/native inference pending. Historical stage counts and flags retain original scope.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

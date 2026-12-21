@@ -1,0 +1,101 @@
+{
+  "recordedAtUTC": "2026-10-07T14:19:25.484951+00:00",
+  "coreTests": 26,
+  "coreFailures": 0,
+  "kakaoHTTPFixtureTests": 19,
+  "locationAwarePlanningImplemented": true,
+  "publicRegionPlanningImplemented": true,
+  "kakaoRestaurantPipelineImplemented": true,
+  "preferenceFallbackImplemented": true,
+  "typedAttemptFailureImplemented": true,
+  "restaurantTicketPublicationImplemented": true,
+  "actualBrokerPipelineFixtureVerified": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveKakaoVerified": false,
+  "naverProviderParserImplemented": false,
+  "genericPlaceCompositionImplemented": true,
+  "overseasProviderCompositionImplemented": false,
+  "scope": "Android location-aware/public-region planning plus current domestic Kakao restaurant pipeline: confirmed query/scope, original preference gate, typed actual local client, single original-query fallback, explicit-food filtering, nearest-pool preference ordering, grouped web/blog enrichment and ticket-bound restaurant publication. 26 Core tests and two added exact PhoneKakao URLProtocol integration fixtures (17 HTTP total). Non-restaurant, unresolved named-anchor and document/overseas paths return explicit deferred plans; customer composition remains pending.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PlaceProviderPlan.swift",
+      "sha256": "8d232b5718cc76b9e86da932272946ab6b8ff30dda6eb1d32e14120f41dad08f"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoRestaurantLookup.swift",
+      "sha256": "7f35045874093820053677ea577a6034a7a4e828e95b04d1ef7880c59808891c"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceSearchEvidenceStore.swift",
+      "sha256": "ad2b53dbbd690b6ec2fe9c7d6af0c60a7761ff6b85cefa537f5633726e233ee1"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoRestaurantLookupTests.swift",
+      "sha256": "11087e0f5e4420b9080eb360b4645ec78671182eb3ae2f9d7599ce9f6fb70d9c"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/NaverPlaceEvidencePolicy.kt",
+      "sha256": "32d51f26d39deef196ae49c60375b9598e90621c08042089d3ea8a0448d91869"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/LocationAwareSearchPolicy.kt",
+      "sha256": "2a89cd943659dd6a3d39d2753ce5b4189de4d3822f84daf3f53f5318b20e85c8"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RestaurantCandidatePoolPolicy.kt",
+      "sha256": "6f3f0c16aacb4ef3ea476a0b1b614bec9430455b18bb55a9efa718a7cabf5524"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/KakaoRestaurantEvidencePolicy.kt",
+      "sha256": "024c54536fb9a8cabb61f0f5180aeb220a158ba1b2a24d7554f4e30bef86e9e0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RemoteChatClient.kt",
+      "sha256": "b8cafb0cc82f084251f22c5ef5a32f6eddb33858f3f7c439f329bba1427e326a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/TravelDocumentPolicy.kt",
+      "sha256": "c7f3a19122a4d16e2066bad6eeb876c5d205deb3320cd2557794e8c783e34d20"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/TravelGuidePlan.kt",
+      "sha256": "98b580256f1b08648a31a41af64a8e4b72ea371adfabd9473573138e4ada61f6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/TravelDocumentModels.kt",
+      "sha256": "84caa1ff0e156a2b40a1ebdb5cf70d34b8329b1630cc74b7338a4398c2461df9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/LocationAwareSearchPolicyTest.kt",
+      "sha256": "f3c048504dae7559b84cd8cd4cbccf25462639ffde76f02cd58e30f3ba723655"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/NaverPlaceEvidencePolicyTest.kt",
+      "sha256": "1075f19f141489d66dd475cfc52ce07cf985cf47c9b2980cc58b073e4e941a73"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/ExplicitKoreanRegionScopeTest.kt",
+      "sha256": "37bd639eccaefc1258e02bbe33129f00977140c13268c140c3c7f4e3074bdd6d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/KakaoRestaurantEvidencePolicyTest.kt",
+      "sha256": "cebc2b5742edc6e548eece4b1c0f3533cd6588cdddebad1a8502d2965468ffa5"
+    }
+  ],
+  "differences": [
+    "Public plan reproduces the Android HOTEL_NAME public-value branch used for search only; the full travel document editor/import pipeline is not implemented here. Values longer than 240 UTF-16 units are rejected without truncating their meaning.",
+    "Request result ownership and UI publication are separate. The caller begins a store ticket before IO; a stale ticket cannot publish or clear a newer result. Generic and restaurant snapshots are mutually exclusive. Cancelled publish tasks are rejected.",
+    "registrationAttempts counts attempted registered-client calls, not physical HTTP requests or web/blog requests. providerResponded becomes true only when that client completes successfully, including a valid empty result.",
+    "Main public-query admission remains separate from category routing. Personal/contact non-restaurant questions that are not rejected by that shared boundary are deferred without provider IO; outer customer routing must handle them.",
+    "Coordinate objects are accepted only as already-authorized input and actual PhoneKakao transport separately enforces relay grants. This pure/composed layer does not grant OS location or relay consent."
+  ],
+  "remaining": [
+    "Generic/named-anchor local continuation now has separate verified evidence in generic-place-lookup-reference.json; caller customer intent, history/location/consent and document/overseas composition remain pending.",
+    "Customer public_search result serialization, source cards/narration, navigation evidence/selection and navigate_place adapter.",
+    "Naver provider, travel composition, native build, actual servers, rendered parity and physical acceptance."
+  ],
+  "genericPlaceFollowupReference": "generic-place-lookup-reference.json"
+}

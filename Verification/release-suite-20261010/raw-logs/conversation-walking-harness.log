@@ -1,0 +1,589 @@
+[0/1] Planning build
+Building for debugging...
+[0/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Compiling TanosiCore CalendarEventRequest.swift
+[4/33] Compiling TanosiCore ConversationReadAccess.swift
+[5/33] Compiling TanosiCore ConversationTextInput.swift
+[6/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[7/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[8/33] Compiling TanosiCore GlassesVoiceWake.swift
+[9/33] Compiling TanosiCore LiveTranslationSession.swift
+[10/33] Compiling TanosiCore MainConversationCapture.swift
+[11/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[12/33] Compiling TanosiCore MainMemoTools.swift
+[13/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[14/33] Compiling TanosiCore MainParallelSearch.swift
+[15/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[16/33] Compiling TanosiCore MainSearchCoordinator.swift
+[17/33] Compiling TanosiCore MainSearchEvidence.swift
+[18/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[19/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[20/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[21/33] Compiling TanosiCore MainSearchObservation.swift
+[22/33] Compiling TanosiCore MainSearchPageReader.swift
+[23/33] Compiling TanosiCore MainSearchPolicy.swift
+[24/33] Emitting module TanosiCore
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/96] Compiling TanosiCore ConversationMemory.swift
+[58/96] Compiling TanosiCore ConversationToolRouter.swift
+[59/96] Compiling TanosiCore CorpusSearchClient.swift
+[60/96] Compiling TanosiCore HermesConversationSession.swift
+[61/96] Compiling TanosiCore HermesProtocol.swift
+[62/96] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/96] Compiling TanosiCore LiveTranslationRun.swift
+[64/96] Compiling TanosiCore MainCommunicationRouter.swift
+[65/96] Compiling TanosiCore MainContextTools.swift
+[66/96] Compiling TanosiCore MainCurrentLocation.swift
+[67/96] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/96] Compiling TanosiCore MainFeatureTools.swift
+[69/96] Compiling TanosiCore MainInspectViewTools.swift
+[70/96] Compiling TanosiCore MainLocationState.swift
+[71/96] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/96] Compiling TanosiCore MainNavigationTools.swift
+[73/96] Compiling TanosiCore MainPersonalizationTools.swift
+[74/96] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/96] Compiling TanosiCore MainPublicSearchTools.swift
+[76/96] Compiling TanosiCore MainToolFailureMessage.swift
+[77/96] Compiling TanosiCore MainWeatherTools.swift
+[78/96] Compiling TanosiCore MeetingJournal.swift
+[79/96] Compiling TanosiCore MeetingProtocol.swift
+[80/96] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/96] Compiling TanosiCore OmniToolExchange.swift
+[82/96] Compiling TanosiCore PublicResearchProtocol.swift
+[83/96] Compiling TanosiCore PublicSearchEvidence.swift
+[84/96] Compiling TanosiCore ServiceContract.swift
+[85/96] Compiling TanosiCore VisualAnalysisProtocol.swift
+[86/96] Compiling TanosiCore Weather.swift
+[87/96] Compiling TanosiCore WeatherConversationContext.swift
+[88/97] Wrapping AST for TanosiCore for debugging
+[90/100] Emitting module ConversationWalkingHarness
+[91/100] Compiling ConversationWalkingHarness NavigationLocation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\ConversationWalkingHarness\NavigationLocation.swift:29:29: warning: reference to property 'revision' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+27 |             }
+
+28 |         }, onCancel: { [weak self] in Task { @MainActor in
+
+29 |             guard let self, revision == ticket else { return }; cancel()
+
+   |                             `- warning: reference to property 'revision' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+30 |         } })
+
+31 |     }
+
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\ConversationWalkingHarness\NavigationLocation.swift:29:65: warning: implicit use of 'self' in closure; use 'self.' to make capture semantics explicit; this is an error in the Swift 6 language mode
+27 |             }
+
+28 |         }, onCancel: { [weak self] in Task { @MainActor in
+
+29 |             guard let self, revision == ticket else { return }; cancel()
+
+   |                                                                 `- warning: implicit use of 'self' in closure; use 'self.' to make capture semantics explicit; this is an error in the Swift 6 language mode
+30 |         } })
+
+31 |     }
+
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\ConversationWalkingHarness\NavigationLocation.swift:29:23: warning: immutable value 'self' was never used; consider replacing with '_' or removing it
+27 |             }
+
+28 |         }, onCancel: { [weak self] in Task { @MainActor in
+
+29 |             guard let self, revision == ticket else { return }; cancel()
+
+   |                       `- warning: immutable value 'self' was never used; consider replacing with '_' or removing it
+30 |         } })
+
+31 |     }
+
+[92/100] Compiling ConversationWalkingHarness PhoneConversationWalking.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\ConversationWalkingHarness\NavigationLocation.swift:29:29: warning: reference to property 'revision' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+27 |             }
+
+28 |         }, onCancel: { [weak self] in Task { @MainActor in
+
+29 |             guard let self, revision == ticket else { return }; cancel()
+
+   |                             `- warning: reference to property 'revision' in closure requires explicit use of 'self' to make capture semantics explicit; this is an error in the Swift 6 language mode
+30 |         } })
+
+31 |     }
+
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\ConversationWalkingHarness\NavigationLocation.swift:29:65: warning: implicit use of 'self' in closure; use 'self.' to make capture semantics explicit; this is an error in the Swift 6 language mode
+27 |             }
+
+28 |         }, onCancel: { [weak self] in Task { @MainActor in
+
+29 |             guard let self, revision == ticket else { return }; cancel()
+
+   |                                                                 `- warning: implicit use of 'self' in closure; use 'self.' to make capture semantics explicit; this is an error in the Swift 6 language mode
+30 |         } })
+
+31 |     }
+
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\Sources\ConversationWalkingHarness\NavigationLocation.swift:29:23: warning: immutable value 'self' was never used; consider replacing with '_' or removing it
+27 |             }
+
+28 |         }, onCancel: { [weak self] in Task { @MainActor in
+
+29 |             guard let self, revision == ticket else { return }; cancel()
+
+   |                       `- warning: immutable value 'self' was never used; consider replacing with '_' or removing it
+30 |         } })
+
+31 |     }
+
+[93/101] Compiling ConversationWalkingHarness PhoneWeatherLastLocation.swift
+[95/103] Emitting module ConversationWalkingTests
+[96/103] Compiling ConversationWalkingTests Fixtures.swift
+[97/104] Compiling ConversationWalkingTests Tests.swift
+[98/100] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\.build\x86_64-unknown-windows-msvc\debug\ConversationWalkingCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC033testCancelAfterStartKeepsAcceptedG27WithoutReturningLateSuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC033testCancelAfterStartKeepsAcceptedG27WithoutReturningLateSuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC43testConsentRevokedDuringProviderCannotStartyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC43testConsentRevokedDuringProviderCannotStartyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC58testControllerUsesActualFixAndRouteWithoutScreenNavigationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC58testControllerUsesActualFixAndRouteWithoutScreenNavigationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC04testA40LocationNeverPromptsForMissingPermissionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC04testA40LocationNeverPromptsForMissingPermissionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC04testA43LocationRejectsReducedAccuracyWithoutPromptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC04testA43LocationRejectsReducedAccuracyWithoutPromptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC48testInvalidOrEmptyProviderRoutesFailWithoutStartyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC48testInvalidOrEmptyProviderRoutesFailWithoutStartyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC58testLateProviderCannotStartAndOwnerRemainsBusyUntilRetiredyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC58testLateProviderCannotStartAndOwnerRemainsBusyUntilRetiredyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC40testLocationCancellationFencesOldManageryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC40testLocationCancellationFencesOldManageryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC60testLocationIgnoresInvalidFixesAndChoosesNewestAcceptableFixyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC60testLocationIgnoresInvalidFixesAndChoosesNewestAcceptableFixyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC56testLocationRechecksForegroundPermissionAndAccuracyAtFixyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC56testLocationRechecksForegroundPermissionAndAccuracyAtFixyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC47testManualLocationStillPromptsThenReadsFreshFixyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC47testManualLocationStillPromptsThenReadsFreshFixyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC40testPreflightFailuresNeverRetireOrLocateyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC40testPreflightFailuresNeverRetireOrLocateyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC61testPreviousAudioRetiresBeforeNewFixAndDeadlineCancelsWaitingyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC61testPreviousAudioRetiresBeforeNewFixAndDeadlineCancelsWaitingyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC051testReadinessTimeoutIsRequestedButNotStartedAndDoesJ5RetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAAC051testReadinessTimeoutIsRequestedButNotStartedAndDoesJ5RetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\ConversationWalkingTests.swift.o: locally defined symbol imported: $s24ConversationWalkingTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s46ConversationWalkingCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationPointVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation23kCLLocationAccuracyBestSdvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation21kCLDistanceFilterNoneSdvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC29requestWhenInUseAuthorizationyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation23CLAccuracyAuthorizationO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC013startUpdatingB0yyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC012stopUpdatingB0yyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation21CLAuthorizationStatusO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationPointV8latitude9longitudeACSd_SdtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore24NavigationLocationPolicyO7accepts5point10ageSeconds14accuracyMetersSbAA0C5PointV_S2dtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorV4CodeO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationPointVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation10CLLocationCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s10TanosiCore18NavigationLocatingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation25CLLocationManagerDelegateMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore25ConversationWalkingResultVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore25ConversationWalkingResultV7failure6detail14startRequestedAcA0cD7FailureO_SSSgSbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingStarterV11accessError7prepare5start5ready13preparationMS09readinessL0AcA0cD7FailureOSgyYaKScMYcc_AA0cD5StartVSgAA14PlaceCandidateVYaKScMYccSbANScMYccSbANYaKScMYccS2itKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationRouteVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore24ConversationWalkingStartV2id11destination6origin5routeAC20FoundationEssentials4UUIDV_AA14PlaceCandidateVAA15NavigationPointVAA0O5RouteVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore10TravelModeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingStarterV5startyAA0cD6ResultVAA14PlaceCandidateVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingStarterV5startyAA0cD6ResultVAA14PlaceCandidateVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore10TravelModeOSYAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionOSYAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingStarterVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore14PlaceCandidateVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\FeatureServices.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore18NavigationLocatingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore24NavigationRouteProvidingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore20NavigationRoutePhaseOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore24ConversationWalkingStartVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore25ConversationWalkingResultVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationRouteVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore24WeatherLastKnownLocationCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\WeatherPrefetch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore17WeatherCoordinateV8latitude9longitudeACSd_SdtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\Weather.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore24WeatherLastKnownLocationC3FixV5point9timestampAeA0C10CoordinateV_20FoundationEssentials4DateVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\WeatherPrefetch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneWeatherLastLocation.swift.o: locally defined symbol imported: $s10TanosiCore24WeatherLastKnownLocationC6record_3nowyAC3FixV_20FoundationEssentials4DateVtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\WeatherPrefetch.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Fixtures.swift.o: locally defined symbol imported: $s10TanosiCore14PlaceCandidateV2id4name7address8latitude9longitudeACSS_S2SS2dtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\FeatureServices.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Fixtures.swift.o: locally defined symbol imported: $s10TanosiCore10TravelModeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Fixtures.swift.o: locally defined symbol imported: $s10TanosiCore18KakaoRouteContractO6decode_4modeSayAA010NavigationD0VG20FoundationEssentials4DataV_AA10TravelModeOtKFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Fixtures.swift.o: locally defined symbol imported: $s10TanosiCore10TravelModeOSYAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationPointV8latitude9longitudeACSd_SdtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore10TravelModeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14PlaceCandidateVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\FeatureServices.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore10TravelModeOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14PlaceCandidateVSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\FeatureServices.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness05PhoneaB0C8location8provider5state9consented7current14retirePrevious8progress8prepared5start5ready13preparationMS09readinessQ0AC10TanosiCore18NavigationLocating_p_AP0U14RouteProviding_pAP17MainLocationStateVyYaKScMYccSbyScMYccSbyScMYccyyYaKScMYccyAP0uW5PhaseOScMYccyAP0aB5StartVScMYccSbAXScMYccSbAXYaKScMYccS2itcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10permission15servicesEnabled10foreground17backgroundGranted12sessionReady20canRequestPermissionA2C0P0O_SbSgS4btcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20NavigationRoutePhaseON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVyA2C4CodeOcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation7CLErrorVs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness05PhoneaB0C3runy10TanosiCore0aB6ResultVAE14PlaceCandidateVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness05PhoneaB0C3runy10TanosiCore0aB6ResultVAE14PlaceCandidateVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20NavigationRoutePhaseOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness05PhoneaB0C6isBusySbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore25ConversationWalkingResultVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness05PhoneaB0C6cancelyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24ConversationWalkingStartVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationRouteVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC9instancesSayACGvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC6statusAA21CLAuthorizationStatusOvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC8accuracyAA23CLAccuracyAuthorizationOvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation21CLAuthorizationStatusON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness18NavigationLocationC18requestsPermissionACSb_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness18NavigationLocationC12currentPoint10TanosiCore0dG0VyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness18NavigationLocationC12currentPoint10TanosiCore0dG0VyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness18NavigationLocationC18requestsPermissionACSb_tcfcfA_ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationPointVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC9authorizeyyAA21CLAuthorizationStatusOF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation10CLLocationC8latitude9longitude8accuracy3ageACSd_S3dtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerC4sendyySayAA0C0CGF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness18NavigationLocationC15locationManager_18didUpdateLocationsy04CoreE0010CLLocationG0C_SayAF0L0CGtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20NavigationRoutePhaseOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14PlaceCandidateVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\FeatureServices.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore26ConversationWalkingFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationRouteVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness05PhoneaB0CMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\PhoneConversationWalking.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation21CLAuthorizationStatusOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17NavigationFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\KakaoPlaces.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s26ConversationWalkingHarness18NavigationLocationCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingHarness.build\\NavigationLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s12CoreLocation17CLLocationManagerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CoreLocation.build\\CoreLocation.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15NavigationPointVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutes.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17MainLocationStateV10PermissionOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainLocationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24ConversationWalkingStartVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainNavigatePlaceTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24NavigationRouteProvidingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ConversationWalkingTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18NavigationLocatingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\conversation-walking-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\NavigationRoutePlanner.swift.o) [LNK4217]
+[99/100] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\conversation-walking-check\.build\x86_64-unknown-windows-msvc\debug\ConversationWalkingCheckPackageTests.xctest
+Build complete! (65.76s)
+Test Suite 'All tests' started at 2026-10-09 20:36:42.173
+Test Suite 'debug.xctest' started at 2026-10-09 20:36:42.175
+Test Suite 'ConversationWalkingTests' started at 2026-10-09 20:36:42.175
+Test Case 'ConversationWalkingTests.testCancelAfterStartKeepsAcceptedStartWithoutReturningLateSuccess' started at 2026-10-09 20:36:42.175
+Test Case 'ConversationWalkingTests.testCancelAfterStartKeepsAcceptedStartWithoutReturningLateSuccess' passed (0.252 seconds)
+Test Case 'ConversationWalkingTests.testConsentRevokedDuringProviderCannotStart' started at 2026-10-09 20:36:42.427
+Test Case 'ConversationWalkingTests.testConsentRevokedDuringProviderCannotStart' passed (0.001 seconds)
+Test Case 'ConversationWalkingTests.testControllerUsesActualFixAndRouteWithoutScreenNavigation' started at 2026-10-09 20:36:42.427
+Test Case 'ConversationWalkingTests.testControllerUsesActualFixAndRouteWithoutScreenNavigation' passed (0.001 seconds)
+Test Case 'ConversationWalkingTests.testConversationLocationNeverPromptsForMissingPermission' started at 2026-10-09 20:36:42.428
+Test Case 'ConversationWalkingTests.testConversationLocationNeverPromptsForMissingPermission' passed (0.0 seconds)
+Test Case 'ConversationWalkingTests.testConversationLocationRejectsReducedAccuracyWithoutPrompt' started at 2026-10-09 20:36:42.429
+Test Case 'ConversationWalkingTests.testConversationLocationRejectsReducedAccuracyWithoutPrompt' passed (0.0 seconds)
+Test Case 'ConversationWalkingTests.testInvalidOrEmptyProviderRoutesFailWithoutStart' started at 2026-10-09 20:36:42.429
+Test Case 'ConversationWalkingTests.testInvalidOrEmptyProviderRoutesFailWithoutStart' passed (0.002 seconds)
+Test Case 'ConversationWalkingTests.testLateProviderCannotStartAndOwnerRemainsBusyUntilRetired' started at 2026-10-09 20:36:42.431
+Test Case 'ConversationWalkingTests.testLateProviderCannotStartAndOwnerRemainsBusyUntilRetired' passed (0.011 seconds)
+Test Case 'ConversationWalkingTests.testLocationCancellationFencesOldManager' started at 2026-10-09 20:36:42.442
+Test Case 'ConversationWalkingTests.testLocationCancellationFencesOldManager' passed (0.031 seconds)
+Test Case 'ConversationWalkingTests.testLocationIgnoresInvalidFixesAndChoosesNewestAcceptableFix' started at 2026-10-09 20:36:42.473
+Test Case 'ConversationWalkingTests.testLocationIgnoresInvalidFixesAndChoosesNewestAcceptableFix' passed (0.016 seconds)
+Test Case 'ConversationWalkingTests.testLocationRechecksForegroundPermissionAndAccuracyAtFix' started at 2026-10-09 20:36:42.489
+Test Case 'ConversationWalkingTests.testLocationRechecksForegroundPermissionAndAccuracyAtFix' passed (0.046 seconds)
+Test Case 'ConversationWalkingTests.testManualLocationStillPromptsThenReadsFreshFix' started at 2026-10-09 20:36:42.535
+Test Case 'ConversationWalkingTests.testManualLocationStillPromptsThenReadsFreshFix' passed (0.016 seconds)
+Test Case 'ConversationWalkingTests.testPreflightFailuresNeverRetireOrLocate' started at 2026-10-09 20:36:42.551
+Test Case 'ConversationWalkingTests.testPreflightFailuresNeverRetireOrLocate' passed (0.001 seconds)
+Test Case 'ConversationWalkingTests.testPreviousAudioRetiresBeforeNewFixAndDeadlineCancelsWaiting' started at 2026-10-09 20:36:42.552
+Test Case 'ConversationWalkingTests.testPreviousAudioRetiresBeforeNewFixAndDeadlineCancelsWaiting' passed (0.03 seconds)
+Test Case 'ConversationWalkingTests.testReadinessTimeoutIsRequestedButNotStartedAndDoesNotRetry' started at 2026-10-09 20:36:42.582
+Test Case 'ConversationWalkingTests.testReadinessTimeoutIsRequestedButNotStartedAndDoesNotRetry' passed (0.032 seconds)
+Test Suite 'ConversationWalkingTests' passed at 2026-10-09 20:36:42.613
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.438 (0.438) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:36:42.613
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.438 (0.438) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:36:42.613
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.438 (0.438) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

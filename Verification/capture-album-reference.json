@@ -1,0 +1,98 @@
+{
+  "recordedAtUTC": "2026-10-07T06:15:00.012995+00:00",
+  "nativeRuntimeVerified": false,
+  "adapterMockTests": 29,
+  "sourceFiles": [
+    {
+      "path": "App/Platform/PhonePhotoLibrary.swift",
+      "sha256": "ad0948d1ae48efafa4c047c03a29a922de95fd03a081c6b0309d7d713439bb80"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d",
+      "previousCheckpointSHA256": [
+        "2b5d4a49be3410f868e55b1a629c3ec43ab602b322030f2fe8cd542be364fb4b",
+        "c4f3b79efd67aede122686ffb4a379619e664b0e0071d75554152b36b4f0d289",
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ],
+      "preReleaseIPadSHA256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741"
+    },
+    {
+      "path": "App/Features/Gallery/GalleryFeatureView.swift",
+      "sha256": "6ee68ecb3dd4238bc8a6ffb8567addbb123012ef3f5a7cb4f8cf45cfa638b038"
+    },
+    {
+      "path": "App/Platform/CapturePhotosReceiptLookup.swift",
+      "sha256": "9b84ac2ecd8802b049f97bcb7a8b097c2c1f5efde18f5391ba45a9ed4aad2b20"
+    },
+    {
+      "path": "Sources/TanosiCore/CaptureExportCoordinator.swift",
+      "sha256": "186bce2bb1bb339905d5232c15a4f5f2cd434b54750e756aee99126e5a2c58b7"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/CaptureExportCoordinatorTests.swift",
+      "sha256": "f2186f1b31e7f9bd9d03befe422ca6c2fa712a4e6e234756950b0c75b761e0f7"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\gallery\\MediaStoreVideoDestination.kt",
+      "sha256": "0dab82a37f3a790df7eba9ff19a8fd6da557f8aef53ef79182acbe41a424bf2a"
+    }
+  ],
+  "appleReferences": [
+    {
+      "url": "https://developer.apple.com/videos/play/wwdc2020/10641/",
+      "fact": "Limited Photos access cannot fetch or create user albums; adapt behavior."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/photokit/requesting-changes-to-the-photo-library",
+      "fact": "Asset creation and album membership use change requests in a Photos change block."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/photos/phassetresourcemanager/requestdata(for:options:datareceivedhandler:completionhandler:)",
+      "fact": "Streams original resource bytes and supports cancellation via returned request ID."
+    }
+  ],
+  "behavior": [
+    "Full readWrite authorization: find regular user album named TANOCI or request creation in same change block as asset/resource/membership.",
+    "Manual foreground save may request readWrite once when undetermined. Automatic/background never prompts. Existing add-only and limited access save assets without album APIs.",
+    "One process-wide actor gate serializes capture album transactions across writer instances until actual completion.",
+    "Unmodifiable existing album aborts before asset request; successful commit with missing asset identifier remains unknown outcome.",
+    "Phone JPEG export remains add-only. Capture export retains original file and uses the durable existing receipt journal.",
+    "Explicit userInitiated export checks pending receipts. Automatic/background export does not scan pending assets.",
+    "Search only TANOCI album metadata; read bytes only from matching generated filename and original photo/video resource type. Exact byte count plus production CryptoKit SHA-256 must match journal.",
+    "Read-only lookup disables network access, streams bounded data, cancels over-budget input, and times out after 15 seconds without nonempty data; progress can continue beyond 15 seconds; cancellation and late callbacks cannot report a match.",
+    "Only a positive match marks the existing pending attempt saved. No match, lookup failure or malformed identifier leaves pending and cannot trigger another write."
+  ],
+  "limitations": [
+    "No real PhotoKit build/typecheck, permission UI, Photos transaction, album membership or file copy validated on Apple.",
+    "Limited/add-only saves remain outside named album, as required by iOS authorization capability; no automatic migration of already saved receipts.",
+    "App gate cannot serialize unrelated apps or user edits; native transaction failure is surfaced without an implicit second asset submission.",
+    "Mock digest is non-cryptographic. Real CryptoKit, native PhotoKit resource filenames/bytes, iCloud-only resources, edits and cancellation must be validated on iPhone.",
+    "Missing album, moved/renamed assets, earlier add-only/limited exports outside TANOCI and denied access remain unresolved. A negative lookup never proves no commit.",
+    "Legacy TimeMachine/Opus parity and user resolution of unmatched pending receipts remain."
+  ],
+  "receiptRecoverySourceImplemented": true,
+  "receiptRecoveryNativeRuntimeVerified": false,
+  "receiptCoordinatorTests": 18,
+  "permissionCopyReview": "Microphone usage copy now describes background voice memos; plist diff against preceding archive confirms every other value, including Photos permissions, is unchanged. Photos adapter source and mock test evidence unchanged.",
+  "calendarUsageDescriptionReview": "Compared parsed plist against previous verified package. Only NSCalendarsFullAccessUsageDescription changed for confirmed calendar AI transfer; photo permissions, audio background modes and all other keys identical. Existing Photos/voice-memo mock source unchanged; native runtime still unverified.",
+  "calendarCreationCompositionReview": "TanosiApp adds calendar creation through the existing EventKit reader and confirmation/receipt gates. Parsed Info.plist differs from the prior verified package only in NSCalendarsFullAccessUsageDescription, now explaining confirmed event creation. Live broadcast, Photos and voice-memo runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "contactSearchCompositionReview": "TanosiApp composes contact search with shared confirmation/receipt gates; RootView discloses name/type transfer and session-only numbers. Parsed Info.plist adds only NSContactsUsageDescription. Gemma/live/Photos/voice-memo runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "communicationCompositionReview": "RootView adds an invisible window-bound native presenter and explicitly discloses candidate last-four-digit transfer. TanosiApp composes phone_action and communication routing/confirmation. Info.plist adds only tel to LSApplicationQueriesSchemes and revises contact disclosure; all other keys unchanged. Gemma/live/Photos/voice-memo runtime paths unchanged; App syntax refreshed, native build remains unverified.",
+  "currentLocationCompositionReview": "Location-only tool composition and location usage-description changes reviewed; no new Photos, voice memo or network runtime claim.",
+  "weatherCompositionReview": "Weather tool composition and location usage-description changes only; unrelated feature runtime not newly verified.",
+  "clockFollowupReference": "clock-reference.json",
+  "clockFollowupReview": "Current full Core, actual clock-source mock tests, dependent harnesses and syntax configurations passed. RootView differs only by a settings management button/state/sheet, live App lifecycle is unchanged, and old Info.plist fields are identical. Existing app dependencies and vendor frameworks are retained; the additional target is only the clock widget. Native build/UI/system actions remain unverified.",
+  "weatherPrefetchFollowupReference": "weather-prefetch-reference.json",
+  "weatherPrefetchFollowupReview": "Nine existing source/plist changes reviewed against previous archive; diff retained. Forced prefetch, shared-cache compare-before-save, passive location handoff, launch registration, permitted identifier and permission disclosure updated. Core 2119 and prefetch App 23 plus affected mocks current. Historical per-stage counts and native-unverified flags retain their scope.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "releaseIPadReview": "release-ipad-review/review.json",
+  "releaseIPadCaveat": "Only the iPad-specific four-orientation array was added. All existing Info.plist values and product Swift sources unchanged. Plist configuration checked; native layout/build unverified. Prior full record preserved."
+}

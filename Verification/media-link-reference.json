@@ -1,0 +1,36 @@
+{
+  "recordedAtUTC": "2026-10-07T01:04:06.068697+00:00",
+  "referenceFiles": [
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12",
+      "readScope": "CRPWifiCtrl, CRPActionResult, CRPFileUrlBase, CRPRunningStatus and setFileSyncModeEnter/Exit declarations"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\sdk-review\\ios-4-ViewController.swift",
+      "sha256": "6305f197baf9189b529f5e05f2b95f0d40e8ac1cb1b1359f466ce3919f10974c",
+      "readScope": "FILE enter, callbacks, NEHotspotConfiguration example"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\OriginalPhotoWifiReader.kt",
+      "sha256": "1fbb4288d1184e72ec1cadaa4ebb092cad04a9f487eb1e3faf418675ee01dc20",
+      "readScope": "owned Wi-Fi teardown and fresh running status barrier"
+    }
+  ],
+  "fileLinkPolicyTests": 14,
+  "hotspotPolicyTests": 10,
+  "connectionOwnerMockTests": 8,
+  "sdkSourceConnected": true,
+  "hotspotSourceImplemented": true,
+  "customerFlowConnected": true,
+  "runtimeVerified": false,
+  "actionSuccessIsReadiness": false,
+  "oldInternetRestorationClaimed": false,
+  "remoteDeleteInvoked": false,
+  "appleReferences": [
+    "https://developer.apple.com/documentation/networkextension/nehotspotconfigurationmanager/apply(_:completionhandler:)",
+    "https://developer.apple.com/documentation/networkextension/nehotspotconfiguration/joinonce",
+    "https://developer.apple.com/documentation/networkextension/nehotspotnetwork/fetchcurrent(completionhandler:)"
+  ],
+  "customerFlowConnectedAtUTC": "2026-10-07T01:20:54.079011+00:00"
+}

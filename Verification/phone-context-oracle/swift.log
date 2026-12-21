@@ -1,0 +1,52 @@
+Building for debugging...
+[0/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\sources
+[2/14] Copying C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\Tests\OracleTests\cases.json
+[3/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[5/16] Emitting module TanosiCore
+[6/16] Compiling TanosiCore PhoneContextDerivation.swift
+[7/17] Wrapping AST for TanosiCore for debugging
+[9/19] Emitting module OracleTests
+[10/19] Compiling OracleTests Tests.swift
+[11/20] Compiling OracleTests resource_bundle_accessor.swift
+[12/21] C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageDiscoveredTests.derived\all-discovered-tests.swift
+[13/21] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageDiscoveredTests.build\sources
+[14/23] Wrapping AST for OracleTests for debugging
+[16/23] Emitting module ContextOracleCheckPackageDiscoveredTests
+[17/23] Compiling ContextOracleCheckPackageDiscoveredTests OracleTests.swift
+[18/24] Compiling ContextOracleCheckPackageDiscoveredTests all-discovered-tests.swift
+[19/25] C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageTests.derived\runner.swift
+[20/25] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageTests.build\sources
+[21/27] Wrapping AST for ContextOracleCheckPackageDiscoveredTests for debugging
+[23/27] Compiling ContextOracleCheckPackageTests runner.swift
+[24/27] Emitting module ContextOracleCheckPackageTests
+[25/28] Wrapping AST for ContextOracleCheckPackageTests for debugging
+[26/28] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageDiscoveredTests.build\OracleTests.swift.o: locally defined symbol imported: $s11OracleTests019AndroidPhoneContextaB0C09testExactC21JVMOutputsFor175CasesyyKF (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageDiscoveredTests.build\OracleTests.swift.o: locally defined symbol imported: $s11OracleTests019AndroidPhoneContextaB0CMn (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageTests.build\runner.swift.o: locally defined symbol imported: $s40ContextOracleCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageDiscoveredTests.build\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24PhoneContextRelationPlanVSeAAMc (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24PhoneContextRelationPlanVN (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore26PhoneContextCalendarSampleVN (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore25PhoneContextContactSampleVN (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22PhoneContextDerivationO6derive6events8contacts5nowMS8timeZoneAA0cdE6ResultVSayAA0cD14CalendarSampleVG_SayAA0cd7ContactO0VGs5Int64V20FoundationEssentials04TimeL0VtFZ (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore26PhoneContextCalendarSampleV5title7startMS6allDay8locationACSS_s5Int64VSbSSSgtcfC (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore25PhoneContextContactSampleV11displayName7starredACSS_SbtcfC (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24PhoneContextRelationPlanVSQAAMc (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+lld-link: warning: C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\OracleTests.build\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24PhoneContextRelationPlanVMn (defined in C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\PhoneContextDerivation.swift.o) [LNK4217]
+[27/28] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-oracle-check\.build\x86_64-unknown-windows-msvc\debug\ContextOracleCheckPackageTests.xctest
+Build complete! (29.73s)
+Test Suite 'All tests' started at 2026-10-09 18:29:59.165
+Test Suite 'debug.xctest' started at 2026-10-09 18:29:59.167
+Test Suite 'AndroidPhoneContextOracleTests' started at 2026-10-09 18:29:59.167
+Test Case 'AndroidPhoneContextOracleTests.testExactAndroidJVMOutputsFor175Cases' started at 2026-10-09 18:29:59.167
+Test Case 'AndroidPhoneContextOracleTests.testExactAndroidJVMOutputsFor175Cases' passed (0.076 seconds)
+Test Suite 'AndroidPhoneContextOracleTests' passed at 2026-10-09 18:29:59.243
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.076 (0.076) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 18:29:59.243
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.076 (0.076) seconds
+Test Suite 'All tests' passed at 2026-10-09 18:29:59.243
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.076 (0.076) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

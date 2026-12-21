@@ -1,0 +1,619 @@
+--- speech-enhancement/App/AppModel.swift
+
++++ voice-wake/App/AppModel.swift
+
+@@ -10,10 +10,12 @@
+
+     @Published private(set) var message = "안경 연결을 준비하고 있어요."
+     @Published private(set) var live = LiveGlassesSnapshot()
+     @Published private(set) var mediaSettings = GlassesMediaSettingsState()
++    @Published private(set) var voiceWake = GlassesVoiceWakeState()
+     @Published private(set) var cameraPrivacyLocked = false
+     private let vendorDriver: VendorGlassesDriver
+     private let liveController: LiveGlassesController
+     private let mediaController: GlassesMediaSettingsController
++    private let voiceWakeController: GlassesVoiceWakeController
+     private let mediaActivities: ActivityCoordinator
+     var vendorAvailable: Bool { liveController.available }
+ 
+@@ -28,6 +30,16 @@
+
+         mediaActivities = activities
+         let driver = VendorGlassesDriver()
+         vendorDriver = driver; liveController = LiveGlassesController(driver: driver)
++        voiceWakeController = GlassesVoiceWakeController(port: driver, load: { device in
++            let key = "tanoci.glasses-voice-wake.v1." + device.uuidString.lowercased()
++            guard let value = UserDefaults.standard.object(forKey: key) else { return false }
++            guard let value = value as? String, value == "enabled" || value == "disabled" else { throw GlassesVoiceWakeFailure.read }
++            return value == "enabled"
++        }, save: { device, enabled in
++            let key = "tanoci.glasses-voice-wake.v1." + device.uuidString.lowercased(), value = enabled ? "enabled" : "disabled"
++            UserDefaults.standard.set(value, forKey: key)
++            guard UserDefaults.standard.string(forKey: key) == value else { throw GlassesVoiceWakeFailure.write }
++        })
+         mediaController = GlassesMediaSettingsController(port: driver, activities: activities, persist: { device, value in
+             let data = try JSONEncoder().encode(value)
+             let key = "tanoci.glasses-video-settings.v1." + device.uuidString.lowercased()
+@@ -40,6 +52,9 @@
+
+     }
+ 
+     private func bind() {
++        voiceWakeController.onChange = { [weak self] in
++            guard let self else { return }; self.voiceWake = self.voiceWakeController.state
++        }
+         mediaController.onChange = { [weak self] in
+             guard let self else { return }; self.mediaSettings = self.mediaController.state
+         }
+@@ -47,6 +62,7 @@
+
+             guard let self else { return }
+             self.live = self.liveController.snapshot
+             self.mediaController.setDevice(!self.demoEnabled && self.live.phase == .connected ? self.live.selected?.id : nil)
++            self.voiceWakeController.setTarget(!self.demoEnabled && self.live.phase == .connected ? self.vendorDriver.controlSnapshot().target : nil)
+         }
+         manager.onChange = { [weak self] in
+             guard let self else { return }
+@@ -80,7 +96,9 @@
+
+     func connectGlasses(_ id: UUID) { liveController.connect(id: id) }
+     func refreshGlasses() { liveController.refreshInformation() }
+     func checkGlassesConnection() { liveController.checkConnection() }
+-    func suspendGlasses() { mediaController.setDevice(nil); liveController.suspend() }
++    func suspendGlasses() { voiceWakeController.setTarget(nil); mediaController.setDevice(nil); liveController.suspend() }
++    func setVoiceWakeEnabled(_ enabled: Bool) { guard !demoEnabled else { return }; voiceWakeController.apply(enabled) }
++    func retryVoiceWakeSetting() { guard !demoEnabled else { return }; voiceWakeController.restore() }
+     func refreshMediaSettings() { guard !demoEnabled else { return }; mediaController.refresh() }
+     func applyMediaSettings(_ value: GlassesVideoSettings) { guard !demoEnabled else { return }; mediaController.apply(value) }
+     func setCameraPrivacyLocked(_ value: Bool) {
+--- speech-enhancement/App/Features/Settings/GlassesVoiceWakeCard.swift
+
++++ voice-wake/App/Features/Settings/GlassesVoiceWakeCard.swift
+
+@@ -0,0 +1,28 @@
+
++import SwiftUI
++import TanosiCore
++
++@MainActor struct GlassesVoiceWakeCard: View {
++    @ObservedObject var model: AppModel
++    private var connected: Bool { !model.demoEnabled && model.live.phase == .connected }
++    private var status: String {
++        let state = model.voiceWake
++        if !connected { return "안경을 연결해 주세요." }
++        if state.busy { return "안경 설정 확인 중" }
++        if let error = state.error {
++            return error + (state.actual.map { $0 ? " 현재 안경은 켜짐 상태예요." : " 현재 안경은 꺼짐 상태예요." } ?? "")
++        }
++        if state.actual == false { return "꺼짐 · AI 대화 탭으로 시작하세요." }
++        if state.actual == true { return "켜짐 · 안경의 음성 호출 기능이 켜져 있어요." }
++        return "안경 상태 확인 전"
++    }
++    var body: some View {
++        VStack(alignment: .leading, spacing: 12) {
++            Toggle("헬로에코로 시작", isOn: Binding(get: { model.voiceWake.desired }, set: model.setVoiceWakeEnabled))
++                .font(.system(size: 17, weight: .semibold)).disabled(!connected || model.voiceWake.busy)
++            Text(status).font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
++            if connected && !model.voiceWake.busy && (model.voiceWake.error != nil || model.voiceWake.actual == nil) {
++                Button("다시 적용", action: model.retryVoiceWakeSetting).buttonStyle(.bordered)
++            }
++        }.padding(20).background(TanosiTheme.surface, in: RoundedRectangle(cornerRadius: 24))
++    }
++}
+--- speech-enhancement/App/RootView.swift
+
++++ voice-wake/App/RootView.swift
+
+@@ -389,7 +389,7 @@
+
+                 CustomerSettingsSection(title: "음성과 호출어", summary: "AI 음성 · 안경 조작") {
+                     Text("AI 음성 · Tina").font(.system(size: 14))
+                     GlassesSpeechOutputCard()
+-                    preparation("음성과 안경 조작을 준비하고 있어요.")
++                    GlassesVoiceWakeCard(model: model)
+                 }
+                 CustomerSettingsSection(title: "개인정보와 개인화", summary: "정보 이용 · 맞춤 설정 · 기록 관리") {
+                     Text("정보 이용 안내").font(.system(size: 17, weight: .semibold))
+--- speech-enhancement/App/VendorGlassesDriver.swift
+
++++ voice-wake/App/VendorGlassesDriver.swift
+
+@@ -15,7 +15,7 @@
+
+ /// One retained delegate for the singleton SDK. Never calls remove/reset/OTA.
+ /// UI and policy run on MainActor; delegate callbacks copy scalar values before
+ /// hopping to MainActor. PCM and explicitly owned AI photos use bounded relays.
+-@MainActor final class VendorGlassesDriver: NSObject, LiveGlassesDriver, GlassesCapturePort, GlassesMediaSettingsPort, GlassesFileLinkPort, GlassesLiveLinkPort, GlassesVisualPhotoPort {
++@MainActor final class VendorGlassesDriver: NSObject, LiveGlassesDriver, GlassesCapturePort, GlassesMediaSettingsPort, GlassesFileLinkPort, GlassesLiveLinkPort, GlassesVisualPhotoPort, GlassesVoiceWakePort {
+     var available: Bool { true }
+     private var sdk: CRPSmartGlassesSDK { CRPSmartGlassesSDK.sharedInstance }
+     private var proxy: VendorDelegateProxy?
+@@ -45,6 +45,47 @@
+
+     init(scratchDocuments: URL? = nil) { self.scratchDocuments = scratchDocuments; super.init() }
+ 
+     private var controlConnectionEpoch = UUID()
++    private struct WakeRead {
++        let id: UUID, target: GlassesControlTarget, link: UUID, lifetime: UUID
++        let complete: @MainActor (Result<Bool, GlassesVoiceWakeFailure>) -> Void
++    }
++    private var wakeRead: WakeRead?
++    private var blockedWakeLink: UUID?
++    private var wakeReadback: (GlassesControlTarget, ContinuousClock.Instant)?
++    func isVoiceWakeTargetCurrent(_ target: GlassesControlTarget) -> Bool { controlSnapshot().target == target }
++    func readVoiceWake(target: GlassesControlTarget, request: UUID,
++        complete: @escaping @MainActor (Result<Bool, GlassesVoiceWakeFailure>) -> Void) throws {
++        guard isVoiceWakeTargetCurrent(target) else { throw GlassesVoiceWakeFailure.disconnected }
++        guard blockedWakeLink != linkEpoch else { throw GlassesVoiceWakeFailure.reconnectRequired }
++        guard wakeRead == nil else { throw GlassesVoiceWakeFailure.busy }
++        let pending = WakeRead(id: request, target: target, link: linkEpoch, lifetime: lifetime, complete: complete)
++        wakeRead = pending; wakeReadback = nil
++        sdk.readVoiceWakeupState { [weak self] state in
++            let raw = state.type.rawValue
++            Task { @MainActor in
++                guard let self, let current = self.wakeRead, current.id == request,
++                      current.target == target, current.link == self.linkEpoch,
++                      current.lifetime == self.lifetime, self.isVoiceWakeTargetCurrent(target) else { return }
++                self.wakeRead = nil
++                guard raw == 0 || raw == 1 else { complete(.failure(.read)); return }
++                self.wakeReadback = (target, ContinuousClock.now)
++                complete(.success(raw == 0))
++            }
++        }
++    }
++    func writeVoiceWake(target: GlassesControlTarget, enabled: Bool) throws {
++        guard isVoiceWakeTargetCurrent(target) else { throw GlassesVoiceWakeFailure.disconnected }
++        guard blockedWakeLink != linkEpoch else { throw GlassesVoiceWakeFailure.reconnectRequired }
++        guard wakeRead == nil else { throw GlassesVoiceWakeFailure.busy }
++        guard let (observedTarget, time) = wakeReadback, observedTarget == target,
++              time.duration(to: ContinuousClock.now) < .seconds(8) else { throw GlassesVoiceWakeFailure.read }
++        // Optional firmware control is never sent before a valid capability read.
++        sdk.setVoiceWakeup(state: CRPVoiceWakeUp(type: enabled ? .TypeOn : .TypeOff))
++    }
++    func cancelVoiceWake(request: UUID) {
++        guard let pending = wakeRead, pending.id == request else { return }
++        blockedWakeLink = pending.link; wakeRead = nil; wakeReadback = nil
++    }
+     private var cameraPrivacyLocked = false
+     private var storedRequest: StoredRequest?
+     private var storedPoll: Task<Void, Never>?
+@@ -277,6 +318,8 @@
+
+         }
+     }
+     private func invalidateStoredConnection() {
++        if let pending = wakeRead { cancelVoiceWake(request: pending.id); pending.complete(.failure(.disconnected)) }
++        wakeReadback = nil
+         interruptVisualPhoto(.disconnected)
+         updateStored { $0.disconnected() }
+         controlConnectionEpoch = UUID(); recordingSample = nil; batterySample = nil
+@@ -915,8 +958,12 @@
+
+     }
+ }
+ #else
+-@MainActor final class VendorGlassesDriver: LiveGlassesDriver, GlassesCapturePort, GlassesMediaSettingsPort, GlassesFileLinkPort, GlassesLiveLinkPort, GlassesVisualPhotoPort {
++@MainActor final class VendorGlassesDriver: LiveGlassesDriver, GlassesCapturePort, GlassesMediaSettingsPort, GlassesFileLinkPort, GlassesLiveLinkPort, GlassesVisualPhotoPort, GlassesVoiceWakePort {
+     var available: Bool { false }
++    func isVoiceWakeTargetCurrent(_ target: GlassesControlTarget) -> Bool { false }
++    func readVoiceWake(target: GlassesControlTarget, request: UUID, complete: @escaping @MainActor (Result<Bool, GlassesVoiceWakeFailure>) -> Void) throws { throw GlassesVoiceWakeFailure.disconnected }
++    func writeVoiceWake(target: GlassesControlTarget, enabled: Bool) throws { throw GlassesVoiceWakeFailure.disconnected }
++    func cancelVoiceWake(request: UUID) {}
+     func visualPhoto(target: GlassesControlTarget) async throws -> Data { throw GlassesVisualPhotoFailure.unavailable }
+     func controlSnapshot() -> GlassesControlSnapshot { .init(target: nil) }
+     func setCameraPrivacyLocked(_ value: Bool) {}
+--- speech-enhancement/Sources/TanosiCore/GlassesVoiceWake.swift
+
++++ voice-wake/Sources/TanosiCore/GlassesVoiceWake.swift
+
+@@ -0,0 +1,116 @@
+
++import Foundation
++
++public enum GlassesVoiceWakeFailure: Error, Equatable, Sendable {
++    case disconnected, busy, read, write, reconnectRequired
++    public var message: String {
++        switch self {
++        case .disconnected: return "안경을 연결해 주세요."
++        case .busy: return "안경 설정 확인 중"
++        case .read: return "안경 설정을 확인하지 못했어요."
++        case .write: return "안경에 설정을 보내지 못했어요."
++        case .reconnectRequired: return "이전 안경 응답을 확인하지 못했어요. 안경을 다시 연결해 주세요."
++        }
++    }
++}
++@MainActor public protocol GlassesVoiceWakePort: AnyObject {
++    func isVoiceWakeTargetCurrent(_ target: GlassesControlTarget) -> Bool
++    func readVoiceWake(target: GlassesControlTarget, request: UUID,
++        complete: @escaping @MainActor (Result<Bool, GlassesVoiceWakeFailure>) -> Void) throws
++    func writeVoiceWake(target: GlassesControlTarget, enabled: Bool) throws
++    /// An unanswered SDK callback slot must not be reused on the same link.
++    func cancelVoiceWake(request: UUID)
++}
++public struct GlassesVoiceWakeState: Equatable, Sendable {
++    public var desired = false
++    public var actual: Bool?
++    public var busy = false
++    public var error: String?
++    public init() {}
++}
++/// Firmware switch only: never starts capture or filters button/dialogue events.
++@MainActor public final class GlassesVoiceWakeController {
++    public private(set) var state = GlassesVoiceWakeState()
++    public private(set) var target: GlassesControlTarget?
++    public var onChange: (@MainActor () -> Void)?
++    private let port: any GlassesVoiceWakePort
++    private let load: @MainActor (UUID) throws -> Bool
++    private let save: @MainActor (UUID, Bool) throws -> Void
++    private let schedule: @MainActor (UInt64, @escaping @MainActor () -> Void) -> Void
++    private var generation = UUID()
++    private var readID: UUID?
++
++    public init(port: any GlassesVoiceWakePort, load: @escaping @MainActor (UUID) throws -> Bool,
++                save: @escaping @MainActor (UUID, Bool) throws -> Void,
++                schedule: @escaping @MainActor (UInt64, @escaping @MainActor () -> Void) -> Void = { milliseconds, action in
++                    Task { try? await Task.sleep(nanoseconds: milliseconds * 1_000_000); action() }
++                }) {
++        self.port = port; self.load = load; self.save = save; self.schedule = schedule
++    }
++    public func setTarget(_ next: GlassesControlTarget?) {
++        guard target != next else { return }
++        generation = UUID(); let pending = readID; readID = nil
++        target = next; state = .init()
++        if let pending { port.cancelVoiceWake(request: pending) }
++        onChange?()
++        if let next, target == next { restore() }
++    }
++    public func restore() {
++        guard !state.busy, let target, port.isVoiceWakeTargetCurrent(target) else { return }
++        do {
++            let desired = try load(target.device)
++            guard self.target == target else { return }
++            begin(desired, target: target)
++        } catch { guard self.target == target else { return }; state.error = "저장된 설정을 읽지 못했어요."; onChange?() }
++    }
++    public func apply(_ desired: Bool) {
++        guard !state.busy, let target, port.isVoiceWakeTargetCurrent(target) else { return }
++        do { try save(target.device, desired) }
++        catch { guard self.target == target else { return }; state.error = "설정을 저장하지 못했어요."; onChange?(); return }
++        guard self.target == target else { return }
++        // Persist intent even when a later OFF write fails, matching Android.
++        begin(desired, target: target)
++    }
++    private func begin(_ desired: Bool, target: GlassesControlTarget) {
++        generation = UUID(); let token = generation
++        state = .init(); state.desired = desired; state.busy = true; onChange?()
++        guard current(token, target) else { return }
++        schedule(8_000) { [weak self] in
++            guard let self, self.generation == token, self.state.busy else { return }
++            self.finish(token, actual: nil, error: "안경의 응답을 확인하지 못했어요. 다시 적용해 주세요.")
++        }
++        read(token, target: target, attempt: 0)
++    }
++    private func current(_ token: UUID, _ target: GlassesControlTarget) -> Bool {
++        generation == token && self.target == target && state.busy && port.isVoiceWakeTargetCurrent(target)
++    }
++    private func read(_ token: UUID, target: GlassesControlTarget, attempt: Int) {
++        guard current(token, target) else { return }
++        let request = UUID(); readID = request
++        do {
++            try port.readVoiceWake(target: target, request: request) { [weak self] result in
++                guard let self, self.current(token, target), self.readID == request else { return }
++                self.readID = nil
++                switch result {
++                case .failure(let failure): self.finish(token, actual: nil, error: failure.message)
++                case .success(let actual):
++                    if actual == self.state.desired { self.finish(token, actual: actual, error: nil); return }
++                    if attempt == 0 {
++                        do { try self.port.writeVoiceWake(target: target, enabled: self.state.desired) }
++                        catch { self.finish(token, actual: nil, error: (error as? GlassesVoiceWakeFailure)?.message ?? GlassesVoiceWakeFailure.write.message); return }
++                    } else if attempt >= 3 {
++                        self.finish(token, actual: actual, error: "안경에 설정이 반영되지 않았어요. 다시 적용해 주세요."); return
++                    }
++                    guard self.current(token, target) else { return }
++                    self.schedule(500) { [weak self] in self?.read(token, target: target, attempt: attempt + 1) }
++                }
++            }
++        } catch { finish(token, actual: nil, error: (error as? GlassesVoiceWakeFailure)?.message ?? GlassesVoiceWakeFailure.read.message) }
++    }
++    private func finish(_ token: UUID, actual: Bool?, error: String?) {
++        guard generation == token else { return }
++        generation = UUID(); let pending = readID; readID = nil
++        state.actual = actual; state.busy = false; state.error = error
++        if let pending { port.cancelVoiceWake(request: pending) }
++        onChange?()
++    }
++}
+--- speech-enhancement/Tanosi.xcodeproj/project.pbxproj
+
++++ voice-wake/Tanosi.xcodeproj/project.pbxproj
+
+@@ -255,6 +255,16 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "13EDF1FDADC642B643E89749";
+ 		};
++		"5BDB125B1F7068E51EF7F79A" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "Features/Settings/GlassesVoiceWakeCard.swift";
++			"sourceTree" = "<group>";
++		};
++		"8BBA7A72534C85F92CFDB3A2" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "5BDB125B1F7068E51EF7F79A";
++		};
+ 		"AE8C15BF747281107C3DD431" = {
+ 			"isa" = "PBXFileReference";
+ 			"lastKnownFileType" = "sourcecode.swift";
+@@ -1395,7 +1405,7 @@
+
+ 		};
+ 		"FC233BDA2344D97687F5A251" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "13EDF1FDADC642B643E89749", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "8F6B66F9716FD8BAFABEE356", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "6369238A2DCCBCCBB1B7AC16", "783486B2635F51829A9F394E", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
++			"children" = ("DAFA10730C82C588B3BE5F1E", "72046F36C46EC9E89564BB13", "A880DC017CE4CAEA80C96371", "F2F8BC679F74AD8C4A797F14", "A60290B90735827BD4E4772B", "9CFE91CA63EA5E3942E9DF7D", "D859F2154DA41BA254CCDB58", "B655D72E9221D8D9F15739D9", "75C2CCB3BA191BF846B6365B", "3E37C3725D19D9B86B353CBB", "FC838052D8870B3C1B7B289B", "4D7476BD9EE576E1A139E826", "A70B1E1AEDFE0E611AC3360F", "875E9281C5440BB52568326F", "08155D75A5CC81F36D131F2B", "662E5457C13B76DBA5C6FE8C", "D4CAEA27E6DF86E3CD9620DE", "791208E4583244A08A8968A0", "3EB4923122D4CBAC63A04764", "A55C45B01D8B0CC7774ED45E", "5F552C75D9DFA4C40CDB075D", "C0CD118EAF0B4E13FCDD3A59", "9229DA65739F61545C038A2C", "5C05243469FAF11E66244895", "13EDF1FDADC642B643E89749", "5BDB125B1F7068E51EF7F79A", "AE8C15BF747281107C3DD431", "0F67029AA3BF6AD37D45959C", "90AAE1F2F11BCCB031B7033C", "8C5D97969C74FAB0ED1175DD", "0B04BCD748BE35485B17B6A3", "A51BAA56264256559763F45C", "E783B590C098D301ADFE1BC2", "C41B4BD309EBFAF96EAFE16E", "3C3563F7229B520F9EF04780", "3C0638C6323B548966B21523", "73B469DDABA080A49F850E18", "8F6B66F9716FD8BAFABEE356", "9981610A1547AC78AF3CBBC4", "9CCCA8FA983B26CAB99F475B", "6369238A2DCCBCCBB1B7AC16", "783486B2635F51829A9F394E", "B1C124645EC238FEBA076AAA", "D3963D69A764043B24188D74", "6E012FA6976E575737174644", "A5505B67B99FDDB15C70BB31", "984087AD03673D85FD33E5B9", "974AB36DCB431E632ED5203B", "E4DF8D6819E2E3179243B509", "1C38840F393763FD38FA84DD", "DC2A87F2379F4E0D3D2FDDCC", "0937FA58CDD2616FAE9855A9", "7C8AA83E801C25A3DC3B1F39", "1676F17497F36E702FB7D4AA", "36E703D46CB65176EEC49384", "8BA5B888C24400A31914A0F1", "3CEF60FD2D8BA6686DEDF249", "8F5DA685156728E10B46EA5F", "217BB80ED76055CD9F768B02", "ABFA6551A5651BF57D128B56", "F2CDB197E8F7C608561C1E1F", "2A314953AA5D7E456E22E303", "50747D42D2B9B5202A954BAD", "B552696BD795EB16C616A855", "A971ADEC3521BC35FE2ABFAC", "AF9C67ACD7763815693FCE77", "8AD4B9D269220C086E510E81", "6CE4CC7096420665DBD86382", "2A6FCA137EFA56A7100F52B7", "BDE5050BA6B89F5B5ED6FA4D", "EACF2080931C182300ED0E7E", "882D0BD719B705A7D809B7DF", "524031FB9DB611333011B60B", "BA27A546C7C4D6972E753C02", "1B105A0E80F22EA00B9F552A", "B86606C1CFB28093255A3F55", "64862EB81F85884D398E4677", "296A933B7E4370A9A3AB29C2", "A252458B5018B32238B91269", "4BA1989B3D829FE1F1DFE49F", "7422EDCF15A5F40AAAAF7898", "7E2A06FC405CD20FB7D4AE1E", "C4AF85C9553A53749F4E3244", "A96EEC2372F4ED7249BD1BAF", "70C78990329C53E5FA6D217D", "A49C22C2F0B45A59C8C063F3", "D1E8412B1626C0E6B2A193E8", "EACB866351174EB75998429C", "720497C3DDB2A36AD0750388", "12C7DA67F71AA016CC9D96D2", "34765E121B9AE7F41BE873FF", "2ED79F437D370B7BD171DB07", "393872FFA5178820F1FA28CD", "299D78E14050FD5625280636", "5B52ABA1973C4E087D4B49AC", "0785C4C5AFF0F809B1CF5B46", "9626F310BD7CF47D82570752", "FCA18BBF020F5D6FAAEA4D74", "04F459260D557A84AAE719A7", "91D677D15F469C99F2AB9023", "79781F31CA9AD6BA7CB16060", "3EB8311312CCA6C89111AA73", "650BDFBF0847D25FF0645947", "8710E2B6A552DAABB67B183C", "B7F6520F0AC9420CB462A6B7", "211D533F45757810759F2B3B", "5B3CE61BD5FBB003B5C5006D", "460A65D0E88DE3E2A6AF9BA8", "EE1AE6DB5297766BD50FB155", "C6C9B9FFDE4A6C985CB01FC8", "EAEC6333C890639C61A680B5", "67BE0F2A35A19F9206A9C3BD", "1A871B33A7E1EF8E613F9947", "6D54536892C96F3495942A3B", "F35477CFFB85CADC95151461", "05A99801616DA25A6062B9BC", "B4AEE27D80A7DAE04CD7458F", "243C0C68929DF51D6E691B22", "DD9744C8236A46801E503828", "F326A85FDFEA6C42D85CA863", "B90C1204A4BB8691FE5C0BF0", "18B734FA51830975627D4853", "1C1E5D4CD2D3F4F0FEF30FB9", "C5411B073D7BD435D50EFDEE", "BCD57670353E5D623E131611", "7AD382EA5E72FBEFBF7FFC29", "4A73125FE5C64B250645F0DF", "40B281FE7EEC16FE5EEE43AE", "8AEC0551B07F3874D36774A7", "3D26213B29BF7540CDCAAB95", "74B32335DC7206534446BFB9", "445CF5E4AE98EC786A294451", "1EA98667EF505DA68B1D3452", "E949305DCCB9816A4CD087F3", "5896BE186ECCC705C9ED4008", "1267499C66B3698EB9D988F3", "06271BAF49532C879AA3C58B", "8BF729FFE074CAEE622C0292",);
+ 			"path" = "App";
+ 			"sourceTree" = "<group>";
+ 		};
+@@ -1481,7 +1491,7 @@
+
+ 		"878A52FC5FF6A57D50B7B870" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "2195475857E75124724A492D", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "0295F091054E5592C7B50D4B", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "A02891098140B5AAFE571897", "E11EDB99BB73A2B68676E529", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
++			"files" = ("049F5BFA670A036261819614", "E108F31C501A23CFC5C6AFE4", "DDDBAD510B79BD372EED54BE", "8BF673B2C230FDD5BF26E123", "EBD45714E489BBB013E73942", "3073C7700DA3753C913B6B14", "F8B37E02293320F1B0E2D039", "6736A58E437BAC6577A3AED2", "DB0E4BCD20C838B3AF948DAF", "CA4010BB392F17E48D3538F5", "B0AD541CF6587D7A4BDCCF78", "144453C7F96E8BA5AE9E5336", "3355E85FCE342BE66838C1D9", "6B33B8A6FB2CB26603288D46", "3609DC20CA60C9B15F729C70", "A2865AA3B17E1CB8D8D450F1", "D75CC9DAA6443152A2ACB1FA", "B357F3BF739E763F6D496F5A", "7FF49C85A64FE910A9B97B6D", "EFABAE58F239662605EC56BA", "F4A550571B1183D8CADC1ABB", "5CF0BAF96C9B613710F62C8D", "E259B2C794F2DD8409AA5A62", "BCEA700941722298B3D04EDC", "2195475857E75124724A492D", "8BBA7A72534C85F92CFDB3A2", "C0ABD72392296E06B71A31DB", "61B0D5EAB597FE881E81AD8B", "30CD1F10BB082A475972ADD8", "B23C64043CA822A938D22B40", "767562E58FBAA1F0B1CE9663", "C231C4624A8A9846EBA94B4B", "5AB9B3E8F7B5A882B8A4A9C9", "4A9218BC37A0FF774DDFD95A", "E23B9C21A9ABADAC31D2FD03", "A9A26BC4693C64CA6B883130", "1D4674DFF2A04261A5075333", "0295F091054E5592C7B50D4B", "22B1F3349635D2DFF40B8151", "0682260D0D82A51AC7F906FF", "A02891098140B5AAFE571897", "E11EDB99BB73A2B68676E529", "96C2E0273E0B1DB205519FE0", "3CCBA4A2A0E69165FB413F75", "1E78392CF2A005889D54655D", "64181219BB7DFEB699568BDF", "4E84A86D4A3D4E877527216F", "AA3BA8FE4D0DCAEC584E4DCC", "7A00CE77B76D2EE98E0B42DB", "E8A9254892D4DB048D590C91", "6FA09C170EA3E15D115C13CE", "55F2BDE1496533A35D77BDBC", "A859E7F3E82E36378876DD5A", "F66E3660CDA8553C253B7FE5", "1F5B718C3BF070FF2A029D03", "550B28EBB5D6BFF8E8846572", "902781426CEED3BC9D33591D", "D2B1944066A8CC1B43DC4390", "305983D01D116EEC4CB19798", "279EDA9BFA6C9BDDDFB986E1", "B7BD12792224E69AD38F0D00", "47FAFBDF81B11B580FD4C407", "560AF074C22E4D8AE9B1F10D", "840A4800B25D078FEC334F54", "9BB7CE95CB792745F714488E", "9B1FFC56D66294C7C02B43FB", "573AD04E39BC3A7D6F2FF3BF", "D06722121EFFD1C671C37890", "01D2B0DDDB0257251E7C33AF", "99D127C79F61451B7EE77619", "A8518672A2CB7F658D4CF186", "2A5038D7C8A29B250A1DA47D", "E9326DC288086F97F50E409B", "7F30E64A462973C32B60B27E", "4B689BD4FD8B302B54F78B7E", "7566A90D3559493860C6235C", "517EC7B273A3D0CA2F7E86FB", "4F8E9B1065B65FE593AFCF37", "42F6B7B36AD3EACE14116BB7", "179C30E5845B09511729C6DB", "42D4D986C3A2FB1164F801C5", "04A8229CB4E30C40F8E42DF1", "89624EEA0E90F5DBECAF1B97", "EC3E1193C6832C6B8A64BFDA", "D9180393809CBE92DF3A96B6", "5A76EEF98A654FA14E693678", "A9A8F4962B9E58EEE745EF25", "E2ACEEEB9D93E7E20AFDFF9D", "5FAE44A7609547A734137B06", "F3105E0D55C2349875359E6E", "9880A8196DCCB1DDCBAD6991", "31D322EFD6E5464B0BB2AAD8", "0FEEC289EFDBB219F0283D56", "F1E475B3A3B107FE85E06CFD", "2375FDC5ACC2156E44B1788C", "8E96DE9C8006F0CAF98546D5", "FE3B2E74E6001C965123D35E", "F546D8B3CBF2F8B22A364DF2", "FE05F0E9B4D7B108E54FA7A7", "057E7D2B44A663591A6DD71A", "D9F423AEE118B050A6E57388", "2D816A459AF69DCF7719E375", "418C53357FC503FCF6B1A490", "1D5AB5B4B7244EC5D6EA67ED", "43C2CF36A692A0E4B57D3D89", "1CD3D76F39C4C12C177AEAD2", "1B65884972640414D2D2D0B1", "18C0DC797439CFC3730AFFDA", "F64E9EC44D13D7F7DF242251", "AF4D9661D38FA92A90F4D100", "DADCF98B6ADBB2DD1E0084C8", "A8ACECA623232F79E3C3C916", "F4C05384C226206A78C72951", "47B3742138B937E12A465CDF", "90C06AF5FE5FCD54D3AC2D9B", "E8699FE7658CDE5B8D141E1B", "92A5C34015A1BD314FEC5F3B", "12603F537D1542F88E0FF089", "2FA315572EE79E7A9B1B067F", "66391E211EA5700678712D71", "D0813FD72EE802D852CE78FC", "DD3987A8A18E1AF093CAE280", "010F22E147ADF8230DAFFE33", "3C708C3CEBC02F83C95CF109", "D0AF89ABE179A01A81D7354F", "1EEE8D91A65BAF2BEED82C31", "11E0B710DB8EEB33CE04F347", "11E9415F79563EFCA0371739", "215708D840922C6723BAB47B", "CC0FE2D6DCEFCDD9B88626AD", "E310C8861B35CCE2001E6BE3", "3FE6358FC53373B534ABE13B", "567E55BCE8CEC19C0DF3BE8D", "AE267DFA9466A86CEC88D91A", "637D187872DAD8F37517F538", "F908FE9D514F929B6EA557D0", "5FB66154FECF155991D8DACC", "DD9E3F06AA01F3E6967C176E",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"E2AA269EB967A8853A258BFA" = {
+@@ -1817,6 +1827,10 @@
+
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "13EDF1FDADC642B643E89749";
+ 		};
++		"09661F5A8015B330689387C7" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "5BDB125B1F7068E51EF7F79A";
++		};
+ 		"8C53D7C23308F179B00731B9" = {
+ 			"isa" = "PBXBuildFile";
+ 			"fileRef" = "AE8C15BF747281107C3DD431";
+@@ -2268,7 +2282,7 @@
+
+ 		"8CAACECCEBCEC40D7B76C839" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = 2147483647;
+-			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "F8EFA8D2B8B0F686B1DD2D3B", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "5286916F8E31175F3EC12729", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "FD809F136546053022FFD3C7", "A13A3EFEE2DC0FB6B0819B63", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
++			"files" = ("B2B66FBD49E1FE506471FD0C", "9B7BA1BEFF102B0CACF4A9BE", "1D21382302D7C9A4F306C7F2", "7D6B2F739FEB89D4C8BA9E72", "17486AC49E00CA8F25D14C41", "024CF6D3B6228D6870BBEFDA", "B9F0C8EDCEC0DF824B51E5A0", "5BC9866B4830ACAFC6E77EBF", "AB2C4E041372F163FEF4929D", "3106A411FB0B769E600D229A", "48900B78835A9D4FB06D4544", "D2FF2EBC9088F163F09E3F66", "9FBCE4495F91AB145D70B4B0", "E6C6BD7F5B8F590528D4EEF5", "ACB3B78AC4F41B6622F883F1", "74E9B07B919DAC068F5449DC", "41D9A9D662A0CE029D54AFCB", "B57BA00F17E338A475360C40", "A11B51B0FC7911776524E56F", "08960C8491482B68AB4C612A", "27A9BEACB7483B8DE9AD7F7B", "45951D573BDEDE2E31E2A64A", "D3F0E8E2ED8318BEFB2E4542", "E815520FB6B7B1CE26C53AD0", "F8EFA8D2B8B0F686B1DD2D3B", "09661F5A8015B330689387C7", "8C53D7C23308F179B00731B9", "3B399F548F1704CE647E2FE6", "8D12A21084394261E80B57AD", "E73D6CA34E6F015E8A865F3A", "A6C4A154CFD2F7F545E0B04A", "006844FE0856D44E1FE606A3", "716C4672DFDD07758D5D54EC", "289ABBF2EA185CB5ACD00A60", "00451D7E4060AF7E3B2C0D97", "F08C0D08D391C5BDD206FA0F", "D42C248638386F6352B256ED", "5286916F8E31175F3EC12729", "F5F778F3130BF614A94F596C", "D6FC01DBE6B69066B4274E6E", "FD809F136546053022FFD3C7", "A13A3EFEE2DC0FB6B0819B63", "07621B7A187F1668BA52287B", "25B7758C1709A65BCF38F02D", "654BFA560F0DA86D92005C0F", "CE35FB7FC9CCA38404369C40", "DE4CF5347F4496DF8C48AB98", "26D2C2FC0DC9A5EA2F885A0F", "BC3027488DF12258EE880D6D", "A881CC7AD38794E57937FC4F", "6C5F35ABE03DB6E3FD5C16C4", "16242BAA6875D3CF6C59B87A", "F65AE2F244559AD6C52763E7", "9A448C7201CC490BC0C7097C", "CF4BF31AF567288BDE355127", "21CA3016833EE1A6D7E01319", "84FF180BD52E2770C7F098AE", "711B3216C5DCC18F97DCF6F5", "6C875548FF65BF62D32FC139", "1107FCFBD75B8E39E30C43EA", "878BA293974F32F52148C72D", "ACFCDDB13FE706138FE39627", "9D1E861713782A78C37E01A9", "8B8F2013959C9F210DCBCAC4", "BC394A2D748AD4BD7C2D8FB0", "5C77BDBD13FE7A434273DC38", "51DA17AE003CB16062043AD5", "9D6A0B34BF26A8750AD21B3A", "DA77C060D9BA396053E04AB6", "97CFD326BE65A3BAC2B1CF98", "2735430C0F2386D9259647B8", "94A7B294CD8D23EA95A04393", "3AA053D45F34B59A857D0DBA", "515C24BCF7BB2F206DBB4537", "90CBF7BBD409BBA76A622887", "D18028C59FC2282E063544B4", "3D881D4C9FBD5753BAA8B509", "2A3C497D37E9EFEBE520D759", "F524FC6EAB95D868C8020145", "AD5D46B1C84615B15565DED3", "A8AEE3515F47D29851ACAC24", "49763CFB02F13CDEE8B9BACE", "5FC5048ED835D2CF732E1CC9", "F3FF8AE4EDD52A5C8B2ABFC2", "D0D869BD67BCA07C5DFFD36F", "78032C13F8BB2F644B4E1338", "CD7C6E4B3FBD7E66A0AD4200", "44015837E57E4AC242ED095C", "4B4190BE9FD2A63F73C57BDC", "0BDCA1F2587EACE25CCD5125", "967E3B8A3AEE3E3F3903AE0D", "35ECE52CEE250A98CA03DFB6", "F885ED16FD55C60EF81C3C3B", "F197324FC30666A0F11F4D12", "4D388391822D11366DDE8909", "BEEC26B2DEB1C4875F1744C9", "4617E0A1D94FF36A80E16404", "024FEF9A54F5C00C8F2B210C", "FC0CA035F7C52E4BD20802F1", "8F3C7163FA6B79EDF1FDD90C", "6FABFF5D8ED933A0581AF12A", "EE1750427687C1BA4DF410B8", "BDC3FE1126AA6C4949AE977E", "596A9196CD23F49E61904B16", "8063490555106236E78580E1", "98FDB74A2C3A985444691FDD", "2956221186C1CEF1C7A436BA", "BDE31B4B65B0FFBD60C12108", "136687E59374FEE1921F863D", "6ADF2053B663432D0064A2F1", "55214499EACCAAB89529AC29", "F7EB25C27944527AC7875439", "F92CB4D1BF5ABFC8FC8EAA1C", "AB484C718F57077B9FF8F389", "589924F7E5C69B49C27B9E6B", "8BBC6D00FB98FC005485947B", "9C48F3CC5D38205452D199F3", "C2E38FE100A7B3FFA0F08E8F", "700E364FFC3130843E8D342F", "D5DE9E550F904B24DD088A97", "CFC63BB3D6D77B08831F3749", "E78E2B46F61AA0C747722DEC", "4D68C47524284F522B36232D", "5B2783AF39108736FE352563", "A863290F984CF394CCAB9AD6", "FBD8078AF822337DA836FF9D", "A2666AED0E2B71A11DE2CEE7", "51DA13340F8BDA1B87F041BC", "75AC478887C611EA37422F76", "7A0C759BCD0171017CE5F67C", "2314F293922C168308ACAEB9", "6A127B72C782A9DE83A4EBA2", "B69462D77CC49AC814AF368C", "89766669888C770610063810", "6CE29F9B11252056C9B2BE7B", "B4A29B620019A91F1BFC1761", "FAF24589F660EB3966F09021", "9667E7A736006AAB1419BA07",);
+ 			"runOnlyForDeploymentPostprocessing" = 0;
+ 		};
+ 		"8452107819A961804D047ECC" = {
+--- speech-enhancement/Tests/TanosiCoreTests/GlassesVoiceWakeTests.swift
+
++++ voice-wake/Tests/TanosiCoreTests/GlassesVoiceWakeTests.swift
+
+@@ -0,0 +1,102 @@
+
++import XCTest
++@testable import TanosiCore
++
++@MainActor private final class WakePort:GlassesVoiceWakePort {
++    var current=GlassesControlTarget(device:UUID(),connection:UUID())
++    var reads:[(UUID,@MainActor(Result<Bool,GlassesVoiceWakeFailure>)->Void)]=[]
++    var writes:[Bool]=[],cancelled:[UUID]=[]
++    var readFailure:GlassesVoiceWakeFailure?,writeFailure:GlassesVoiceWakeFailure?
++    func isVoiceWakeTargetCurrent(_ target:GlassesControlTarget)->Bool {current==target}
++    func readVoiceWake(target:GlassesControlTarget,request:UUID,complete:@escaping @MainActor(Result<Bool,GlassesVoiceWakeFailure>)->Void)throws {
++        if let readFailure {throw readFailure};reads.append((request,complete))
++    }
++    func writeVoiceWake(target:GlassesControlTarget,enabled:Bool)throws {if let writeFailure {throw writeFailure};writes.append(enabled)}
++    func cancelVoiceWake(request:UUID){cancelled.append(request)}
++    func answer(_ value:Bool,_ index:Int?=nil){reads[index ?? (reads.count-1)].1(.success(value))}
++}
++@MainActor private final class WakeRig {
++    let port=WakePort()
++    var saved:[UUID:Bool]=[:],failLoad=false,failSave=false
++    var clock:UInt64=0,scheduled:[(UInt64,@MainActor()->Void)]=[]
++    lazy var controller=GlassesVoiceWakeController(port:port,load:{[unowned self] in if failLoad {throw GlassesVoiceWakeFailure.read};return saved[$0] ?? false},
++        save:{[unowned self] in if failSave {throw GlassesVoiceWakeFailure.write};saved[$0]=$1},
++        schedule:{[unowned self] delay,action in scheduled.append((clock+delay,action))})
++    func start(){controller.setTarget(port.current)}
++    func advance(_ milliseconds:UInt64){clock+=milliseconds;while let index=scheduled.indices.filter({scheduled[$0].0<=clock}).min(by:{scheduled[$0].0<scheduled[$1].0}){let action=scheduled.remove(at:index).1;action()}}
++}
++@MainActor final class GlassesVoiceWakeTests:XCTestCase {
++    func testDefaultOffReadsBeforeAnyWrite() async {
++        let r=WakeRig();r.start();XCTAssertFalse(r.controller.state.desired);XCTAssertTrue(r.controller.state.busy)
++        XCTAssertEqual(r.port.reads.count,1);XCTAssertTrue(r.port.writes.isEmpty);r.port.answer(false)
++        XCTAssertEqual(r.controller.state.actual,false);XCTAssertFalse(r.controller.state.busy);XCTAssertNil(r.controller.state.error)
++    }
++    func testUnsupportedSilentProbeNeverWritesAndTimesOutUnknown() async {
++        let r=WakeRig();r.start();r.advance(7999);XCTAssertTrue(r.controller.state.busy);r.advance(1)
++        XCTAssertFalse(r.controller.state.busy);XCTAssertNil(r.controller.state.actual);XCTAssertNotNil(r.controller.state.error)
++        XCTAssertTrue(r.port.writes.isEmpty);XCTAssertEqual(r.port.cancelled,[r.port.reads[0].0])
++        r.port.answer(true);XCTAssertNil(r.controller.state.actual)
++    }
++    func testMismatchWritesOnceAndVerifiesAfter500Milliseconds() async {
++        let r=WakeRig();r.start();r.port.answer(true);XCTAssertEqual(r.port.writes,[false]);XCTAssertNil(r.controller.state.actual)
++        r.advance(499);XCTAssertEqual(r.port.reads.count,1);r.advance(1);XCTAssertEqual(r.port.reads.count,2)
++        r.port.answer(false);XCTAssertEqual(r.controller.state.actual,false);XCTAssertNil(r.controller.state.error)
++    }
++    func testThreeMismatchedReadbacksReportActualWithoutExtraWrites() async {
++        let r=WakeRig();r.start();r.port.answer(true)
++        for _ in 0..<3 {r.advance(500);r.port.answer(true)}
++        XCTAssertEqual(r.port.reads.count,4);XCTAssertEqual(r.port.writes,[false]);XCTAssertEqual(r.controller.state.actual,true)
++        XCTAssertFalse(r.controller.state.busy);XCTAssertNotNil(r.controller.state.error);r.advance(8000);XCTAssertEqual(r.controller.state.actual,true)
++    }
++    func testDuplicateProbeAndVerifyCallbacksCannotWriteOrFinishTwice() async {
++        let r=WakeRig();r.start();r.port.answer(true,0);r.port.answer(true,0);XCTAssertEqual(r.port.writes,[false])
++        r.advance(500);r.port.answer(true,0);XCTAssertTrue(r.controller.state.busy)
++        r.port.answer(false,1);r.port.answer(true,1);XCTAssertEqual(r.controller.state.actual,false)
++    }
++    func testFailedOffStillPersistsIntentForReconnection() async {
++        let r=WakeRig();r.saved[r.port.current.device]=true;r.start();r.port.answer(true)
++        r.controller.apply(false);XCTAssertEqual(r.saved[r.port.current.device],false)
++        r.port.writeFailure = .write;r.port.answer(true);XCTAssertNotNil(r.controller.state.error)
++        r.controller.setTarget(nil);r.port.writeFailure=nil;r.port.current = .init(device:r.port.current.device,connection:UUID());r.start()
++        XCTAssertFalse(r.controller.state.desired);r.port.answer(true);XCTAssertEqual(r.port.writes,[false])
++    }
++    func testLoadFailureDoesNotProbeOrChangeHardware() async {
++        let r=WakeRig();r.failLoad=true;r.start();XCTAssertNotNil(r.controller.state.error);XCTAssertTrue(r.port.reads.isEmpty);XCTAssertTrue(r.port.writes.isEmpty)
++    }
++    func testSaveFailurePreservesVerifiedStateAndDoesNotProbe() async {
++        let r=WakeRig();r.start();r.port.answer(false);r.failSave=true;r.controller.apply(true)
++        XCTAssertFalse(r.controller.state.desired);XCTAssertEqual(r.controller.state.actual,false);XCTAssertEqual(r.port.reads.count,1);XCTAssertTrue(r.port.writes.isEmpty)
++    }
++    func testReadErrorAndWriteErrorAreNotReportedAsSuccess() async {
++        let r=WakeRig();r.port.readFailure = .reconnectRequired;r.start();XCTAssertEqual(r.controller.state.error,GlassesVoiceWakeFailure.reconnectRequired.message)
++        r.port.readFailure=nil;r.controller.restore();r.port.writeFailure = .write;r.port.answer(true)
++        XCTAssertEqual(r.controller.state.error,GlassesVoiceWakeFailure.write.message);XCTAssertNil(r.controller.state.actual)
++    }
++    func testBusyApplyDoesNotPersistOrReplaceOwner() async {
++        let r=WakeRig();r.start();r.controller.apply(true);r.controller.restore();XCTAssertTrue(r.saved.isEmpty);XCTAssertEqual(r.port.reads.count,1)
++    }
++    func testDisconnectCancelsPendingAndRetiresScheduledVerification() async {
++        let r=WakeRig();r.start();let first=r.port.reads[0].0;r.controller.setTarget(nil)
++        XCTAssertEqual(r.port.cancelled,[first]);r.port.answer(true);r.advance(8000)
++        XCTAssertEqual(r.controller.state,GlassesVoiceWakeState());XCTAssertTrue(r.port.writes.isEmpty)
++    }
++    func testNewConnectionIgnoresOldReadAndOldDeadline() async {
++        let r=WakeRig();r.start();r.advance(7000);let old=r.port.reads[0].1
++        r.port.current = .init(device:r.port.current.device,connection:UUID());r.start();old(.success(true));r.advance(1000)
++        XCTAssertTrue(r.controller.state.busy);XCTAssertTrue(r.port.writes.isEmpty);r.port.answer(false);XCTAssertNil(r.controller.state.error)
++    }
++    func testDevicePreferencesAreIndependent() async {
++        let r=WakeRig();r.saved[r.port.current.device]=true;r.start();r.port.answer(true)
++        r.port.current = .init(device:UUID(),connection:UUID());r.start();XCTAssertFalse(r.controller.state.desired)
++    }
++    func testReentrantUIResetAtBusyPublicationPreventsSDKCall() async {
++        let r=WakeRig();r.controller.onChange={if r.controller.state.busy {r.controller.setTarget(nil)}};r.start()
++        XCTAssertTrue(r.port.reads.isEmpty);XCTAssertNil(r.controller.target)
++    }
++    func testDelayedVerificationAfterResetDoesNotReadReplacementTarget() async {
++        let r=WakeRig();r.start();r.port.answer(true);r.controller.setTarget(nil);r.advance(500)
++        XCTAssertEqual(r.port.reads.count,1);XCTAssertEqual(r.controller.state,GlassesVoiceWakeState())
++    }
++    func testSameTargetRefreshDoesNotRepeatedlyProbeOrRestore() async {
++        let r=WakeRig();r.start();r.port.answer(false);r.start();XCTAssertEqual(r.port.reads.count,1)
++    }
++}
+--- speech-enhancement/Verification/stored-media-driver-harness/CRPSmartGlasses.swift
+
++++ voice-wake/Verification/stored-media-driver-harness/CRPSmartGlasses.swift
+
+@@ -1,5 +1,7 @@
+
+ import Foundation
+ import CoreBluetooth
++public enum CRPVoiceCtrlType:Int {case TypeOn=0,TypeOff=1,unknown=2}
++public struct CRPVoiceWakeUp {public var type:CRPVoiceCtrlType;public init(type:CRPVoiceCtrlType){self.type=type}}
+ public enum CRPState: Int { case disconnected, connected, syncSuccess, unbind }
+ public enum CRPBluetoothState: Int { case poweredOn, poweredOff, unauthorized, unsupported, unknown }
+ public enum CRPOTAState { case idle }
+@@ -51,6 +53,9 @@
+
+     public var photos: [CRPTakePhoto] = [], videos: [CRPVideoRecord] = [], configs: [CRPVideoConfig] = []
+     public var statusReads = 0, fileEnters = 0, liveEnters = 0
+     public var configHandler: ((CRPVideoConfig) -> Void)?
++    public var wakeHandler:((CRPVoiceWakeUp)->Void)?,wakeWrites:[CRPVoiceCtrlType]=[]
++    public func readVoiceWakeupState(handler:@escaping(CRPVoiceWakeUp)->Void){wakeHandler=handler}
++    public func setVoiceWakeup(state:CRPVoiceWakeUp){wakeWrites.append(state.type)}
+     public func reset() { currentCRPDiscovery = CRPDiscovery(); delegate = nil; photos = []; videos = []; configs = []; statusReads = 0; fileEnters = 0; liveEnters = 0; configHandler = nil }
+     public func sendStatus(recording: Bool = false, otherBusy: Bool = false) {
+         var status = CRPRunningStatus(); status.videoRecording = recording; status.aiVisual = otherBusy
+--- speech-enhancement/Verification/stored-media-driver-harness/Tests.swift
+
++++ voice-wake/Verification/stored-media-driver-harness/Tests.swift
+
+@@ -5,6 +5,82 @@
+
+ @testable import StoredMediaDriverHarness
+ 
+ @MainActor final class StoredMediaDriverTests: XCTestCase {
++    func testWakePhysicalReconnectClearsQuarantineButKeepsOldCallbackRetired() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};let id=UUID();var values:[Bool]=[]
++        try d.readVoiceWake(target:target,request:id){if let v=try? $0.get(){values.append(v)}};let old=sdk.wakeHandler;d.cancelVoiceWake(request:id)
++        sdk.currentCRPDiscovery?.remotePeripheral.state = .disconnected;sdk.delegate?.didState(.disconnected)
++        try await until{d.controlSnapshot().target == nil}
++        sdk.currentCRPDiscovery?.remotePeripheral.state = .connected;sdk.delegate?.didState(.connected)
++        // Peripheral.state changes before the delegated MainActor event. Await
++        // its new connection generation, not merely the raw connected property.
++        try await until{d.controlSnapshot().target != nil && d.controlSnapshot().target != target};let next=try XCTUnwrap(d.controlSnapshot().target);XCTAssertNotEqual(next,target)
++        try d.readVoiceWake(target:next,request:UUID()){if let v=try? $0.get(){values.append(v)}}
++        old?(.init(type:.TypeOn));for _ in 0..<30 {await Task.yield()};XCTAssertTrue(values.isEmpty)
++        sdk.wakeHandler?(.init(type:.TypeOff));try await until{values.count==1};XCTAssertEqual(values,[false])
++    }
++    func testWakeDriverRequiresCapabilityReadBeforeOptionalWrite() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)}
++        XCTAssertThrowsError(try d.writeVoiceWake(target:target,enabled:true))
++        var actual:Bool?;try d.readVoiceWake(target:target,request:UUID()){actual=try? $0.get()}
++        XCTAssertTrue(sdk.wakeWrites.isEmpty);sdk.wakeHandler?(.init(type:.TypeOff));try await until{actual != nil}
++        XCTAssertEqual(actual,false);try d.writeVoiceWake(target:target,enabled:true);XCTAssertEqual(sdk.wakeWrites,[.TypeOn])
++        XCTAssertTrue(d.conversationCaptureAvailable)
++    }
++    func testWakeDriverMapsOnAndOffWithoutStartingCaptureOrMedia() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};var values:[Bool]=[]
++        try d.readVoiceWake(target:target,request:UUID()){if let value=try? $0.get(){values.append(value)}}
++        sdk.wakeHandler?(.init(type:.TypeOn));try await until{values.count==1}
++        try d.writeVoiceWake(target:target,enabled:false);XCTAssertEqual(sdk.wakeWrites,[.TypeOff])
++        try d.readVoiceWake(target:target,request:UUID()){if let value=try? $0.get(){values.append(value)}}
++        sdk.wakeHandler?(.init(type:.TypeOff));try await until{values.count==2};XCTAssertEqual(values,[true,false])
++        XCTAssertTrue(sdk.photos.isEmpty);XCTAssertTrue(sdk.videos.isEmpty);XCTAssertEqual(sdk.fileEnters,0);XCTAssertEqual(sdk.liveEnters,0)
++    }
++    func testWakeUnansweredCallbackSlotCannotBeReplacedOrReusedAfterCancellation() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};let id=UUID();var completions=0
++        try d.readVoiceWake(target:target,request:id){_ in completions+=1};let late=sdk.wakeHandler
++        XCTAssertThrowsError(try d.readVoiceWake(target:target,request:UUID()){_ in})
++        d.cancelVoiceWake(request:UUID());XCTAssertThrowsError(try d.writeVoiceWake(target:target,enabled:false))
++        d.cancelVoiceWake(request:id);late?(.init(type:.TypeOn));for _ in 0..<30 {await Task.yield()}
++        XCTAssertEqual(completions,0);XCTAssertThrowsError(try d.readVoiceWake(target:target,request:UUID()){_ in}){XCTAssertEqual($0 as? GlassesVoiceWakeFailure,.reconnectRequired)}
++        XCTAssertThrowsError(try d.writeVoiceWake(target:target,enabled:false));XCTAssertTrue(sdk.wakeWrites.isEmpty)
++    }
++    func testWakeLateDuplicateReadCannotCompleteFollowingQuery() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};var values:[Bool]=[]
++        try d.readVoiceWake(target:target,request:UUID()){if let value=try? $0.get(){values.append(value)}};let old=sdk.wakeHandler
++        old?(.init(type:.TypeOn));try await until{values.count==1}
++        try d.readVoiceWake(target:target,request:UUID()){if let value=try? $0.get(){values.append(value)}}
++        old?(.init(type:.TypeOff));for _ in 0..<30 {await Task.yield()};XCTAssertEqual(values,[true])
++        sdk.wakeHandler?(.init(type:.TypeOff));try await until{values.count==2}
++    }
++    func testWakeUnknownRawStateDoesNotPermitWrite() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};var failure:GlassesVoiceWakeFailure?
++        try d.readVoiceWake(target:target,request:UUID()){if case .failure(let value)=$0 {failure=value}}
++        sdk.wakeHandler?(.init(type:.unknown));try await until{failure != nil};XCTAssertEqual(failure,.read)
++        XCTAssertThrowsError(try d.writeVoiceWake(target:target,enabled:true));XCTAssertTrue(sdk.wakeWrites.isEmpty)
++    }
++    func testWakeSuspendRejectsOldTargetAndDelayedSDKCallback() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};var results:[Result<Bool,GlassesVoiceWakeFailure>]=[]
++        try d.readVoiceWake(target:target,request:UUID()){results.append($0)};let late=sdk.wakeHandler;d.suspend()
++        late?(.init(type:.TypeOn));for _ in 0..<30 {await Task.yield()};XCTAssertEqual(results.count,1)
++        if case .failure(let error)=results[0] {XCTAssertEqual(error,.disconnected)}else{XCTFail("Unverified success")}
++        XCTAssertThrowsError(try d.writeVoiceWake(target:target,enabled:false));XCTAssertFalse(d.isVoiceWakeTargetCurrent(target))
++    }
++    func testActualWakeControllerProbesWritesAndVerifiesThroughVendorDriver() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};var scheduled:[(UInt64,@MainActor()->Void)]=[]
++        let c=GlassesVoiceWakeController(port:d,load:{_ in false},save:{_,_ in},schedule:{scheduled.append(($0,$1))})
++        c.setTarget(target);XCTAssertTrue(sdk.wakeWrites.isEmpty);sdk.wakeHandler?(.init(type:.TypeOn))
++        try await until{sdk.wakeWrites.count==1};XCTAssertEqual(sdk.wakeWrites,[.TypeOff]);XCTAssertNil(c.state.actual)
++        try XCTUnwrap(scheduled.first{$0.0==500}).1();sdk.wakeHandler?(.init(type:.TypeOff))
++        try await until{!c.state.busy};XCTAssertEqual(c.state.actual,false);XCTAssertNil(c.state.error)
++    }
++    func testActualWakeSilentProbeTimesOutWithoutChangingFirmwareAndRetryQuarantines() async throws {
++        let (d,root,target)=try await fixture();defer{close(d,root)};var scheduled:[@MainActor()->Void]=[]
++        let c=GlassesVoiceWakeController(port:d,load:{_ in false},save:{_,_ in},schedule:{_,action in scheduled.append(action)})
++        c.setTarget(target);let late=sdk.wakeHandler;try XCTUnwrap(scheduled.first)();XCTAssertFalse(c.state.busy)
++        XCTAssertNil(c.state.actual);XCTAssertTrue(sdk.wakeWrites.isEmpty);c.restore()
++        XCTAssertEqual(c.state.error,GlassesVoiceWakeFailure.reconnectRequired.message)
++        late?(.init(type:.TypeOn));for _ in 0..<30 {await Task.yield()};XCTAssertNil(c.state.actual);XCTAssertTrue(sdk.wakeWrites.isEmpty)
++    }
+     private var sdk: CRPSmartGlassesSDK { .sharedInstance }
+     private func until(_ check: () -> Bool) async throws {
+         for _ in 0..<20_000 { if check() { return }; await Task.yield() }
+@@ -12,6 +88,7 @@
+
+     }
+     private func fixture() async throws -> (VendorGlassesDriver, URL, GlassesControlTarget) {
+         sdk.reset()
++        sdk.wakeHandler=nil;sdk.wakeWrites=[]
+         let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("fixture-" + UUID().uuidString)
+         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+         let driver = VendorGlassesDriver(scratchDocuments: root)

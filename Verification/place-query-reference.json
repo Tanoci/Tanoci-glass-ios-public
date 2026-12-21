@@ -1,0 +1,63 @@
+{
+  "recordedAtUTC": "2026-10-07T13:26:53.744571+00:00",
+  "coreTests": 17,
+  "coreFailures": 0,
+  "placeQueryFormattingImplemented": true,
+  "currentPlaceIntentImplemented": true,
+  "namedAnchorSplitImplemented": true,
+  "knownWhitespaceRepairImplemented": true,
+  "generalQueryRegressionVerified": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "scope": "Port Android place query formatting, current-place versus named-anchor parsing, and known whitespace-only repair with 17 new Core tests. General formatter factors its unchanged meaningful-token path for reuse; all Core and dependent corpus/GitHub/Kakao HTTP fixture suites rerun. Formatting preserves requested food/branch/region and separates answer-explanation wording; does not itself authorize GPS or external transmission.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PlaceSearchQuery.swift",
+      "sha256": "1b4dd0df1e69255cb72c57528c5d6cb6ba14c69c9c78ae5ba89b1365c5222e2b"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchCoverage.swift",
+      "sha256": "597eaf0fd2d7208b351652082799236043ff123df39d9b91bf9aac3be64db738",
+      "previousCheckpointSHA256": [
+        "0c326231787a039c4248d6d700c825cbe71e7221d70ab20f06792678a7baa5b7"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PlaceSearchQueryTests.swift",
+      "sha256": "54a6637d8e2f1aef7537be13a888371536807e510a6f51bdbbc5d00d67763303"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/SearchQueryCleaner.kt",
+      "sha256": "0d1e4f277f653c03b701337e1edb5cb1f0277cbbd8e713dad8aae9870a65a7e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/NearbySearchPolicy.kt",
+      "sha256": "40d69aa4a723cfdf8996d11a2978cb0729c36f8e8c4d74d5c405de4051ca05a4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/stt/ConversationSpacing.kt",
+      "sha256": "b1e6c1295fa198a381fc773ad70c42d5a548d876da5ce5e1f347d70d9afeffe1"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/SearchQueryCleanerTest.kt",
+      "sha256": "49f469f23a1ec24cef46b32b457490da2d58181e04fc2278e9fbcbd7049bb565"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/NearbySearchPolicyTest.kt",
+      "sha256": "32b7e65313eb94510341de43868dcaeeb235958c3a7c711d88f029715c409c7b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/stt/ConversationSpacingTest.kt",
+      "sha256": "3bea9cda4276b8d00eb08d3a0b474c2268cad499533541fca6ed6ece198995c4"
+    }
+  ],
+  "remaining": [
+    "ConversationPlaceScope, Korean region matching, Naver query plan, restaurant branch/review and candidate admission/ranking.",
+    "Wire formatting into actual local/restaurant provider composition; retain full accepted original user turn for intent, privacy and answer context.",
+    "Customer public_search/navigate_place source cards and native/live validation."
+  ],
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged."
+}

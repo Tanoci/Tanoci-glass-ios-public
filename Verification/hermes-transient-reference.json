@@ -1,0 +1,56 @@
+{
+  "recordedAtUTC": "2026-10-07T18:02:38.115128+00:00",
+  "addedCoreTests": 4,
+  "controllerCoreTests": 28,
+  "conversationCoreTests": 16,
+  "fullCoreTests": 2003,
+  "failures": 0,
+  "appMockTests": 9,
+  "httpFixtureTests": 13,
+  "workerTransientFailuresPreserveConsent": true,
+  "mutationFailuresPreserveConsent": false,
+  "authConflictAndMalformedResponsesInvalidate": true,
+  "nativeRuntimeVerified": false,
+  "liveServerVerified": false,
+  "liveServerRequests": 0,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneHermesTransport.swift",
+      "sha256": "f3d006cb7985e3ccba04f883749d50516fc17f5fe39767216732f5dec7819030"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPersonalization.swift",
+      "sha256": "1deedae7d58c04baf01f8933aa7d259f9524181d7268c326f5bf5bc9ed66119e"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/HermesConversationTests.swift",
+      "sha256": "804ef9eb1cf4543bf807d2a8092c6bb145b5c1c9ab129c82b795aac392e8509b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/HermesPersonalizationTests.swift",
+      "sha256": "29ec34c480579c032ea03814b68c22759872a9c55b65ccdbfb9d10388923e7e5"
+    },
+    {
+      "path": "Verification/hermes-transient-review/previous-source.diff",
+      "sha256": "135aa6460e969c8567d5a804abb0802f442c7766cad861d23e9461062f91298c"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\hermes\\HermesPersonalization.kt",
+      "sha256": "d119886ff832cc0afb45c3888b6488c3d77c7b7d32ab3d3658822c67fb6aafdd"
+    }
+  ],
+  "review": [
+    "Exact Android execute branch retains verified consent for IOException and HTTP responses except 401/403/409. iOS now exposes only sanitized transport/timeout/invalidResponse categories and preserves consent solely around the worker HTTP read, not parser/storage/mutation failures.",
+    "Transient failures still return personalization_unavailable without stale worker receipt or automatic retry. Initial conversation may retain verified metadata and conditional tools, without claiming a successful worker execution. Subsequent explicit tool request can recover.",
+    "Invalid MIME/URL/size/missing response remains invalidResponse and revokes verification. Auth/consent conflict statuses, malformed runtime/profile and storage errors retain the original fail-closed path.",
+    "Full Core 2003; exact HTTP 13 fixtures and exact voice App 9 mock fixtures. Current App frontend four configurations pass. Native Apple, real transport/audio/broker remain unverified."
+  ],
+  "hermesEventsFollowupReference": "hermes-events-reference.json",
+  "hermesEventsFollowupReview": "Five existing Swift files changed: shared typed metadata queue wiring, session-generation tracking and foreground ownership/fresh-snapshot wait. Previous-source diff retained. Core 2021 and HTTP/voice mocks 13/9 pass; earlier counts and event flags are historical scope.",
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope."
+}

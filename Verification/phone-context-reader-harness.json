@@ -1,0 +1,33 @@
+{
+  "recordedAtUTC": "2026-10-09T20:58:16.381737+00:00",
+  "testsExecuted": 22,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact PhoneContextDataReader plus derivation types on Windows with explicit UIKit, Contacts and EventKit mocks.22 cases cover read-only grants, limited contacts,56/14-day window, stable earliest1000 event selection,500 contacts, name-only fields, change/revocation/background/cancellation fencing including in-flight worker cancellation and final main-actor app state, partial-source failures and scan budgets. No permission request, actual phone data, native framework typecheck, encryption, UI or conversation integration verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneContextDataReader.swift",
+      "sha256": "643c5f7cf717fc24207ed0ffd028451a1dc429a2910c53adb0ec161333f7ee99"
+    },
+    {
+      "path": "Sources/TanosiCore/PhoneContextDerivation.swift",
+      "sha256": "8cc1b34219fbc829dff71c8e2b2c671e4b26b31415bfb790b9edf9bf86ebbf87"
+    },
+    {
+      "path": "Verification/phone-context-reader-harness/UIKit.swift",
+      "sha256": "bb6536bc6991854fc42967d0bd6813b3f00672fed44028de346f2d3cd77e24be"
+    },
+    {
+      "path": "Verification/phone-context-reader-harness/Contacts.swift",
+      "sha256": "0c5a6df5f4c772e336b0bfbd94538ddcd370044dbc2dd85e2c8bb3d17847b4b4"
+    },
+    {
+      "path": "Verification/phone-context-reader-harness/EventKit.swift",
+      "sha256": "93bea1dbdb7694bfbd72159a9bb5219ef066c687d0117f595f58838468ffd3b7"
+    },
+    {
+      "path": "Verification/phone-context-reader-harness/Tests.swift",
+      "sha256": "c2653d33d12b541837cea6283404e9d30779544c486b9d39b5bca7f1c1c2819a"
+    }
+  ]
+}

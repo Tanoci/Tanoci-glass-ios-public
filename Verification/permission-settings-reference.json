@@ -1,0 +1,114 @@
+{
+  "recordedAtUTC": "2026-10-09T18:21:39.697408+00:00",
+  "locationAdapterTests": 20,
+  "contactAdapterTests": 14,
+  "failures": 0,
+  "coreSourcesUnchanged": true,
+  "previousCoreTests": 2471,
+  "readOnlyOnEntry": true,
+  "explicitPermissionRequestOnly": true,
+  "startsGPS": false,
+  "readsContactData": false,
+  "startsCall": false,
+  "automaticAlwaysUpgrade": false,
+  "nativeRuntimeVerified": false,
+  "nativeBuildVerified": false,
+  "UIRendered": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/Settings/AndroidSettingsControls.swift",
+      "sha256": "4a468bf41ad6fcba791cba9fb0ca3bb1464e1fedb6a1c3d53f1a843ac13d80f2"
+    },
+    {
+      "path": "App/Features/Settings/NearbyLocationAccuracyCard.swift",
+      "sha256": "8adcb4e4768977ae6140237a90ee4662dc020317acd6965fd3153fddb41cb343"
+    },
+    {
+      "path": "App/Features/Settings/PhoneActionPermissionCard.swift",
+      "sha256": "6321fe9842ab4ad2ec566eea9fab348e925850b78f9fad36ed67210b2a15608b"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d",
+      "preReleaseIPadSHA256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneContactPermissionSettings.swift",
+      "sha256": "7d614a42d72474e4e0535c9a3140959914f9860cd5fc212de2431fd07a26f8f4"
+    },
+    {
+      "path": "App/Services/PhoneLocationSettings.swift",
+      "sha256": "cadf29de6243d87125a3eb5fd2a95c7ecb3451a82033d5b35b5f4cbd9863a490"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354",
+      "previousCheckpointSHA256": [
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ],
+      "preReleasePreparationSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7"
+    },
+    {
+      "path": "Verification/permission-settings-review/previous-source.diff",
+      "sha256": "b85051a671d6dcb16221db2a4a0deef98dde9ba010efd3469063063bfa8dc1f2"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\NearbyLocationAccuracyCard.kt",
+      "sha256": "7fa8bcea8b5bfb6a00d31ca9a927239bef4654f314f37d2df11281988f503b51"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\PhoneActionPermissionCard.kt",
+      "sha256": "5a4509b2d7d6fe748fc83ef00f6ce88d66cb6708be7cf2a95879e155971c42a5"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "sha256": "226fdd1a3e4d0bac47abfe8b404ca772532ab84942b61c822a0c151d2830c5d1"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\DesignSystem.kt",
+      "sha256": "bc5b0d6c048e13f1e8b6b39bf6a604f6f39eb2fc4d3d81167b368d8681a2e0cf"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\SoftSurface.kt",
+      "sha256": "c3b14c4841be6b8bf1d7c1509c3d9f7490fd589b0ba057c26a10396e09eeae3a"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Type.kt",
+      "sha256": "d326c07c2d70662c191232b36ff1973f5522dfe54c467a2465bf48a759fda307"
+    }
+  ],
+  "appleDocumentation": [
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/requesttemporaryfullaccuracyauthorization(withpurposekey:completion:)",
+    "https://developer.apple.com/documentation/bundleresources/information-property-list/nslocationtemporaryusagedescriptiondictionary",
+    "https://developer.apple.com/documentation/contacts/accessing-the-contact-store",
+    "https://developer.apple.com/documentation/contacts/cncontactstore/requestaccess(for:completionhandler:)"
+  ],
+  "review": [
+    "Android location and phone/contact permission cards are connected under permissions in the same order. Android typography, 20 inset, 24 corner radius, dual shadow colors/20 blur/8 offsets and 15 semibold capsule actions are represented in SwiftUI; no rendered pixel-parity claim.",
+    "Entry reads OS facts only. Explicit location tap requests WhenInUse only if undecided, or temporary full precision for reduced authorization using a declared purpose. A nil completion error is not a grant: status/accuracy are re-read. No chained precision prompt after initial location grant, no Always request, GPS, geocoder or network.",
+    "Contact card distinguishes iOS18 limited from full access. Only an explicit undecided request prompts; callback hops to MainActor and re-reads facts rather than trusting Bool. No contact enumeration, calling or message APIs are exposed in fixtures. iOS final call confirmation is described instead of pretending an Android CALL_PHONE permission exists.",
+    "Both adapters own bounded requests; duplicate taps/refresh cannot overlap. Inactive permission alerts are retained, background/disappearance cancel ownership, late results cannot overwrite a later request. Read-only refresh on return observes revocation. OS alerts themselves cannot be dismissed programmatically.",
+    "Actual-source mocks20+14 and frontend4 configurations passed. Core sources and2471-test evidence remain unchanged, not re-executed in this stage. No native API typecheck, device permission prompt, rendered UI, real background or live service verification. Other historical execution records retain original executed hashes."
+  ],
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review.",
+  "releaseIPadReview": "release-ipad-review/review.json",
+  "releaseIPadCaveat": "Only the iPad-specific four-orientation array was added. All existing Info.plist values and product Swift sources unchanged. Plist configuration checked; native layout/build unverified. Prior full record preserved."
+}

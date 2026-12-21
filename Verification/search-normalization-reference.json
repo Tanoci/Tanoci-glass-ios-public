@@ -1,0 +1,64 @@
+{
+  "recordedAtUTC": "2026-10-09T16:42:17.550429+00:00",
+  "additionalCoreTests": 12,
+  "fullCoreTests": 2412,
+  "searchAppTests": 35,
+  "failures": 0,
+  "normalSourceCap": 12,
+  "newsSourceCap": 20,
+  "normalizationDropsUnattributableProse": true,
+  "discardedClaimsCleared": true,
+  "priorOmissionSaturates": true,
+  "completeReplacementPreservesReceipts": true,
+  "internalMergeCandidatesRemainUncapped": true,
+  "nativeBuildVerified": false,
+  "liveBackendVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainParallelSearch.swift",
+      "sha256": "829f6c39710e99f2343a2f00068d41f081cc48911753a4e17a8b1542b963e827"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchEvidence.swift",
+      "sha256": "70374d3de435a746838ee96e9234e41f011beb7e079c5496caa3c93886d6bb54"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainParallelSearchTests.swift",
+      "sha256": "0b36d5b0e91ce81f6a3a22ffcfc89fdcdb26ac4957edb5a244ba7ad76def944a"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchEvidenceTests.swift",
+      "sha256": "86a913ee89813d9714299179b44b7d1d699b601d77a45c99c496c7b4eca59897"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchNormalizationLimitTests.swift",
+      "sha256": "047872897b5b04d42f6ec667b8ad1a074155fe1ea506cfa60ae7be412a4cafe5"
+    },
+    {
+      "path": "Verification/search-normalization-review/previous-source.diff",
+      "sha256": "54bdcf2b2a7a07f264dd54bed37bf02c8f7a7d05780c6dde9033a4450eb73d19"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchEvidence.kt",
+      "sha256": "74063d88094d1cf989dfe2b109f14190fa14fbf39e44a09d19ce24f4fbbe2ef9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "sha256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolOutputBudget.kt",
+      "sha256": "919b3d79e95169a9d82d644ff333303b2dcbd2da018419ff75b514acf32155df"
+    }
+  ],
+  "review": [
+    "Provider normalization retains12 sources or20 only for a news_digest dictionary, matching Android. Candidates from direct/native/trusted legacy arrays merge and deduplicate before this boundary. Losing any safe source clears prose,ok and structured assertions before coverage/research consumers. All retained license notices stay complete.",
+    "Existing omission counts survive repeated normalization/budgeting, with Int64 saturation. Original count is the bounded reviewed safe candidate count, not a claim to enumerate uninspected raw rows. Unsafe URL filtering and whole-output UTF16 budget remain active.",
+    "Intentional internal API difference: sources() still returns every bounded candidate so direct merge and claim enrichment cannot silently truncate a thirteenth source before the complete-output compactor observes it. Customer provider results use normalize before selection.",
+    "Parallel selection excludes metadata-only/omitted bundles. Rebuilding from complete selected receipts clears inherited primary omission and assertion state, preserving actual execution counts and each provider receipt. No extra paid retry is authorized by an omission error.",
+    "12 additional cases (10 normalization and2 coordinator replacement), fullCore2412 and actualAppsearch35 rerun. App files and four frontend parse source hashes unchanged. Voice122/translationAudio10 and other historical suites not all rerun; prior source hashes and current diff review retained. Original21 Android reference drift failures remain; no native/live/full-parity claim."
+  ]
+}

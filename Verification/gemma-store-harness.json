@@ -1,0 +1,28 @@
+{
+  "recordedAtUTC": "2026-10-09T20:41:28.736363+00:00",
+  "testsExecuted": 18,
+  "failures": 0,
+  "scope": "Exact App installer/catalog/HTTP source compiled on Windows. File I/O and response policy tested with tiny model fixtures, injected byte-comparison verifier and mock transport. No real model downloads, production SHA-256, Apple file protection, actual URLSession delegate execution or UI tested.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/GemmaModelStore.swift",
+      "sha256": "8c63de1585d61f7cedc8976004cabace26a5383899e69d12544787cfbdcb0246"
+    },
+    {
+      "path": "App/Services/GemmaModelCatalog.swift",
+      "sha256": "b979de36b51564c6ceb305996329a44d9cfdad5409ead7949338c40b0e3d4f96"
+    },
+    {
+      "path": "App/Platform/GemmaModelHTTPTransport.swift",
+      "sha256": "70566ae08f006e9a490a48e057da2cac81d0cb9b471d18b8633fd028b297cbcb"
+    },
+    {
+      "path": "Verification/gemma-store-harness/Tests.swift",
+      "sha256": "9564ff22e7d29ad724a2b6d5524eed7dacff0bc010b1a2e3087b74de64bac9f8"
+    },
+    {
+      "path": "Verification/gemma-store-harness/FileVerifier.swift",
+      "sha256": "61b32ab0f3625101b00dc6ddf1f2cea8763f3892d70600aed50cda013aa9bf1b"
+    }
+  ]
+}

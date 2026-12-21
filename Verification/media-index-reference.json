@@ -1,0 +1,30 @@
+{
+  "recordedAtUTC": "2026-10-07T00:50:21.132202+00:00",
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\OriginalPhotoTransferPolicy.kt",
+      "sha256": "df7009c739b547eb1fd7d18d8c22b9a602500e35d1fdcece381198baccc1e810",
+      "readScope": "full"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\OriginalPhotoWifiReader.kt",
+      "sha256": "1fbb4288d1184e72ec1cadaa4ebb092cad04a9f487eb1e3faf418675ee01dc20",
+      "readScope": "index, HTTP bounds and teardown"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\sdk-review\\ios-4-ViewController.swift",
+      "sha256": "6305f197baf9189b529f5e05f2b95f0d40e8ac1cb1b1359f466ce3919f10974c",
+      "readScope": "FILE Wi-Fi callbacks and getConfig/downloadImage"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\sdk-review\\ios-guide.txt",
+      "sha256": "6736932700e1061f679ea699138f4791702a3b503744917045ebd32fe8a99d46",
+      "readScope": "file sync mode and media APIs"
+    }
+  ],
+  "customerFlowConnected": true,
+  "coreTests": 12,
+  "runtimeVerified": false,
+  "remoteDeleteInvoked": false,
+  "customerFlowConnectedAtUTC": "2026-10-07T01:20:54.079011+00:00"
+}

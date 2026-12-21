@@ -1,0 +1,56 @@
+--- previous/App/Services/LiveVoiceConversation.swift
+
++++ current/App/Services/LiveVoiceConversation.swift
+
+@@ -67,7 +67,7 @@
+
+          personalizedTools: (@MainActor (MainPersonalizationTools) throws -> any ConversationToolExecuting)? = nil) {
+         self.activities = activities; self.walkingAudio = walkingAudio
+         broker = AIAccessBroker(configuration: configuration)
+-        baseToolExecutor = tools; toolExecutor = tools; machine = OmniProtocol(tools: tools?.configuration)
++        baseToolExecutor = tools; toolExecutor = nil; machine = OmniProtocol()
+         self.personalization = personalization; self.personalizationPreview = personalizationPreview; self.personalizedTools = personalizedTools
+         self.featureTools = featureTools
+         self.deviceConfirmation = deviceConfirmation ?? DeviceConfirmationModel()
+@@ -97,6 +97,9 @@
+
+         guard cleanup == nil else { return }
+         do { lease = try activities.acquire(.conversation, resources: [.microphone, .speaker]) }
+         catch { terminate(failure: .busy); return }
++        // Freeze preview once, before any permission/restore suspension. Android
++        // previews never declare tools or read persistent conversation/profile.
++        let preview = personalizationPreview()
+         let ticket = generation
+         quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+         liveness = ConversationLiveness()
+@@ -108,15 +111,15 @@
+
+             }
+             guard self.generation == ticket, !Task.isCancelled else { return }
+             do {
+-                let restored = try await self.conversationMemory?.begin(preview:self.personalizationPreview())
++                let restored = try await self.conversationMemory?.begin(preview:preview)
+                 guard self.generation == ticket, !Task.isCancelled else { return }
+                 self.lines = (restored?.recent ?? []).enumerated().map { .init(id:"restored-\($0.offset)",user:$0.element.user,text:$0.element.text) }
+-                let personal = try await self.personalization?.prepare(preview:self.personalizationPreview())
++                let personal = try await self.personalization?.prepare(preview:preview)
+                 guard self.generation == ticket, !Task.isCancelled else { return }
+-                if let personal {
++                if !preview, let personal {
+                     guard let factory = self.personalizedTools else { throw VoiceFailure.invalidProtocol }
+                     self.toolExecutor = try factory(personal)
+-                } else { self.toolExecutor = self.baseToolExecutor }
++                } else { self.toolExecutor = preview ? nil : self.baseToolExecutor }
+                 guard self.checkPersonalizationConsent() else { return }
+                 self.machine = OmniProtocol(tools:self.toolExecutor?.configuration,pastConversation:self.conversationMemory?.reference ?? "")
+             } catch {
+@@ -498,7 +501,7 @@
+
+         deviceConfirmation.controller.cancelSession()
+         screenWork?.cancel(); screenWork = nil
+         toolWork?.cancel(); toolWork = nil; toolExecutor?.reset()
+-        toolExecutor = baseToolExecutor
++        toolExecutor = nil
+         featureTools?.cancelPending()
+         walkingAudio.detach(owner: generation)
+         generation = UUID(); transport = UUID(); liveness.close()

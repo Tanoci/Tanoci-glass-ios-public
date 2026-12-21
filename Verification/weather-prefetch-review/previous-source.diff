@@ -1,0 +1,190 @@
+--- previous/App/Info.plist
+
++++ current/App/Info.plist
+
+@@ -17,9 +17,9 @@
+
+     <key>NSBluetoothAlwaysUsageDescription</key><string>타노시 안경을 찾고 연결하여 배터리와 기기 상태를 확인합니다.</string>
+     <key>NSMicrophoneUsageDescription</key><string>대화·회의 기록은 휴대폰 마이크 음성을 Alibaba 싱가포르 AI 서비스로 보내 답변과 기록을 만듭니다. 시작한 음성 메모는 화면을 잠가도 휴대폰에 계속 녹음합니다. 종료를 누르면 마이크 사용을 멈춥니다.</string>
+     <key>NSSpeechRecognitionUsageDescription</key><string>음성 메모 녹음을 텍스트로 변환합니다. 기기 내 한국어 인식을 우선 사용하며, 지원하지 않는 기기에서는 Apple 음성인식 서비스로 음성을 보낼 수 있습니다. 허용하지 않아도 녹음 파일은 저장됩니다.</string>
+-    <key>NSLocationWhenInUseUsageDescription</key><string>현재 위치를 물으면 Apple의 지명 변환 서비스로 지역을 확인하고 AI에는 좌표 대신 지역 이름만 전달합니다. 현재 날씨를 요청하면 위치를 Open-Meteo에 보내 조회하며 AI에는 좌표 대신 날씨 요약을 전달합니다. 현재 위치로 경로를 찾고, 시작한 보행 안내는 화면을 잠가도 중지할 때까지 위치를 확인합니다. 별도 동의한 경우 경로 요청의 출발·목적지 좌표를 타노시 서버를 통해 카카오에 보냅니다.</string>
++    <key>NSLocationWhenInUseUsageDescription</key><string>현재 위치를 물으면 Apple의 지명 변환 서비스로 지역을 확인하고 AI에는 좌표 대신 지역 이름만 전달합니다. 현재 날씨 조회와 주기적인 사전 조회에는 허용된 위치를 Open-Meteo에 보내며 AI에는 좌표 대신 날씨 요약을 전달합니다. 사전 조회는 이미 확보한 위치만 사용하고 새 위치 측정을 시작하지 않습니다. 현재 위치로 경로를 찾고, 시작한 보행 안내는 화면을 잠가도 중지할 때까지 위치를 확인합니다. 별도 동의한 경우 경로 요청의 출발·목적지 좌표를 타노시 서버를 통해 카카오에 보냅니다.</string>
+     <key>UIBackgroundModes</key><array><string>location</string><string>audio</string><string>processing</string></array>
+-    <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>$(PRODUCT_BUNDLE_IDENTIFIER).capture-export</string></array>
++    <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>$(PRODUCT_BUNDLE_IDENTIFIER).capture-export</string><string>$(PRODUCT_BUNDLE_IDENTIFIER).weather-prefetch</string></array>
+     <key>NSCameraUsageDescription</key><string>카메라 화면에서 장면을 확인하고 촬영한 사진을 타노시 앱에 저장합니다.</string>
+     <key>NSContactsUsageDescription</key><string>요청한 이름의 연락처를 찾고 전화·문자 대상을 다시 확인합니다. 휴대폰에서 확인하면 이름·번호 종류를 AI에 전달하며, 여러 후보를 고를 때 번호 끝 4자리도 전달합니다. 전체 번호는 세션 메모리에만 보관하고 최종 확인한 전화·문자 요청에 사용합니다.</string>
+     <key>NSCalendarsFullAccessUsageDescription</key><string>오늘 일정 보기에서 기기 캘린더를 읽어 표시합니다. AI 대화에서 오늘 일정을 요청하고 휴대폰에서 확인하면 최대 10개 일정의 제목·시간을 Alibaba 싱가포르로 보내 답변에 사용합니다. 일정 등록을 요청하고 내용을 확인하면 새 일정을 캘린더에 저장합니다.</string>
+--- previous/App/Services/NavigationLocation.swift
+
++++ current/App/Services/NavigationLocation.swift
+
+@@ -4,7 +4,8 @@
+
+ import TanosiCore
+ 
+ /// A fresh manager per explicit request fences late authorization/location events.
+-/// No background mode, passive observer, persisted coordinate or remembered town.
++/// No background mode or persisted coordinate. An accepted fix also updates
++/// the process-local weather observation, without another GPS request.
+ @MainActor final class NavigationLocation: NSObject, NavigationLocating, CLLocationManagerDelegate {
+     private var manager: CLLocationManager?
+     private var pending: CheckedContinuation<NavigationPoint, Error>?
+@@ -60,6 +61,7 @@
+
+             return (fix, point)
+         }
+         guard let latest = candidates.max(by: { $0.0.timestamp < $1.0.timestamp }) else { return }
++        PhoneWeatherLastLocation.record(latitude: latest.1.latitude, longitude: latest.1.longitude, accuracy: latest.0.horizontalAccuracy, timestamp: latest.0.timestamp)
+         finish(.success(latest.1))
+     }
+     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+--- previous/App/Services/PhoneCurrentLocation.swift
+
++++ current/App/Services/PhoneCurrentLocation.swift
+
+@@ -124,6 +124,7 @@
+
+         let now = Date()
+         guard let fix = locations.filter({ CurrentRegionFixPolicy.accepts(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude,
+             accuracy: $0.horizontalAccuracy, age: now.timeIntervalSince($0.timestamp)) }).max(by: { $0.timestamp < $1.timestamp }) else { return }
++        PhoneWeatherLastLocation.record(latitude: fix.coordinate.latitude, longitude: fix.coordinate.longitude, accuracy: fix.horizontalAccuracy, timestamp: fix.timestamp)
+         source.stopUpdatingLocation(); phase = .geocoding
+         let id = ticket, coder = CLGeocoder(); geocoder = coder; arm(seconds: 3, ticket: id)
+         coder.reverseGeocodeLocation(fix, preferredLocale: Locale(identifier: "ko_KR")) { [weak self, weak source] places, _ in
+--- previous/App/Services/PhoneSearchLocation.swift
+
++++ current/App/Services/PhoneSearchLocation.swift
+
+@@ -88,6 +88,7 @@
+
+         guard let fix = locations.filter({ CurrentRegionFixPolicy.accepts(latitude:$0.coordinate.latitude,longitude:$0.coordinate.longitude,
+             accuracy:$0.horizontalAccuracy,age:now.timeIntervalSince($0.timestamp)) }).max(by:{ $0.timestamp < $1.timestamp }),
+               let point = try? KakaoSearchOrigin(latitude:fix.coordinate.latitude,longitude:fix.coordinate.longitude) else { return }
++        PhoneWeatherLastLocation.record(latitude: fix.coordinate.latitude, longitude: fix.coordinate.longitude, accuracy: fix.horizontalAccuracy, timestamp: fix.timestamp)
+         origin = point; source.stopUpdatingLocation(); phase = .geocoding
+         let id = generation, coder = CLGeocoder(); geocoder = coder; arm(seconds:3,id:id)
+         coder.reverseGeocodeLocation(fix,preferredLocale:Locale(identifier:"ko_KR")) { [weak self,weak source] places,_ in
+--- previous/App/Services/PhoneWeatherLocation.swift
+
++++ current/App/Services/PhoneWeatherLocation.swift
+
+@@ -4,7 +4,8 @@
+
+ import TanosiCore
+ 
+ /// Weather never opens a permission sheet: Android's main weather tool checks
+-/// existing access. No reverse geocoder, stored precise fix, or background watch.
++/// existing access. No reverse geocoder or background watch. An accepted fix is
++/// shared in memory for prefetch; no precise location is written to disk.
+ @MainActor final class PhoneWeatherLocation: NSObject, CLLocationManagerDelegate {
+     private var manager: CLLocationManager?, pending: CheckedContinuation<WeatherCoordinate, Error>?
+     private var deadline: Task<Void, Never>?
+@@ -43,6 +44,7 @@
+
+         guard let fix = locations.filter({ CurrentRegionFixPolicy.accepts(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude,
+             accuracy: $0.horizontalAccuracy, age: now.timeIntervalSince($0.timestamp)) }).max(by: { $0.timestamp < $1.timestamp }),
+               let point = try? WeatherCoordinate(latitude: fix.coordinate.latitude, longitude: fix.coordinate.longitude) else { return }
++        PhoneWeatherLastLocation.shared.record(.init(point: point, timestamp: fix.timestamp), now: now)
+         finish(.success(point))
+     }
+     func locationManager(_ source: CLLocationManager, didFailWithError error: Error) {
+--- previous/App/Services/PhoneWeatherService.swift
+
++++ current/App/Services/PhoneWeatherService.swift
+
+@@ -13,7 +13,7 @@
+
+     private var epoch = UUID(), lookupBusy = false
+     init(defaults: UserDefaults = .standard, client: OpenMeteoWeatherClient = .init()) {
+         self.client = client
+-        let key = "tanoci.weather-cache.v1"
++        let key = PhoneWeatherLastLocation.cacheKey
+         repository = WeatherRepository(load: { defaults.data(forKey: key) }, save: {
+             if let data = $0 { defaults.set(data, forKey: key) } else { defaults.removeObject(forKey: key) }
+         }, fetch: { point in
+--- previous/App/Services/WalkingLocation.swift
+
++++ current/App/Services/WalkingLocation.swift
+
+@@ -3,7 +3,8 @@
+
+ import TanosiCore
+ 
+ /// Explicit foreground start, continuing that walk with iOS's background location
+-/// indicator. No relaunch, persisted coordinates or automatic network upload.
++/// indicator. No relaunch or persisted coordinates. Existing permitted fixes
++/// update the passive weather observation without another GPS request.
+ @MainActor final class WalkingLocation: NSObject, WalkingLocationTracking, CLLocationManagerDelegate {
+     private var manager: CLLocationManager?
+     private var onFix: (@MainActor (WalkingFix) -> Void)?
+@@ -57,6 +58,7 @@
+
+                   point.latitude != 0 || point.longitude != 0 else { continue }
+             let seconds = monotonicAnchor + fix.timestamp.timeIntervalSince(wallAnchor)
+             guard seconds.isFinite, seconds >= 0, seconds <= uptime else { continue }
++            PhoneWeatherLastLocation.record(latitude: point.latitude, longitude: point.longitude, accuracy: fix.horizontalAccuracy, timestamp: fix.timestamp)
+             onFix?(WalkingFix(point: point, accuracyMeters: fix.horizontalAccuracy, elapsedMilliseconds: Int64(seconds * 1_000)))
+         }
+     }
+--- previous/App/Services/WalkingNotifications.swift
+
++++ current/App/Services/WalkingNotifications.swift
+
+@@ -130,7 +130,7 @@
+
+ 
+ @MainActor final class TanosiApplicationDelegate: NSObject, UIApplicationDelegate {
+     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+-        WalkingNotifications.shared.install(); CaptureExportBackground.shared.register()
++        WalkingNotifications.shared.install(); CaptureExportBackground.shared.register(); WeatherPrefetchBackground.shared.register()
+         Task { _ = try? await CaptureLibrary.scratch.prepare() }
+         return true
+     }
+--- previous/Sources/TanosiCore/Weather.swift
+
++++ current/Sources/TanosiCore/Weather.swift
+
+@@ -183,6 +183,7 @@
+
+     public func current(_ point: WeatherCoordinate) async throws -> WeatherSnapshot {
+         try Task.checkCancellation(); guard !busy else { throw WeatherFailure.failed }
+         busy = true; defer { busy = false }
++        let original = load()
+         let ticket = epoch, date = now(), cached = entry(), verdict = cached?.verdict(point: point, now: date)
+         func current() throws { try Task.checkCancellation(); guard ticket == epoch else { throw CancellationError() } }
+         if verdict == .fresh, let cached { return .init(brief: cached.brief, ageSeconds: date.timeIntervalSince(cached.fetchedAt), fromCache: true) }
+@@ -191,7 +192,10 @@
+
+             guard brief.valid else { throw WeatherFailure.format }
+             let entry = WeatherCacheEntry(brief: brief, point: point, fetchedAt: now())
+             guard entry.valid else { throw WeatherFailure.format }
+-            save(try JSONEncoder().encode(entry)); return .init(brief: brief, ageSeconds: 0, fromCache: false)
++            // A separate background/foreground owner may have refreshed or cleared
++            // the shared cache while this fetch was suspended.
++            if load() == original { save(try JSONEncoder().encode(entry)) }
++            return .init(brief: brief, ageSeconds: 0, fromCache: false)
+         } catch is CancellationError { throw CancellationError() }
+         catch {
+             try current()
+@@ -203,6 +207,19 @@
+
+             throw error
+         }
+     }
++    /// Force refresh even when the cache is fresh; failure never re-saves stale
++    /// data or moves its timestamp. Cancellation retains the physical owner.
++    @discardableResult public func prefetch(_ point: WeatherCoordinate) async throws -> WeatherPrefetchOutcome {
++        try Task.checkCancellation(); guard !busy else { throw WeatherFailure.failed }
++        busy = true; defer { busy = false }
++        let ticket = epoch, original = load()
++        let brief = try await fetch(point)
++        try Task.checkCancellation(); guard ticket == epoch else { throw CancellationError() }
++        let entry = WeatherCacheEntry(brief: brief, point: point, fetchedAt: now())
++        guard entry.valid else { throw WeatherFailure.format }
++        guard load() == original else { return .cacheChanged }
++        save(try JSONEncoder().encode(entry)); return .refreshed
++    }
+     public func named(_ point: WeatherCoordinate) async throws -> WeatherBrief {
+         try Task.checkCancellation(); let ticket = epoch
+         let brief = try await fetch(point); try Task.checkCancellation()

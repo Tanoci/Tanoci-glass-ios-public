@@ -1,0 +1,162 @@
+{
+  "recordedAtUTC": "2026-10-09T14:03:06.054681+00:00",
+  "coreTests": 24,
+  "fullCoreTests": 2200,
+  "voiceAppMockTests": 106,
+  "additionalAppMockTests": 3,
+  "failures": 0,
+  "defaultOff": true,
+  "exactCurrentIntentRequired": true,
+  "perCapabilityRevision": true,
+  "revocationCancelsPendingWrite": true,
+  "systemPermissionRequired": true,
+  "foregroundRequired": true,
+  "globalExecutionOwnerPreserved": true,
+  "readAndCommunicationUnchanged": true,
+  "settingsConnected": true,
+  "nativeRuntimeVerified": false,
+  "renderedUIVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/ToolWriteConsentCard.swift",
+      "sha256": "a047c8e09ba50d5e9815ab0153bc27dff194c040223d4e0886735fb5fde38a1e"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "429f16b8dc068c87050ba1a6d6be327700b9e1e00c77d8687fa981f40496a714",
+        "1f9e017143426606a53d7d1c0455ef76f9bd8b73d88be3e0b4cf9330dc326afd",
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/DeviceConfirmationModel.swift",
+      "sha256": "9ead02cde1cf08b8542bb652f67a044749c667d711dfa18366969071d5e97c4a"
+    },
+    {
+      "path": "App/Services/PhoneToolWriteConsent.swift",
+      "sha256": "216b10858f94f6371f03aa3686c59df7a617d7a9c97d13185150db2f8ede47a6"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/CalendarEventRequest.swift",
+      "sha256": "05d9e47d0dfa61466628cf9a4724c446c81f5388a89cc14933e011fed8d561fd"
+    },
+    {
+      "path": "Sources/TanosiCore/DeviceActionConfirmation.swift",
+      "sha256": "4cc787ea722f164063734e4bee676b049ecc7792db825156c89c618c793f2941"
+    },
+    {
+      "path": "Sources/TanosiCore/MainMemoTools.swift",
+      "sha256": "d9a78a4bead8b4aa8a7fceb785a65963694fba1c8ffd5653c562dace81ed521b"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolWriteConsent.swift",
+      "sha256": "704b4b3f5acd182d290a837823d80a4735058a4b14d521f12e3ea9bb7e74eebb"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354",
+      "previousCheckpointSHA256": [
+        "afbcebca4b8eb50e9fbf7b0ef9e960f4a6ebc26bf95613e643fc39d63efbadaf",
+        "32b55ec915912df106ff80a7d6003ac1547dab6ac2dedc145c76e0c5ea1f7dce",
+        "b438be6c4c11cc5904171bc8a4f2a5534b1798b0a00a93c50d8a8f57954bb253",
+        "08e39bf4ec7a019b3487f7c57b53dfd31807be3cd3108d677734af5dc5bb75f2",
+        "3abdd0a9a8990d92ad1be1250d23c91b62c6492139633a1ca40c94a166c7b654",
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ],
+      "preReleasePreparationSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainToolWriteConsentTests.swift",
+      "sha256": "eacffe600ae09e729379de396194042d1d97206c85890ed5ea6c9733f00a548d"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "bd2858bc0bf2334075e2b621b17be0d2b9a1f52bc30b9084ac2a39b1b56750c9",
+        "bc1bb7c79733b0d0f66db10dd18ef1eaf2b81b4a5cde4b7905a9695c62e52901",
+        "549dccf77b6f6e5935d50386c6b58c2e9e6dd9a91454a3b93d404fdf25168feb",
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    },
+    {
+      "path": "Verification/tool-write-consent-review/previous-source.diff",
+      "sha256": "29ab095e908f1485427c59440cd60fff621107f6372d5b5c12a374a71bec7df6"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolConsentPolicy.kt",
+      "sha256": "19c5646925fd31296555bc5b228012dbeed43855519e4bcab1e610d3cd362458"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolConsentStore.kt",
+      "sha256": "83d67328eddc4e47afa315bfdb63318dadd2248e85c1e2af88a1afa756f828ea"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolConsentSettingsCard.kt",
+      "sha256": "a8654f5975d348520e16646d29c02c1a0041545cb31589b9c3dbe7026cb7f7f3"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolConsentPolicyTest.kt",
+      "sha256": "5e5ae29b01c792fa912de4a6ae2d6c40418a77c7d780a4a30d5c6e42299ce3c8"
+    }
+  ],
+  "review": [
+    "Two default-off preferences authorize only literal current-turn memo/calendar writes. Calendar title/date/time/explicit duration and memo payload must match exactly; alternatives, recurrence, hidden temporal units and ambiguous requests retain manual confirmation.",
+    "The existing confirmation execution owner, cancellation epoch and foreground checks remain active when the optional scoped lease skips only the confirmation card. Calendar captures its lease before awaiting OS permission and rechecks before saving. OFF/ON and ON/ON invalidate prior requests.",
+    "Revocation cancels the owned write task, including an actor store waiting to commit. No rollback is claimed after a native write has already committed. Reads, contacts and communication never obtain this grant.",
+    "Actual UserDefaults App source has three persistence/failure/corruption tests; only bits and revisions are stored. Apple preference persistence, native calendar write, SwiftUI rendering and Xcode typecheck are unverified.",
+    "Full2200 Core and106 App tests pass at recorded source hashes. Four frontend parse configurations pass. The unchanged output and phone adapters retain their prior test evidence. Historical Android reference drift remains unresolved; this checkpoint ports only scoped write consent."
+  ],
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review."
+}

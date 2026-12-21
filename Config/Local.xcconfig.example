@@ -1,0 +1,18 @@
+// Copy to Config/Local.xcconfig on the build Mac; this file is an example only.
+// Use the registered identifiers and Team ID from your Apple developer account.
+// Both app and clock extension inherit these values from Base.xcconfig.
+TANOSI_APP_BUNDLE_IDENTIFIER = REPLACE_WITH_REGISTERED_BUNDLE_ID
+DEVELOPMENT_TEAM = REPLACE_WITH_APPLE_TEAM_ID
+MARKETING_VERSION = 0.6.0
+CURRENT_PROJECT_VERSION = 6
+// Increase CURRENT_PROJECT_VERSION for each new App Store Connect upload.
+// Add the approved 1024x1024 icon to App/Assets.xcassets/AppIcon.appiconset.
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+
+// For the navigation map, add WALKON_KAKAO_JS_KEY = <Kakao JavaScript key>
+// to the Git-ignored Local.xcconfig. Never commit the actual key.
+
+// Keep disabled until the service's iOS version mapping is actually available.
+// Do not substitute Android's version code or put provider API keys here.
+TANOSI_IOS_BROKER_APPROVED = NO
+TANOSI_IOS_BROKER_VERSION = 0

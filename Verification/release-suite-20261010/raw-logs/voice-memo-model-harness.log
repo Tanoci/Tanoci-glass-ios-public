@@ -1,0 +1,537 @@
+[0/1] Planning build
+Building for debugging...
+[0/12] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/12] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/32] Emitting module TanosiCore
+[4/32] Compiling TanosiCore CalendarEventRequest.swift
+[5/32] Compiling TanosiCore ConversationReadAccess.swift
+[6/32] Compiling TanosiCore ConversationTextInput.swift
+[7/32] Compiling TanosiCore DeviceActionConfirmation.swift
+[8/32] Compiling TanosiCore GlassesSpeechLoudness.swift
+[9/32] Compiling TanosiCore GlassesVoiceWake.swift
+[10/32] Compiling TanosiCore LiveTranslationSession.swift
+[11/32] Compiling TanosiCore MainConversationCapture.swift
+[12/32] Compiling TanosiCore MainMarketSourceDirectory.swift
+[13/32] Compiling TanosiCore MainMemoTools.swift
+[14/32] Compiling TanosiCore MainNewsDigestPolicy.swift
+[15/32] Compiling TanosiCore MainParallelSearch.swift
+[16/32] Compiling TanosiCore MainSearchClaimEvidence.swift
+[17/32] Compiling TanosiCore MainSearchCoordinator.swift
+[18/32] Compiling TanosiCore MainSearchEvidence.swift
+[19/32] Compiling TanosiCore MainSearchFollowupMerge.swift
+[20/32] Compiling TanosiCore MainSearchFollowupRun.swift
+[21/32] Compiling TanosiCore MainSearchGoalPlan.swift
+[22/32] Compiling TanosiCore MainSearchObservation.swift
+[23/32] Compiling TanosiCore MainSearchPageReader.swift
+[24/32] Compiling TanosiCore MainSearchPolicy.swift
+[25/58] Compiling TanosiCore CorpusSearchContract.swift
+[26/58] Compiling TanosiCore KakaoWebEvidence.swift
+[27/58] Compiling TanosiCore MainAppScreenTools.swift
+[28/58] Compiling TanosiCore MainCalendarTools.swift
+[29/58] Compiling TanosiCore MainClockTools.swift
+[30/58] Compiling TanosiCore MainCommunicationActions.swift
+[31/64] Compiling TanosiCore MainContactTools.swift
+[32/64] Compiling TanosiCore MainGlassesTools.swift
+[33/64] Compiling TanosiCore MainRegionalSearch.swift
+[34/64] Compiling TanosiCore MainSearchContext.swift
+[35/64] Compiling TanosiCore MainSearchWorkflow.swift
+[36/64] Compiling TanosiCore WeatherSearchFallback.swift
+[37/64] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/64] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/64] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/64] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/64] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/64] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/64] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/64] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/64] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/64] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/64] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/64] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/64] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/64] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/64] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/64] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/64] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/64] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/64] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/64] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/94] Compiling TanosiCore ConversationMemory.swift
+[58/94] Compiling TanosiCore ConversationToolRouter.swift
+[59/94] Compiling TanosiCore CorpusSearchClient.swift
+[60/94] Compiling TanosiCore HermesConversationSession.swift
+[61/94] Compiling TanosiCore HermesProtocol.swift
+[62/94] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/94] Compiling TanosiCore LiveTranslationRun.swift
+[64/94] Compiling TanosiCore MainCommunicationRouter.swift
+[65/94] Compiling TanosiCore MainContextTools.swift
+[66/94] Compiling TanosiCore MainCurrentLocation.swift
+[67/94] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/94] Compiling TanosiCore MainFeatureTools.swift
+[69/94] Compiling TanosiCore MainInspectViewTools.swift
+[70/94] Compiling TanosiCore MainLocationState.swift
+[71/94] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/94] Compiling TanosiCore MainNavigationTools.swift
+[73/94] Compiling TanosiCore MainPersonalizationTools.swift
+[74/94] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/94] Compiling TanosiCore MainPublicSearchTools.swift
+[76/94] Compiling TanosiCore MainToolFailureMessage.swift
+[77/94] Compiling TanosiCore MainWeatherTools.swift
+[78/94] Compiling TanosiCore MeetingJournal.swift
+[79/94] Compiling TanosiCore MeetingProtocol.swift
+[80/94] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/94] Compiling TanosiCore OmniToolExchange.swift
+[82/94] Compiling TanosiCore PublicResearchProtocol.swift
+[83/94] Compiling TanosiCore PublicSearchEvidence.swift
+[84/94] Compiling TanosiCore ServiceContract.swift
+[85/94] Compiling TanosiCore VisualAnalysisProtocol.swift
+[86/94] Compiling TanosiCore WeatherConversationContext.swift
+[87/95] Wrapping AST for TanosiCore for debugging
+[89/98] Compiling VoiceMemoModelHarness Stubs.swift
+[90/98] Compiling VoiceMemoModelHarness VoiceMemoRecorderModel.swift
+[91/98] Emitting module VoiceMemoModelHarness
+[92/99] Compiling VoiceMemoModelHarness VoiceMemoSaveWindow.swift
+[94/101] Compiling VoiceMemoModelHarnessTests Tests.swift
+[95/101] Emitting module VoiceMemoModelHarnessTests
+[96/98] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\.build\x86_64-unknown-windows-msvc\debug\VoiceMemoCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC57testBackgroundIdleCannotStartNewMicrophoneUntilForegroundyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC57testBackgroundIdleCannotStartNewMicrophoneUntilForegroundyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC025testBackgroundKeepsActiveB41AudioLeaseAndLatestTitleUntilExplicitStopyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC025testBackgroundKeepsActiveB41AudioLeaseAndLatestTitleUntilExplicitStopyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC71testBackgroundSaveExpirationRetainsReadyOriginalUntilForegroundRecoveryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC71testBackgroundSaveExpirationRetainsReadyOriginalUntilForegroundRecoveryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC66testDeniedBackgroundSaveWindowSkipsInferenceAndPreservesReadyDraftyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC66testDeniedBackgroundSaveWindowSkipsInferenceAndPreservesReadyDraftyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC60testForegroundRecoveryDoesNotRequireBackgroundAssertionGrantyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC60testForegroundRecoveryDoesNotRequireBackgroundAssertionGrantyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB38BlankTranscriptNeverCallsSummaryEngineyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB38BlankTranscriptNeverCallsSummaryEngineyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB56EngineSummaryIsStoredAlongsideOriginalTranscriptAndAudioyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB56EngineSummaryIsStoredAlongsideOriginalTranscriptAndAudioyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC26CannotStealOtherAudioLeaseyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC26CannotStealOtherAudioLeaseyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC50FailedPublicationCanRecoverWithoutRecapturingAudioyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC50FailedPublicationCanRecoverWithoutRecapturingAudioyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC46FailureDuringStartupSavesRetiredPartialCaptureyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC46FailureDuringStartupSavesRetiredPartialCaptureyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC48LateRecognitionCannotChangeSavedTextOrNewSessionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC48LateRecognitionCannotChangeSavedTextOrNewSessionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC35MissingStorageCannotStartMicrophoneyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC35MissingStorageCannotStartMicrophoneyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC41PermissionDenialReleasesReservedResourcesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC41PermissionDenialReleasesReservedResourcesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC51RecordsSavesAndKeepsAudioWhenRecognitionUnavailableyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC51RecordsSavesAndKeepsAudioWhenRecognitionUnavailableyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC36RepeatedStartDoesNotDuplicateCaptureyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC36RepeatedStartDoesNotDuplicateCaptureyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC47RetainsLeaseUntilCaptureFinishPhysicallyRetiresyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC47RetainsLeaseUntilCaptureFinishPhysicallyRetiresyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC52SuspendWhilePreparingRejectsUncooperativeLateCaptureyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb5ExactC52SuspendWhilePreparingRejectsUncooperativeLateCaptureyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB52InvalidGeneratedSummaryCannotPreventAudioPublicationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB52InvalidGeneratedSummaryCannotPreventAudioPublicationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb55OriginalIsRecoverableAndAudioReleasedWhileNativeSummaryH4HeldyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testb55OriginalIsRecoverableAndAudioReleasedWhileNativeSummaryH4HeldyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB65PublicationRecoveryKeepsGeneratedSummaryWithoutRepeatingInferenceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB65PublicationRecoveryKeepsGeneratedSummaryWithoutRepeatingInferenceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB51SummaryFailureStillPublishesOriginalAudioAndExcerptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC04testB51SummaryFailureStillPublishesOriginalAudioAndExcerptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC55testOldSaveExpirationCannotSuppressNextRecordingSummaryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC55testOldSaveExpirationCannotSuppressNextRecordingSummaryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC54testRejectedNativeSaveWindowNeverEndsInvalidIdentifieryyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC54testRejectedNativeSaveWindowNeverEndsInvalidIdentifieryyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC61testSavingAssertionBeginsBeforePhysicalAudioFinishAndEndsOnceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC61testSavingAssertionBeginsBeforePhysicalAudioFinishAndEndsOnceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC65testSynchronousSaveExpirationEndsLateAssignedSystemIdentifierOnceyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAAC65testSynchronousSaveExpirationEndsLateAssignedSystemIdentifierOnceyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\VoiceMemoModelHarnessTests.swift.o: locally defined symbol imported: $s26VoiceMemoModelHarnessTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s36VoiceMemoCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s7Combine9PublishedV12wrappedValueACyxGx_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Combine.build\\Combine.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore29ExtractiveVoiceMemoSummarizerVACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore29ExtractiveVoiceMemoSummarizerVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore29ExtractiveVoiceMemoSummarizerVAA0dE11SummarizingAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore14SharedResourceON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorC7acquire_9resourcesAA0C5LeaseVAA10AppFeatureO_ShyAA14SharedResourceOGtKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore14SharedResourceOSHAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureO7messageSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorC7releaseyyAA0C5LeaseVF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore14VoiceMemoDraftVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore22VoiceMemoRecordStoringMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s7Combine16ObservableObjectMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Combine.build\\Combine.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s7Combine9PublishedVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\Combine.build\\Combine.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore19VoiceMemoDraftStoreCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore20VoiceMemoSummarizingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o: locally defined symbol imported: $s10TanosiCore13ActivityLeaseVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o: locally defined symbol imported: $s5UIKit26UIBackgroundTaskIdentifierV7invalidACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o: locally defined symbol imported: $s5UIKit26UIBackgroundTaskIdentifierV23__derived_struct_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC19beginBackgroundTask8withName17expirationHandlerAA012UIBackgroundE10IdentifierVSSSg_yyScMYccSgtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC17endBackgroundTaskyyAA012UIBackgroundE10IdentifierVF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o: locally defined symbol imported: $s5UIKit26UIBackgroundTaskIdentifierVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12LibraryErrorON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LibraryModels.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12LibraryErrorOs0D0AAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LibraryModels.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29ExtractiveVoiceMemoSummarizerVACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29ExtractiveVoiceMemoSummarizerVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5resetyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12LocalLibraryC9directory6digest10fileDigestAC20FoundationEssentials3URLV_SSAG4DataVYbKcSSAIYbKcSgtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LocalLibrary.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19VoiceMemoDraftStoreC4root6digestAC20FoundationEssentials3URLV_SSAHYbKctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C10activities6drafts10repository5audio10summarizer14makeSaveWindowAC10TanosiCore19ActivityCoordinatorC_AJ0aB10DraftStoreCAJ0aB13RecordStoring_pSgAA0aB9Capturing_pSgAJ0aB11Summarizing_pAA0abL6Owning_pyyScMYccScMYcctcfcfA4_ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C10activities6drafts10repository5audio10summarizer14makeSaveWindowAC10TanosiCore19ActivityCoordinatorC_AJ0aB10DraftStoreCAJ0aB13RecordStoring_pSgAA0aB9Capturing_pSgAJ0aB11Summarizing_pAA0abL6Owning_pyyScMYccScMYcctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioCAA0aB9CapturingAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12LocalLibraryCAA22VoiceMemoRecordStoringAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C14refreshPendingyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C14refreshPendingyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C6isBusySbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C5start5titleySS_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C7suspend5titleySSSg_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C5PhaseON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13ActivityLeaseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioC11transcriptsSayySSScMYccGvpWvd (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C6resumeyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C11stopAndSave5titleySSSg_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C5phaseAC5PhaseOvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C5PhaseO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C5PhaseOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14SharedResourceON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorC7acquire_9resourcesAA0C5LeaseVAA10AppFeatureO_ShyAA14SharedResourceOGtKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioC13releaseFinishyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6expireyySiF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioC10retirementScCyyts5NeverOGSgvpWvd (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C7recoveryyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C12pendingCountSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15VoiceMemoPolicyO15fallbackSummaryyS2SFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13LibraryRecordVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LibraryModels.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0aB10SaveWindowC10expirationACyyScMYcc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0aB10SaveWindowC3endyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0aB10SaveWindowC7isValidSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoSaveWindow.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C10activities6drafts10repository5audio10summarizer14makeSaveWindowAC10TanosiCore19ActivityCoordinatorC_AJ0aB10DraftStoreCAJ0aB13RecordStoring_pSgAA0aB9Capturing_pSgAJ0aB11Summarizing_pAA0abL6Owning_pyyScMYccScMYcctcfcfA3_ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18LibraryRecordAudioVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LibraryModels.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14VoiceMemoDraftVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorC7releaseyyAA0C5LeaseVF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14SharedResourceOSHAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioC8warningsSayySSScMYccGvpWvd (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorC4ownsySbAA0C5LeaseVF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioC12releaseStartyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioC7startupScCyyts5NeverOGSgvpWvd (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C10transcriptSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0C7messageSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29ExtractiveVoiceMemoSummarizerVAA0dE11SummarizingAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12LocalLibraryCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LocalLibrary.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19VoiceMemoDraftStoreCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness05PhoneaB5AudioCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\Stubs.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore19ActivityCoordinatorCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\AppFeatures.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s21VoiceMemoModelHarness0ab8RecorderC0CMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarness.build\\VoiceMemoRecorderModel.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22VoiceMemoRecordStoringMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20VoiceMemoSummarizingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore13LibraryRecordVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LibraryModels.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\VoiceMemoModelHarnessTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14VoiceMemoDraftVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\voice-memo-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+[97/98] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\voice-memo-check\.build\x86_64-unknown-windows-msvc\debug\VoiceMemoCheckPackageTests.xctest
+Build complete! (72.75s)
+Test Suite 'All tests' started at 2026-10-09 21:12:04.953
+Test Suite 'debug.xctest' started at 2026-10-09 21:12:04.955
+Test Suite 'VoiceMemoModelHarnessTests' started at 2026-10-09 21:12:04.955
+Test Case 'VoiceMemoModelHarnessTests.testBackgroundIdleCannotStartNewMicrophoneUntilForeground' started at 2026-10-09 21:12:04.955
+Test Case 'VoiceMemoModelHarnessTests.testBackgroundIdleCannotStartNewMicrophoneUntilForeground' passed (0.338 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testBackgroundKeepsActiveMemoAudioLeaseAndLatestTitleUntilExplicitStop' started at 2026-10-09 21:12:05.293
+Test Case 'VoiceMemoModelHarnessTests.testBackgroundKeepsActiveMemoAudioLeaseAndLatestTitleUntilExplicitStop' passed (0.104 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testBackgroundSaveExpirationRetainsReadyOriginalUntilForegroundRecovery' started at 2026-10-09 21:12:05.397
+Test Case 'VoiceMemoModelHarnessTests.testBackgroundSaveExpirationRetainsReadyOriginalUntilForegroundRecovery' passed (0.127 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testDeniedBackgroundSaveWindowSkipsInferenceAndPreservesReadyDraft' started at 2026-10-09 21:12:05.524
+Test Case 'VoiceMemoModelHarnessTests.testDeniedBackgroundSaveWindowSkipsInferenceAndPreservesReadyDraft' passed (0.122 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testForegroundRecoveryDoesNotRequireBackgroundAssertionGrant' started at 2026-10-09 21:12:05.645
+Test Case 'VoiceMemoModelHarnessTests.testForegroundRecoveryDoesNotRequireBackgroundAssertionGrant' passed (0.134 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoBlankTranscriptNeverCallsSummaryEngine' started at 2026-10-09 21:12:05.779
+Test Case 'VoiceMemoModelHarnessTests.testMemoBlankTranscriptNeverCallsSummaryEngine' passed (0.089 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoEngineSummaryIsStoredAlongsideOriginalTranscriptAndAudio' started at 2026-10-09 21:12:05.869
+Test Case 'VoiceMemoModelHarnessTests.testMemoEngineSummaryIsStoredAlongsideOriginalTranscriptAndAudio' passed (0.105 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelCannotStealOtherAudioLease' started at 2026-10-09 21:12:05.974
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelCannotStealOtherAudioLease' passed (0.001 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelFailedPublicationCanRecoverWithoutRecapturingAudio' started at 2026-10-09 21:12:05.975
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelFailedPublicationCanRecoverWithoutRecapturingAudio' passed (0.146 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelFailureDuringStartupSavesRetiredPartialCapture' started at 2026-10-09 21:12:06.121
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelFailureDuringStartupSavesRetiredPartialCapture' passed (0.096 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelLateRecognitionCannotChangeSavedTextOrNewSession' started at 2026-10-09 21:12:06.217
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelLateRecognitionCannotChangeSavedTextOrNewSession' passed (0.197 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelMissingStorageCannotStartMicrophone' started at 2026-10-09 21:12:06.414
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelMissingStorageCannotStartMicrophone' passed (0.001 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelPermissionDenialReleasesReservedResources' started at 2026-10-09 21:12:06.415
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelPermissionDenialReleasesReservedResources' passed (0.004 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelRecordsSavesAndKeepsAudioWhenRecognitionUnavailable' started at 2026-10-09 21:12:06.419
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelRecordsSavesAndKeepsAudioWhenRecognitionUnavailable' passed (0.093 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelRepeatedStartDoesNotDuplicateCapture' started at 2026-10-09 21:12:06.511
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelRepeatedStartDoesNotDuplicateCapture' passed (0.091 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelRetainsLeaseUntilCaptureFinishPhysicallyRetires' started at 2026-10-09 21:12:06.603
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelRetainsLeaseUntilCaptureFinishPhysicallyRetires' passed (0.099 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelSuspendWhilePreparingRejectsUncooperativeLateCapture' started at 2026-10-09 21:12:06.702
+Test Case 'VoiceMemoModelHarnessTests.testMemoExactModelSuspendWhilePreparingRejectsUncooperativeLateCapture' passed (0.028 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoInvalidGeneratedSummaryCannotPreventAudioPublication' started at 2026-10-09 21:12:06.730
+Test Case 'VoiceMemoModelHarnessTests.testMemoInvalidGeneratedSummaryCannotPreventAudioPublication' passed (0.106 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoOriginalIsRecoverableAndAudioReleasedWhileNativeSummaryIsHeld' started at 2026-10-09 21:12:06.836
+Test Case 'VoiceMemoModelHarnessTests.testMemoOriginalIsRecoverableAndAudioReleasedWhileNativeSummaryIsHeld' passed (0.126 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoPublicationRecoveryKeepsGeneratedSummaryWithoutRepeatingInference' started at 2026-10-09 21:12:06.962
+Test Case 'VoiceMemoModelHarnessTests.testMemoPublicationRecoveryKeepsGeneratedSummaryWithoutRepeatingInference' passed (0.197 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testMemoSummaryFailureStillPublishesOriginalAudioAndExcerpt' started at 2026-10-09 21:12:07.159
+Test Case 'VoiceMemoModelHarnessTests.testMemoSummaryFailureStillPublishesOriginalAudioAndExcerpt' passed (0.109 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testOldSaveExpirationCannotSuppressNextRecordingSummary' started at 2026-10-09 21:12:07.268
+Test Case 'VoiceMemoModelHarnessTests.testOldSaveExpirationCannotSuppressNextRecordingSummary' passed (0.225 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testRejectedNativeSaveWindowNeverEndsInvalidIdentifier' started at 2026-10-09 21:12:07.493
+Test Case 'VoiceMemoModelHarnessTests.testRejectedNativeSaveWindowNeverEndsInvalidIdentifier' passed (0.0 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testSavingAssertionBeginsBeforePhysicalAudioFinishAndEndsOnce' started at 2026-10-09 21:12:07.493
+Test Case 'VoiceMemoModelHarnessTests.testSavingAssertionBeginsBeforePhysicalAudioFinishAndEndsOnce' passed (0.105 seconds)
+Test Case 'VoiceMemoModelHarnessTests.testSynchronousSaveExpirationEndsLateAssignedSystemIdentifierOnce' started at 2026-10-09 21:12:07.598
+Test Case 'VoiceMemoModelHarnessTests.testSynchronousSaveExpirationEndsLateAssignedSystemIdentifierOnce' passed (0.0 seconds)
+Test Suite 'VoiceMemoModelHarnessTests' passed at 2026-10-09 21:12:07.598
+	 Executed 25 tests, with 0 failures (0 unexpected) in 2.643 (2.643) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 21:12:07.598
+	 Executed 25 tests, with 0 failures (0 unexpected) in 2.643 (2.643) seconds
+Test Suite 'All tests' passed at 2026-10-09 21:12:07.598
+	 Executed 25 tests, with 0 failures (0 unexpected) in 2.643 (2.643) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

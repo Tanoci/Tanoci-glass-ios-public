@@ -1,0 +1,2173 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00451D7E4060AF7E3B2C0D97 /* CapturePhotosReceiptLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3563F7229B520F9EF04780 /* CapturePhotosReceiptLookup.swift */; };
+		006844FE0856D44E1FE606A3 /* CaptureExportBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51BAA56264256559763F45C /* CaptureExportBackground.swift */; };
+		010F22E147ADF8230DAFFE33 /* PhoneWeatherCityAlias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1E5D4CD2D3F4F0FEF30FB9 /* PhoneWeatherCityAlias.swift */; };
+		01D2B0DDDB0257251E7C33AF /* VoiceMemoSaveWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6FCA137EFA56A7100F52B7 /* VoiceMemoSaveWindow.swift */; };
+		024CF6D3B6228D6870BBEFDA /* TodayCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFE91CA63EA5E3942E9DF7D /* TodayCalendarView.swift */; };
+		024FEF9A54F5C00C8F2B210C /* PersonalMemoCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA18BBF020F5D6FAAEA4D74 /* PersonalMemoCrypto.swift */; };
+		0295F091054E5592C7B50D4B /* ConversationBackgroundNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6B66F9716FD8BAFABEE356 /* ConversationBackgroundNotifications.swift */; };
+		030D849D9F69FC6203CC440C /* HaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1E6E3D52FC25402D7A8173E2 /* HaishinKit */; };
+		049F5BFA670A036261819614 /* AndroidIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFA10730C82C588B3BE5F1E /* AndroidIcons.swift */; };
+		04A8229CB4E30C40F8E42DF1 /* GlassesMediaConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2A06FC405CD20FB7D4AE1E /* GlassesMediaConnection.swift */; };
+		057E7D2B44A663591A6DD71A /* PhoneCommunicationAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D677D15F469C99F2AB9023 /* PhoneCommunicationAnchor.swift */; };
+		0682260D0D82A51AC7F906FF /* ConversationNoticeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CCCA8FA983B26CAB99F475B /* ConversationNoticeAssets.swift */; };
+		069094A985FA5F0130B7E014 /* OverseasRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB347B4916BC04F61BE4280D /* OverseasRoute.swift */; };
+		07621B7A187F1668BA52287B /* ConversationStartupNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C124645EC238FEBA076AAA /* ConversationStartupNotice.swift */; };
+		08960C8491482B68AB4C612A /* PersonalizationConsentGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55C45B01D8B0CC7774ED45E /* PersonalizationConsentGate.swift */; };
+		09661F5A8015B330689387C7 /* GlassesVoiceWakeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BDB125B1F7068E51EF7F79A /* GlassesVoiceWakeCard.swift */; };
+		0BDCA1F2587EACE25CCD5125 /* LiveStreamSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C7DA67F71AA016CC9D96D2 /* LiveStreamSettings.swift */; };
+		0D99792F6D06C045FD22A165 /* NearbyLocationAccuracyCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C29F03FE49D34E2E8A79301 /* NearbyLocationAccuracyCard.swift */; };
+		0FEEC289EFDBB219F0283D56 /* LiveVoiceConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393872FFA5178820F1FA28CD /* LiveVoiceConversation.swift */; };
+		106B7B103883B017BD914E06 /* TanosiClockWidget.appex in Embed Clock Extension */ = {isa = PBXBuildFile; fileRef = FF7BACBAAEF4E3536BFA4E25 /* TanosiClockWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		10A6B36EF509EC0B510D0A44 /* FirstEntryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AD218FFC32CBDE2A2F43D0 /* FirstEntryViews.swift */; };
+		10DC811E068B057BDDEDA9D0 /* ConversationSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532AC7090836852647020FDE /* ConversationSettingsViews.swift */; };
+		1107FCFBD75B8E39E30C43EA /* PhoneVisualImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFA6551A5651BF57D128B56 /* PhoneVisualImage.swift */; };
+		11E0B710DB8EEB33CE04F347 /* PhoneWeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A73125FE5C64B250645F0DF /* PhoneWeatherService.swift */; };
+		11E9415F79563EFCA0371739 /* PhoneWeatherWebSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40B281FE7EEC16FE5EEE43AE /* PhoneWeatherWebSearch.swift */; };
+		12603F537D1542F88E0FF089 /* PhonePublicSourcePageTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 243C0C68929DF51D6E691B22 /* PhonePublicSourcePageTransport.swift */; };
+		136687E59374FEE1921F863D /* PhoneHermesTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1AE6DB5297766BD50FB155 /* PhoneHermesTransport.swift */; };
+		144453C7F96E8BA5AE9E5336 /* GalleryFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7476BD9EE576E1A139E826 /* GalleryFeatureView.swift */; };
+		144C254F7DE92624B6ABF579 /* FirstUseGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D6D154AD6E95B7D378EE5C /* FirstUseGate.swift */; };
+		6E74D5ACC8CD72A45109570E /* PermissionOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A972DB0B212D2ACD35828A1F /* PermissionOverviewView.swift */; };
+		16242BAA6875D3CF6C59B87A /* LivePrivacyProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0937FA58CDD2616FAE9855A9 /* LivePrivacyProcessor.swift */; };
+		17486AC49E00CA8F25D14C41 /* CameraFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60290B90735827BD4E4772B /* CameraFeatureView.swift */; };
+		3A7C1E2B9F4D5A6B7C8D9E02 /* PhotoTranslationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7C1E2B9F4D5A6B7C8D9E01 /* PhotoTranslationView.swift */; };
+		179C30E5845B09511729C6DB /* GlassesLiveConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA1989B3D829FE1F1DFE49F /* GlassesLiveConnection.swift */; };
+		186FAFBD7EC5414909D22BE1 /* TanosiClockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A668697BF235B6492E27BC9 /* TanosiClockWidget.swift */; };
+		18C0DC797439CFC3730AFFDA /* PhoneHermesPersonalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460A65D0E88DE3E2A6AF9BA8 /* PhoneHermesPersonalization.swift */; };
+		19B4F178A292740E761A2B7E /* LocalMusicViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC650329F1403C92EC5545F7 /* LocalMusicViews.swift */; };
+		1B65884972640414D2D2D0B1 /* PhoneHermesCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B3CE61BD5FBB003B5C5006D /* PhoneHermesCredentials.swift */; };
+		1CD3D76F39C4C12C177AEAD2 /* PhoneGithubPublicTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211D533F45757810759F2B3B /* PhoneGithubPublicTransport.swift */; };
+		1D21382302D7C9A4F306C7F2 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A880DC017CE4CAEA80C96371 /* AppModel.swift */; };
+		1D4674DFF2A04261A5075333 /* ConversationAudioRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B469DDABA080A49F850E18 /* ConversationAudioRouter.swift */; };
+		1D5AB5B4B7244EC5D6EA67ED /* PhoneCorpusSearchTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8710E2B6A552DAABB67B183C /* PhoneCorpusSearchTransport.swift */; };
+		1E78392CF2A005889D54655D /* GemmaModelHTTPTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E012FA6976E575737174644 /* GemmaModelHTTPTransport.swift */; };
+		1EEE8D91A65BAF2BEED82C31 /* PhoneWeatherPrefetch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AD382EA5E72FBEFBF7FFC29 /* PhoneWeatherPrefetch.swift */; };
+		1F5B718C3BF070FF2A029D03 /* PhoneAlarmKitPort.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E703D46CB65176EEC49384 /* PhoneAlarmKitPort.swift */; };
+		2010A675684E75426CFF2F95 /* GalleryMemoryPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC7775E718496D994D7D45F /* GalleryMemoryPlayer.swift */; };
+		215708D840922C6723BAB47B /* PhotoResultSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AEC0551B07F3874D36774A7 /* PhotoResultSpeech.swift */; };
+		21792D7EF3A24748825B3656 /* Logboard in Frameworks */ = {isa = PBXBuildFile; productRef = B1811229118A4EE32C922D07 /* Logboard */; };
+		2195475857E75124724A492D /* GlassesSpeechOutputCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EDF1FDADC642B643E89749 /* GlassesSpeechOutputCard.swift */; };
+		21CA3016833EE1A6D7E01319 /* PhoneCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA5B888C24400A31914A0F1 /* PhoneCamera.swift */; };
+		22B1F3349635D2DFF40B8151 /* ConversationGlassesOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9981610A1547AC78AF3CBBC4 /* ConversationGlassesOutput.swift */; };
+		2314F293922C168308ACAEB9 /* VoiceMemoRecorderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B32335DC7206534446BFB9 /* VoiceMemoRecorderModel.swift */; };
+		2375FDC5ACC2156E44B1788C /* MeetingRecorderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B52ABA1973C4E087D4B49AC /* MeetingRecorderModel.swift */; };
+		2427BDC2A45378224D73CCEC /* CustomerSettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FAD04964988C80AE09A5FF /* CustomerSettingsSections.swift */; };
+		25B7758C1709A65BCF38F02D /* GemmaModelFileVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3963D69A764043B24188D74 /* GemmaModelFileVerifier.swift */; };
+		26D2C2FC0DC9A5EA2F885A0F /* GlassesHotspot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974AB36DCB431E632ED5203B /* GlassesHotspot.swift */; };
+		2735430C0F2386D9259647B8 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACF2080931C182300ED0E7E /* RootView.swift */; };
+		27894CF8568AFE0044A0EC90 /* PhoneContextDataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE61FD8B3212C503E9B274B /* PhoneContextDataReader.swift */; };
+		279EDA9BFA6C9BDDDFB986E1 /* PhoneVisualImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFA6551A5651BF57D128B56 /* PhoneVisualImage.swift */; };
+		27A9BEACB7483B8DE9AD7F7B /* PerplexityConsentMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F552C75D9DFA4C40CDB075D /* PerplexityConsentMenu.swift */; };
+		289ABBF2EA185CB5ACD00A60 /* CaptureMediaInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41B4BD309EBFAF96EAFE16E /* CaptureMediaInspector.swift */; };
+		2956221186C1CEF1C7A436BA /* PhoneHermesCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B3CE61BD5FBB003B5C5006D /* PhoneHermesCredentials.swift */; };
+		2A3C497D37E9EFEBE520D759 /* GemmaModelManaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296A933B7E4370A9A3AB29C2 /* GemmaModelManaging.swift */; };
+		2A5038D7C8A29B250A1DA47D /* AIAccessBroker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882D0BD719B705A7D809B7DF /* AIAccessBroker.swift */; };
+		2A7F25E46D78D6593F6D916C /* GalleryAlbumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCA65D93FC3E318DC362A78 /* GalleryAlbumStore.swift */; };
+		2D816A459AF69DCF7719E375 /* PhoneContactSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB8311312CCA6C89111AA73 /* PhoneContactSearch.swift */; };
+		2FA315572EE79E7A9B1B067F /* PhoneSearchLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9744C8236A46801E503828 /* PhoneSearchLocation.swift */; };
+		30222EE2D10DF17D8FF1B9A3 /* CRPSmartGlasses.xcframework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = 8E094DDEA0378348CA4C7D44 /* CRPSmartGlasses.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		305983D01D116EEC4CB19798 /* PhonePhotoLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217BB80ED76055CD9F768B02 /* PhonePhotoLibrary.swift */; };
+		3073C7700DA3753C913B6B14 /* TodayCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFE91CA63EA5E3942E9DF7D /* TodayCalendarView.swift */; };
+		30CD1F10BB082A475972ADD8 /* ToolWriteConsentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AAE1F2F11BCCB031B7033C /* ToolWriteConsentCard.swift */; };
+		310000000000000000000001 /* GmailChatIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310000000000000000000003 /* GmailChatIntegration.swift */; };
+		310000000000000000000002 /* GmailChatIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310000000000000000000003 /* GmailChatIntegration.swift */; };
+		3106A411FB0B769E600D229A /* FeatureWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E37C3725D19D9B86B353CBB /* FeatureWorkspace.swift */; };
+		73246D41B06257A2587AB3EE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8BF2B89F7195DFEC43FF6590 /* Assets.xcassets */; };
+		3158BC8E12D8909B7B6B3AFC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8BF729FFE074CAEE622C0292 /* Assets.xcassets */; };
+		31D322EFD6E5464B0BB2AAD8 /* LiveTranslationSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED79F437D370B7BD171DB07 /* LiveTranslationSocket.swift */; };
+		320000000000000000000001 /* ClaudeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000001 /* ClaudeBridge.swift */; };
+		320000000000000000000002 /* ClaudeAppTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000002 /* ClaudeAppTools.swift */; };
+		320000000000000000000003 /* ClaudeConnectViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000003 /* ClaudeConnectViews.swift */; };
+		320000000000000000000004 /* ClaudeFeatureTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000004 /* ClaudeFeatureTools.swift */; };
+		320000000000000000000005 /* ClaudeMediaTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000005 /* ClaudeMediaTools.swift */; };
+		321000000000000000000001 /* ClaudeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000001 /* ClaudeBridge.swift */; };
+		321000000000000000000002 /* ClaudeAppTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000002 /* ClaudeAppTools.swift */; };
+		321000000000000000000003 /* ClaudeConnectViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000003 /* ClaudeConnectViews.swift */; };
+		321000000000000000000004 /* ClaudeFeatureTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000004 /* ClaudeFeatureTools.swift */; };
+		321000000000000000000005 /* ClaudeMediaTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322000000000000000000005 /* ClaudeMediaTools.swift */; };
+		3355E85FCE342BE66838C1D9 /* GlassesGalleryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70B1E1AEDFE0E611AC3360F /* GlassesGalleryModel.swift */; };
+		35ECE52CEE250A98CA03DFB6 /* LiveTranslationSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED79F437D370B7BD171DB07 /* LiveTranslationSocket.swift */; };
+		3609DC20CA60C9B15F729C70 /* KakaoWalkingMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08155D75A5CC81F36D131F2B /* KakaoWalkingMap.swift */; };
+		3AA053D45F34B59A857D0DBA /* CaptureLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524031FB9DB611333011B60B /* CaptureLibrary.swift */; };
+		3B399F548F1704CE647E2FE6 /* MediaSettingsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F67029AA3BF6AD37D45959C /* MediaSettingsCard.swift */; };
+		3BD5A8588FA9474FF6592196 /* FeatureGuideSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D155ADBB245CBB75217574D7 /* FeatureGuideSupport.swift */; };
+		3BFABFF6CC4B40C3470B8D0C /* RTMPHaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 84CC0E1A829567450F9435AD /* RTMPHaishinKit */; };
+		3C708C3CEBC02F83C95CF109 /* PhoneWeatherLastLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5411B073D7BD435D50EFDEE /* PhoneWeatherLastLocation.swift */; };
+		3CCBA4A2A0E69165FB413F75 /* GemmaModelFileVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3963D69A764043B24188D74 /* GemmaModelFileVerifier.swift */; };
+		3D881D4C9FBD5753BAA8B509 /* GemmaModelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64862EB81F85884D398E4677 /* GemmaModelController.swift */; };
+		3FE6358FC53373B534ABE13B /* WalkingLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 445CF5E4AE98EC786A294451 /* WalkingLocation.swift */; };
+		4030B72DFB50071BE2488229 /* PhoneSupportDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E7C4BA093BFD7D2FAC7570A /* PhoneSupportDiagnostics.swift */; };
+		418C53357FC503FCF6B1A490 /* PhoneConversationWalking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650BDFBF0847D25FF0645947 /* PhoneConversationWalking.swift */; };
+		4196CCFC7EAF42ED4E0D57BE /* PhoneContextDataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE61FD8B3212C503E9B274B /* PhoneContextDataReader.swift */; };
+		41D9A9D662A0CE029D54AFCB /* WalkingGuidancePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CAEA27E6DF86E3CD9620DE /* WalkingGuidancePanel.swift */; };
+		421DBAB7A6408B9EB1D65247 /* NavigationAIQuestionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D7105F9795A840144106F8 /* NavigationAIQuestionSheet.swift */; };
+		42D4D986C3A2FB1164F801C5 /* GlassesLiveVideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7422EDCF15A5F40AAAAF7898 /* GlassesLiveVideoSource.swift */; };
+		42F6B7B36AD3EACE14116BB7 /* GemmaModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A252458B5018B32238B91269 /* GemmaModelStore.swift */; };
+		43C2CF36A692A0E4B57D3D89 /* PhoneCurrentLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F6520F0AC9420CB462A6B7 /* PhoneCurrentLocation.swift */; };
+		44015837E57E4AC242ED095C /* KakaoStaticMapClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB866351174EB75998429C /* KakaoStaticMapClient.swift */; };
+		447F6990FF3BF67176B55420 /* PhoneActionPermissionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB01A50D12643CDA4B39D2B2 /* PhoneActionPermissionCard.swift */; };
+		4517A29259DE785F09AA7721 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C34F147EFE4B05B2F677AB /* SettingsView.swift */; };
+		45951D573BDEDE2E31E2A64A /* MeetingConsentDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CD118EAF0B4E13FCDD3A59 /* MeetingConsentDialog.swift */; };
+		459A83A8C0B7ECFFD232FE07 /* OverseasPlaceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B19CFCCB7D4B71B21DE9F33 /* OverseasPlaceSheet.swift */; };
+		4617E0A1D94FF36A80E16404 /* MetNorwayWeatherClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9626F310BD7CF47D82570752 /* MetNorwayWeatherClient.swift */; };
+		47B3742138B937E12A465CDF /* PhonePerplexityConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D54536892C96F3495942A3B /* PhonePerplexityConsent.swift */; };
+		47FAFBDF81B11B580FD4C407 /* TranslationAudioSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A314953AA5D7E456E22E303 /* TranslationAudioSession.swift */; };
+		48900B78835A9D4FB06D4544 /* CaptureDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC838052D8870B3C1B7B289B /* CaptureDetailView.swift */; };
+		49763CFB02F13CDEE8B9BACE /* GlassesMediaConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2A06FC405CD20FB7D4AE1E /* GlassesMediaConnection.swift */; };
+		4A79EF6033D5F2731E663055 /* GalleryLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19314D53938066A3D8EBF812 /* GalleryLocation.swift */; };
+		4A9218BC37A0FF774DDFD95A /* CaptureMediaInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C41B4BD309EBFAF96EAFE16E /* CaptureMediaInspector.swift */; };
+		4AB3C59B8C0D4393B14D8BB0 /* PhoneContextBootstrapController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C715C8332C532EDAE3678EE9 /* PhoneContextBootstrapController.swift */; };
+		4B4190BE9FD2A63F73C57BDC /* LiveBroadcastModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 720497C3DDB2A36AD0750388 /* LiveBroadcastModel.swift */; };
+		4B689BD4FD8B302B54F78B7E /* DeviceConfirmationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B105A0E80F22EA00B9F552A /* DeviceConfirmationModel.swift */; };
+		4D388391822D11366DDE8909 /* MeetingRecorderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B52ABA1973C4E087D4B49AC /* MeetingRecorderModel.swift */; };
+		4D68C47524284F522B36232D /* PhoneWeatherCityAlias.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1E5D4CD2D3F4F0FEF30FB9 /* PhoneWeatherCityAlias.swift */; };
+		4E84A86D4A3D4E877527216F /* GlassesH264Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984087AD03673D85FD33E5B9 /* GlassesH264Decoder.swift */; };
+		4F8E9B1065B65FE593AFCF37 /* GemmaModelManaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296A933B7E4370A9A3AB29C2 /* GemmaModelManaging.swift */; };
+		515C24BCF7BB2F206DBB4537 /* ConversationButtonUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA27A546C7C4D6972E753C02 /* ConversationButtonUpload.swift */; };
+		517EC7B273A3D0CA2F7E86FB /* GemmaModelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64862EB81F85884D398E4677 /* GemmaModelController.swift */; };
+		51DA13340F8BDA1B87F041BC /* PhoneWeatherWebSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40B281FE7EEC16FE5EEE43AE /* PhoneWeatherWebSearch.swift */; };
+		51DA17AE003CB16062043AD5 /* VendorPCMRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD4B9D269220C086E510E81 /* VendorPCMRelay.swift */; };
+		5286916F8E31175F3EC12729 /* ConversationBackgroundNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6B66F9716FD8BAFABEE356 /* ConversationBackgroundNotifications.swift */; };
+		5326993EB9461F7D6C942610 /* NearbyLocationAccuracyCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C29F03FE49D34E2E8A79301 /* NearbyLocationAccuracyCard.swift */; };
+		53B7B9806705D31572A88068 /* LiteRTLM in Frameworks */ = {isa = PBXBuildFile; productRef = 2A4E6812F5B496EA5F3FEDCF /* LiteRTLM */; };
+		5505C7058E113572C1F0DFF2 /* GalleryAlbumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCA65D93FC3E318DC362A78 /* GalleryAlbumStore.swift */; };
+		550B28EBB5D6BFF8E8846572 /* PhoneCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA5B888C24400A31914A0F1 /* PhoneCamera.swift */; };
+		55214499EACCAAB89529AC29 /* PhoneKakaoEvidenceTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEC6333C890639C61A680B5 /* PhoneKakaoEvidenceTransport.swift */; };
+		5550A1AD10A2A50145A98E99 /* PhoneLocationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF020EB23665291B248A52 /* PhoneLocationSettings.swift */; };
+		55F2BDE1496533A35D77BDBC /* LivePrivacyProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0937FA58CDD2616FAE9855A9 /* LivePrivacyProcessor.swift */; };
+		560AF074C22E4D8AE9B1F10D /* TranslationNoticeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50747D42D2B9B5202A954BAD /* TranslationNoticeAssets.swift */; };
+		567E55BCE8CEC19C0DF3BE8D /* WalkingNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA98667EF505DA68B1D3452 /* WalkingNotifications.swift */; };
+		573AD04E39BC3A7D6F2FF3BF /* VendorPCMRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD4B9D269220C086E510E81 /* VendorPCMRelay.swift */; };
+		587263F9EA1EADF579DBE5A7 /* AndroidSettingsControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0571C3F7492045F0C9AD0E8F /* AndroidSettingsControls.swift */; };
+		589924F7E5C69B49C27B9E6B /* PhonePerplexitySearchTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35477CFFB85CADC95151461 /* PhonePerplexitySearchTransport.swift */; };
+		596A9196CD23F49E61904B16 /* PhoneCorpusSearchTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8710E2B6A552DAABB67B183C /* PhoneCorpusSearchTransport.swift */; };
+		5A76EEF98A654FA14E693678 /* KakaoMapSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49C22C2F0B45A59C8C063F3 /* KakaoMapSettings.swift */; };
+		5AB9B3E8F7B5A882B8A4A9C9 /* CaptureFileDigest.swift in Sources */ = {isa = PBXBuildFile; fileRef = E783B590C098D301ADFE1BC2 /* CaptureFileDigest.swift */; };
+		5B2783AF39108736FE352563 /* PhoneWeatherLastLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5411B073D7BD435D50EFDEE /* PhoneWeatherLastLocation.swift */; };
+		5BB59F8C59BBD1445EFEF832 /* OverseasNavigationSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0995C5DA2C79DBBA6F40351 /* OverseasNavigationSupport.swift */; };
+		5BC9866B4830ACAFC6E77EBF /* DeviceActionConfirmationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B655D72E9221D8D9F15739D9 /* DeviceActionConfirmationOverlay.swift */; };
+		5C737A03BC6DD4586FC95447 /* GalleryPhotoViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C43BFB9976EEC356927312EE /* GalleryPhotoViewer.swift */; };
+		5C77BDBD13FE7A434273DC38 /* VendorCaptureRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9C67ACD7763815693FCE77 /* VendorCaptureRelay.swift */; };
+		5CF0BAF96C9B613710F62C8D /* MeetingConsentDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CD118EAF0B4E13FCDD3A59 /* MeetingConsentDialog.swift */; };
+		5D6BAF67CE8DA85921C26169 /* CRPSmartGlasses.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E094DDEA0378348CA4C7D44 /* CRPSmartGlasses.xcframework */; };
+		5FAE44A7609547A734137B06 /* LiveBroadcastModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 720497C3DDB2A36AD0750388 /* LiveBroadcastModel.swift */; };
+		5FB66154FECF155991D8DACC /* TanosiAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02FA883473322F6267B21A70 /* TanosiAlarmMetadata.swift */; };
+		5FC5048ED835D2CF732E1CC9 /* GlassesMediaHTTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4AF85C9553A53749F4E3244 /* GlassesMediaHTTP.swift */; };
+		5FD872F43F031D08E78BF7F9 /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA52493AF631A77809052FF0 /* ConversationView.swift */; };
+		61B0D5EAB597FE881E81AD8B /* MediaSettingsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F67029AA3BF6AD37D45959C /* MediaSettingsCard.swift */; };
+		62CF339CC3B6AF710C07796D /* TimeMachineFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AAB3AC4B7978A57CB9F26D /* TimeMachineFeatureView.swift */; };
+		637D187872DAD8F37517F538 /* TanosiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5896BE186ECCC705C9ED4008 /* TanosiApp.swift */; };
+		64181219BB7DFEB699568BDF /* GemmaPhotoRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5505B67B99FDDB15C70BB31 /* GemmaPhotoRuntime.swift */; };
+		654BFA560F0DA86D92005C0F /* GemmaModelHTTPTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E012FA6976E575737174644 /* GemmaModelHTTPTransport.swift */; };
+		66391E211EA5700678712D71 /* PhoneTodaySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F326A85FDFEA6C42D85CA863 /* PhoneTodaySchedule.swift */; };
+		66D1175D45F556B2D58B6E54 /* FirstUseGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D6D154AD6E95B7D378EE5C /* FirstUseGate.swift */; };
+		4FA82EC4F8D28023AC5CB151 /* PermissionOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A972DB0B212D2ACD35828A1F /* PermissionOverviewView.swift */; };
+		6736A58E437BAC6577A3AED2 /* DeviceActionConfirmationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B655D72E9221D8D9F15739D9 /* DeviceActionConfirmationOverlay.swift */; };
+		67D7DE266503DD99514FBB30 /* ConversationBubbles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE1F616108A1234C8364662 /* ConversationBubbles.swift */; };
+		6A127B72C782A9DE83A4EBA2 /* WalkingLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 445CF5E4AE98EC786A294451 /* WalkingLocation.swift */; };
+		6ADF2053B663432D0064A2F1 /* PhoneInspectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C9B9FFDE4A6C985CB01FC8 /* PhoneInspectView.swift */; };
+		6B33B8A6FB2CB26603288D46 /* LiveFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875E9281C5440BB52568326F /* LiveFeatureView.swift */; };
+		6C5F35ABE03DB6E3FD5C16C4 /* LiveCPUBitmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2A87F2379F4E0D3D2FDDCC /* LiveCPUBitmap.swift */; };
+		6C875548FF65BF62D32FC139 /* PhonePhotoLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217BB80ED76055CD9F768B02 /* PhonePhotoLibrary.swift */; };
+		6C920B02373A9B22A8CC6FE8 /* PrimaryTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA589084AA4200BC495B78C7 /* PrimaryTabBar.swift */; };
+		6CE29F9B11252056C9B2BE7B /* TanosiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5896BE186ECCC705C9ED4008 /* TanosiApp.swift */; };
+		6D70B1D2EE939246A652E260 /* FirstEntryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AD218FFC32CBDE2A2F43D0 /* FirstEntryViews.swift */; };
+		6DF6C3A5B0F8FF276F3F24B4 /* PhoneContextCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FC2698B2BF8E0D29FCAE711 /* PhoneContextCrypto.swift */; };
+		6F1B4C66E1B929BA329744A3 /* LiteRTLM in Frameworks */ = {isa = PBXBuildFile; productRef = 25656BACA4B68EF3D1C7E449 /* LiteRTLM */; };
+		6F9ED5923D214741221330F6 /* Logboard in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC6AFF3326927006CED1DB8 /* Logboard */; };
+		6FA09C170EA3E15D115C13CE /* LiveCPUBitmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2A87F2379F4E0D3D2FDDCC /* LiveCPUBitmap.swift */; };
+		6FABFF5D8ED933A0581AF12A /* PhoneCommunicationUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79781F31CA9AD6BA7CB16060 /* PhoneCommunicationUI.swift */; };
+		700E364FFC3130843E8D342F /* PhoneSearchLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9744C8236A46801E503828 /* PhoneSearchLocation.swift */; };
+		711B3216C5DCC18F97DCF6F5 /* PhoneMeetingAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5DA685156728E10B46EA5F /* PhoneMeetingAudio.swift */; };
+		716C4672DFDD07758D5D54EC /* CaptureFileDigest.swift in Sources */ = {isa = PBXBuildFile; fileRef = E783B590C098D301ADFE1BC2 /* CaptureFileDigest.swift */; };
+		74157ECBC2A2E2CA317D6CFC /* TimeMachineFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AAB3AC4B7978A57CB9F26D /* TimeMachineFeatureView.swift */; };
+		74E9B07B919DAC068F5449DC /* NavigationFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662E5457C13B76DBA5C6FE8C /* NavigationFeatureView.swift */; };
+		74E9B07B919DAC068F5449DD /* OverseasNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662E5457C13B76DBA5C6FE8D /* OverseasNavigationView.swift */; };
+		7566A90D3559493860C6235C /* GemmaModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86606C1CFB28093255A3F55 /* GemmaModelCatalog.swift */; };
+		75AC478887C611EA37422F76 /* PhotoResultSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AEC0551B07F3874D36774A7 /* PhotoResultSpeech.swift */; };
+		760EC682B631203F07AFFA9F /* GalleryComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177C6646BB175B2D2AADB96B /* GalleryComponents.swift */; };
+		767562E58FBAA1F0B1CE9663 /* LiveGlassesPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04BCD748BE35485B17B6A3 /* LiveGlassesPanel.swift */; };
+		768DFB2B5B71D7CBDF7B5E92 /* PhoneSupportDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E7C4BA093BFD7D2FAC7570A /* PhoneSupportDiagnostics.swift */; };
+		78032C13F8BB2F644B4E1338 /* KakaoMapSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49C22C2F0B45A59C8C063F3 /* KakaoMapSettings.swift */; };
+		79A5860A08ECF7FC27F4D88B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB7DDCEF7D59A017A893612 /* HomeView.swift */; };
+		7A00CE77B76D2EE98E0B42DB /* GlassesLiveAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DF8D6819E2E3179243B509 /* GlassesLiveAudio.swift */; };
+		7A0C759BCD0171017CE5F67C /* SilentMeetingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D26213B29BF7540CDCAAB95 /* SilentMeetingClient.swift */; };
+		7A5D041775C95004C6D580ED /* FeatureGuideSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D155ADBB245CBB75217574D7 /* FeatureGuideSupport.swift */; };
+		7AA064298D8140CD71E03B2C /* TanosiAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02FA883473322F6267B21A70 /* TanosiAlarmMetadata.swift */; };
+		7C1E5A02D3B84F6A9E0C1B22 /* ClockLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1E5A02D3B84F6A9E0C1B21 /* ClockLedger.swift */; };
+		7C1E5A02D3B84F6A9E0C1B23 /* ClockLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C1E5A02D3B84F6A9E0C1B21 /* ClockLedger.swift */; };
+		7D6B2F739FEB89D4C8BA9E72 /* FeatureComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F8BC679F74AD8C4A797F14 /* FeatureComponents.swift */; };
+		7D892E4801C126C3F69B1541 /* AccountWithdrawalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD315CAC3EE58401435C229C /* AccountWithdrawalView.swift */; };
+		7F23CD3C689D231F9E754D6A /* PhoneActionPermissionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB01A50D12643CDA4B39D2B2 /* PhoneActionPermissionCard.swift */; };
+		7F30E64A462973C32B60B27E /* ConversationButtonUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA27A546C7C4D6972E753C02 /* ConversationButtonUpload.swift */; };
+		7FF49C85A64FE910A9B97B6D /* FirstUseGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB4923122D4CBAC63A04764 /* FirstUseGuideView.swift */; };
+		8063490555106236E78580E1 /* PhoneCurrentLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F6520F0AC9420CB462A6B7 /* PhoneCurrentLocation.swift */; };
+		840A4800B25D078FEC334F54 /* TranslationPCMPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B552696BD795EB16C616A855 /* TranslationPCMPlayer.swift */; };
+		84FF180BD52E2770C7F098AE /* PhoneConversationAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CEF60FD2D8BA6686DEDF249 /* PhoneConversationAudio.swift */; };
+		878BA293974F32F52148C72D /* PhoneVoiceMemoAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CDB197E8F7C608561C1E1F /* PhoneVoiceMemoAudio.swift */; };
+		89624EEA0E90F5DBECAF1B97 /* GlassesMediaHTTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4AF85C9553A53749F4E3244 /* GlassesMediaHTTP.swift */; };
+		89766669888C770610063810 /* WalkingSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = E949305DCCB9816A4CD087F3 /* WalkingSpeech.swift */; };
+		8B8F2013959C9F210DCBCAC4 /* TranslationPCMPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B552696BD795EB16C616A855 /* TranslationPCMPlayer.swift */; };
+		8BBA7A72534C85F92CFDB3A2 /* GlassesVoiceWakeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BDB125B1F7068E51EF7F79A /* GlassesVoiceWakeCard.swift */; };
+		8BBC6D00FB98FC005485947B /* PhonePersonalizationConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A99801616DA25A6062B9BC /* PhonePersonalizationConsent.swift */; };
+		8BF673B2C230FDD5BF26E123 /* FeatureComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F8BC679F74AD8C4A797F14 /* FeatureComponents.swift */; };
+		8C53D7C23308F179B00731B9 /* HermesPersonalizationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8C15BF747281107C3DD431 /* HermesPersonalizationCard.swift */; };
+		8D12A21084394261E80B57AD /* ToolWriteConsentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AAE1F2F11BCCB031B7033C /* ToolWriteConsentCard.swift */; };
+		8E0CA8D2F777A92509310A52 /* GalleryMemoryPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC7775E718496D994D7D45F /* GalleryMemoryPlayer.swift */; };
+		8E96DE9C8006F0CAF98546D5 /* NavigationLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0785C4C5AFF0F809B1CF5B46 /* NavigationLocation.swift */; };
+		8F3C7163FA6B79EDF1FDD90C /* PhoneCommunicationAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D677D15F469C99F2AB9023 /* PhoneCommunicationAnchor.swift */; };
+		8F40AD59C19395D253624518 /* PhoneContextBootstrapController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C715C8332C532EDAE3678EE9 /* PhoneContextBootstrapController.swift */; };
+		902781426CEED3BC9D33591D /* PhoneConversationAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CEF60FD2D8BA6686DEDF249 /* PhoneConversationAudio.swift */; };
+		90C06AF5FE5FCD54D3AC2D9B /* PhonePerplexitySearchTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35477CFFB85CADC95151461 /* PhonePerplexitySearchTransport.swift */; };
+		90CBF7BBD409BBA76A622887 /* DeviceConfirmationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B105A0E80F22EA00B9F552A /* DeviceConfirmationModel.swift */; };
+		9203D4BABCD12158EA7543AA /* TanosiCore in Frameworks */ = {isa = PBXBuildFile; productRef = 70CC07C7AFF36987C87F8CED /* TanosiCore */; };
+		928C2AA7819AD22BA31FDABD /* FirebaseLibrarySyncCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFD81B15427B8D988CEE929 /* FirebaseLibrarySyncCard.swift */; };
+		92A5C34015A1BD314FEC5F3B /* PhonePublicResearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4AEE27D80A7DAE04CD7458F /* PhonePublicResearch.swift */; };
+		93D5C8318936EA074AD1E626 /* PhoneContactPermissionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E032574B3B0FAE64C01469FA /* PhoneContactPermissionSettings.swift */; };
+		63FD3FCC72627E51194C9DC0 /* AppPermissionCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFC5FFE08B4F77D660A8F086 /* AppPermissionCenter.swift */; };
+		94A7B294CD8D23EA95A04393 /* AIAccessBroker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882D0BD719B705A7D809B7DF /* AIAccessBroker.swift */; };
+		9667E7A736006AAB1419BA07 /* TanosiClockIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AA73DDCEF1E95866FC69FA /* TanosiClockIntents.swift */; };
+		967E3B8A3AEE3E3F3903AE0D /* LiveTranslationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34765E121B9AE7F41BE873FF /* LiveTranslationModel.swift */; };
+		96C2E0273E0B1DB205519FE0 /* ConversationStartupNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C124645EC238FEBA076AAA /* ConversationStartupNotice.swift */; };
+		97CFD326BE65A3BAC2B1CF98 /* WeatherPrefetchBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE5050BA6B89F5B5ED6FA4D /* WeatherPrefetchBackground.swift */; };
+		9880A8196DCCB1DDCBAD6991 /* LiveTranslationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34765E121B9AE7F41BE873FF /* LiveTranslationModel.swift */; };
+		98910F1F35A2F77B036F5E11 /* SpeexKit.framework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = FDB8D88D8EA225258CF732A1 /* SpeexKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		98FDB74A2C3A985444691FDD /* PhoneGithubPublicTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211D533F45757810759F2B3B /* PhoneGithubPublicTransport.swift */; };
+		99D127C79F61451B7EE77619 /* WeatherPrefetchBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE5050BA6B89F5B5ED6FA4D /* WeatherPrefetchBackground.swift */; };
+		9A3ADCA1B0DC82B95855E64E /* GalleryLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19314D53938066A3D8EBF812 /* GalleryLocation.swift */; };
+		9A448C7201CC490BC0C7097C /* LocalPhotoProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1676F17497F36E702FB7D4AA /* LocalPhotoProcessor.swift */; };
+		9ADB3AB38F8C99FD50B5EEA4 /* ConversationBubbles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE1F616108A1234C8364662 /* ConversationBubbles.swift */; };
+		9B1FFC56D66294C7C02B43FB /* VendorCaptureRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9C67ACD7763815693FCE77 /* VendorCaptureRelay.swift */; };
+		9B7BA1BEFF102B0CACF4A9BE /* AndroidTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72046F36C46EC9E89564BB13 /* AndroidTheme.swift */; };
+		9BB7CE95CB792745F714488E /* TranslationRoutePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A971ADEC3521BC35FE2ABFAC /* TranslationRoutePicker.swift */; };
+		9C48F3CC5D38205452D199F3 /* PhonePublicResearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4AEE27D80A7DAE04CD7458F /* PhonePublicResearch.swift */; };
+		9C6704BF0BBC3C376C8FDAAA /* GalleryPhotoViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C43BFB9976EEC356927312EE /* GalleryPhotoViewer.swift */; };
+		9D1E861713782A78C37E01A9 /* TranslationNoticeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50747D42D2B9B5202A954BAD /* TranslationNoticeAssets.swift */; };
+		9D6A0B34BF26A8750AD21B3A /* VendorVisualPhotoRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE4CC7096420665DBD86382 /* VendorVisualPhotoRelay.swift */; };
+		9D8136D0FE3C94B0C37C9DB4 /* PhoneContextCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FC2698B2BF8E0D29FCAE711 /* PhoneContextCrypto.swift */; };
+		9FBCE4495F91AB145D70B4B0 /* GlassesGalleryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70B1E1AEDFE0E611AC3360F /* GlassesGalleryModel.swift */; };
+		A02891098140B5AAFE571897 /* ConversationSearchNoticeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6369238A2DCCBCCBB1B7AC16 /* ConversationSearchNoticeAssets.swift */; };
+		A10000000000000000000001 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* GoogleService-Info.plist */; };
+		A10000000000000000000002 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* GoogleService-Info.plist */; };
+		A10000000000000000000004 /* FirebaseLibrarySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* FirebaseLibrarySync.swift */; };
+		A10000000000000000000005 /* FirebaseLibrarySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* FirebaseLibrarySync.swift */; };
+		A10000000000000000000011 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000021 /* FirebaseCore */; };
+		A10000000000000000000012 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000022 /* FirebaseAuth */; };
+		A10000000000000000000013 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000023 /* FirebaseFirestore */; };
+		A10000000000000000000014 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000021 /* FirebaseCore */; };
+		A10000000000000000000015 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000022 /* FirebaseAuth */; };
+		A10000000000000000000016 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000023 /* FirebaseFirestore */; };
+		A10000000000000000000017 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000024 /* FirebaseAppCheck */; };
+		A10000000000000000000018 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000024 /* FirebaseAppCheck */; };
+		A10000000000000000000019 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000025 /* FirebaseStorage */; };
+		A1000000000000000000001A /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000025 /* FirebaseStorage */; };
+		A1000000000000000000001B /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000026 /* FirebaseFunctions */; };
+		A1000000000000000000001C /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000026 /* FirebaseFunctions */; };
+		A11B51B0FC7911776524E56F /* FirstUseGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB4923122D4CBAC63A04764 /* FirstUseGuideView.swift */; };
+		A12400000000000000000001 /* JL_OTALib.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DECD2907DCCFB5AB6E0B674 /* JL_OTALib.framework */; };
+		A12400000000000000000002 /* JL_OTALib.framework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = 2DECD2907DCCFB5AB6E0B674 /* JL_OTALib.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A12400000000000000000003 /* JL_HashPair.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4937A59C7AC754D8CD0DB892 /* JL_HashPair.framework */; };
+		A12400000000000000000004 /* JL_HashPair.framework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = 4937A59C7AC754D8CD0DB892 /* JL_HashPair.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A12400000000000000000005 /* JLLogHelper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E6343D86CFBA837B0639B727 /* JLLogHelper.framework */; };
+		A12400000000000000000006 /* JLLogHelper.framework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = E6343D86CFBA837B0639B727 /* JLLogHelper.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A12400000000000000000007 /* JLAudioUnitKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F12400000000000000000001 /* JLAudioUnitKit.framework */; };
+		A12400000000000000000008 /* JLAudioUnitKit.framework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = F12400000000000000000001 /* JLAudioUnitKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A12400000000000000000009 /* JL_AdvParse.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F12400000000000000000002 /* JL_AdvParse.framework */; };
+		A1240000000000000000000A /* JL_AdvParse.framework in Embed Vendor Frameworks */ = {isa = PBXBuildFile; fileRef = F12400000000000000000002 /* JL_AdvParse.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A13A3EFEE2DC0FB6B0819B63 /* ConversationSearchProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783486B2635F51829A9F394E /* ConversationSearchProgress.swift */; };
+		A1C2D77CA46C1CDFA251C705 /* OverseasRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB347B4916BC04F61BE4280D /* OverseasRoute.swift */; };
+		A25000000000000000000011 /* PersonalWakeStandby.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25000000000000000000013 /* PersonalWakeStandby.swift */; };
+		A25000000000000000000012 /* PersonalWakeStandby.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25000000000000000000013 /* PersonalWakeStandby.swift */; };
+		A2666AED0E2B71A11DE2CEE7 /* PhoneWeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A73125FE5C64B250645F0DF /* PhoneWeatherService.swift */; };
+		A2865AA3B17E1CB8D8D450F1 /* NavigationFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662E5457C13B76DBA5C6FE8C /* NavigationFeatureView.swift */; };
+		A2865AA3B17E1CB8D8D450F2 /* OverseasNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662E5457C13B76DBA5C6FE8D /* OverseasNavigationView.swift */; };
+		A4B5B5F2710B8F1FB8266911 /* GalleryMapViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7640645CB62A6611B77F97B /* GalleryMapViews.swift */; };
+		A4DBFCA0EC5EF239BE1F298D /* PhoneContactPermissionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E032574B3B0FAE64C01469FA /* PhoneContactPermissionSettings.swift */; };
+		D9E27A48D98585197E111788 /* AppPermissionCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFC5FFE08B4F77D660A8F086 /* AppPermissionCenter.swift */; };
+		A5049184E28E6B7D31A006A2 /* OverseasGoogleMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0AFF586FA783BD5DE24D04 /* OverseasGoogleMap.swift */; };
+		A6C4A154CFD2F7F545E0B04A /* LiveGlassesPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B04BCD748BE35485B17B6A3 /* LiveGlassesPanel.swift */; };
+		A8518672A2CB7F658D4CF186 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACF2080931C182300ED0E7E /* RootView.swift */; };
+		A859E7F3E82E36378876DD5A /* LiveRTMPSPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8AA83E801C25A3DC3B1F39 /* LiveRTMPSPublisher.swift */; };
+		A863290F984CF394CCAB9AD6 /* PhoneWeatherLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD57670353E5D623E131611 /* PhoneWeatherLocation.swift */; };
+		A881CC7AD38794E57937FC4F /* GlassesRTSPReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C38840F393763FD38FA84DD /* GlassesRTSPReceiver.swift */; };
+		A8ACECA623232F79E3C3C916 /* PhoneLocationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BE0F2A35A19F9206A9C3BD /* PhoneLocationState.swift */; };
+		A8AEE3515F47D29851ACAC24 /* GlassesLiveVideoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7422EDCF15A5F40AAAAF7898 /* GlassesLiveVideoSource.swift */; };
+		A9A26BC4693C64CA6B883130 /* CapturePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0638C6323B548966B21523 /* CapturePreview.swift */; };
+		A9A8F4962B9E58EEE745EF25 /* KakaoPlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E8412B1626C0E6B2A193E8 /* KakaoPlaceSearch.swift */; };
+		AA3BA8FE4D0DCAEC584E4DCC /* GlassesHotspot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974AB36DCB431E632ED5203B /* GlassesHotspot.swift */; };
+		AB2C4E041372F163FEF4929D /* FeatureNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C2CCB3BA191BF846B6365B /* FeatureNavigation.swift */; };
+		AB3406237C4B89173C507601 /* PrimaryTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA589084AA4200BC495B78C7 /* PrimaryTabBar.swift */; };
+		AB484C718F57077B9FF8F389 /* PhonePerplexityConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D54536892C96F3495942A3B /* PhonePerplexityConsent.swift */; };
+		ACB3B78AC4F41B6622F883F1 /* KakaoWalkingMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08155D75A5CC81F36D131F2B /* KakaoWalkingMap.swift */; };
+		ACFCDDB13FE706138FE39627 /* TranslationAudioSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A314953AA5D7E456E22E303 /* TranslationAudioSession.swift */; };
+		AD5D46B1C84615B15565DED3 /* GlassesLiveConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA1989B3D829FE1F1DFE49F /* GlassesLiveConnection.swift */; };
+		ADF23A7ECF2F7DFFE041C9BC /* Pods_TanosiDevice.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7EB4A80930F6648D819F5EC6 /* Pods_TanosiDevice.framework */; };
+		AE267DFA9466A86CEC88D91A /* WalkingSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = E949305DCCB9816A4CD087F3 /* WalkingSpeech.swift */; };
+		AF4D9661D38FA92A90F4D100 /* PhoneInspectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C9B9FFDE4A6C985CB01FC8 /* PhoneInspectView.swift */; };
+		B0AD541CF6587D7A4BDCCF78 /* CaptureDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC838052D8870B3C1B7B289B /* CaptureDetailView.swift */; };
+		B12400000000000000000001 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = B12400000000000000000003 /* GoogleSignIn */; };
+		B12400000000000000000002 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = B12400000000000000000003 /* GoogleSignIn */; };
+		B23500000000000000000011 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = B23500000000000000000031 /* GoogleMaps */; };
+		B23500000000000000000013 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = B23500000000000000000031 /* GoogleMaps */; };
+		B23C64043CA822A938D22B40 /* TranslationFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C5D97969C74FAB0ED1175DD /* TranslationFeatureView.swift */; };
+		B2B66FBD49E1FE506471FD0C /* AndroidIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFA10730C82C588B3BE5F1E /* AndroidIcons.swift */; };
+		B357F3BF739E763F6D496F5A /* WalkingRouteOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 791208E4583244A08A8968A0 /* WalkingRouteOverview.swift */; };
+		B4A1D0C27E3F4A5B9C6D1E02 /* BandCommunityPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A1D0C27E3F4A5B9C6D1E01 /* BandCommunityPopup.swift */; };
+		B4A1D0C27E3F4A5B9C6D1E03 /* BandCommunityPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A1D0C27E3F4A5B9C6D1E01 /* BandCommunityPopup.swift */; };
+		B4A29B620019A91F1BFC1761 /* VendorGlassesDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267499C66B3698EB9D988F3 /* VendorGlassesDriver.swift */; };
+		B57BA00F17E338A475360C40 /* WalkingRouteOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 791208E4583244A08A8968A0 /* WalkingRouteOverview.swift */; };
+		B69462D77CC49AC814AF368C /* WalkingNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA98667EF505DA68B1D3452 /* WalkingNotifications.swift */; };
+		B7BD12792224E69AD38F0D00 /* PhoneVoiceMemoAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2CDB197E8F7C608561C1E1F /* PhoneVoiceMemoAudio.swift */; };
+		B9F0C8EDCEC0DF824B51E5A0 /* ClockSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D859F2154DA41BA254CCDB58 /* ClockSettingsView.swift */; };
+		BC3027488DF12258EE880D6D /* GlassesLiveAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DF8D6819E2E3179243B509 /* GlassesLiveAudio.swift */; };
+		BC394A2D748AD4BD7C2D8FB0 /* TranslationRoutePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A971ADEC3521BC35FE2ABFAC /* TranslationRoutePicker.swift */; };
+		BCEA700941722298B3D04EDC /* GemmaModelSettingsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C05243469FAF11E66244895 /* GemmaModelSettingsCard.swift */; };
+		BDB03C195968B67575793B00 /* SpeexKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FDB8D88D8EA225258CF732A1 /* SpeexKit.framework */; };
+		BDC3FE1126AA6C4949AE977E /* PhoneConversationWalking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650BDFBF0847D25FF0645947 /* PhoneConversationWalking.swift */; };
+		BDE31B4B65B0FFBD60C12108 /* PhoneHermesPersonalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460A65D0E88DE3E2A6AF9BA8 /* PhoneHermesPersonalization.swift */; };
+		BEEC26B2DEB1C4875F1744C9 /* NavigationLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0785C4C5AFF0F809B1CF5B46 /* NavigationLocation.swift */; };
+		C0ABD72392296E06B71A31DB /* HermesPersonalizationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8C15BF747281107C3DD431 /* HermesPersonalizationCard.swift */; };
+		C0D8C748575548B6A95AC3A4 /* AndroidSettingsControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0571C3F7492045F0C9AD0E8F /* AndroidSettingsControls.swift */; };
+		C106119D3EF2BF640EEDCBE0 /* GalleryMapViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7640645CB62A6611B77F97B /* GalleryMapViews.swift */; };
+		C1AFCD7915B3FAA2E627B173 /* OverseasGoogleMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0AFF586FA783BD5DE24D04 /* OverseasGoogleMap.swift */; };
+		C231C4624A8A9846EBA94B4B /* CaptureExportBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51BAA56264256559763F45C /* CaptureExportBackground.swift */; };
+		C2DE524FF1F7E34971CFB054 /* OverseasNavigationSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0995C5DA2C79DBBA6F40351 /* OverseasNavigationSupport.swift */; };
+		C2E38FE100A7B3FFA0F08E8F /* PhonePublicSourcePageTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 243C0C68929DF51D6E691B22 /* PhonePublicSourcePageTransport.swift */; };
+		C3D829652F69AB7757D8609E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8BF729FFE074CAEE622C0292 /* Assets.xcassets */; };
+		C4BD8249E35F0A35B2FB277C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F2FEC9E17B91EE13F018AD02 /* PrivacyInfo.xcprivacy */; };
+		C889794673E46C983C7CFC7E /* BugReportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF945D17ED74E91B51D7B8 /* BugReportCard.swift */; };
+		CA4010BB392F17E48D3538F5 /* FeatureWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E37C3725D19D9B86B353CBB /* FeatureWorkspace.swift */; };
+		CB76979098962E2C0CA4B0E9 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB7DDCEF7D59A017A893612 /* HomeView.swift */; };
+		CC0FE2D6DCEFCDD9B88626AD /* SilentMeetingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D26213B29BF7540CDCAAB95 /* SilentMeetingClient.swift */; };
+		CD7C6E4B3FBD7E66A0AD4200 /* KakaoPlaceSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E8412B1626C0E6B2A193E8 /* KakaoPlaceSearch.swift */; };
+		CE35FB7FC9CCA38404369C40 /* GemmaPhotoRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5505B67B99FDDB15C70BB31 /* GemmaPhotoRuntime.swift */; };
+		CF4BF31AF567288BDE355127 /* PhoneAlarmKitPort.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E703D46CB65176EEC49384 /* PhoneAlarmKitPort.swift */; };
+		CF50D0B4565B11DDE58B5C7E /* LocalMusicViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC650329F1403C92EC5545F7 /* LocalMusicViews.swift */; };
+		CFC63BB3D6D77B08831F3749 /* PhoneToolWriteConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90C1204A4BB8691FE5C0BF0 /* PhoneToolWriteConsent.swift */; };
+		D06722121EFFD1C671C37890 /* VendorVisualPhotoRelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE4CC7096420665DBD86382 /* VendorVisualPhotoRelay.swift */; };
+		D0813FD72EE802D852CE78FC /* PhoneToolWriteConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90C1204A4BB8691FE5C0BF0 /* PhoneToolWriteConsent.swift */; };
+		D0AF89ABE179A01A81D7354F /* PhoneWeatherLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD57670353E5D623E131611 /* PhoneWeatherLocation.swift */; };
+		D0D869BD67BCA07C5DFFD36F /* KakaoLandmarkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C78990329C53E5FA6D217D /* KakaoLandmarkClient.swift */; };
+		D18028C59FC2282E063544B4 /* GemmaModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86606C1CFB28093255A3F55 /* GemmaModelCatalog.swift */; };
+		D28D03F11BE1F940D75CDE5B /* TanosiClockWidget.appex in Embed Clock Extension */ = {isa = PBXBuildFile; fileRef = FF7BACBAAEF4E3536BFA4E25 /* TanosiClockWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D2B1944066A8CC1B43DC4390 /* PhoneMeetingAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5DA685156728E10B46EA5F /* PhoneMeetingAudio.swift */; };
+		D2FF2EBC9088F163F09E3F66 /* GalleryFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7476BD9EE576E1A139E826 /* GalleryFeatureView.swift */; };
+		D3F0E8E2ED8318BEFB2E4542 /* RecordsFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9229DA65739F61545C038A2C /* RecordsFeatureView.swift */; };
+		D42C248638386F6352B256ED /* ConversationAudioRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B469DDABA080A49F850E18 /* ConversationAudioRouter.swift */; };
+		D4E483AD356027B4DD4B5216 /* TanosiClockIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AA73DDCEF1E95866FC69FA /* TanosiClockIntents.swift */; };
+		D592D1357E78E8B9BD8E3994 /* NavigationAIQuestionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D7105F9795A840144106F8 /* NavigationAIQuestionSheet.swift */; };
+		D5DE9E550F904B24DD088A97 /* PhoneTodaySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = F326A85FDFEA6C42D85CA863 /* PhoneTodaySchedule.swift */; };
+		D6FC01DBE6B69066B4274E6E /* ConversationNoticeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CCCA8FA983B26CAB99F475B /* ConversationNoticeAssets.swift */; };
+		D75CC9DAA6443152A2ACB1FA /* WalkingGuidancePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CAEA27E6DF86E3CD9620DE /* WalkingGuidancePanel.swift */; };
+		D9180393809CBE92DF3A96B6 /* KakaoLandmarkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C78990329C53E5FA6D217D /* KakaoLandmarkClient.swift */; };
+		D932C4868EB80E739DC03A48 /* TanosiCore in Frameworks */ = {isa = PBXBuildFile; productRef = F5AE27228AC34400DE4A3768 /* TanosiCore */; };
+		D9F423AEE118B050A6E57388 /* PhoneCommunicationUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79781F31CA9AD6BA7CB16060 /* PhoneCommunicationUI.swift */; };
+		DA77C060D9BA396053E04AB6 /* VoiceMemoSaveWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6FCA137EFA56A7100F52B7 /* VoiceMemoSaveWindow.swift */; };
+		DADCF98B6ADBB2DD1E0084C8 /* PhoneKakaoEvidenceTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEC6333C890639C61A680B5 /* PhoneKakaoEvidenceTransport.swift */; };
+		DB0E4BCD20C838B3AF948DAF /* FeatureNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C2CCB3BA191BF846B6365B /* FeatureNavigation.swift */; };
+		DD3987A8A18E1AF093CAE280 /* PhoneVisualAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B734FA51830975627D4853 /* PhoneVisualAnalysis.swift */; };
+		DD9E3F06AA01F3E6967C176E /* TanosiClockIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AA73DDCEF1E95866FC69FA /* TanosiClockIntents.swift */; };
+		DDDBAD510B79BD372EED54BE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A880DC017CE4CAEA80C96371 /* AppModel.swift */; };
+		DE0615336333DE4D679CE345 /* OverseasPlaceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B19CFCCB7D4B71B21DE9F33 /* OverseasPlaceSheet.swift */; };
+		DE4CF5347F4496DF8C48AB98 /* GlassesH264Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984087AD03673D85FD33E5B9 /* GlassesH264Decoder.swift */; };
+		DEA7BA05333A882CDBC02AB0 /* CustomerSettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FAD04964988C80AE09A5FF /* CustomerSettingsSections.swift */; };
+		E108F31C501A23CFC5C6AFE4 /* AndroidTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72046F36C46EC9E89564BB13 /* AndroidTheme.swift */; };
+		E11EDB99BB73A2B68676E529 /* ConversationSearchProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 783486B2635F51829A9F394E /* ConversationSearchProgress.swift */; };
+		E23B9C21A9ABADAC31D2FD03 /* CapturePhotosReceiptLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3563F7229B520F9EF04780 /* CapturePhotosReceiptLookup.swift */; };
+		E259B2C794F2DD8409AA5A62 /* RecordsFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9229DA65739F61545C038A2C /* RecordsFeatureView.swift */; };
+		E2ACEEEB9D93E7E20AFDFF9D /* KakaoStaticMapClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB866351174EB75998429C /* KakaoStaticMapClient.swift */; };
+		E310C8861B35CCE2001E6BE3 /* VoiceMemoRecorderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74B32335DC7206534446BFB9 /* VoiceMemoRecorderModel.swift */; };
+		E627781E4BC510C13E60D3C6 /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA52493AF631A77809052FF0 /* ConversationView.swift */; };
+		E6C6BD7F5B8F590528D4EEF5 /* LiveFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875E9281C5440BB52568326F /* LiveFeatureView.swift */; };
+		E73D6CA34E6F015E8A865F3A /* TranslationFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C5D97969C74FAB0ED1175DD /* TranslationFeatureView.swift */; };
+		E78E2B46F61AA0C747722DEC /* PhoneVisualAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B734FA51830975627D4853 /* PhoneVisualAnalysis.swift */; };
+		E815520FB6B7B1CE26C53AD0 /* GemmaModelSettingsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C05243469FAF11E66244895 /* GemmaModelSettingsCard.swift */; };
+		E8699FE7658CDE5B8D141E1B /* PhonePersonalizationConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A99801616DA25A6062B9BC /* PhonePersonalizationConsent.swift */; };
+		E8A9254892D4DB048D590C91 /* GlassesRTSPReceiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C38840F393763FD38FA84DD /* GlassesRTSPReceiver.swift */; };
+		E8D565BEEAE9752C3E79968E /* GalleryComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177C6646BB175B2D2AADB96B /* GalleryComponents.swift */; };
+		E9004240520933F1474FC58C /* BugReportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FF945D17ED74E91B51D7B8 /* BugReportCard.swift */; };
+		E9326DC288086F97F50E409B /* CaptureLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 524031FB9DB611333011B60B /* CaptureLibrary.swift */; };
+		EBD45714E489BBB013E73942 /* CameraFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60290B90735827BD4E4772B /* CameraFeatureView.swift */; };
+		3A7C1E2B9F4D5A6B7C8D9E03 /* PhotoTranslationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7C1E2B9F4D5A6B7C8D9E01 /* PhotoTranslationView.swift */; };
+		EC3E1193C6832C6B8A64BFDA /* GlassesProtectedLiveSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A96EEC2372F4ED7249BD1BAF /* GlassesProtectedLiveSource.swift */; };
+		EDAC47CDA6935A5F475726F9 /* ConversationSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532AC7090836852647020FDE /* ConversationSettingsViews.swift */; };
+		EDB6C969EECEAA28F4B17522 /* AccountWithdrawalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD315CAC3EE58401435C229C /* AccountWithdrawalView.swift */; };
+		EE1750427687C1BA4DF410B8 /* PhoneContactSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB8311312CCA6C89111AA73 /* PhoneContactSearch.swift */; };
+		EFABAE58F239662605EC56BA /* PersonalizationConsentGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55C45B01D8B0CC7774ED45E /* PersonalizationConsentGate.swift */; };
+		F0198A14A22D490BAF0DE128 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0198A14A22D490BAF0DE126 /* UserProfileView.swift */; };
+		F0198A14A22D490BAF0DE129 /* UserProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0198A14A22D490BAF0DE126 /* UserProfileView.swift */; };
+		F0198A14A22D490BAF0DE12A /* PhoneUserProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0198A14A22D490BAF0DE127 /* PhoneUserProfileStore.swift */; };
+		F0198A14A22D490BAF0DE12B /* PhoneUserProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0198A14A22D490BAF0DE127 /* PhoneUserProfileStore.swift */; };
+		F08C0D08D391C5BDD206FA0F /* CapturePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0638C6323B548966B21523 /* CapturePreview.swift */; };
+		F10CAF8E1C011A0C1ECD4ED4 /* FirebaseLibrarySyncCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFD81B15427B8D988CEE929 /* FirebaseLibrarySyncCard.swift */; };
+		F13061C37578C6B8BF24E671 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F2FEC9E17B91EE13F018AD02 /* PrivacyInfo.xcprivacy */; };
+		F197324FC30666A0F11F4D12 /* M08LiveEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299D78E14050FD5625280636 /* M08LiveEndpoint.swift */; };
+		F1E475B3A3B107FE85E06CFD /* M08LiveEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 299D78E14050FD5625280636 /* M08LiveEndpoint.swift */; };
+		F3105E0D55C2349875359E6E /* LiveStreamSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C7DA67F71AA016CC9D96D2 /* LiveStreamSettings.swift */; };
+		F3FF8AE4EDD52A5C8B2ABFC2 /* GlassesProtectedLiveSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A96EEC2372F4ED7249BD1BAF /* GlassesProtectedLiveSource.swift */; };
+		F4A550571B1183D8CADC1ABB /* PerplexityConsentMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F552C75D9DFA4C40CDB075D /* PerplexityConsentMenu.swift */; };
+		F4C05384C226206A78C72951 /* PhoneMainPublicSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A871B33A7E1EF8E613F9947 /* PhoneMainPublicSearch.swift */; };
+		F524FC6EAB95D868C8020145 /* GemmaModelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A252458B5018B32238B91269 /* GemmaModelStore.swift */; };
+		F546D8B3CBF2F8B22A364DF2 /* PersonalMemoCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA18BBF020F5D6FAAEA4D74 /* PersonalMemoCrypto.swift */; };
+		F5F778F3130BF614A94F596C /* ConversationGlassesOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9981610A1547AC78AF3CBBC4 /* ConversationGlassesOutput.swift */; };
+		F64E9EC44D13D7F7DF242251 /* PhoneHermesTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1AE6DB5297766BD50FB155 /* PhoneHermesTransport.swift */; };
+		F65AE2F244559AD6C52763E7 /* LiveRTMPSPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8AA83E801C25A3DC3B1F39 /* LiveRTMPSPublisher.swift */; };
+		F66E3660CDA8553C253B7FE5 /* LocalPhotoProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1676F17497F36E702FB7D4AA /* LocalPhotoProcessor.swift */; };
+		F7EB25C27944527AC7875439 /* PhoneLocationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BE0F2A35A19F9206A9C3BD /* PhoneLocationState.swift */; };
+		F885ED16FD55C60EF81C3C3B /* LiveVoiceConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393872FFA5178820F1FA28CD /* LiveVoiceConversation.swift */; };
+		F8B37E02293320F1B0E2D039 /* ClockSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D859F2154DA41BA254CCDB58 /* ClockSettingsView.swift */; };
+		F8EFA8D2B8B0F686B1DD2D3B /* GlassesSpeechOutputCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EDF1FDADC642B643E89749 /* GlassesSpeechOutputCard.swift */; };
+		F908FE9D514F929B6EA557D0 /* VendorGlassesDriver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1267499C66B3698EB9D988F3 /* VendorGlassesDriver.swift */; };
+		F92CB4D1BF5ABFC8FC8EAA1C /* PhoneMainPublicSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A871B33A7E1EF8E613F9947 /* PhoneMainPublicSearch.swift */; };
+		F9AB1B160304C3ABE41145EB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C34F147EFE4B05B2F677AB /* SettingsView.swift */; };
+		FAF24589F660EB3966F09021 /* TanosiAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02FA883473322F6267B21A70 /* TanosiAlarmMetadata.swift */; };
+		FB4EFC85AC972B187F23A96B /* HaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = EAC3ACAB7299225B3C785E98 /* HaishinKit */; };
+		FB51582A785E70392C6BC70F /* PhoneLocationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF020EB23665291B248A52 /* PhoneLocationSettings.swift */; };
+		FBD8078AF822337DA836FF9D /* PhoneWeatherPrefetch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AD382EA5E72FBEFBF7FFC29 /* PhoneWeatherPrefetch.swift */; };
+		FC0CA035F7C52E4BD20802F1 /* PhoneClockScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04F459260D557A84AAE719A7 /* PhoneClockScheduler.swift */; };
+		FD809F136546053022FFD3C7 /* ConversationSearchNoticeAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6369238A2DCCBCCBB1B7AC16 /* ConversationSearchNoticeAssets.swift */; };
+		FE05F0E9B4D7B108E54FA7A7 /* PhoneClockScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04F459260D557A84AAE719A7 /* PhoneClockScheduler.swift */; };
+		FE3B2E74E6001C965123D35E /* MetNorwayWeatherClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9626F310BD7CF47D82570752 /* MetNorwayWeatherClient.swift */; };
+		FE781044123E4153B90D257D /* RTMPHaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2EFA6C362837E00332AB21CC /* RTMPHaishinKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2ED782504ECCB99B98C2575B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 244210E48437B6556980A702 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E6215C8A969A08E6997A3C46;
+			remoteInfo = TanosiClockWidget;
+		};
+		B63A0EC8C30436FCDF2ACF00 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 244210E48437B6556980A702 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E6215C8A969A08E6997A3C46;
+			remoteInfo = TanosiClockWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		51F534408E8A4F54D64A373B /* Embed Clock Extension */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				106B7B103883B017BD914E06 /* TanosiClockWidget.appex in Embed Clock Extension */,
+			);
+			name = "Embed Clock Extension";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94899EF22D792C445A950E35 /* Embed Clock Extension */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D28D03F11BE1F940D75CDE5B /* TanosiClockWidget.appex in Embed Clock Extension */,
+			);
+			name = "Embed Clock Extension";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B473FD97FCD4D49577F69075 /* Embed Vendor Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				30222EE2D10DF17D8FF1B9A3 /* CRPSmartGlasses.xcframework in Embed Vendor Frameworks */,
+				A12400000000000000000002 /* JL_OTALib.framework in Embed Vendor Frameworks */,
+				A12400000000000000000004 /* JL_HashPair.framework in Embed Vendor Frameworks */,
+				A12400000000000000000006 /* JLLogHelper.framework in Embed Vendor Frameworks */,
+				A12400000000000000000008 /* JLAudioUnitKit.framework in Embed Vendor Frameworks */,
+				A1240000000000000000000A /* JL_AdvParse.framework in Embed Vendor Frameworks */,
+				98910F1F35A2F77B036F5E11 /* SpeexKit.framework in Embed Vendor Frameworks */,
+			);
+			name = "Embed Vendor Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01BDE728954BECFD0484B9AA /* Pods-TanosiDevice.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TanosiDevice.debug.xcconfig"; path = "Target Support Files/Pods-TanosiDevice/Pods-TanosiDevice.debug.xcconfig"; sourceTree = "<group>"; };
+		02FA883473322F6267B21A70 /* TanosiAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TanosiAlarmMetadata.swift; sourceTree = "<group>"; };
+		04F459260D557A84AAE719A7 /* PhoneClockScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneClockScheduler.swift; sourceTree = "<group>"; };
+		0571C3F7492045F0C9AD0E8F /* AndroidSettingsControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidSettingsControls.swift; sourceTree = "<group>"; };
+		05A99801616DA25A6062B9BC /* PhonePersonalizationConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePersonalizationConsent.swift; sourceTree = "<group>"; };
+		05B3ABF2579A5EB66403CD78 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
+		06271BAF49532C879AA3C58B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0785C4C5AFF0F809B1CF5B46 /* NavigationLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationLocation.swift; sourceTree = "<group>"; };
+		08155D75A5CC81F36D131F2B /* KakaoWalkingMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakaoWalkingMap.swift; sourceTree = "<group>"; };
+		0937FA58CDD2616FAE9855A9 /* LivePrivacyProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePrivacyProcessor.swift; sourceTree = "<group>"; };
+		09AD218FFC32CBDE2A2F43D0 /* FirstEntryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstEntryViews.swift; sourceTree = "<group>"; };
+		0B04BCD748BE35485B17B6A3 /* LiveGlassesPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveGlassesPanel.swift; sourceTree = "<group>"; };
+		0C0AFF586FA783BD5DE24D04 /* OverseasGoogleMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverseasGoogleMap.swift; sourceTree = "<group>"; };
+		0F67029AA3BF6AD37D45959C /* MediaSettingsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaSettingsCard.swift; sourceTree = "<group>"; };
+		1267499C66B3698EB9D988F3 /* VendorGlassesDriver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorGlassesDriver.swift; sourceTree = "<group>"; };
+		12C7DA67F71AA016CC9D96D2 /* LiveStreamSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStreamSettings.swift; sourceTree = "<group>"; };
+		13EDF1FDADC642B643E89749 /* GlassesSpeechOutputCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesSpeechOutputCard.swift; sourceTree = "<group>"; };
+		155219480900587C1F676AA8 /* openssl.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = openssl.framework; sourceTree = "<group>"; };
+		1676F17497F36E702FB7D4AA /* LocalPhotoProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhotoProcessor.swift; sourceTree = "<group>"; };
+		177C6646BB175B2D2AADB96B /* GalleryComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryComponents.swift; sourceTree = "<group>"; };
+		18B734FA51830975627D4853 /* PhoneVisualAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneVisualAnalysis.swift; sourceTree = "<group>"; };
+		19314D53938066A3D8EBF812 /* GalleryLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryLocation.swift; sourceTree = "<group>"; };
+		1A668697BF235B6492E27BC9 /* TanosiClockWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TanosiClockWidget.swift; sourceTree = "<group>"; };
+		1A871B33A7E1EF8E613F9947 /* PhoneMainPublicSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneMainPublicSearch.swift; sourceTree = "<group>"; };
+		1B105A0E80F22EA00B9F552A /* DeviceConfirmationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceConfirmationModel.swift; sourceTree = "<group>"; };
+		1C1E5D4CD2D3F4F0FEF30FB9 /* PhoneWeatherCityAlias.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWeatherCityAlias.swift; sourceTree = "<group>"; };
+		1C29F03FE49D34E2E8A79301 /* NearbyLocationAccuracyCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyLocationAccuracyCard.swift; sourceTree = "<group>"; };
+		1C38840F393763FD38FA84DD /* GlassesRTSPReceiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesRTSPReceiver.swift; sourceTree = "<group>"; };
+		1CC7775E718496D994D7D45F /* GalleryMemoryPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryMemoryPlayer.swift; sourceTree = "<group>"; };
+		1EA98667EF505DA68B1D3452 /* WalkingNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkingNotifications.swift; sourceTree = "<group>"; };
+		1FC2698B2BF8E0D29FCAE711 /* PhoneContextCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneContextCrypto.swift; sourceTree = "<group>"; };
+		211D533F45757810759F2B3B /* PhoneGithubPublicTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneGithubPublicTransport.swift; sourceTree = "<group>"; };
+		217BB80ED76055CD9F768B02 /* PhonePhotoLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePhotoLibrary.swift; sourceTree = "<group>"; };
+		243C0C68929DF51D6E691B22 /* PhonePublicSourcePageTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePublicSourcePageTransport.swift; sourceTree = "<group>"; };
+		296A933B7E4370A9A3AB29C2 /* GemmaModelManaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelManaging.swift; sourceTree = "<group>"; };
+		299D78E14050FD5625280636 /* M08LiveEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M08LiveEndpoint.swift; sourceTree = "<group>"; };
+		2A314953AA5D7E456E22E303 /* TranslationAudioSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationAudioSession.swift; sourceTree = "<group>"; };
+		2A6FCA137EFA56A7100F52B7 /* VoiceMemoSaveWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceMemoSaveWindow.swift; sourceTree = "<group>"; };
+		2DECD2907DCCFB5AB6E0B674 /* JL_OTALib.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = JL_OTALib.framework; sourceTree = "<group>"; };
+		2ED79F437D370B7BD171DB07 /* LiveTranslationSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranslationSocket.swift; sourceTree = "<group>"; };
+		310000000000000000000003 /* GmailChatIntegration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailChatIntegration.swift; sourceTree = "<group>"; };
+		322000000000000000000001 /* ClaudeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeBridge.swift; sourceTree = "<group>"; };
+		322000000000000000000002 /* ClaudeAppTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAppTools.swift; sourceTree = "<group>"; };
+		322000000000000000000003 /* ClaudeConnectViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeConnectViews.swift; sourceTree = "<group>"; };
+		322000000000000000000004 /* ClaudeFeatureTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeFeatureTools.swift; sourceTree = "<group>"; };
+		322000000000000000000005 /* ClaudeMediaTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeMediaTools.swift; sourceTree = "<group>"; };
+		34765E121B9AE7F41BE873FF /* LiveTranslationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranslationModel.swift; sourceTree = "<group>"; };
+		347C8724509F359489F24122 /* Config/Device-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Config/Device-Release.xcconfig"; sourceTree = SOURCE_ROOT; };
+		36E703D46CB65176EEC49384 /* PhoneAlarmKitPort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneAlarmKitPort.swift; sourceTree = "<group>"; };
+		393872FFA5178820F1FA28CD /* LiveVoiceConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveVoiceConversation.swift; sourceTree = "<group>"; };
+		3C0638C6323B548966B21523 /* CapturePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturePreview.swift; sourceTree = "<group>"; };
+		3C3563F7229B520F9EF04780 /* CapturePhotosReceiptLookup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturePhotosReceiptLookup.swift; sourceTree = "<group>"; };
+		3CEF60FD2D8BA6686DEDF249 /* PhoneConversationAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneConversationAudio.swift; sourceTree = "<group>"; };
+		3D26213B29BF7540CDCAAB95 /* SilentMeetingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SilentMeetingClient.swift; sourceTree = "<group>"; };
+		3E37C3725D19D9B86B353CBB /* FeatureWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureWorkspace.swift; sourceTree = "<group>"; };
+		3EB4923122D4CBAC63A04764 /* FirstUseGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstUseGuideView.swift; sourceTree = "<group>"; };
+		3EB8311312CCA6C89111AA73 /* PhoneContactSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneContactSearch.swift; sourceTree = "<group>"; };
+		3FE1F616108A1234C8364662 /* ConversationBubbles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationBubbles.swift; sourceTree = "<group>"; };
+		40B281FE7EEC16FE5EEE43AE /* PhoneWeatherWebSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWeatherWebSearch.swift; sourceTree = "<group>"; };
+		445CF5E4AE98EC786A294451 /* WalkingLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkingLocation.swift; sourceTree = "<group>"; };
+		460A65D0E88DE3E2A6AF9BA8 /* PhoneHermesPersonalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHermesPersonalization.swift; sourceTree = "<group>"; };
+		4937A59C7AC754D8CD0DB892 /* JL_HashPair.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = JL_HashPair.framework; sourceTree = "<group>"; };
+		4A73125FE5C64B250645F0DF /* PhoneWeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWeatherService.swift; sourceTree = "<group>"; };
+		4BA1989B3D829FE1F1DFE49F /* GlassesLiveConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesLiveConnection.swift; sourceTree = "<group>"; };
+		4D7476BD9EE576E1A139E826 /* GalleryFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryFeatureView.swift; sourceTree = "<group>"; };
+		50747D42D2B9B5202A954BAD /* TranslationNoticeAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationNoticeAssets.swift; sourceTree = "<group>"; };
+		50FAD04964988C80AE09A5FF /* CustomerSettingsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerSettingsSections.swift; sourceTree = "<group>"; };
+		524031FB9DB611333011B60B /* CaptureLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureLibrary.swift; sourceTree = "<group>"; };
+		532AC7090836852647020FDE /* ConversationSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSettingsViews.swift; sourceTree = "<group>"; };
+		56D6D154AD6E95B7D378EE5C /* FirstUseGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstUseGate.swift; sourceTree = "<group>"; };
+		A972DB0B212D2ACD35828A1F /* PermissionOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionOverviewView.swift; sourceTree = "<group>"; };
+		5896BE186ECCC705C9ED4008 /* TanosiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TanosiApp.swift; sourceTree = "<group>"; };
+		5B3CE61BD5FBB003B5C5006D /* PhoneHermesCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHermesCredentials.swift; sourceTree = "<group>"; };
+		5B52ABA1973C4E087D4B49AC /* MeetingRecorderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingRecorderModel.swift; sourceTree = "<group>"; };
+		5BDB125B1F7068E51EF7F79A /* GlassesVoiceWakeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesVoiceWakeCard.swift; sourceTree = "<group>"; };
+		5C05243469FAF11E66244895 /* GemmaModelSettingsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelSettingsCard.swift; sourceTree = "<group>"; };
+		5E959658BE8A4D6912B39AEA /* TanosiDevice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TanosiDevice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F552C75D9DFA4C40CDB075D /* PerplexityConsentMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerplexityConsentMenu.swift; sourceTree = "<group>"; };
+		6280E40656CCF01BD4D28240 /* Config/Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = SOURCE_ROOT; };
+		6369238A2DCCBCCBB1B7AC16 /* ConversationSearchNoticeAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSearchNoticeAssets.swift; sourceTree = "<group>"; };
+		64862EB81F85884D398E4677 /* GemmaModelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelController.swift; sourceTree = "<group>"; };
+		650BDFBF0847D25FF0645947 /* PhoneConversationWalking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneConversationWalking.swift; sourceTree = "<group>"; };
+		662E5457C13B76DBA5C6FE8C /* NavigationFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationFeatureView.swift; sourceTree = "<group>"; };
+		662E5457C13B76DBA5C6FE8D /* OverseasNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverseasNavigationView.swift; sourceTree = "<group>"; };
+		67BE0F2A35A19F9206A9C3BD /* PhoneLocationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneLocationState.swift; sourceTree = "<group>"; };
+		6CE4CC7096420665DBD86382 /* VendorVisualPhotoRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorVisualPhotoRelay.swift; sourceTree = "<group>"; };
+		6D54536892C96F3495942A3B /* PhonePerplexityConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePerplexityConsent.swift; sourceTree = "<group>"; };
+		6E012FA6976E575737174644 /* GemmaModelHTTPTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelHTTPTransport.swift; sourceTree = "<group>"; };
+		70C78990329C53E5FA6D217D /* KakaoLandmarkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakaoLandmarkClient.swift; sourceTree = "<group>"; };
+		72046F36C46EC9E89564BB13 /* AndroidTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidTheme.swift; sourceTree = "<group>"; };
+		720497C3DDB2A36AD0750388 /* LiveBroadcastModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveBroadcastModel.swift; sourceTree = "<group>"; };
+		73B469DDABA080A49F850E18 /* ConversationAudioRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationAudioRouter.swift; sourceTree = "<group>"; };
+		7422EDCF15A5F40AAAAF7898 /* GlassesLiveVideoSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesLiveVideoSource.swift; sourceTree = "<group>"; };
+		74B32335DC7206534446BFB9 /* VoiceMemoRecorderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceMemoRecorderModel.swift; sourceTree = "<group>"; };
+		75C2CCB3BA191BF846B6365B /* FeatureNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureNavigation.swift; sourceTree = "<group>"; };
+		783486B2635F51829A9F394E /* ConversationSearchProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationSearchProgress.swift; sourceTree = "<group>"; };
+		791208E4583244A08A8968A0 /* WalkingRouteOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkingRouteOverview.swift; sourceTree = "<group>"; };
+		79781F31CA9AD6BA7CB16060 /* PhoneCommunicationUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCommunicationUI.swift; sourceTree = "<group>"; };
+		7AD382EA5E72FBEFBF7FFC29 /* PhoneWeatherPrefetch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWeatherPrefetch.swift; sourceTree = "<group>"; };
+		7C1E5A02D3B84F6A9E0C1B21 /* ClockLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockLedger.swift; sourceTree = "<group>"; };
+		7C8AA83E801C25A3DC3B1F39 /* LiveRTMPSPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRTMPSPublisher.swift; sourceTree = "<group>"; };
+		7E2A06FC405CD20FB7D4AE1E /* GlassesMediaConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesMediaConnection.swift; sourceTree = "<group>"; };
+		7EB4A80930F6648D819F5EC6 /* Pods_TanosiDevice.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TanosiDevice.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		83631899C9EDABE720E30CED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8710E2B6A552DAABB67B183C /* PhoneCorpusSearchTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCorpusSearchTransport.swift; sourceTree = "<group>"; };
+		875E9281C5440BB52568326F /* LiveFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveFeatureView.swift; sourceTree = "<group>"; };
+		882D0BD719B705A7D809B7DF /* AIAccessBroker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAccessBroker.swift; sourceTree = "<group>"; };
+		8AD4B9D269220C086E510E81 /* VendorPCMRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorPCMRelay.swift; sourceTree = "<group>"; };
+		8AEC0551B07F3874D36774A7 /* PhotoResultSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoResultSpeech.swift; sourceTree = "<group>"; };
+		8B19CFCCB7D4B71B21DE9F33 /* OverseasPlaceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverseasPlaceSheet.swift; sourceTree = "<group>"; };
+		8BA5B888C24400A31914A0F1 /* PhoneCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCamera.swift; sourceTree = "<group>"; };
+		8BB7DDCEF7D59A017A893612 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		8BCA65D93FC3E318DC362A78 /* GalleryAlbumStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryAlbumStore.swift; sourceTree = "<group>"; };
+		8BF2B89F7195DFEC43FF6590 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8BF729FFE074CAEE622C0292 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8C5D97969C74FAB0ED1175DD /* TranslationFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationFeatureView.swift; sourceTree = "<group>"; };
+		8CA7F499CCEAD2118C4FDFE4 /* MZEncryptSDK.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = MZEncryptSDK.framework; sourceTree = "<group>"; };
+		8E094DDEA0378348CA4C7D44 /* CRPSmartGlasses.xcframework */ = {isa = PBXFileReference; expectedSignature = "AppleDeveloperProgram:NPK5547XAA:GARETT Sp. z o.o."; lastKnownFileType = wrapper.xcframework; path = CRPSmartGlasses.xcframework; sourceTree = "<group>"; };
+		8F5DA685156728E10B46EA5F /* PhoneMeetingAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneMeetingAudio.swift; sourceTree = "<group>"; };
+		8F6B66F9716FD8BAFABEE356 /* ConversationBackgroundNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationBackgroundNotifications.swift; sourceTree = "<group>"; };
+		8FE61FD8B3212C503E9B274B /* PhoneContextDataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneContextDataReader.swift; sourceTree = "<group>"; };
+		90AAE1F2F11BCCB031B7033C /* ToolWriteConsentCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolWriteConsentCard.swift; sourceTree = "<group>"; };
+		91D677D15F469C99F2AB9023 /* PhoneCommunicationAnchor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCommunicationAnchor.swift; sourceTree = "<group>"; };
+		9229DA65739F61545C038A2C /* RecordsFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordsFeatureView.swift; sourceTree = "<group>"; };
+		9626F310BD7CF47D82570752 /* MetNorwayWeatherClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetNorwayWeatherClient.swift; sourceTree = "<group>"; };
+		974AB36DCB431E632ED5203B /* GlassesHotspot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesHotspot.swift; sourceTree = "<group>"; };
+		984087AD03673D85FD33E5B9 /* GlassesH264Decoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesH264Decoder.swift; sourceTree = "<group>"; };
+		9981610A1547AC78AF3CBBC4 /* ConversationGlassesOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationGlassesOutput.swift; sourceTree = "<group>"; };
+		9CCCA8FA983B26CAB99F475B /* ConversationNoticeAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationNoticeAssets.swift; sourceTree = "<group>"; };
+		9CFE91CA63EA5E3942E9DF7D /* TodayCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayCalendarView.swift; sourceTree = "<group>"; };
+		9E7C4BA093BFD7D2FAC7570A /* PhoneSupportDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSupportDiagnostics.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		A10000000000000000000006 /* FirebaseLibrarySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseLibrarySync.swift; sourceTree = "<group>"; };
+		A25000000000000000000013 /* PersonalWakeStandby.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalWakeStandby.swift; sourceTree = "<group>"; };
+		A252458B5018B32238B91269 /* GemmaModelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelStore.swift; sourceTree = "<group>"; };
+		A3AA73DDCEF1E95866FC69FA /* TanosiClockIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TanosiClockIntents.swift; sourceTree = "<group>"; };
+		A49C22C2F0B45A59C8C063F3 /* KakaoMapSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakaoMapSettings.swift; sourceTree = "<group>"; };
+		A51BAA56264256559763F45C /* CaptureExportBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureExportBackground.swift; sourceTree = "<group>"; };
+		A5505B67B99FDDB15C70BB31 /* GemmaPhotoRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaPhotoRuntime.swift; sourceTree = "<group>"; };
+		A55C45B01D8B0CC7774ED45E /* PersonalizationConsentGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalizationConsentGate.swift; sourceTree = "<group>"; };
+		A60290B90735827BD4E4772B /* CameraFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraFeatureView.swift; sourceTree = "<group>"; };
+		3A7C1E2B9F4D5A6B7C8D9E01 /* PhotoTranslationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTranslationView.swift; sourceTree = "<group>"; };
+		A70B1E1AEDFE0E611AC3360F /* GlassesGalleryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesGalleryModel.swift; sourceTree = "<group>"; };
+		A8792157CB4F27FB949C035F /* Tanosi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tanosi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A880DC017CE4CAEA80C96371 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A96EEC2372F4ED7249BD1BAF /* GlassesProtectedLiveSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesProtectedLiveSource.swift; sourceTree = "<group>"; };
+		A971ADEC3521BC35FE2ABFAC /* TranslationRoutePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationRoutePicker.swift; sourceTree = "<group>"; };
+		AB01A50D12643CDA4B39D2B2 /* PhoneActionPermissionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneActionPermissionCard.swift; sourceTree = "<group>"; };
+		ABFA6551A5651BF57D128B56 /* PhoneVisualImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneVisualImage.swift; sourceTree = "<group>"; };
+		AE8C15BF747281107C3DD431 /* HermesPersonalizationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HermesPersonalizationCard.swift; sourceTree = "<group>"; };
+		AF9C67ACD7763815693FCE77 /* VendorCaptureRelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorCaptureRelay.swift; sourceTree = "<group>"; };
+		B1C124645EC238FEBA076AAA /* ConversationStartupNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStartupNotice.swift; sourceTree = "<group>"; };
+		B4A1D0C27E3F4A5B9C6D1E01 /* BandCommunityPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BandCommunityPopup.swift; sourceTree = "<group>"; };
+		B4AEE27D80A7DAE04CD7458F /* PhonePublicResearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePublicResearch.swift; sourceTree = "<group>"; };
+		B552696BD795EB16C616A855 /* TranslationPCMPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationPCMPlayer.swift; sourceTree = "<group>"; };
+		B655D72E9221D8D9F15739D9 /* DeviceActionConfirmationOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceActionConfirmationOverlay.swift; sourceTree = "<group>"; };
+		B7F6520F0AC9420CB462A6B7 /* PhoneCurrentLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCurrentLocation.swift; sourceTree = "<group>"; };
+		B86606C1CFB28093255A3F55 /* GemmaModelCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelCatalog.swift; sourceTree = "<group>"; };
+		B8AAB3AC4B7978A57CB9F26D /* TimeMachineFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeMachineFeatureView.swift; sourceTree = "<group>"; };
+		B90C1204A4BB8691FE5C0BF0 /* PhoneToolWriteConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneToolWriteConsent.swift; sourceTree = "<group>"; };
+		BA27A546C7C4D6972E753C02 /* ConversationButtonUpload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationButtonUpload.swift; sourceTree = "<group>"; };
+		BCBFDA4F3090671600CFDA7A /* Tanosi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tanosi.entitlements; sourceTree = "<group>"; };
+		BCD57670353E5D623E131611 /* PhoneWeatherLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWeatherLocation.swift; sourceTree = "<group>"; };
+		BDE5050BA6B89F5B5ED6FA4D /* WeatherPrefetchBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherPrefetchBackground.swift; sourceTree = "<group>"; };
+		C0CD118EAF0B4E13FCDD3A59 /* MeetingConsentDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingConsentDialog.swift; sourceTree = "<group>"; };
+		C0D7105F9795A840144106F8 /* NavigationAIQuestionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationAIQuestionSheet.swift; sourceTree = "<group>"; };
+		C1C34F147EFE4B05B2F677AB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C41B4BD309EBFAF96EAFE16E /* CaptureMediaInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureMediaInspector.swift; sourceTree = "<group>"; };
+		C43BFB9976EEC356927312EE /* GalleryPhotoViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryPhotoViewer.swift; sourceTree = "<group>"; };
+		C4AF85C9553A53749F4E3244 /* GlassesMediaHTTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesMediaHTTP.swift; sourceTree = "<group>"; };
+		C4DF94A42CA730B26E01C133 /* Tests */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Tests; sourceTree = "<group>"; };
+		C5411B073D7BD435D50EFDEE /* PhoneWeatherLastLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWeatherLastLocation.swift; sourceTree = "<group>"; };
+		C6C9B9FFDE4A6C985CB01FC8 /* PhoneInspectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneInspectView.swift; sourceTree = "<group>"; };
+		C715C8332C532EDAE3678EE9 /* PhoneContextBootstrapController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneContextBootstrapController.swift; sourceTree = "<group>"; };
+		CA52493AF631A77809052FF0 /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationView.swift; sourceTree = "<group>"; };
+		CB347B4916BC04F61BE4280D /* OverseasRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverseasRoute.swift; sourceTree = "<group>"; };
+		CD315CAC3EE58401435C229C /* AccountWithdrawalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountWithdrawalView.swift; sourceTree = "<group>"; };
+		D155ADBB245CBB75217574D7 /* FeatureGuideSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureGuideSupport.swift; sourceTree = "<group>"; };
+		D18B8CFBE52E318DD42DC15E /* Pods-TanosiDevice.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TanosiDevice.release.xcconfig"; path = "Target Support Files/Pods-TanosiDevice/Pods-TanosiDevice.release.xcconfig"; sourceTree = "<group>"; };
+		D1E8412B1626C0E6B2A193E8 /* KakaoPlaceSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakaoPlaceSearch.swift; sourceTree = "<group>"; };
+		D3963D69A764043B24188D74 /* GemmaModelFileVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModelFileVerifier.swift; sourceTree = "<group>"; };
+		D4CAEA27E6DF86E3CD9620DE /* WalkingGuidancePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkingGuidancePanel.swift; sourceTree = "<group>"; };
+		D859F2154DA41BA254CCDB58 /* ClockSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSettingsView.swift; sourceTree = "<group>"; };
+		DAFA10730C82C588B3BE5F1E /* AndroidIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidIcons.swift; sourceTree = "<group>"; };
+		DC2A87F2379F4E0D3D2FDDCC /* LiveCPUBitmap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCPUBitmap.swift; sourceTree = "<group>"; };
+		DD9744C8236A46801E503828 /* PhoneSearchLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSearchLocation.swift; sourceTree = "<group>"; };
+		DEEF020EB23665291B248A52 /* PhoneLocationSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneLocationSettings.swift; sourceTree = "<group>"; };
+		E032574B3B0FAE64C01469FA /* PhoneContactPermissionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneContactPermissionSettings.swift; sourceTree = "<group>"; };
+		BFC5FFE08B4F77D660A8F086 /* AppPermissionCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPermissionCenter.swift; sourceTree = "<group>"; };
+		E4DF8D6819E2E3179243B509 /* GlassesLiveAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesLiveAudio.swift; sourceTree = "<group>"; };
+		E6343D86CFBA837B0639B727 /* JLLogHelper.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = JLLogHelper.framework; sourceTree = "<group>"; };
+		E7640645CB62A6611B77F97B /* GalleryMapViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryMapViews.swift; sourceTree = "<group>"; };
+		E783B590C098D301ADFE1BC2 /* CaptureFileDigest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureFileDigest.swift; sourceTree = "<group>"; };
+		E949305DCCB9816A4CD087F3 /* WalkingSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkingSpeech.swift; sourceTree = "<group>"; };
+		EA589084AA4200BC495B78C7 /* PrimaryTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryTabBar.swift; sourceTree = "<group>"; };
+		EACB866351174EB75998429C /* KakaoStaticMapClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakaoStaticMapClient.swift; sourceTree = "<group>"; };
+		EACF2080931C182300ED0E7E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		EAEC6333C890639C61A680B5 /* PhoneKakaoEvidenceTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneKakaoEvidenceTransport.swift; sourceTree = "<group>"; };
+		EBC57FA71F483CD659AB727A /* Config/Device-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Config/Device-Debug.xcconfig"; sourceTree = SOURCE_ROOT; };
+		EC650329F1403C92EC5545F7 /* LocalMusicViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMusicViews.swift; sourceTree = "<group>"; };
+		EE1AE6DB5297766BD50FB155 /* PhoneHermesTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHermesTransport.swift; sourceTree = "<group>"; };
+		F0198A14A22D490BAF0DE126 /* UserProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfileView.swift; sourceTree = "<group>"; };
+		F0198A14A22D490BAF0DE127 /* PhoneUserProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneUserProfileStore.swift; sourceTree = "<group>"; };
+		F0995C5DA2C79DBBA6F40351 /* OverseasNavigationSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverseasNavigationSupport.swift; sourceTree = "<group>"; };
+		F12400000000000000000001 /* JLAudioUnitKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = JLAudioUnitKit.framework; sourceTree = "<group>"; };
+		F12400000000000000000002 /* JL_AdvParse.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = JL_AdvParse.framework; sourceTree = "<group>"; };
+		F2CDB197E8F7C608561C1E1F /* PhoneVoiceMemoAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneVoiceMemoAudio.swift; sourceTree = "<group>"; };
+		F2F8BC679F74AD8C4A797F14 /* FeatureComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureComponents.swift; sourceTree = "<group>"; };
+		F2FEC9E17B91EE13F018AD02 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F326A85FDFEA6C42D85CA863 /* PhoneTodaySchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneTodaySchedule.swift; sourceTree = "<group>"; };
+		F35477CFFB85CADC95151461 /* PhonePerplexitySearchTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonePerplexitySearchTransport.swift; sourceTree = "<group>"; };
+		F3FF945D17ED74E91B51D7B8 /* BugReportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BugReportCard.swift; sourceTree = "<group>"; };
+		FBFD81B15427B8D988CEE929 /* FirebaseLibrarySyncCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseLibrarySyncCard.swift; sourceTree = "<group>"; };
+		FC02407E73F197715B4F90DC /* Sources */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Sources; sourceTree = "<group>"; };
+		FC838052D8870B3C1B7B289B /* CaptureDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureDetailView.swift; sourceTree = "<group>"; };
+		FCA18BBF020F5D6FAAEA4D74 /* PersonalMemoCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalMemoCrypto.swift; sourceTree = "<group>"; };
+		FDB8D88D8EA225258CF732A1 /* SpeexKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = SpeexKit.framework; sourceTree = "<group>"; };
+		FF7BACBAAEF4E3536BFA4E25 /* TanosiClockWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TanosiClockWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		293EA2E6DBB5B463FA9FC5E4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8452107819A961804D047ECC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000011 /* FirebaseCore in Frameworks */,
+				A10000000000000000000012 /* FirebaseAuth in Frameworks */,
+				A10000000000000000000013 /* FirebaseFirestore in Frameworks */,
+				A10000000000000000000017 /* FirebaseAppCheck in Frameworks */,
+				A10000000000000000000019 /* FirebaseStorage in Frameworks */,
+				A1000000000000000000001B /* FirebaseFunctions in Frameworks */,
+				B12400000000000000000001 /* GoogleSignIn in Frameworks */,
+				B23500000000000000000013 /* GoogleMaps in Frameworks */,
+				9203D4BABCD12158EA7543AA /* TanosiCore in Frameworks */,
+				5D6BAF67CE8DA85921C26169 /* CRPSmartGlasses.xcframework in Frameworks */,
+				A12400000000000000000001 /* JL_OTALib.framework in Frameworks */,
+				A12400000000000000000003 /* JL_HashPair.framework in Frameworks */,
+				A12400000000000000000005 /* JLLogHelper.framework in Frameworks */,
+				A12400000000000000000007 /* JLAudioUnitKit.framework in Frameworks */,
+				A12400000000000000000009 /* JL_AdvParse.framework in Frameworks */,
+				BDB03C195968B67575793B00 /* SpeexKit.framework in Frameworks */,
+				030D849D9F69FC6203CC440C /* HaishinKit in Frameworks */,
+				FE781044123E4153B90D257D /* RTMPHaishinKit in Frameworks */,
+				21792D7EF3A24748825B3656 /* Logboard in Frameworks */,
+				53B7B9806705D31572A88068 /* LiteRTLM in Frameworks */,
+				ADF23A7ECF2F7DFFE041C9BC /* Pods_TanosiDevice.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2AA269EB967A8853A258BFA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000014 /* FirebaseCore in Frameworks */,
+				A10000000000000000000015 /* FirebaseAuth in Frameworks */,
+				A10000000000000000000016 /* FirebaseFirestore in Frameworks */,
+				A10000000000000000000018 /* FirebaseAppCheck in Frameworks */,
+				A1000000000000000000001A /* FirebaseStorage in Frameworks */,
+				A1000000000000000000001C /* FirebaseFunctions in Frameworks */,
+				B12400000000000000000002 /* GoogleSignIn in Frameworks */,
+				B23500000000000000000011 /* GoogleMaps in Frameworks */,
+				D932C4868EB80E739DC03A48 /* TanosiCore in Frameworks */,
+				FB4EFC85AC972B187F23A96B /* HaishinKit in Frameworks */,
+				3BFABFF6CC4B40C3470B8D0C /* RTMPHaishinKit in Frameworks */,
+				6F9ED5923D214741221330F6 /* Logboard in Frameworks */,
+				6F1B4C66E1B929BA329744A3 /* LiteRTLM in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A8792157CB4F27FB949C035F /* Tanosi.app */,
+				5E959658BE8A4D6912B39AEA /* TanosiDevice.app */,
+				FF7BACBAAEF4E3536BFA4E25 /* TanosiClockWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0D6E4079E36703EBD37C0072 = {
+			isa = PBXGroup;
+			children = (
+				BCBFDA4F3090671600CFDA7A /* Tanosi.entitlements */,
+				FC233BDA2344D97687F5A251 /* App */,
+				D593C706FA27EC7C8F6B51B3 /* ClockShared */,
+				FC02407E73F197715B4F90DC /* Sources */,
+				C4DF94A42CA730B26E01C133 /* Tests */,
+				05B3ABF2579A5EB66403CD78 /* Package.swift */,
+				6280E40656CCF01BD4D28240 /* Config/Base.xcconfig */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+				EBC57FA71F483CD659AB727A /* Config/Device-Debug.xcconfig */,
+				347C8724509F359489F24122 /* Config/Device-Release.xcconfig */,
+				974F41A0248A59D1DADC165C /* Vendor/Frameworks */,
+				D5A54665886488525A9E42BF /* ClockWidget */,
+				7290CB8E42398B637F306EDB /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		2A9C522D8B8E054FE547B0F2 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				3EB4923122D4CBAC63A04764 /* FirstUseGuideView.swift */,
+				56D6D154AD6E95B7D378EE5C /* FirstUseGate.swift */,
+				A972DB0B212D2ACD35828A1F /* PermissionOverviewView.swift */,
+				09AD218FFC32CBDE2A2F43D0 /* FirstEntryViews.swift */,
+				D155ADBB245CBB75217574D7 /* FeatureGuideSupport.swift */,
+				F0198A14A22D490BAF0DE126 /* UserProfileView.swift */,
+				A55C45B01D8B0CC7774ED45E /* PersonalizationConsentGate.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		3187C84BCC94DA28F016EF76 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				08155D75A5CC81F36D131F2B /* KakaoWalkingMap.swift */,
+				662E5457C13B76DBA5C6FE8C /* NavigationFeatureView.swift */,
+				662E5457C13B76DBA5C6FE8D /* OverseasNavigationView.swift */,
+				F0995C5DA2C79DBBA6F40351 /* OverseasNavigationSupport.swift */,
+				C0D7105F9795A840144106F8 /* NavigationAIQuestionSheet.swift */,
+				8B19CFCCB7D4B71B21DE9F33 /* OverseasPlaceSheet.swift */,
+				CB347B4916BC04F61BE4280D /* OverseasRoute.swift */,
+				0C0AFF586FA783BD5DE24D04 /* OverseasGoogleMap.swift */,
+				D4CAEA27E6DF86E3CD9620DE /* WalkingGuidancePanel.swift */,
+				791208E4583244A08A8968A0 /* WalkingRouteOverview.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		377E119B51A0E46F5AEF151A /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				DAFA10730C82C588B3BE5F1E /* AndroidIcons.swift */,
+				72046F36C46EC9E89564BB13 /* AndroidTheme.swift */,
+				F2F8BC679F74AD8C4A797F14 /* FeatureComponents.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		3A34D42B19050F8B54E37AED /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				A51BAA56264256559763F45C /* CaptureExportBackground.swift */,
+				E783B590C098D301ADFE1BC2 /* CaptureFileDigest.swift */,
+				C41B4BD309EBFAF96EAFE16E /* CaptureMediaInspector.swift */,
+				3C3563F7229B520F9EF04780 /* CapturePhotosReceiptLookup.swift */,
+				3C0638C6323B548966B21523 /* CapturePreview.swift */,
+				73B469DDABA080A49F850E18 /* ConversationAudioRouter.swift */,
+				8F6B66F9716FD8BAFABEE356 /* ConversationBackgroundNotifications.swift */,
+				9981610A1547AC78AF3CBBC4 /* ConversationGlassesOutput.swift */,
+				9CCCA8FA983B26CAB99F475B /* ConversationNoticeAssets.swift */,
+				6369238A2DCCBCCBB1B7AC16 /* ConversationSearchNoticeAssets.swift */,
+				783486B2635F51829A9F394E /* ConversationSearchProgress.swift */,
+				B1C124645EC238FEBA076AAA /* ConversationStartupNotice.swift */,
+				D3963D69A764043B24188D74 /* GemmaModelFileVerifier.swift */,
+				6E012FA6976E575737174644 /* GemmaModelHTTPTransport.swift */,
+				A5505B67B99FDDB15C70BB31 /* GemmaPhotoRuntime.swift */,
+				984087AD03673D85FD33E5B9 /* GlassesH264Decoder.swift */,
+				974AB36DCB431E632ED5203B /* GlassesHotspot.swift */,
+				E4DF8D6819E2E3179243B509 /* GlassesLiveAudio.swift */,
+				1C38840F393763FD38FA84DD /* GlassesRTSPReceiver.swift */,
+				DC2A87F2379F4E0D3D2FDDCC /* LiveCPUBitmap.swift */,
+				0937FA58CDD2616FAE9855A9 /* LivePrivacyProcessor.swift */,
+				7C8AA83E801C25A3DC3B1F39 /* LiveRTMPSPublisher.swift */,
+				1676F17497F36E702FB7D4AA /* LocalPhotoProcessor.swift */,
+				36E703D46CB65176EEC49384 /* PhoneAlarmKitPort.swift */,
+				8BA5B888C24400A31914A0F1 /* PhoneCamera.swift */,
+				3CEF60FD2D8BA6686DEDF249 /* PhoneConversationAudio.swift */,
+				8F5DA685156728E10B46EA5F /* PhoneMeetingAudio.swift */,
+				217BB80ED76055CD9F768B02 /* PhonePhotoLibrary.swift */,
+				ABFA6551A5651BF57D128B56 /* PhoneVisualImage.swift */,
+				F2CDB197E8F7C608561C1E1F /* PhoneVoiceMemoAudio.swift */,
+				2A314953AA5D7E456E22E303 /* TranslationAudioSession.swift */,
+				50747D42D2B9B5202A954BAD /* TranslationNoticeAssets.swift */,
+				B552696BD795EB16C616A855 /* TranslationPCMPlayer.swift */,
+				A971ADEC3521BC35FE2ABFAC /* TranslationRoutePicker.swift */,
+				AF9C67ACD7763815693FCE77 /* VendorCaptureRelay.swift */,
+				8AD4B9D269220C086E510E81 /* VendorPCMRelay.swift */,
+				6CE4CC7096420665DBD86382 /* VendorVisualPhotoRelay.swift */,
+				2A6FCA137EFA56A7100F52B7 /* VoiceMemoSaveWindow.swift */,
+				BDE5050BA6B89F5B5ED6FA4D /* WeatherPrefetchBackground.swift */,
+				1267499C66B3698EB9D988F3 /* VendorGlassesDriver.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		4007595196EBCB98C456A8FD /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000006 /* FirebaseLibrarySync.swift */,
+				310000000000000000000003 /* GmailChatIntegration.swift */,
+				322000000000000000000005 /* ClaudeMediaTools.swift */,
+				322000000000000000000004 /* ClaudeFeatureTools.swift */,
+				322000000000000000000002 /* ClaudeAppTools.swift */,
+				322000000000000000000001 /* ClaudeBridge.swift */,
+				882D0BD719B705A7D809B7DF /* AIAccessBroker.swift */,
+				524031FB9DB611333011B60B /* CaptureLibrary.swift */,
+				BA27A546C7C4D6972E753C02 /* ConversationButtonUpload.swift */,
+				1B105A0E80F22EA00B9F552A /* DeviceConfirmationModel.swift */,
+				B86606C1CFB28093255A3F55 /* GemmaModelCatalog.swift */,
+				64862EB81F85884D398E4677 /* GemmaModelController.swift */,
+				296A933B7E4370A9A3AB29C2 /* GemmaModelManaging.swift */,
+				A252458B5018B32238B91269 /* GemmaModelStore.swift */,
+				4BA1989B3D829FE1F1DFE49F /* GlassesLiveConnection.swift */,
+				7422EDCF15A5F40AAAAF7898 /* GlassesLiveVideoSource.swift */,
+				7E2A06FC405CD20FB7D4AE1E /* GlassesMediaConnection.swift */,
+				C4AF85C9553A53749F4E3244 /* GlassesMediaHTTP.swift */,
+				A96EEC2372F4ED7249BD1BAF /* GlassesProtectedLiveSource.swift */,
+				70C78990329C53E5FA6D217D /* KakaoLandmarkClient.swift */,
+				A49C22C2F0B45A59C8C063F3 /* KakaoMapSettings.swift */,
+				D1E8412B1626C0E6B2A193E8 /* KakaoPlaceSearch.swift */,
+				EACB866351174EB75998429C /* KakaoStaticMapClient.swift */,
+				720497C3DDB2A36AD0750388 /* LiveBroadcastModel.swift */,
+				12C7DA67F71AA016CC9D96D2 /* LiveStreamSettings.swift */,
+				34765E121B9AE7F41BE873FF /* LiveTranslationModel.swift */,
+				2ED79F437D370B7BD171DB07 /* LiveTranslationSocket.swift */,
+				393872FFA5178820F1FA28CD /* LiveVoiceConversation.swift */,
+				A25000000000000000000013 /* PersonalWakeStandby.swift */,
+				299D78E14050FD5625280636 /* M08LiveEndpoint.swift */,
+				5B52ABA1973C4E087D4B49AC /* MeetingRecorderModel.swift */,
+				0785C4C5AFF0F809B1CF5B46 /* NavigationLocation.swift */,
+				9626F310BD7CF47D82570752 /* MetNorwayWeatherClient.swift */,
+				FCA18BBF020F5D6FAAEA4D74 /* PersonalMemoCrypto.swift */,
+				04F459260D557A84AAE719A7 /* PhoneClockScheduler.swift */,
+				7C1E5A02D3B84F6A9E0C1B21 /* ClockLedger.swift */,
+				91D677D15F469C99F2AB9023 /* PhoneCommunicationAnchor.swift */,
+				79781F31CA9AD6BA7CB16060 /* PhoneCommunicationUI.swift */,
+				E032574B3B0FAE64C01469FA /* PhoneContactPermissionSettings.swift */,
+				BFC5FFE08B4F77D660A8F086 /* AppPermissionCenter.swift */,
+				3EB8311312CCA6C89111AA73 /* PhoneContactSearch.swift */,
+				C715C8332C532EDAE3678EE9 /* PhoneContextBootstrapController.swift */,
+				1FC2698B2BF8E0D29FCAE711 /* PhoneContextCrypto.swift */,
+				8FE61FD8B3212C503E9B274B /* PhoneContextDataReader.swift */,
+				650BDFBF0847D25FF0645947 /* PhoneConversationWalking.swift */,
+				8710E2B6A552DAABB67B183C /* PhoneCorpusSearchTransport.swift */,
+				B7F6520F0AC9420CB462A6B7 /* PhoneCurrentLocation.swift */,
+				211D533F45757810759F2B3B /* PhoneGithubPublicTransport.swift */,
+				5B3CE61BD5FBB003B5C5006D /* PhoneHermesCredentials.swift */,
+				460A65D0E88DE3E2A6AF9BA8 /* PhoneHermesPersonalization.swift */,
+				F0198A14A22D490BAF0DE127 /* PhoneUserProfileStore.swift */,
+				EE1AE6DB5297766BD50FB155 /* PhoneHermesTransport.swift */,
+				C6C9B9FFDE4A6C985CB01FC8 /* PhoneInspectView.swift */,
+				EAEC6333C890639C61A680B5 /* PhoneKakaoEvidenceTransport.swift */,
+				DEEF020EB23665291B248A52 /* PhoneLocationSettings.swift */,
+				67BE0F2A35A19F9206A9C3BD /* PhoneLocationState.swift */,
+				1A871B33A7E1EF8E613F9947 /* PhoneMainPublicSearch.swift */,
+				6D54536892C96F3495942A3B /* PhonePerplexityConsent.swift */,
+				F35477CFFB85CADC95151461 /* PhonePerplexitySearchTransport.swift */,
+				05A99801616DA25A6062B9BC /* PhonePersonalizationConsent.swift */,
+				B4AEE27D80A7DAE04CD7458F /* PhonePublicResearch.swift */,
+				243C0C68929DF51D6E691B22 /* PhonePublicSourcePageTransport.swift */,
+				DD9744C8236A46801E503828 /* PhoneSearchLocation.swift */,
+				9E7C4BA093BFD7D2FAC7570A /* PhoneSupportDiagnostics.swift */,
+				F326A85FDFEA6C42D85CA863 /* PhoneTodaySchedule.swift */,
+				B90C1204A4BB8691FE5C0BF0 /* PhoneToolWriteConsent.swift */,
+				18B734FA51830975627D4853 /* PhoneVisualAnalysis.swift */,
+				1C1E5D4CD2D3F4F0FEF30FB9 /* PhoneWeatherCityAlias.swift */,
+				C5411B073D7BD435D50EFDEE /* PhoneWeatherLastLocation.swift */,
+				BCD57670353E5D623E131611 /* PhoneWeatherLocation.swift */,
+				7AD382EA5E72FBEFBF7FFC29 /* PhoneWeatherPrefetch.swift */,
+				4A73125FE5C64B250645F0DF /* PhoneWeatherService.swift */,
+				40B281FE7EEC16FE5EEE43AE /* PhoneWeatherWebSearch.swift */,
+				8AEC0551B07F3874D36774A7 /* PhotoResultSpeech.swift */,
+				3D26213B29BF7540CDCAAB95 /* SilentMeetingClient.swift */,
+				74B32335DC7206534446BFB9 /* VoiceMemoRecorderModel.swift */,
+				445CF5E4AE98EC786A294451 /* WalkingLocation.swift */,
+				1EA98667EF505DA68B1D3452 /* WalkingNotifications.swift */,
+				E949305DCCB9816A4CD087F3 /* WalkingSpeech.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7290CB8E42398B637F306EDB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				01BDE728954BECFD0484B9AA /* Pods-TanosiDevice.debug.xcconfig */,
+				D18B8CFBE52E318DD42DC15E /* Pods-TanosiDevice.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		7D07CBDCFC5A5CC60F6838B8 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				A60290B90735827BD4E4772B /* CameraFeatureView.swift */,
+				3A7C1E2B9F4D5A6B7C8D9E01 /* PhotoTranslationView.swift */,
+				9CFE91CA63EA5E3942E9DF7D /* TodayCalendarView.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		843B08C644D6CE90E44FA8A7 /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				FC838052D8870B3C1B7B289B /* CaptureDetailView.swift */,
+				4D7476BD9EE576E1A139E826 /* GalleryFeatureView.swift */,
+				19314D53938066A3D8EBF812 /* GalleryLocation.swift */,
+				8BCA65D93FC3E318DC362A78 /* GalleryAlbumStore.swift */,
+				177C6646BB175B2D2AADB96B /* GalleryComponents.swift */,
+				E7640645CB62A6611B77F97B /* GalleryMapViews.swift */,
+				C43BFB9976EEC356927312EE /* GalleryPhotoViewer.swift */,
+				1CC7775E718496D994D7D45F /* GalleryMemoryPlayer.swift */,
+				A70B1E1AEDFE0E611AC3360F /* GlassesGalleryModel.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		974F41A0248A59D1DADC165C /* Vendor/Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8E094DDEA0378348CA4C7D44 /* CRPSmartGlasses.xcframework */,
+				F12400000000000000000001 /* JLAudioUnitKit.framework */,
+				F12400000000000000000002 /* JL_AdvParse.framework */,
+				2DECD2907DCCFB5AB6E0B674 /* JL_OTALib.framework */,
+				4937A59C7AC754D8CD0DB892 /* JL_HashPair.framework */,
+				E6343D86CFBA837B0639B727 /* JLLogHelper.framework */,
+				FDB8D88D8EA225258CF732A1 /* SpeexKit.framework */,
+				8CA7F499CCEAD2118C4FDFE4 /* MZEncryptSDK.framework */,
+				155219480900587C1F676AA8 /* openssl.framework */,
+				7EB4A80930F6648D819F5EC6 /* Pods_TanosiDevice.framework */,
+			);
+			path = Vendor/Frameworks;
+			sourceTree = "<group>";
+		};
+		9BA4BAC3B9BFE232A0EE544F /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7D07CBDCFC5A5CC60F6838B8 /* Camera */,
+				B4A1D0C27E3F4A5B9C6D1E04 /* Community */,
+				D859F2154DA41BA254CCDB58 /* ClockSettingsView.swift */,
+				B655D72E9221D8D9F15739D9 /* DeviceActionConfirmationOverlay.swift */,
+				75C2CCB3BA191BF846B6365B /* FeatureNavigation.swift */,
+				B8AAB3AC4B7978A57CB9F26D /* TimeMachineFeatureView.swift */,
+				EC650329F1403C92EC5545F7 /* LocalMusicViews.swift */,
+				3E37C3725D19D9B86B353CBB /* FeatureWorkspace.swift */,
+				843B08C644D6CE90E44FA8A7 /* Gallery */,
+				E4F13FAC34082684209F4D91 /* Live */,
+				3187C84BCC94DA28F016EF76 /* Navigation */,
+				2A9C522D8B8E054FE547B0F2 /* Onboarding */,
+				5F552C75D9DFA4C40CDB075D /* PerplexityConsentMenu.swift */,
+				F5ECEB27DFCF5403B677BAB1 /* Records */,
+				A3D42A96C51E057F31495C03 /* Settings */,
+				90AAE1F2F11BCCB031B7033C /* ToolWriteConsentCard.swift */,
+				AC1C9D8D42E8526AD76B9807 /* Translation */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A3D42A96C51E057F31495C03 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				0571C3F7492045F0C9AD0E8F /* AndroidSettingsControls.swift */,
+				F3FF945D17ED74E91B51D7B8 /* BugReportCard.swift */,
+				5C05243469FAF11E66244895 /* GemmaModelSettingsCard.swift */,
+				13EDF1FDADC642B643E89749 /* GlassesSpeechOutputCard.swift */,
+				5BDB125B1F7068E51EF7F79A /* GlassesVoiceWakeCard.swift */,
+				AE8C15BF747281107C3DD431 /* HermesPersonalizationCard.swift */,
+				0F67029AA3BF6AD37D45959C /* MediaSettingsCard.swift */,
+				1C29F03FE49D34E2E8A79301 /* NearbyLocationAccuracyCard.swift */,
+				AB01A50D12643CDA4B39D2B2 /* PhoneActionPermissionCard.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		AC1C9D8D42E8526AD76B9807 /* Translation */ = {
+			isa = PBXGroup;
+			children = (
+				8C5D97969C74FAB0ED1175DD /* TranslationFeatureView.swift */,
+			);
+			path = Translation;
+			sourceTree = "<group>";
+		};
+		B4A1D0C27E3F4A5B9C6D1E04 /* Community */ = {
+			isa = PBXGroup;
+			children = (
+				B4A1D0C27E3F4A5B9C6D1E01 /* BandCommunityPopup.swift */,
+			);
+			path = Community;
+			sourceTree = "<group>";
+		};
+		D593C706FA27EC7C8F6B51B3 /* ClockShared */ = {
+			isa = PBXGroup;
+			children = (
+				02FA883473322F6267B21A70 /* TanosiAlarmMetadata.swift */,
+				A3AA73DDCEF1E95866FC69FA /* TanosiClockIntents.swift */,
+			);
+			path = ClockShared;
+			sourceTree = "<group>";
+		};
+		D5A54665886488525A9E42BF /* ClockWidget */ = {
+			isa = PBXGroup;
+			children = (
+				1A668697BF235B6492E27BC9 /* TanosiClockWidget.swift */,
+				83631899C9EDABE720E30CED /* Info.plist */,
+				8BF2B89F7195DFEC43FF6590 /* Assets.xcassets */,
+			);
+			path = ClockWidget;
+			sourceTree = "<group>";
+		};
+		E4F13FAC34082684209F4D91 /* Live */ = {
+			isa = PBXGroup;
+			children = (
+				875E9281C5440BB52568326F /* LiveFeatureView.swift */,
+				0B04BCD748BE35485B17B6A3 /* LiveGlassesPanel.swift */,
+			);
+			path = Live;
+			sourceTree = "<group>";
+		};
+		F5ECEB27DFCF5403B677BAB1 /* Records */ = {
+			isa = PBXGroup;
+			children = (
+				C0CD118EAF0B4E13FCDD3A59 /* MeetingConsentDialog.swift */,
+				9229DA65739F61545C038A2C /* RecordsFeatureView.swift */,
+			);
+			path = Records;
+			sourceTree = "<group>";
+		};
+		FC233BDA2344D97687F5A251 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000003 /* GoogleService-Info.plist */,
+				06271BAF49532C879AA3C58B /* Info.plist */,
+				8BF729FFE074CAEE622C0292 /* Assets.xcassets */,
+				F2FEC9E17B91EE13F018AD02 /* PrivacyInfo.xcprivacy */,
+				4007595196EBCB98C456A8FD /* Services */,
+				377E119B51A0E46F5AEF151A /* DesignSystem */,
+				FC81EE9DF94EAC3FCC3317E0 /* Application */,
+				9BA4BAC3B9BFE232A0EE544F /* Features */,
+				3A34D42B19050F8B54E37AED /* Platform */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FC81EE9DF94EAC3FCC3317E0 /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				A880DC017CE4CAEA80C96371 /* AppModel.swift */,
+				EACF2080931C182300ED0E7E /* RootView.swift */,
+				8BB7DDCEF7D59A017A893612 /* HomeView.swift */,
+				3FE1F616108A1234C8364662 /* ConversationBubbles.swift */,
+				EA589084AA4200BC495B78C7 /* PrimaryTabBar.swift */,
+				CA52493AF631A77809052FF0 /* ConversationView.swift */,
+				322000000000000000000003 /* ClaudeConnectViews.swift */,
+				532AC7090836852647020FDE /* ConversationSettingsViews.swift */,
+				C1C34F147EFE4B05B2F677AB /* SettingsView.swift */,
+				CD315CAC3EE58401435C229C /* AccountWithdrawalView.swift */,
+				50FAD04964988C80AE09A5FF /* CustomerSettingsSections.swift */,
+				FBFD81B15427B8D988CEE929 /* FirebaseLibrarySyncCard.swift */,
+				5896BE186ECCC705C9ED4008 /* TanosiApp.swift */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		81FF23B8E96645744C67D961 /* TanosiDevice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC8805593F679FB68AC5868E /* Build configuration list for PBXNativeTarget "TanosiDevice" */;
+			buildPhases = (
+				5A3A93F13E358224733F8EEA /* [CP] Check Pods Manifest.lock */,
+				8CAACECCEBCEC40D7B76C839 /* Sources */,
+				8452107819A961804D047ECC /* Frameworks */,
+				86AACC6FBAC2CA13A456AB00 /* Resources */,
+				B473FD97FCD4D49577F69075 /* Embed Vendor Frameworks */,
+				4A20F83D7D2C4B1F96E1ABCD /* Strip Unsupported Vendor Architectures */,
+				51F534408E8A4F54D64A373B /* Embed Clock Extension */,
+				FA7AEA062BCD693C7EC83180 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5501652F8D935354CE53261F /* PBXTargetDependency */,
+			);
+			name = TanosiDevice;
+			packageProductDependencies = (
+				A10000000000000000000021 /* FirebaseCore */,
+				A10000000000000000000022 /* FirebaseAuth */,
+				A10000000000000000000023 /* FirebaseFirestore */,
+				A10000000000000000000024 /* FirebaseAppCheck */,
+				A10000000000000000000025 /* FirebaseStorage */,
+				A10000000000000000000026 /* FirebaseFunctions */,
+				B12400000000000000000003 /* GoogleSignIn */,
+				B23500000000000000000031 /* GoogleMaps */,
+				70CC07C7AFF36987C87F8CED /* TanosiCore */,
+				1E6E3D52FC25402D7A8173E2 /* HaishinKit */,
+				2EFA6C362837E00332AB21CC /* RTMPHaishinKit */,
+				B1811229118A4EE32C922D07 /* Logboard */,
+				2A4E6812F5B496EA5F3FEDCF /* LiteRTLM */,
+			);
+			productName = TanosiDevice;
+			productReference = 5E959658BE8A4D6912B39AEA /* TanosiDevice.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C1E9827DB735CA9BAA54A540 /* Tanosi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A807E8A027297B0B93701FB /* Build configuration list for PBXNativeTarget "Tanosi" */;
+			buildPhases = (
+				878A52FC5FF6A57D50B7B870 /* Sources */,
+				E2AA269EB967A8853A258BFA /* Frameworks */,
+				41D311A605520FC7B8B9A980 /* Resources */,
+				94899EF22D792C445A950E35 /* Embed Clock Extension */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B138B6F6ED0BDA678BE7B8E0 /* PBXTargetDependency */,
+			);
+			name = Tanosi;
+			packageProductDependencies = (
+				A10000000000000000000021 /* FirebaseCore */,
+				A10000000000000000000022 /* FirebaseAuth */,
+				A10000000000000000000023 /* FirebaseFirestore */,
+				A10000000000000000000024 /* FirebaseAppCheck */,
+				A10000000000000000000025 /* FirebaseStorage */,
+				A10000000000000000000026 /* FirebaseFunctions */,
+				B12400000000000000000003 /* GoogleSignIn */,
+				B23500000000000000000031 /* GoogleMaps */,
+				F5AE27228AC34400DE4A3768 /* TanosiCore */,
+				EAC3ACAB7299225B3C785E98 /* HaishinKit */,
+				84CC0E1A829567450F9435AD /* RTMPHaishinKit */,
+				3FC6AFF3326927006CED1DB8 /* Logboard */,
+				25656BACA4B68EF3D1C7E449 /* LiteRTLM */,
+			);
+			productName = Tanosi;
+			productReference = A8792157CB4F27FB949C035F /* Tanosi.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E6215C8A969A08E6997A3C46 /* TanosiClockWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A499A2ACE49404A378612BC0 /* Build configuration list for PBXNativeTarget "TanosiClockWidget" */;
+			buildPhases = (
+				5E23D69EAEAC1D7F0C992271 /* Sources */,
+				293EA2E6DBB5B463FA9FC5E4 /* Frameworks */,
+				E2D0EFAAD4307BCCE85B14DA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TanosiClockWidget;
+			productName = TanosiClockWidget;
+			productReference = FF7BACBAAEF4E3536BFA4E25 /* TanosiClockWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					81FF23B8E96645744C67D961 = {
+						SystemCapabilities = {
+							com.apple.SignInWithApple = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = B4E10CAA9C5E22150B71559C /* Build configuration list for PBXProject "Tanosi" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				en,
+				Base,
+			);
+			mainGroup = 0D6E4079E36703EBD37C0072;
+			packageReferences = (
+				B12400000000000000000004 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				B23500000000000000000041 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+				A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				BC4A71180870F7945155FBB0 /* XCLocalSwiftPackageReference "." */,
+				1B685E7E52BC128626115828 /* XCRemoteSwiftPackageReference "HaishinKit" */,
+				5A2D8AF26EDAE800C34E42BC /* XCRemoteSwiftPackageReference "Logboard" */,
+				B6129996805A7662DB45650A /* XCRemoteSwiftPackageReference "LiteRT-LM" */,
+			);
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C1E9827DB735CA9BAA54A540 /* Tanosi */,
+				81FF23B8E96645744C67D961 /* TanosiDevice */,
+				E6215C8A969A08E6997A3C46 /* TanosiClockWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		41D311A605520FC7B8B9A980 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* GoogleService-Info.plist in Resources */,
+				3158BC8E12D8909B7B6B3AFC /* Assets.xcassets in Resources */,
+				C4BD8249E35F0A35B2FB277C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		86AACC6FBAC2CA13A456AB00 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000002 /* GoogleService-Info.plist in Resources */,
+				C3D829652F69AB7757D8609E /* Assets.xcassets in Resources */,
+				F13061C37578C6B8BF24E671 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2D0EFAAD4307BCCE85B14DA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73246D41B06257A2587AB3EE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		4A20F83D7D2C4B1F96E1ABCD /* Strip Unsupported Vendor Architectures */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/SpeexKit.framework/SpeexKit",
+			);
+			name = "Strip Unsupported Vendor Architectures";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"${SRCROOT}/Scripts/strip_unsupported_vendor_architectures.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5A3A93F13E358224733F8EEA /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TanosiDevice-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FA7AEA062BCD693C7EC83180 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-TanosiDevice/Pods-TanosiDevice-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-TanosiDevice/Pods-TanosiDevice-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-TanosiDevice/Pods-TanosiDevice-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5E23D69EAEAC1D7F0C992271 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				186FAFBD7EC5414909D22BE1 /* TanosiClockWidget.swift in Sources */,
+				7AA064298D8140CD71E03B2C /* TanosiAlarmMetadata.swift in Sources */,
+				D4E483AD356027B4DD4B5216 /* TanosiClockIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		878A52FC5FF6A57D50B7B870 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000004 /* FirebaseLibrarySync.swift in Sources */,
+				310000000000000000000001 /* GmailChatIntegration.swift in Sources */,
+				320000000000000000000005 /* ClaudeMediaTools.swift in Sources */,
+				320000000000000000000004 /* ClaudeFeatureTools.swift in Sources */,
+				320000000000000000000003 /* ClaudeConnectViews.swift in Sources */,
+				320000000000000000000002 /* ClaudeAppTools.swift in Sources */,
+				320000000000000000000001 /* ClaudeBridge.swift in Sources */,
+				049F5BFA670A036261819614 /* AndroidIcons.swift in Sources */,
+				E108F31C501A23CFC5C6AFE4 /* AndroidTheme.swift in Sources */,
+				DDDBAD510B79BD372EED54BE /* AppModel.swift in Sources */,
+				8BF673B2C230FDD5BF26E123 /* FeatureComponents.swift in Sources */,
+				EBD45714E489BBB013E73942 /* CameraFeatureView.swift in Sources */,
+				3A7C1E2B9F4D5A6B7C8D9E03 /* PhotoTranslationView.swift in Sources */,
+				3073C7700DA3753C913B6B14 /* TodayCalendarView.swift in Sources */,
+				F8B37E02293320F1B0E2D039 /* ClockSettingsView.swift in Sources */,
+				6736A58E437BAC6577A3AED2 /* DeviceActionConfirmationOverlay.swift in Sources */,
+				DB0E4BCD20C838B3AF948DAF /* FeatureNavigation.swift in Sources */,
+				62CF339CC3B6AF710C07796D /* TimeMachineFeatureView.swift in Sources */,
+				CF50D0B4565B11DDE58B5C7E /* LocalMusicViews.swift in Sources */,
+				CA4010BB392F17E48D3538F5 /* FeatureWorkspace.swift in Sources */,
+				B0AD541CF6587D7A4BDCCF78 /* CaptureDetailView.swift in Sources */,
+				144453C7F96E8BA5AE9E5336 /* GalleryFeatureView.swift in Sources */,
+				9A3ADCA1B0DC82B95855E64E /* GalleryLocation.swift in Sources */,
+				2A7F25E46D78D6593F6D916C /* GalleryAlbumStore.swift in Sources */,
+				E8D565BEEAE9752C3E79968E /* GalleryComponents.swift in Sources */,
+				C106119D3EF2BF640EEDCBE0 /* GalleryMapViews.swift in Sources */,
+				9C6704BF0BBC3C376C8FDAAA /* GalleryPhotoViewer.swift in Sources */,
+				8E0CA8D2F777A92509310A52 /* GalleryMemoryPlayer.swift in Sources */,
+				3355E85FCE342BE66838C1D9 /* GlassesGalleryModel.swift in Sources */,
+				6B33B8A6FB2CB26603288D46 /* LiveFeatureView.swift in Sources */,
+				3609DC20CA60C9B15F729C70 /* KakaoWalkingMap.swift in Sources */,
+				A2865AA3B17E1CB8D8D450F1 /* NavigationFeatureView.swift in Sources */,
+				A2865AA3B17E1CB8D8D450F2 /* OverseasNavigationView.swift in Sources */,
+				C2DE524FF1F7E34971CFB054 /* OverseasNavigationSupport.swift in Sources */,
+				D592D1357E78E8B9BD8E3994 /* NavigationAIQuestionSheet.swift in Sources */,
+				DE0615336333DE4D679CE345 /* OverseasPlaceSheet.swift in Sources */,
+				A1C2D77CA46C1CDFA251C705 /* OverseasRoute.swift in Sources */,
+				C1AFCD7915B3FAA2E627B173 /* OverseasGoogleMap.swift in Sources */,
+				D75CC9DAA6443152A2ACB1FA /* WalkingGuidancePanel.swift in Sources */,
+				B357F3BF739E763F6D496F5A /* WalkingRouteOverview.swift in Sources */,
+				7FF49C85A64FE910A9B97B6D /* FirstUseGuideView.swift in Sources */,
+				144C254F7DE92624B6ABF579 /* FirstUseGate.swift in Sources */,
+				6E74D5ACC8CD72A45109570E /* PermissionOverviewView.swift in Sources */,
+				6D70B1D2EE939246A652E260 /* FirstEntryViews.swift in Sources */,
+				3BD5A8588FA9474FF6592196 /* FeatureGuideSupport.swift in Sources */,
+				B4A1D0C27E3F4A5B9C6D1E02 /* BandCommunityPopup.swift in Sources */,
+				F0198A14A22D490BAF0DE128 /* UserProfileView.swift in Sources */,
+				EFABAE58F239662605EC56BA /* PersonalizationConsentGate.swift in Sources */,
+				F4A550571B1183D8CADC1ABB /* PerplexityConsentMenu.swift in Sources */,
+				5CF0BAF96C9B613710F62C8D /* MeetingConsentDialog.swift in Sources */,
+				E259B2C794F2DD8409AA5A62 /* RecordsFeatureView.swift in Sources */,
+				C0D8C748575548B6A95AC3A4 /* AndroidSettingsControls.swift in Sources */,
+				E9004240520933F1474FC58C /* BugReportCard.swift in Sources */,
+				BCEA700941722298B3D04EDC /* GemmaModelSettingsCard.swift in Sources */,
+				2195475857E75124724A492D /* GlassesSpeechOutputCard.swift in Sources */,
+				8BBA7A72534C85F92CFDB3A2 /* GlassesVoiceWakeCard.swift in Sources */,
+				C0ABD72392296E06B71A31DB /* HermesPersonalizationCard.swift in Sources */,
+				61B0D5EAB597FE881E81AD8B /* MediaSettingsCard.swift in Sources */,
+				0D99792F6D06C045FD22A165 /* NearbyLocationAccuracyCard.swift in Sources */,
+				7F23CD3C689D231F9E754D6A /* PhoneActionPermissionCard.swift in Sources */,
+				30CD1F10BB082A475972ADD8 /* ToolWriteConsentCard.swift in Sources */,
+				B23C64043CA822A938D22B40 /* TranslationFeatureView.swift in Sources */,
+				767562E58FBAA1F0B1CE9663 /* LiveGlassesPanel.swift in Sources */,
+				C231C4624A8A9846EBA94B4B /* CaptureExportBackground.swift in Sources */,
+				5AB9B3E8F7B5A882B8A4A9C9 /* CaptureFileDigest.swift in Sources */,
+				4A9218BC37A0FF774DDFD95A /* CaptureMediaInspector.swift in Sources */,
+				E23B9C21A9ABADAC31D2FD03 /* CapturePhotosReceiptLookup.swift in Sources */,
+				A9A26BC4693C64CA6B883130 /* CapturePreview.swift in Sources */,
+				1D4674DFF2A04261A5075333 /* ConversationAudioRouter.swift in Sources */,
+				0295F091054E5592C7B50D4B /* ConversationBackgroundNotifications.swift in Sources */,
+				22B1F3349635D2DFF40B8151 /* ConversationGlassesOutput.swift in Sources */,
+				0682260D0D82A51AC7F906FF /* ConversationNoticeAssets.swift in Sources */,
+				A02891098140B5AAFE571897 /* ConversationSearchNoticeAssets.swift in Sources */,
+				E11EDB99BB73A2B68676E529 /* ConversationSearchProgress.swift in Sources */,
+				96C2E0273E0B1DB205519FE0 /* ConversationStartupNotice.swift in Sources */,
+				3CCBA4A2A0E69165FB413F75 /* GemmaModelFileVerifier.swift in Sources */,
+				1E78392CF2A005889D54655D /* GemmaModelHTTPTransport.swift in Sources */,
+				64181219BB7DFEB699568BDF /* GemmaPhotoRuntime.swift in Sources */,
+				4E84A86D4A3D4E877527216F /* GlassesH264Decoder.swift in Sources */,
+				AA3BA8FE4D0DCAEC584E4DCC /* GlassesHotspot.swift in Sources */,
+				7A00CE77B76D2EE98E0B42DB /* GlassesLiveAudio.swift in Sources */,
+				E8A9254892D4DB048D590C91 /* GlassesRTSPReceiver.swift in Sources */,
+				6FA09C170EA3E15D115C13CE /* LiveCPUBitmap.swift in Sources */,
+				55F2BDE1496533A35D77BDBC /* LivePrivacyProcessor.swift in Sources */,
+				A859E7F3E82E36378876DD5A /* LiveRTMPSPublisher.swift in Sources */,
+				F66E3660CDA8553C253B7FE5 /* LocalPhotoProcessor.swift in Sources */,
+				1F5B718C3BF070FF2A029D03 /* PhoneAlarmKitPort.swift in Sources */,
+				550B28EBB5D6BFF8E8846572 /* PhoneCamera.swift in Sources */,
+				902781426CEED3BC9D33591D /* PhoneConversationAudio.swift in Sources */,
+				D2B1944066A8CC1B43DC4390 /* PhoneMeetingAudio.swift in Sources */,
+				305983D01D116EEC4CB19798 /* PhonePhotoLibrary.swift in Sources */,
+				279EDA9BFA6C9BDDDFB986E1 /* PhoneVisualImage.swift in Sources */,
+				B7BD12792224E69AD38F0D00 /* PhoneVoiceMemoAudio.swift in Sources */,
+				47FAFBDF81B11B580FD4C407 /* TranslationAudioSession.swift in Sources */,
+				560AF074C22E4D8AE9B1F10D /* TranslationNoticeAssets.swift in Sources */,
+				840A4800B25D078FEC334F54 /* TranslationPCMPlayer.swift in Sources */,
+				9BB7CE95CB792745F714488E /* TranslationRoutePicker.swift in Sources */,
+				9B1FFC56D66294C7C02B43FB /* VendorCaptureRelay.swift in Sources */,
+				573AD04E39BC3A7D6F2FF3BF /* VendorPCMRelay.swift in Sources */,
+				D06722121EFFD1C671C37890 /* VendorVisualPhotoRelay.swift in Sources */,
+				01D2B0DDDB0257251E7C33AF /* VoiceMemoSaveWindow.swift in Sources */,
+				99D127C79F61451B7EE77619 /* WeatherPrefetchBackground.swift in Sources */,
+				A8518672A2CB7F658D4CF186 /* RootView.swift in Sources */,
+				79A5860A08ECF7FC27F4D88B /* HomeView.swift in Sources */,
+				9ADB3AB38F8C99FD50B5EEA4 /* ConversationBubbles.swift in Sources */,
+				AB3406237C4B89173C507601 /* PrimaryTabBar.swift in Sources */,
+				E627781E4BC510C13E60D3C6 /* ConversationView.swift in Sources */,
+				EDAC47CDA6935A5F475726F9 /* ConversationSettingsViews.swift in Sources */,
+				4517A29259DE785F09AA7721 /* SettingsView.swift in Sources */,
+				EDB6C969EECEAA28F4B17522 /* AccountWithdrawalView.swift in Sources */,
+				DEA7BA05333A882CDBC02AB0 /* CustomerSettingsSections.swift in Sources */,
+				928C2AA7819AD22BA31FDABD /* FirebaseLibrarySyncCard.swift in Sources */,
+				2A5038D7C8A29B250A1DA47D /* AIAccessBroker.swift in Sources */,
+				E9326DC288086F97F50E409B /* CaptureLibrary.swift in Sources */,
+				7F30E64A462973C32B60B27E /* ConversationButtonUpload.swift in Sources */,
+				4B689BD4FD8B302B54F78B7E /* DeviceConfirmationModel.swift in Sources */,
+				7566A90D3559493860C6235C /* GemmaModelCatalog.swift in Sources */,
+				517EC7B273A3D0CA2F7E86FB /* GemmaModelController.swift in Sources */,
+				4F8E9B1065B65FE593AFCF37 /* GemmaModelManaging.swift in Sources */,
+				42F6B7B36AD3EACE14116BB7 /* GemmaModelStore.swift in Sources */,
+				179C30E5845B09511729C6DB /* GlassesLiveConnection.swift in Sources */,
+				42D4D986C3A2FB1164F801C5 /* GlassesLiveVideoSource.swift in Sources */,
+				04A8229CB4E30C40F8E42DF1 /* GlassesMediaConnection.swift in Sources */,
+				89624EEA0E90F5DBECAF1B97 /* GlassesMediaHTTP.swift in Sources */,
+				EC3E1193C6832C6B8A64BFDA /* GlassesProtectedLiveSource.swift in Sources */,
+				D9180393809CBE92DF3A96B6 /* KakaoLandmarkClient.swift in Sources */,
+				5A76EEF98A654FA14E693678 /* KakaoMapSettings.swift in Sources */,
+				A9A8F4962B9E58EEE745EF25 /* KakaoPlaceSearch.swift in Sources */,
+				E2ACEEEB9D93E7E20AFDFF9D /* KakaoStaticMapClient.swift in Sources */,
+				5FAE44A7609547A734137B06 /* LiveBroadcastModel.swift in Sources */,
+				F3105E0D55C2349875359E6E /* LiveStreamSettings.swift in Sources */,
+				9880A8196DCCB1DDCBAD6991 /* LiveTranslationModel.swift in Sources */,
+				31D322EFD6E5464B0BB2AAD8 /* LiveTranslationSocket.swift in Sources */,
+				0FEEC289EFDBB219F0283D56 /* LiveVoiceConversation.swift in Sources */,
+				A25000000000000000000011 /* PersonalWakeStandby.swift in Sources */,
+				F1E475B3A3B107FE85E06CFD /* M08LiveEndpoint.swift in Sources */,
+				2375FDC5ACC2156E44B1788C /* MeetingRecorderModel.swift in Sources */,
+				8E96DE9C8006F0CAF98546D5 /* NavigationLocation.swift in Sources */,
+				FE3B2E74E6001C965123D35E /* MetNorwayWeatherClient.swift in Sources */,
+				F546D8B3CBF2F8B22A364DF2 /* PersonalMemoCrypto.swift in Sources */,
+				FE05F0E9B4D7B108E54FA7A7 /* PhoneClockScheduler.swift in Sources */,
+				7C1E5A02D3B84F6A9E0C1B23 /* ClockLedger.swift in Sources */,
+				057E7D2B44A663591A6DD71A /* PhoneCommunicationAnchor.swift in Sources */,
+				D9F423AEE118B050A6E57388 /* PhoneCommunicationUI.swift in Sources */,
+				93D5C8318936EA074AD1E626 /* PhoneContactPermissionSettings.swift in Sources */,
+				63FD3FCC72627E51194C9DC0 /* AppPermissionCenter.swift in Sources */,
+				2D816A459AF69DCF7719E375 /* PhoneContactSearch.swift in Sources */,
+				4AB3C59B8C0D4393B14D8BB0 /* PhoneContextBootstrapController.swift in Sources */,
+				6DF6C3A5B0F8FF276F3F24B4 /* PhoneContextCrypto.swift in Sources */,
+				27894CF8568AFE0044A0EC90 /* PhoneContextDataReader.swift in Sources */,
+				418C53357FC503FCF6B1A490 /* PhoneConversationWalking.swift in Sources */,
+				1D5AB5B4B7244EC5D6EA67ED /* PhoneCorpusSearchTransport.swift in Sources */,
+				43C2CF36A692A0E4B57D3D89 /* PhoneCurrentLocation.swift in Sources */,
+				1CD3D76F39C4C12C177AEAD2 /* PhoneGithubPublicTransport.swift in Sources */,
+				1B65884972640414D2D2D0B1 /* PhoneHermesCredentials.swift in Sources */,
+				18C0DC797439CFC3730AFFDA /* PhoneHermesPersonalization.swift in Sources */,
+				F0198A14A22D490BAF0DE12A /* PhoneUserProfileStore.swift in Sources */,
+				F64E9EC44D13D7F7DF242251 /* PhoneHermesTransport.swift in Sources */,
+				AF4D9661D38FA92A90F4D100 /* PhoneInspectView.swift in Sources */,
+				DADCF98B6ADBB2DD1E0084C8 /* PhoneKakaoEvidenceTransport.swift in Sources */,
+				FB51582A785E70392C6BC70F /* PhoneLocationSettings.swift in Sources */,
+				A8ACECA623232F79E3C3C916 /* PhoneLocationState.swift in Sources */,
+				F4C05384C226206A78C72951 /* PhoneMainPublicSearch.swift in Sources */,
+				47B3742138B937E12A465CDF /* PhonePerplexityConsent.swift in Sources */,
+				90C06AF5FE5FCD54D3AC2D9B /* PhonePerplexitySearchTransport.swift in Sources */,
+				E8699FE7658CDE5B8D141E1B /* PhonePersonalizationConsent.swift in Sources */,
+				92A5C34015A1BD314FEC5F3B /* PhonePublicResearch.swift in Sources */,
+				12603F537D1542F88E0FF089 /* PhonePublicSourcePageTransport.swift in Sources */,
+				2FA315572EE79E7A9B1B067F /* PhoneSearchLocation.swift in Sources */,
+				4030B72DFB50071BE2488229 /* PhoneSupportDiagnostics.swift in Sources */,
+				66391E211EA5700678712D71 /* PhoneTodaySchedule.swift in Sources */,
+				D0813FD72EE802D852CE78FC /* PhoneToolWriteConsent.swift in Sources */,
+				DD3987A8A18E1AF093CAE280 /* PhoneVisualAnalysis.swift in Sources */,
+				010F22E147ADF8230DAFFE33 /* PhoneWeatherCityAlias.swift in Sources */,
+				3C708C3CEBC02F83C95CF109 /* PhoneWeatherLastLocation.swift in Sources */,
+				D0AF89ABE179A01A81D7354F /* PhoneWeatherLocation.swift in Sources */,
+				1EEE8D91A65BAF2BEED82C31 /* PhoneWeatherPrefetch.swift in Sources */,
+				11E0B710DB8EEB33CE04F347 /* PhoneWeatherService.swift in Sources */,
+				11E9415F79563EFCA0371739 /* PhoneWeatherWebSearch.swift in Sources */,
+				215708D840922C6723BAB47B /* PhotoResultSpeech.swift in Sources */,
+				CC0FE2D6DCEFCDD9B88626AD /* SilentMeetingClient.swift in Sources */,
+				E310C8861B35CCE2001E6BE3 /* VoiceMemoRecorderModel.swift in Sources */,
+				3FE6358FC53373B534ABE13B /* WalkingLocation.swift in Sources */,
+				567E55BCE8CEC19C0DF3BE8D /* WalkingNotifications.swift in Sources */,
+				AE267DFA9466A86CEC88D91A /* WalkingSpeech.swift in Sources */,
+				637D187872DAD8F37517F538 /* TanosiApp.swift in Sources */,
+				F908FE9D514F929B6EA557D0 /* VendorGlassesDriver.swift in Sources */,
+				5FB66154FECF155991D8DACC /* TanosiAlarmMetadata.swift in Sources */,
+				DD9E3F06AA01F3E6967C176E /* TanosiClockIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CAACECCEBCEC40D7B76C839 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000005 /* FirebaseLibrarySync.swift in Sources */,
+				310000000000000000000002 /* GmailChatIntegration.swift in Sources */,
+				321000000000000000000005 /* ClaudeMediaTools.swift in Sources */,
+				321000000000000000000004 /* ClaudeFeatureTools.swift in Sources */,
+				321000000000000000000003 /* ClaudeConnectViews.swift in Sources */,
+				321000000000000000000002 /* ClaudeAppTools.swift in Sources */,
+				321000000000000000000001 /* ClaudeBridge.swift in Sources */,
+				B2B66FBD49E1FE506471FD0C /* AndroidIcons.swift in Sources */,
+				9B7BA1BEFF102B0CACF4A9BE /* AndroidTheme.swift in Sources */,
+				1D21382302D7C9A4F306C7F2 /* AppModel.swift in Sources */,
+				7D6B2F739FEB89D4C8BA9E72 /* FeatureComponents.swift in Sources */,
+				17486AC49E00CA8F25D14C41 /* CameraFeatureView.swift in Sources */,
+				3A7C1E2B9F4D5A6B7C8D9E02 /* PhotoTranslationView.swift in Sources */,
+				024CF6D3B6228D6870BBEFDA /* TodayCalendarView.swift in Sources */,
+				B9F0C8EDCEC0DF824B51E5A0 /* ClockSettingsView.swift in Sources */,
+				5BC9866B4830ACAFC6E77EBF /* DeviceActionConfirmationOverlay.swift in Sources */,
+				AB2C4E041372F163FEF4929D /* FeatureNavigation.swift in Sources */,
+				74157ECBC2A2E2CA317D6CFC /* TimeMachineFeatureView.swift in Sources */,
+				19B4F178A292740E761A2B7E /* LocalMusicViews.swift in Sources */,
+				3106A411FB0B769E600D229A /* FeatureWorkspace.swift in Sources */,
+				48900B78835A9D4FB06D4544 /* CaptureDetailView.swift in Sources */,
+				D2FF2EBC9088F163F09E3F66 /* GalleryFeatureView.swift in Sources */,
+				4A79EF6033D5F2731E663055 /* GalleryLocation.swift in Sources */,
+				5505C7058E113572C1F0DFF2 /* GalleryAlbumStore.swift in Sources */,
+				760EC682B631203F07AFFA9F /* GalleryComponents.swift in Sources */,
+				A4B5B5F2710B8F1FB8266911 /* GalleryMapViews.swift in Sources */,
+				5C737A03BC6DD4586FC95447 /* GalleryPhotoViewer.swift in Sources */,
+				2010A675684E75426CFF2F95 /* GalleryMemoryPlayer.swift in Sources */,
+				9FBCE4495F91AB145D70B4B0 /* GlassesGalleryModel.swift in Sources */,
+				E6C6BD7F5B8F590528D4EEF5 /* LiveFeatureView.swift in Sources */,
+				ACB3B78AC4F41B6622F883F1 /* KakaoWalkingMap.swift in Sources */,
+				74E9B07B919DAC068F5449DC /* NavigationFeatureView.swift in Sources */,
+				74E9B07B919DAC068F5449DD /* OverseasNavigationView.swift in Sources */,
+				5BB59F8C59BBD1445EFEF832 /* OverseasNavigationSupport.swift in Sources */,
+				421DBAB7A6408B9EB1D65247 /* NavigationAIQuestionSheet.swift in Sources */,
+				459A83A8C0B7ECFFD232FE07 /* OverseasPlaceSheet.swift in Sources */,
+				069094A985FA5F0130B7E014 /* OverseasRoute.swift in Sources */,
+				A5049184E28E6B7D31A006A2 /* OverseasGoogleMap.swift in Sources */,
+				41D9A9D662A0CE029D54AFCB /* WalkingGuidancePanel.swift in Sources */,
+				B57BA00F17E338A475360C40 /* WalkingRouteOverview.swift in Sources */,
+				A11B51B0FC7911776524E56F /* FirstUseGuideView.swift in Sources */,
+				66D1175D45F556B2D58B6E54 /* FirstUseGate.swift in Sources */,
+				4FA82EC4F8D28023AC5CB151 /* PermissionOverviewView.swift in Sources */,
+				10A6B36EF509EC0B510D0A44 /* FirstEntryViews.swift in Sources */,
+				7A5D041775C95004C6D580ED /* FeatureGuideSupport.swift in Sources */,
+				B4A1D0C27E3F4A5B9C6D1E03 /* BandCommunityPopup.swift in Sources */,
+				F0198A14A22D490BAF0DE129 /* UserProfileView.swift in Sources */,
+				08960C8491482B68AB4C612A /* PersonalizationConsentGate.swift in Sources */,
+				27A9BEACB7483B8DE9AD7F7B /* PerplexityConsentMenu.swift in Sources */,
+				45951D573BDEDE2E31E2A64A /* MeetingConsentDialog.swift in Sources */,
+				D3F0E8E2ED8318BEFB2E4542 /* RecordsFeatureView.swift in Sources */,
+				587263F9EA1EADF579DBE5A7 /* AndroidSettingsControls.swift in Sources */,
+				C889794673E46C983C7CFC7E /* BugReportCard.swift in Sources */,
+				E815520FB6B7B1CE26C53AD0 /* GemmaModelSettingsCard.swift in Sources */,
+				F8EFA8D2B8B0F686B1DD2D3B /* GlassesSpeechOutputCard.swift in Sources */,
+				09661F5A8015B330689387C7 /* GlassesVoiceWakeCard.swift in Sources */,
+				8C53D7C23308F179B00731B9 /* HermesPersonalizationCard.swift in Sources */,
+				3B399F548F1704CE647E2FE6 /* MediaSettingsCard.swift in Sources */,
+				5326993EB9461F7D6C942610 /* NearbyLocationAccuracyCard.swift in Sources */,
+				447F6990FF3BF67176B55420 /* PhoneActionPermissionCard.swift in Sources */,
+				8D12A21084394261E80B57AD /* ToolWriteConsentCard.swift in Sources */,
+				E73D6CA34E6F015E8A865F3A /* TranslationFeatureView.swift in Sources */,
+				A6C4A154CFD2F7F545E0B04A /* LiveGlassesPanel.swift in Sources */,
+				006844FE0856D44E1FE606A3 /* CaptureExportBackground.swift in Sources */,
+				716C4672DFDD07758D5D54EC /* CaptureFileDigest.swift in Sources */,
+				289ABBF2EA185CB5ACD00A60 /* CaptureMediaInspector.swift in Sources */,
+				00451D7E4060AF7E3B2C0D97 /* CapturePhotosReceiptLookup.swift in Sources */,
+				F08C0D08D391C5BDD206FA0F /* CapturePreview.swift in Sources */,
+				D42C248638386F6352B256ED /* ConversationAudioRouter.swift in Sources */,
+				5286916F8E31175F3EC12729 /* ConversationBackgroundNotifications.swift in Sources */,
+				F5F778F3130BF614A94F596C /* ConversationGlassesOutput.swift in Sources */,
+				D6FC01DBE6B69066B4274E6E /* ConversationNoticeAssets.swift in Sources */,
+				FD809F136546053022FFD3C7 /* ConversationSearchNoticeAssets.swift in Sources */,
+				A13A3EFEE2DC0FB6B0819B63 /* ConversationSearchProgress.swift in Sources */,
+				07621B7A187F1668BA52287B /* ConversationStartupNotice.swift in Sources */,
+				25B7758C1709A65BCF38F02D /* GemmaModelFileVerifier.swift in Sources */,
+				654BFA560F0DA86D92005C0F /* GemmaModelHTTPTransport.swift in Sources */,
+				CE35FB7FC9CCA38404369C40 /* GemmaPhotoRuntime.swift in Sources */,
+				DE4CF5347F4496DF8C48AB98 /* GlassesH264Decoder.swift in Sources */,
+				26D2C2FC0DC9A5EA2F885A0F /* GlassesHotspot.swift in Sources */,
+				BC3027488DF12258EE880D6D /* GlassesLiveAudio.swift in Sources */,
+				A881CC7AD38794E57937FC4F /* GlassesRTSPReceiver.swift in Sources */,
+				6C5F35ABE03DB6E3FD5C16C4 /* LiveCPUBitmap.swift in Sources */,
+				16242BAA6875D3CF6C59B87A /* LivePrivacyProcessor.swift in Sources */,
+				F65AE2F244559AD6C52763E7 /* LiveRTMPSPublisher.swift in Sources */,
+				9A448C7201CC490BC0C7097C /* LocalPhotoProcessor.swift in Sources */,
+				CF4BF31AF567288BDE355127 /* PhoneAlarmKitPort.swift in Sources */,
+				21CA3016833EE1A6D7E01319 /* PhoneCamera.swift in Sources */,
+				84FF180BD52E2770C7F098AE /* PhoneConversationAudio.swift in Sources */,
+				711B3216C5DCC18F97DCF6F5 /* PhoneMeetingAudio.swift in Sources */,
+				6C875548FF65BF62D32FC139 /* PhonePhotoLibrary.swift in Sources */,
+				1107FCFBD75B8E39E30C43EA /* PhoneVisualImage.swift in Sources */,
+				878BA293974F32F52148C72D /* PhoneVoiceMemoAudio.swift in Sources */,
+				ACFCDDB13FE706138FE39627 /* TranslationAudioSession.swift in Sources */,
+				9D1E861713782A78C37E01A9 /* TranslationNoticeAssets.swift in Sources */,
+				8B8F2013959C9F210DCBCAC4 /* TranslationPCMPlayer.swift in Sources */,
+				BC394A2D748AD4BD7C2D8FB0 /* TranslationRoutePicker.swift in Sources */,
+				5C77BDBD13FE7A434273DC38 /* VendorCaptureRelay.swift in Sources */,
+				51DA17AE003CB16062043AD5 /* VendorPCMRelay.swift in Sources */,
+				9D6A0B34BF26A8750AD21B3A /* VendorVisualPhotoRelay.swift in Sources */,
+				DA77C060D9BA396053E04AB6 /* VoiceMemoSaveWindow.swift in Sources */,
+				97CFD326BE65A3BAC2B1CF98 /* WeatherPrefetchBackground.swift in Sources */,
+				2735430C0F2386D9259647B8 /* RootView.swift in Sources */,
+				CB76979098962E2C0CA4B0E9 /* HomeView.swift in Sources */,
+				67D7DE266503DD99514FBB30 /* ConversationBubbles.swift in Sources */,
+				6C920B02373A9B22A8CC6FE8 /* PrimaryTabBar.swift in Sources */,
+				5FD872F43F031D08E78BF7F9 /* ConversationView.swift in Sources */,
+				10DC811E068B057BDDEDA9D0 /* ConversationSettingsViews.swift in Sources */,
+				F9AB1B160304C3ABE41145EB /* SettingsView.swift in Sources */,
+				7D892E4801C126C3F69B1541 /* AccountWithdrawalView.swift in Sources */,
+				2427BDC2A45378224D73CCEC /* CustomerSettingsSections.swift in Sources */,
+				F10CAF8E1C011A0C1ECD4ED4 /* FirebaseLibrarySyncCard.swift in Sources */,
+				94A7B294CD8D23EA95A04393 /* AIAccessBroker.swift in Sources */,
+				3AA053D45F34B59A857D0DBA /* CaptureLibrary.swift in Sources */,
+				515C24BCF7BB2F206DBB4537 /* ConversationButtonUpload.swift in Sources */,
+				90CBF7BBD409BBA76A622887 /* DeviceConfirmationModel.swift in Sources */,
+				D18028C59FC2282E063544B4 /* GemmaModelCatalog.swift in Sources */,
+				3D881D4C9FBD5753BAA8B509 /* GemmaModelController.swift in Sources */,
+				2A3C497D37E9EFEBE520D759 /* GemmaModelManaging.swift in Sources */,
+				F524FC6EAB95D868C8020145 /* GemmaModelStore.swift in Sources */,
+				AD5D46B1C84615B15565DED3 /* GlassesLiveConnection.swift in Sources */,
+				A8AEE3515F47D29851ACAC24 /* GlassesLiveVideoSource.swift in Sources */,
+				49763CFB02F13CDEE8B9BACE /* GlassesMediaConnection.swift in Sources */,
+				5FC5048ED835D2CF732E1CC9 /* GlassesMediaHTTP.swift in Sources */,
+				F3FF8AE4EDD52A5C8B2ABFC2 /* GlassesProtectedLiveSource.swift in Sources */,
+				D0D869BD67BCA07C5DFFD36F /* KakaoLandmarkClient.swift in Sources */,
+				78032C13F8BB2F644B4E1338 /* KakaoMapSettings.swift in Sources */,
+				CD7C6E4B3FBD7E66A0AD4200 /* KakaoPlaceSearch.swift in Sources */,
+				44015837E57E4AC242ED095C /* KakaoStaticMapClient.swift in Sources */,
+				4B4190BE9FD2A63F73C57BDC /* LiveBroadcastModel.swift in Sources */,
+				0BDCA1F2587EACE25CCD5125 /* LiveStreamSettings.swift in Sources */,
+				967E3B8A3AEE3E3F3903AE0D /* LiveTranslationModel.swift in Sources */,
+				35ECE52CEE250A98CA03DFB6 /* LiveTranslationSocket.swift in Sources */,
+				F885ED16FD55C60EF81C3C3B /* LiveVoiceConversation.swift in Sources */,
+				A25000000000000000000012 /* PersonalWakeStandby.swift in Sources */,
+				F197324FC30666A0F11F4D12 /* M08LiveEndpoint.swift in Sources */,
+				4D388391822D11366DDE8909 /* MeetingRecorderModel.swift in Sources */,
+				BEEC26B2DEB1C4875F1744C9 /* NavigationLocation.swift in Sources */,
+				4617E0A1D94FF36A80E16404 /* MetNorwayWeatherClient.swift in Sources */,
+				024FEF9A54F5C00C8F2B210C /* PersonalMemoCrypto.swift in Sources */,
+				FC0CA035F7C52E4BD20802F1 /* PhoneClockScheduler.swift in Sources */,
+				7C1E5A02D3B84F6A9E0C1B22 /* ClockLedger.swift in Sources */,
+				8F3C7163FA6B79EDF1FDD90C /* PhoneCommunicationAnchor.swift in Sources */,
+				6FABFF5D8ED933A0581AF12A /* PhoneCommunicationUI.swift in Sources */,
+				A4DBFCA0EC5EF239BE1F298D /* PhoneContactPermissionSettings.swift in Sources */,
+				D9E27A48D98585197E111788 /* AppPermissionCenter.swift in Sources */,
+				EE1750427687C1BA4DF410B8 /* PhoneContactSearch.swift in Sources */,
+				8F40AD59C19395D253624518 /* PhoneContextBootstrapController.swift in Sources */,
+				9D8136D0FE3C94B0C37C9DB4 /* PhoneContextCrypto.swift in Sources */,
+				4196CCFC7EAF42ED4E0D57BE /* PhoneContextDataReader.swift in Sources */,
+				BDC3FE1126AA6C4949AE977E /* PhoneConversationWalking.swift in Sources */,
+				596A9196CD23F49E61904B16 /* PhoneCorpusSearchTransport.swift in Sources */,
+				8063490555106236E78580E1 /* PhoneCurrentLocation.swift in Sources */,
+				98FDB74A2C3A985444691FDD /* PhoneGithubPublicTransport.swift in Sources */,
+				2956221186C1CEF1C7A436BA /* PhoneHermesCredentials.swift in Sources */,
+				BDE31B4B65B0FFBD60C12108 /* PhoneHermesPersonalization.swift in Sources */,
+				F0198A14A22D490BAF0DE12B /* PhoneUserProfileStore.swift in Sources */,
+				136687E59374FEE1921F863D /* PhoneHermesTransport.swift in Sources */,
+				6ADF2053B663432D0064A2F1 /* PhoneInspectView.swift in Sources */,
+				55214499EACCAAB89529AC29 /* PhoneKakaoEvidenceTransport.swift in Sources */,
+				5550A1AD10A2A50145A98E99 /* PhoneLocationSettings.swift in Sources */,
+				F7EB25C27944527AC7875439 /* PhoneLocationState.swift in Sources */,
+				F92CB4D1BF5ABFC8FC8EAA1C /* PhoneMainPublicSearch.swift in Sources */,
+				AB484C718F57077B9FF8F389 /* PhonePerplexityConsent.swift in Sources */,
+				589924F7E5C69B49C27B9E6B /* PhonePerplexitySearchTransport.swift in Sources */,
+				8BBC6D00FB98FC005485947B /* PhonePersonalizationConsent.swift in Sources */,
+				9C48F3CC5D38205452D199F3 /* PhonePublicResearch.swift in Sources */,
+				C2E38FE100A7B3FFA0F08E8F /* PhonePublicSourcePageTransport.swift in Sources */,
+				700E364FFC3130843E8D342F /* PhoneSearchLocation.swift in Sources */,
+				768DFB2B5B71D7CBDF7B5E92 /* PhoneSupportDiagnostics.swift in Sources */,
+				D5DE9E550F904B24DD088A97 /* PhoneTodaySchedule.swift in Sources */,
+				CFC63BB3D6D77B08831F3749 /* PhoneToolWriteConsent.swift in Sources */,
+				E78E2B46F61AA0C747722DEC /* PhoneVisualAnalysis.swift in Sources */,
+				4D68C47524284F522B36232D /* PhoneWeatherCityAlias.swift in Sources */,
+				5B2783AF39108736FE352563 /* PhoneWeatherLastLocation.swift in Sources */,
+				A863290F984CF394CCAB9AD6 /* PhoneWeatherLocation.swift in Sources */,
+				FBD8078AF822337DA836FF9D /* PhoneWeatherPrefetch.swift in Sources */,
+				A2666AED0E2B71A11DE2CEE7 /* PhoneWeatherService.swift in Sources */,
+				51DA13340F8BDA1B87F041BC /* PhoneWeatherWebSearch.swift in Sources */,
+				75AC478887C611EA37422F76 /* PhotoResultSpeech.swift in Sources */,
+				7A0C759BCD0171017CE5F67C /* SilentMeetingClient.swift in Sources */,
+				2314F293922C168308ACAEB9 /* VoiceMemoRecorderModel.swift in Sources */,
+				6A127B72C782A9DE83A4EBA2 /* WalkingLocation.swift in Sources */,
+				B69462D77CC49AC814AF368C /* WalkingNotifications.swift in Sources */,
+				89766669888C770610063810 /* WalkingSpeech.swift in Sources */,
+				6CE29F9B11252056C9B2BE7B /* TanosiApp.swift in Sources */,
+				B4A29B620019A91F1BFC1761 /* VendorGlassesDriver.swift in Sources */,
+				FAF24589F660EB3966F09021 /* TanosiAlarmMetadata.swift in Sources */,
+				9667E7A736006AAB1419BA07 /* TanosiClockIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5501652F8D935354CE53261F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E6215C8A969A08E6997A3C46 /* TanosiClockWidget */;
+			targetProxy = B63A0EC8C30436FCDF2ACF00 /* PBXContainerItemProxy */;
+		};
+		B138B6F6ED0BDA678BE7B8E0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E6215C8A969A08E6997A3C46 /* TanosiClockWidget */;
+			targetProxy = 2ED782504ECCB99B98C2575B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		090187E3CC6D7B9E5BAF26E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = EBC57FA71F483CD659AB727A /* Config/Device-Debug.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P87KMS42KY;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.8;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		35B1014F135DE9B45529B733 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_TESTABILITY = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		488864B3D19480A82F7F1786 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		50BE7A882ED1A440E1DFDD3E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6280E40656CCF01BD4D28240 /* Config/Base.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				DEVELOPMENT_TEAM = P87KMS42KY;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClockWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3.8;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TANOSI_APP_BUNDLE_IDENTIFIER).widget";
+				PRODUCT_NAME = TanosiClockWidget;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Release;
+		};
+		5A04BF8EB63688047836CB33 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6280E40656CCF01BD4D28240 /* Config/Base.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				DEVELOPMENT_TEAM = P87KMS42KY;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ClockWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3.8;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TANOSI_APP_BUNDLE_IDENTIFIER).widget";
+				PRODUCT_NAME = TanosiClockWidget;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+			};
+			name = Debug;
+		};
+		93ED7A22422A06B5E8E06C0A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 347C8724509F359489F24122 /* Config/Device-Release.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P87KMS42KY;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.8;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		952548237D7F645F11D1E7B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6280E40656CCF01BD4D28240 /* Config/Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Tanosi.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P87KMS42KY;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.8;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E2D3A31BEAA1368FC62DA77A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6280E40656CCF01BD4D28240 /* Config/Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Tanosi.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P87KMS42KY;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3.8;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4A807E8A027297B0B93701FB /* Build configuration list for PBXNativeTarget "Tanosi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				952548237D7F645F11D1E7B6 /* Debug */,
+				E2D3A31BEAA1368FC62DA77A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A499A2ACE49404A378612BC0 /* Build configuration list for PBXNativeTarget "TanosiClockWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A04BF8EB63688047836CB33 /* Debug */,
+				50BE7A882ED1A440E1DFDD3E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC8805593F679FB68AC5868E /* Build configuration list for PBXNativeTarget "TanosiDevice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				090187E3CC6D7B9E5BAF26E3 /* Debug */,
+				93ED7A22422A06B5E8E06C0A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B4E10CAA9C5E22150B71559C /* Build configuration list for PBXProject "Tanosi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				488864B3D19480A82F7F1786 /* Debug */,
+				35B1014F135DE9B45529B733 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		BC4A71180870F7945155FBB0 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1B685E7E52BC128626115828 /* XCRemoteSwiftPackageReference "HaishinKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/HaishinKit/HaishinKit.swift";
+			requirement = {
+				kind = exactVersion;
+				version = 2.2.5;
+			};
+		};
+		5A2D8AF26EDAE800C34E42BC /* XCRemoteSwiftPackageReference "Logboard" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/shogo4405/Logboard.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.6.0;
+			};
+		};
+		A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.0;
+			};
+		};
+		B12400000000000000000004 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.0.0;
+			};
+		};
+		B23500000000000000000041 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 11.2.0;
+			};
+		};
+		B6129996805A7662DB45650A /* XCRemoteSwiftPackageReference "LiteRT-LM" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google-ai-edge/LiteRT-LM";
+			requirement = {
+				kind = exactVersion;
+				version = 0.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1E6E3D52FC25402D7A8173E2 /* HaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1B685E7E52BC128626115828 /* XCRemoteSwiftPackageReference "HaishinKit" */;
+			productName = HaishinKit;
+		};
+		25656BACA4B68EF3D1C7E449 /* LiteRTLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B6129996805A7662DB45650A /* XCRemoteSwiftPackageReference "LiteRT-LM" */;
+			productName = LiteRTLM;
+		};
+		2A4E6812F5B496EA5F3FEDCF /* LiteRTLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B6129996805A7662DB45650A /* XCRemoteSwiftPackageReference "LiteRT-LM" */;
+			productName = LiteRTLM;
+		};
+		2EFA6C362837E00332AB21CC /* RTMPHaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1B685E7E52BC128626115828 /* XCRemoteSwiftPackageReference "HaishinKit" */;
+			productName = RTMPHaishinKit;
+		};
+		3FC6AFF3326927006CED1DB8 /* Logboard */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A2D8AF26EDAE800C34E42BC /* XCRemoteSwiftPackageReference "Logboard" */;
+			productName = Logboard;
+		};
+		70CC07C7AFF36987C87F8CED /* TanosiCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BC4A71180870F7945155FBB0 /* XCLocalSwiftPackageReference "." */;
+			productName = TanosiCore;
+		};
+		84CC0E1A829567450F9435AD /* RTMPHaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1B685E7E52BC128626115828 /* XCRemoteSwiftPackageReference "HaishinKit" */;
+			productName = RTMPHaishinKit;
+		};
+		A10000000000000000000021 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		A10000000000000000000022 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		A10000000000000000000023 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		A10000000000000000000024 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		A10000000000000000000025 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		A10000000000000000000026 /* FirebaseFunctions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFunctions;
+		};
+		B12400000000000000000003 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B12400000000000000000004 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		B1811229118A4EE32C922D07 /* Logboard */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A2D8AF26EDAE800C34E42BC /* XCRemoteSwiftPackageReference "Logboard" */;
+			productName = Logboard;
+		};
+		B23500000000000000000031 /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B23500000000000000000041 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
+		EAC3ACAB7299225B3C785E98 /* HaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1B685E7E52BC128626115828 /* XCRemoteSwiftPackageReference "HaishinKit" */;
+			productName = HaishinKit;
+		};
+		F5AE27228AC34400DE4A3768 /* TanosiCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BC4A71180870F7945155FBB0 /* XCLocalSwiftPackageReference "." */;
+			productName = TanosiCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}

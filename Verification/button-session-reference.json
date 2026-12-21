@@ -1,0 +1,78 @@
+{
+  "recordedAtUTC": "2026-10-09T13:09:28.314612+00:00",
+  "voiceAppMockTests": 89,
+  "additionalVoiceMockTests": 10,
+  "uploadMockTests": 14,
+  "failures": 0,
+  "mainSessionConsumerConnected": true,
+  "hardwareButtonConnected": false,
+  "SDKUtteranceCompletionVerified": false,
+  "nativeRuntimeVerified": false,
+  "liveWSSVerified": false,
+  "packagedVoiceEnabled": false,
+  "completedInputOwnerRequired": true,
+  "ordinaryCaptureHeldUntilUpload": true,
+  "preparingAfterCompletedInput": true,
+  "buttonGreetingSuppressed": true,
+  "nativeControlAndPCMSendsSerialized": true,
+  "earlyResponseAwaitsCaptureHandoff": true,
+  "lateSendRetirementRetainsLease": true,
+  "requiresFreshSentPCMAndVAD": true,
+  "oldOwnerRejected": true,
+  "duplicateSubmissionRejected": true,
+  "scope": "Exact App source under Windows mocked transport/audio. Internal completed-utterance consumer only; no physical SDK button collector or native Apple/server acceptance.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/ConversationButtonUpload.swift",
+      "sha256": "aa90e3c20b3236684a76b84a510d9c7bd1a56133191d4c27dd47ac9231b64d6c"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "912e225bc19a61eb706ae97d749a908fc8097f55e41c58d5b66f0c825fdfc023",
+        "8ddf5f9029d6a7ca66bdab0cee1332e922c15a6efbbb2d57987c4a7da231a9e3",
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "Verification/button-session-review/previous-source.diff",
+      "sha256": "3d19b7b01deece72577312b5d5446aea39a02ae9328e913278265a81f4b9492c"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "bd2858bc0bf2334075e2b621b17be0d2b9a1f52bc30b9084ac2a39b1b56750c9",
+        "bc1bb7c79733b0d0f66db10dd18ef1eaf2b81b4a5cde4b7905a9695c62e52901",
+        "549dccf77b6f6e5935d50386c6b58c2e9e6dd9a91454a3b93d404fdf25168feb",
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    }
+  ],
+  "review": [
+    "Main session interrupts the preceding answer, awaits native/audio/send retirement, and freezes an explicit button owner. Borrowed navigation release can start cleanup late, so beginButtonTurn waits cleanup again after that release.",
+    "Completed PCM is validated and retained by the uploader. Audio preparation and its notice finish before upload; ordinary greeting/capture and input watchdog are held. Actual socket send completion serializes controls and PCM. Successful upload plus ten silent packets precedes regular capture handoff.",
+    "Early response waits the upload/capture task. Provider admission requires current successfully sent PCM and fresh VAD. Stop cancels upload and socket; lease/new owner remain blocked until pending native send unwinds. Wrong owners and duplicate submissions are rejected.",
+    "Uploader preparing closure now throws, so attribution/preparation cancellation and timeout cannot silently continue to send. Its existing fourteen tests passed against the changed source.",
+    "Ten added actual main-loop tests passed with the original seventy-nine. Four frontend parses passed. Core sources unchanged and hash matched to the2164-test report. Hardware collector still absent; SDK stop alone does not establish a complete decoded utterance."
+  ],
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

@@ -1,0 +1,420 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Emitting module TanosiCore
+[4/33] Compiling TanosiCore CalendarEventRequest.swift
+[5/33] Compiling TanosiCore ConversationReadAccess.swift
+[6/33] Compiling TanosiCore ConversationTextInput.swift
+[7/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[8/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[9/33] Compiling TanosiCore GlassesVoiceWake.swift
+[10/33] Compiling TanosiCore LiveTranslationSession.swift
+[11/33] Compiling TanosiCore MainConversationCapture.swift
+[12/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[13/33] Compiling TanosiCore MainMemoTools.swift
+[14/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[15/33] Compiling TanosiCore MainParallelSearch.swift
+[16/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[17/33] Compiling TanosiCore MainSearchCoordinator.swift
+[18/33] Compiling TanosiCore MainSearchEvidence.swift
+[19/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[20/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[21/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[22/33] Compiling TanosiCore MainSearchObservation.swift
+[23/33] Compiling TanosiCore MainSearchPageReader.swift
+[24/33] Compiling TanosiCore MainSearchPolicy.swift
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/96] Compiling TanosiCore ConversationMemory.swift
+[58/96] Compiling TanosiCore ConversationToolRouter.swift
+[59/96] Compiling TanosiCore CorpusSearchClient.swift
+[60/96] Compiling TanosiCore HermesConversationSession.swift
+[61/96] Compiling TanosiCore HermesProtocol.swift
+[62/96] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/96] Compiling TanosiCore LiveTranslationRun.swift
+[64/96] Compiling TanosiCore MainCommunicationRouter.swift
+[65/96] Compiling TanosiCore MainContextTools.swift
+[66/96] Compiling TanosiCore MainCurrentLocation.swift
+[67/96] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/96] Compiling TanosiCore MainFeatureTools.swift
+[69/96] Compiling TanosiCore MainInspectViewTools.swift
+[70/96] Compiling TanosiCore MainLocationState.swift
+[71/96] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/96] Compiling TanosiCore MainNavigationTools.swift
+[73/96] Compiling TanosiCore MainPersonalizationTools.swift
+[74/96] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/96] Compiling TanosiCore MainPublicSearchTools.swift
+[76/96] Compiling TanosiCore MainToolFailureMessage.swift
+[77/96] Compiling TanosiCore MainWeatherTools.swift
+[78/96] Compiling TanosiCore MeetingJournal.swift
+[79/96] Compiling TanosiCore MeetingProtocol.swift
+[80/96] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/96] Compiling TanosiCore OmniToolExchange.swift
+[82/96] Compiling TanosiCore PublicResearchProtocol.swift
+[83/96] Compiling TanosiCore PublicSearchEvidence.swift
+[84/96] Compiling TanosiCore ServiceContract.swift
+[85/96] Compiling TanosiCore VisualAnalysisProtocol.swift
+[86/96] Compiling TanosiCore Weather.swift
+[87/96] Compiling TanosiCore WeatherConversationContext.swift
+[88/97] Wrapping AST for TanosiCore for debugging
+[90/99] Emitting module CorpusHTTPHarness
+[91/99] Compiling CorpusHTTPHarness PhoneCorpusSearchTransport.swift
+[93/101] Emitting module CorpusHTTPTests
+[94/101] Compiling CorpusHTTPTests Tests.swift
+[95/97] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\.build\x86_64-unknown-windows-msvc\debug\CorpusHTTPCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC49testAbsoluteDeadlineTerminatesBlockedPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC49testAbsoluteDeadlineTerminatesBlockedPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC52testAccessRequestFixedURLHeadersEmptyBodyAndNoBeareryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC52testAccessRequestFixedURLHeadersEmptyBodyAndNoBeareryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC51testCancellationBeforeAttachPreventsPhysicalRequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC51testCancellationBeforeAttachPreventsPhysicalRequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC45testCancellationTerminatesBlockedPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC45testCancellationTerminatesBlockedPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC49testDeclaredAndStreamedByteLimitsForBothEndpointsyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC49testDeclaredAndStreamedByteLimitsForBothEndpointsyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC056testExactClientAndHTTPAdapterPerformGrantSearchAdmissionF10ReuseLeaseyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC056testExactClientAndHTTPAdapterPerformGrantSearchAdmissionF10ReuseLeaseyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC61testExactClientAndHTTPAdapterRenewOnlyAfterUnauthorizedSearchyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC61testExactClientAndHTTPAdapterRenewOnlyAfterUnauthorizedSearchyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC48testFailureStatusesDiscardServerBodyWithoutRetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC48testFailureStatusesDiscardServerBodyWithoutRetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC38testNetworkErrorsDoNotExposeRawMessageyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC38testNetworkErrorsDoNotExposeRawMessageyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC52testRedirectDelegateNeverForwardsCredentialToNewHostyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC49testSearchRequestOnlyHasPublicBodyAndScopedBeareryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC49testSearchRequestOnlyHasPublicBodyAndScopedBeareryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC46testWrongMIMEURLOrMissingResponseCannotSucceedyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAAC46testWrongMIMEURLOrMissingResponseCannotSucceedyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\CorpusHTTPTests.swift.o: locally defined symbol imported: $s15CorpusHTTPTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s37CorpusHTTPCheckPackageDiscoveredTests05__alldE0Say6XCTest0G4CaseCm04testH5Class_SaySS_yAEKctG0fE0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore18CorpusHTTPResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore17CorpusHTTPRequestV3url20FoundationEssentials3URLVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore17CorpusHTTPRequestV20maximumResponseBytesSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore18CorpusHTTPResponseV6status4bodyACSi_20FoundationEssentials4DataVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore18CorpusHTTPResponseVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore21CorpusSearchTransportMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20CorpusSearchContractO13nodeMITNoticeSSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchContract.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17CorpusHTTPRequestV8endpoint4body6bearerA2C8EndpointO_20FoundationEssentials4DataVSSSgtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness05PhoneA15SearchTransportV13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness05PhoneA15SearchTransportV4posty10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness05PhoneA15SearchTransportV4posty10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20CorpusSearchContractO7baseURLSSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchContract.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness0A9HTTPQueryC13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness0A9HTTPQueryC10urlSession_4task26willPerformHTTPRedirection10newRequest17completionHandlery20FoundationNetworking10URLSessionC_AI0P4TaskCAI15HTTPURLResponseCAI10URLRequestVyAQSgctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18CorpusHTTPResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness0A9HTTPQueryC6finishyys6ResultOy10TanosiCore0A12HTTPResponseVs5Error_pGF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness0A9HTTPQueryC3runy10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness0A9HTTPQueryC3runy10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness05PhoneA15SearchTransportVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18CorpusSearchClientC7baseURL9transport3now18timeoutNanosecondsACSS_AA0cD9Transport_ps5Int64VyYbcs6UInt64VtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17CorpusHTTPHarness05PhoneA15SearchTransportV10TanosiCore0adE0AAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPHarness.build\\PhoneCorpusSearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\CorpusHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17CorpusHTTPRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\corpus-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CorpusSearchClient.swift.o) [LNK4217]
+[96/97] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\corpus-http-check\.build\x86_64-unknown-windows-msvc\debug\CorpusHTTPCheckPackageTests.xctest
+Build complete! (65.10s)
+Test Suite 'All tests' started at 2026-10-09 20:37:53.420
+Test Suite 'debug.xctest' started at 2026-10-09 20:37:53.422
+Test Suite 'CorpusHTTPTests' started at 2026-10-09 20:37:53.422
+Test Case 'CorpusHTTPTests.testAbsoluteDeadlineTerminatesBlockedPhysicalLoad' started at 2026-10-09 20:37:53.422
+Test Case 'CorpusHTTPTests.testAbsoluteDeadlineTerminatesBlockedPhysicalLoad' passed (2.01 seconds)
+Test Case 'CorpusHTTPTests.testAccessRequestFixedURLHeadersEmptyBodyAndNoBearer' started at 2026-10-09 20:37:55.432
+Test Case 'CorpusHTTPTests.testAccessRequestFixedURLHeadersEmptyBodyAndNoBearer' passed (0.002 seconds)
+Test Case 'CorpusHTTPTests.testCancellationBeforeAttachPreventsPhysicalRequest' started at 2026-10-09 20:37:55.434
+Test Case 'CorpusHTTPTests.testCancellationBeforeAttachPreventsPhysicalRequest' passed (0.0 seconds)
+Test Case 'CorpusHTTPTests.testCancellationTerminatesBlockedPhysicalLoad' started at 2026-10-09 20:37:55.434
+Test Case 'CorpusHTTPTests.testCancellationTerminatesBlockedPhysicalLoad' passed (0.039 seconds)
+Test Case 'CorpusHTTPTests.testDeclaredAndStreamedByteLimitsForBothEndpoints' started at 2026-10-09 20:37:55.474
+Test Case 'CorpusHTTPTests.testDeclaredAndStreamedByteLimitsForBothEndpoints' passed (0.007 seconds)
+Test Case 'CorpusHTTPTests.testExactClientAndHTTPAdapterPerformGrantSearchAdmissionAndReuseLease' started at 2026-10-09 20:37:55.481
+Test Case 'CorpusHTTPTests.testExactClientAndHTTPAdapterPerformGrantSearchAdmissionAndReuseLease' passed (0.015 seconds)
+Test Case 'CorpusHTTPTests.testExactClientAndHTTPAdapterRenewOnlyAfterUnauthorizedSearch' started at 2026-10-09 20:37:55.496
+Test Case 'CorpusHTTPTests.testExactClientAndHTTPAdapterRenewOnlyAfterUnauthorizedSearch' passed (0.007 seconds)
+Test Case 'CorpusHTTPTests.testFailureStatusesDiscardServerBodyWithoutRetry' started at 2026-10-09 20:37:55.503
+Test Case 'CorpusHTTPTests.testFailureStatusesDiscardServerBodyWithoutRetry' passed (0.002 seconds)
+Test Case 'CorpusHTTPTests.testNetworkErrorsDoNotExposeRawMessage' started at 2026-10-09 20:37:55.505
+Test Case 'CorpusHTTPTests.testNetworkErrorsDoNotExposeRawMessage' passed (0.001 seconds)
+Test Case 'CorpusHTTPTests.testRedirectDelegateNeverForwardsCredentialToNewHost' started at 2026-10-09 20:37:55.506
+Test Case 'CorpusHTTPTests.testRedirectDelegateNeverForwardsCredentialToNewHost' passed (0.001 seconds)
+Test Case 'CorpusHTTPTests.testSearchRequestOnlyHasPublicBodyAndScopedBearer' started at 2026-10-09 20:37:55.506
+Test Case 'CorpusHTTPTests.testSearchRequestOnlyHasPublicBodyAndScopedBearer' passed (0.001 seconds)
+Test Case 'CorpusHTTPTests.testWrongMIMEURLOrMissingResponseCannotSucceed' started at 2026-10-09 20:37:55.508
+Test Case 'CorpusHTTPTests.testWrongMIMEURLOrMissingResponseCannotSucceed' passed (0.002 seconds)
+Test Suite 'CorpusHTTPTests' passed at 2026-10-09 20:37:55.509
+	 Executed 12 tests, with 0 failures (0 unexpected) in 2.087 (2.087) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:37:55.510
+	 Executed 12 tests, with 0 failures (0 unexpected) in 2.087 (2.087) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:37:55.510
+	 Executed 12 tests, with 0 failures (0 unexpected) in 2.087 (2.087) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

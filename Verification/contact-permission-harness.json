@@ -1,0 +1,29 @@
+{
+  "recordedAtUTC": "2026-10-09T20:35:30.970215+00:00",
+  "testsExecuted": 14,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact PhoneContactPermissionSettings with explicit UIKit, Contacts and Combine mocks. Fourteen cases cover read-only status, full versus limited access, explicit undecided-only request, arbitrary-queue callback, duplicate taps, denial/error, inactive alert, background, timeout, cancellation and stale owner. Contact fetch and call/message APIs deliberately absent. Native Apple type checking, contacts prompt, SwiftUI rendering and device execution remain unverified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneContactPermissionSettings.swift",
+      "sha256": "7d614a42d72474e4e0535c9a3140959914f9860cd5fc212de2431fd07a26f8f4"
+    },
+    {
+      "path": "Verification/contact-permission-harness/UIKit.swift",
+      "sha256": "b4e5b42dd0bb0c4cef9b9cd8044c053aea3fcd04882171f287f65c16b45157d6"
+    },
+    {
+      "path": "Verification/contact-permission-harness/Combine.swift",
+      "sha256": "1410662c57cd730d61c5fe3e0a3e421970c2d2dccc7b57b979ee80fd3bde4828"
+    },
+    {
+      "path": "Verification/contact-permission-harness/Contacts.swift",
+      "sha256": "8e4ec382e7637a40f1dc19081a1cfacd7fc3cfedbf9ba2653617e0e990e2d359"
+    },
+    {
+      "path": "Verification/contact-permission-harness/Tests.swift",
+      "sha256": "6ea3acb0bdfc7161ea57f6f526e2c6d30edeb1bc7f8cf381f332de909f4e0190"
+    }
+  ]
+}

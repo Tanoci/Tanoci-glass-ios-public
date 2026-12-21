@@ -1,0 +1,65 @@
+{
+  "recordedAtUTC": "2026-10-07T12:26:37.635027+00:00",
+  "coreTests": 24,
+  "coreFailures": 0,
+  "corpusAdmissionImplemented": true,
+  "corpusQueryRelevanceImplemented": true,
+  "leaseContractImplemented": true,
+  "nodeNoticeMatchesAndroid": true,
+  "transportImplemented": true,
+  "leaseClientImplemented": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveCorpusVerified": false,
+  "scope": "Exact Core admission/relevance/lease parsing on Windows, compared with Android source and fixtures. This does not execute an HTTP request, acquire a real lease, implement the client retry/deadline lifecycle, connect public_search or revalidate current external license terms.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/CorpusSearchContract.swift",
+      "sha256": "040cfcbc9136a677d7ad265d04121c9cae5c4ac5c3d6c5f0ac9090b18f30ad80"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusQueryRelevance.swift",
+      "sha256": "52603da9934cb390834776fd0457d5e150000ced64e0d89881f9b4cebea5a4ae"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/CorpusSearchContractTests.swift",
+      "sha256": "e48ada6d0d305991c3d67bc2044b8767b7a72e11fb0fb0954395acb5d0077cd6"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusSearchClient.kt",
+      "sha256": "1794cc7faff57e3b28e44a27885866d98d8c7d19127cd5f52ffe5f618c9205f0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusQueryRelevance.kt",
+      "sha256": "94fe23be854f5226305941e44f36647a95c28f05a2686809433a0f7e359c0a83"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/HermesProtocol.kt",
+      "sha256": "64f4a4cc5cef2c4bd1bffddacd37638b7340b0bb9c5385580ac26a11fcba6d07"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/ReviewedPublicSources.kt",
+      "sha256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/CorpusSearchClientTest.kt",
+      "sha256": "2383e4990fc4d9f6fffa6f58775ff4f7c2c3b47c6ed5ec6ee3c579f913acb4a6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/CorpusQueryRelevanceTest.kt",
+      "sha256": "4c336d654df19d70464d5486fec9730f5c301351922277d2832b9b83e9dfc2f4"
+    }
+  ],
+  "differences": [
+    "Preserve excerpt metadata line boundaries so artwork artistDisplayName does not swallow subsequent objectDate/medium fields before relevance checking.",
+    "Reject invalid or extreme injected clocks and use overflow-safe lifetime comparisons."
+  ],
+  "remaining": [
+    "Client lifecycle and HTTP source are now separately verified with 16 Core and 12 Windows URLProtocol tests; see corpus-client-reference.json. Customer tool composition and actual Apple/live HTTP validation remain pending.",
+    "Search coordinator and providers, public_search customer tool, confirmed history/playback guard integration and weather fallback.",
+    "Actual Apple build/runtime, broker/corpus entitlement/network, iPhone/glasses and rendered Android parity verification."
+  ],
+  "clientVerification": "corpus-client-reference.json"
+}

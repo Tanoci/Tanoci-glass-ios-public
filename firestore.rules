@@ -1,0 +1,188 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && !exists(/databases/$(database)/documents/accountDeletionLocks/$(userId));
+    }
+
+    function validEncryptedPayload() {
+      return request.resource.data.payload is bytes
+        && request.resource.data.payload.size() <= 950000
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Temporary compatibility for app versions that still write schemaVersion 2.
+    function validLegacyRecord() {
+      return request.resource.data.keys().hasAll(['title', 'transcript', 'summary', 'kind', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['title', 'transcript', 'summary', 'kind', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.transcript is string
+        && request.resource.data.transcript.size() <= 100000
+        && request.resource.data.summary is string
+        && request.resource.data.summary.size() <= 50000
+        && request.resource.data.kind in ['meeting', 'aiConversation', 'voiceMemo', 'photo']
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.schemaVersion == 2;
+    }
+
+    function validLegacyPhoto() {
+      return request.resource.data.keys().hasAll(['recognizedText', 'sha256', 'byteCount', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['recognizedText', 'sha256', 'byteCount', 'analysisQuestion', 'analysisText', 'analysisMethod', 'analysisOffersTodayCalendar', 'analyzedAt', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.recognizedText is string
+        && request.resource.data.recognizedText.size() <= 50000
+        && request.resource.data.sha256 is string
+        && request.resource.data.sha256.matches('^[a-f0-9]{64}$')
+        && request.resource.data.byteCount is int
+        && request.resource.data.byteCount > 0
+        && request.resource.data.byteCount <= 20971520
+        && (!request.resource.data.keys().hasAny(['analysisQuestion', 'analysisText', 'analysisMethod', 'analysisOffersTodayCalendar', 'analyzedAt'])
+          || (request.resource.data.keys().hasAll(['analysisQuestion', 'analysisText', 'analysisMethod', 'analysisOffersTodayCalendar', 'analyzedAt'])
+            && request.resource.data.analysisQuestion is string
+            && request.resource.data.analysisQuestion.size() <= 2000
+            && request.resource.data.analysisText is string
+            && request.resource.data.analysisText.size() <= 32768
+            && request.resource.data.analysisMethod in ['recognizedText', 'onDeviceImage']
+            && request.resource.data.analysisOffersTodayCalendar is bool
+            && request.resource.data.analyzedAt is timestamp))
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.schemaVersion == 2;
+    }
+
+    match /users/{userId}/encryptionKeys/{keyVersion} {
+      allow get: if owner(userId) && keyVersion == 'v1';
+      allow list: if false;
+      allow create: if owner(userId) && keyVersion == 'v1'
+        && request.resource.data.keys().hasOnly(['fingerprint', 'schemaVersion', 'createdAt'])
+        && request.resource.data.fingerprint is string
+        && request.resource.data.fingerprint.matches('^[a-f0-9]{64}$')
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId}/records/{recordId} {
+      allow get: if owner(userId);
+      allow list: if owner(userId) && request.query.limit <= 50;
+      allow create, update: if owner(userId)
+        && ((request.resource.data.keys().hasAll(['payload', 'kind', 'createdAt', 'updatedAt', 'schemaVersion'])
+          && request.resource.data.keys().hasOnly(['payload', 'kind', 'createdAt', 'updatedAt', 'schemaVersion'])
+          && validEncryptedPayload()
+          && request.resource.data.kind in ['meeting', 'aiConversation', 'voiceMemo', 'photo']
+          && request.resource.data.schemaVersion == 3)
+          || validLegacyRecord());
+      allow delete: if owner(userId);
+    }
+
+    match /users/{userId}/translationHistory/{historyId} {
+      allow get: if owner(userId);
+      allow list: if owner(userId) && request.query.limit <= 100;
+      allow create, update: if owner(userId)
+        && request.resource.data.keys().hasAll(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.payload is bytes
+        && request.resource.data.payload.size() <= 900000
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.schemaVersion == 1;
+      allow delete: if owner(userId);
+    }
+
+    match /users/{userId}/liveSettings/{settingId} {
+      allow get: if owner(userId) && settingId == 'youtube';
+      allow create, update: if owner(userId) && settingId == 'youtube'
+        && request.resource.data.keys().hasAll(['payload', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['payload', 'schemaVersion'])
+        && request.resource.data.payload is bytes
+        && request.resource.data.payload.size() <= 4096
+        && request.resource.data.schemaVersion == 1;
+      allow delete: if owner(userId) && settingId == 'youtube';
+    }
+
+    match /users/{userId}/photos/{photoId} {
+      allow get: if owner(userId);
+      allow list: if owner(userId) && request.query.limit <= 50;
+      allow create, update: if owner(userId)
+        && ((request.resource.data.keys().hasAll(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+          && request.resource.data.keys().hasOnly(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+          && validEncryptedPayload()
+          && request.resource.data.schemaVersion == 3)
+          || validLegacyPhoto());
+      allow delete: if owner(userId);
+    }
+
+    match /users/{userId}/accountState/{stateId} {
+      allow get: if owner(userId) && stateId == 'main';
+      allow list: if false;
+      allow create, update: if owner(userId) && stateId == 'main'
+        && request.resource.data.keys().hasAll(['payload', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['payload', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.payload is bytes
+        && request.resource.data.payload.size() <= 950000
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.schemaVersion == 1;
+      allow delete: if owner(userId);
+    }
+
+    match /users/{userId}/captures/{captureId} {
+      allow get: if owner(userId);
+      allow list: if owner(userId) && request.query.limit <= 50;
+      allow create, update: if owner(userId)
+        && request.resource.data.keys().hasAll(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+        && validEncryptedPayload()
+        && request.resource.data.schemaVersion == 3;
+      allow delete: if owner(userId);
+    }
+
+    match /users/{userId}/personalMemos/{memoId} {
+      allow get: if owner(userId);
+      allow list: if owner(userId) && request.query.limit <= 50;
+      allow create, update: if owner(userId)
+        && ((request.resource.data.keys().hasAll(['payload', 'createdAt', 'updatedAt', 'syncedAt', 'schemaVersion'])
+          && request.resource.data.keys().hasOnly(['payload', 'createdAt', 'updatedAt', 'syncedAt', 'schemaVersion'])
+          && request.resource.data.payload is bytes
+          && request.resource.data.payload.size() <= 950000
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.updatedAt is timestamp
+          && request.resource.data.updatedAt >= request.resource.data.createdAt
+          && request.resource.data.syncedAt == request.time
+          && request.resource.data.schemaVersion == 2)
+          || (request.resource.data.keys().hasAll(['text', 'createdAt', 'updatedAt', 'syncedAt', 'schemaVersion'])
+            && request.resource.data.keys().hasOnly(['text', 'createdAt', 'updatedAt', 'syncedAt', 'schemaVersion'])
+            && request.resource.data.text is string
+            && request.resource.data.text.size() > 0
+            && request.resource.data.text.size() <= 2000
+            && request.resource.data.createdAt is timestamp
+            && request.resource.data.updatedAt is timestamp
+            && request.resource.data.updatedAt >= request.resource.data.createdAt
+            && request.resource.data.syncedAt == request.time
+            && request.resource.data.schemaVersion == 1));
+      allow delete: if owner(userId);
+    }
+
+    match /users/{userId}/textRecords/{recordId} {
+      allow get: if owner(userId);
+      allow list: if owner(userId) && request.query.limit <= 20;
+      allow create, update: if owner(userId)
+        && ((request.resource.data.keys().hasAll(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+          && request.resource.data.keys().hasOnly(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+          && request.resource.data.payload is bytes
+          && request.resource.data.payload.size() <= 131072
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.schemaVersion == 1)
+          || (request.resource.data.keys().hasAll(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+            && request.resource.data.keys().hasOnly(['payload', 'createdAt', 'updatedAt', 'schemaVersion'])
+            && validEncryptedPayload()
+            && request.resource.data.schemaVersion == 3));
+      allow delete: if owner(userId);
+    }
+  }
+}

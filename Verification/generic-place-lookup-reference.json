@@ -1,0 +1,52 @@
+{
+  "recordedAtUTC": "2026-10-07T14:28:09.614794+00:00",
+  "coreTests": 22,
+  "coreFailures": 0,
+  "kakaoHTTPFixtureTests": 19,
+  "genericLocalContinuationImplemented": true,
+  "namedAnchorContinuationImplemented": true,
+  "sameScopeFallbackImplemented": true,
+  "alignedRegistrationRankingImplemented": true,
+  "ticketPublicationImplemented": true,
+  "actualBrokerContinuationFixtureVerified": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveKakaoVerified": false,
+  "documentCompositionImplemented": false,
+  "scope": "Android generic five-place continuation after restaurant routing: explicit named-anchor two-stage client, original preference fallback at the same scope, current-location origin, unscoped non-fact wording fallback, last-attempt failure semantics, immutable registration/source/text ranking and ticket publication. Twenty-two Core tests plus two real PhoneKakao URLProtocol integration fixtures, 19 HTTP total.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/KakaoGenericPlaceLookup.swift",
+      "sha256": "00fda4d5a688762f789906d4aaa6961f771d053b4d6ac62ea384bc0f326e6bbe"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoGenericPlaceLookupTests.swift",
+      "sha256": "7a400e492bdef16a68e9f4c1acf01cb19f175caeeaac7e66e3fc28c05ab33fb9"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RemoteChatClient.kt",
+      "sha256": "b8cafb0cc82f084251f22c5ef5a32f6eddb33858f3f7c439f329bba1427e326a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/WebSearchClient.kt",
+      "sha256": "56eb25680b7e50b502bccb827459c709b0e2c4e0cbc34061d7ec178f70431090"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicy.kt",
+      "sha256": "1e95722dd46aa93a9ff1c0167af9c93aedec36904d7a33a709158dc5a60a9bd7"
+    }
+  ],
+  "differences": [
+    "This is a place-domain continuation; the outer customer router must establish confirmed public place intent before calling it. General/review/overseas plans are explicitly returned for document composition and do not run local searches.",
+    "Unlike the Android legacy summary-only reorder, all related place/source/text bundles move together so ordinal selection cannot refer to a different registered place. Non-restaurant row positions are unchanged.",
+    "Missing broker connection stops immediately rather than trying a second spelling that cannot repair configuration. Other preferred-query failures can retry the original query exactly once.",
+    "lookupAttempts counts logical client invocations. A named-anchor invocation can issue two physical broker requests; physical request count is verified separately in URLProtocol fixtures.",
+    "A prior successful empty reply sets providerResponded but does not hide a subsequent provider error. The final failed attempt determines the typed error, matching the generic Android resultValue path."
+  ],
+  "remaining": [
+    "Customer public_search declaration and confirmed history/location/consent composition, source cards and narration guards, actual navigate_place handoff.",
+    "General document/review/overseas and Naver provider composition, native build, real broker/Kakao, rendered parity and physical acceptance."
+  ]
+}

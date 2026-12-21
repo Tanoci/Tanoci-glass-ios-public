@@ -1,0 +1,21 @@
+{
+  "recordedAtUTC": "2026-10-09T20:58:30.984931+00:00",
+  "path": "App/Info.plist",
+  "beforeSHA256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741",
+  "afterSHA256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d",
+  "changedKey": "UISupportedInterfaceOrientations~ipad",
+  "existingValuesUnchanged": true,
+  "updatedCurrentReferences": [
+    "background-search-reference.json",
+    "background-voice-reference.json",
+    "capture-album-reference.json",
+    "clock-reference.json",
+    "omni-tools-reference.json",
+    "permission-settings-reference.json",
+    "voice-memo-reference.json",
+    "weather-prefetch-reference.json"
+  ],
+  "nativeLayoutVerified": false,
+  "appleBuildRun": false,
+  "source": "https://developer.apple.com/documentation/uikit/uiviewcontroller/supportedinterfaceorientations"
+}

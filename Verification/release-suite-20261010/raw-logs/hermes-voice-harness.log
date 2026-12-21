@@ -1,0 +1,294 @@
+[0/1] Planning build
+Building for debugging...
+[0/4] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-voice-check\.build\x86_64-unknown-windows-msvc\debug\HermesVoiceTests.build\sources
+[1/4] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-voice-check\.build\x86_64-unknown-windows-msvc\debug\Combine.build\sources
+[2/4] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-voice-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[4/6] Compiling Combine Combine.swift
+[5/6] Emitting module Combine
+[7/9] Compiling HermesVoiceTests HermesFixtures.swift
+[8/9] Emitting module HermesVoiceTests
+[9/10] Compiling HermesVoiceTests MemoryFixtures.swift
+Build complete! (4.89s)
+Test Suite 'All tests' started at 2026-10-09 20:45:39.137
+Test Suite 'debug.xctest' started at 2026-10-09 20:45:39.139
+Test Suite 'HermesVoiceTests' started at 2026-10-09 20:45:39.139
+Test Case 'HermesVoiceTests.testActualVoicePreviewAndMicrophoneDenialNeverLoadStoredConversation' started at 2026-10-09 20:45:39.139
+Test Case 'HermesVoiceTests.testActualVoicePreviewAndMicrophoneDenialNeverLoadStoredConversation' passed (0.01 seconds)
+Test Case 'HermesVoiceTests.testActualVoiceRestoresStoredPairsBeforeBrokerAndDoesNotCreateNewRecords' started at 2026-10-09 20:45:39.149
+Test Case 'HermesVoiceTests.testActualVoiceRestoresStoredPairsBeforeBrokerAndDoesNotCreateNewRecords' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testActualVoiceStopDuringStoreLoadRejectsLateTimelineAndBrokerStart' started at 2026-10-09 20:45:39.149
+Test Case 'HermesVoiceTests.testActualVoiceStopDuringStoreLoadRejectsLateTimelineAndBrokerStart' passed (0.002 seconds)
+Test Case 'HermesVoiceTests.testDeleteDuringInitialWorkerStopsVoiceBeforeBroker' started at 2026-10-09 20:45:39.152
+Test Case 'HermesVoiceTests.testDeleteDuringInitialWorkerStopsVoiceBeforeBroker' passed (0.004 seconds)
+Test Case 'HermesVoiceTests.testEachNewStartResnapshotsPreviewWithoutRestoringBaseToolsOnStop' started at 2026-10-09 20:45:39.155
+Test Case 'HermesVoiceTests.testEachNewStartResnapshotsPreviewWithoutRestoringBaseToolsOnStop' passed (0.007 seconds)
+Test Case 'HermesVoiceTests.testMicrophoneDenialDoesNotReadPersonalDataOrContactBroker' started at 2026-10-09 20:45:39.162
+Test Case 'HermesVoiceTests.testMicrophoneDenialDoesNotReadPersonalDataOrContactBroker' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testMissingFactoryFailsBeforeBrokerAndReleasesSession' started at 2026-10-09 20:45:39.164
+Test Case 'HermesVoiceTests.testMissingFactoryFailsBeforeBrokerAndReleasesSession' passed (0.003 seconds)
+Test Case 'HermesVoiceTests.testOnboardingAppModelSerializesRepeatedChoiceButtonsAndPublishesFailure' started at 2026-10-09 20:45:39.166
+Test Case 'HermesVoiceTests.testOnboardingAppModelSerializesRepeatedChoiceButtonsAndPublishesFailure' passed (0.0 seconds)
+Test Case 'HermesVoiceTests.testOnboardingAppModelSharesSettingsServiceAndDoesNotStartUntilAccept' started at 2026-10-09 20:45:39.166
+Test Case 'HermesVoiceTests.testOnboardingAppModelSharesSettingsServiceAndDoesNotStartUntilAccept' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testOrdinaryConversationStillAdvertisesBaseTools' started at 2026-10-09 20:45:39.167
+Test Case 'HermesVoiceTests.testOrdinaryConversationStillAdvertisesBaseTools' passed (0.002 seconds)
+Test Case 'HermesVoiceTests.testPreviewAdvertisesZeroToolsEvenWhenBaseAndPersonalizedToolsAreAvailable' started at 2026-10-09 20:45:39.169
+Test Case 'HermesVoiceTests.testPreviewAdvertisesZeroToolsEvenWhenBaseAndPersonalizedToolsAreAvailable' passed (0.002 seconds)
+Test Case 'HermesVoiceTests.testPreviewChoiceIsFrozenBeforePermissionAndNeverChangesBetweenRestoreAndProfile' started at 2026-10-09 20:45:39.171
+Test Case 'HermesVoiceTests.testPreviewChoiceIsFrozenBeforePermissionAndNeverChangesBetweenRestoreAndProfile' passed (0.002 seconds)
+Test Case 'HermesVoiceTests.testPreviewUsesToolFreeConversationWithoutPersonalizedFactory' started at 2026-10-09 20:45:39.173
+Test Case 'HermesVoiceTests.testPreviewUsesToolFreeConversationWithoutPersonalizedFactory' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testStopDuringFreshReadinessRejectsLateResultAndReleasesAudioLease' started at 2026-10-09 20:45:39.174
+Test Case 'HermesVoiceTests.testStopDuringFreshReadinessRejectsLateResultAndReleasesAudioLease' passed (0.003 seconds)
+Test Case 'HermesVoiceTests.testStopWhilePermissionPendingCannotRestartReadiness' started at 2026-10-09 20:45:39.176
+Test Case 'HermesVoiceTests.testStopWhilePermissionPendingCannotRestartReadiness' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testUnapprovedConfigurationDoesNotReadPersonalDataOrContactBroker' started at 2026-10-09 20:45:39.178
+Test Case 'HermesVoiceTests.testUnapprovedConfigurationDoesNotReadPersonalDataOrContactBroker' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testUnexpectedToolCallIsRejectedByActualPreviewProtocolConfiguration' started at 2026-10-09 20:45:39.179
+Test Case 'HermesVoiceTests.testUnexpectedToolCallIsRejectedByActualPreviewProtocolConfiguration' passed (0.001 seconds)
+Test Case 'HermesVoiceTests.testVerifiedWorkerPrecedesConditionalFactoryAndOffStopsPendingBroker' started at 2026-10-09 20:45:39.180
+Test Case 'HermesVoiceTests.testVerifiedWorkerPrecedesConditionalFactoryAndOffStopsPendingBroker' passed (0.003 seconds)
+Test Case 'HermesVoiceTests.testWorkerOutageStillStartsVerifiedConsentSessionWithoutClaimingWorkerSuccess' started at 2026-10-09 20:45:39.183
+Test Case 'HermesVoiceTests.testWorkerOutageStillStartsVerifiedConsentSessionWithoutClaimingWorkerSuccess' passed (0.002 seconds)
+Test Suite 'HermesVoiceTests' passed at 2026-10-09 20:45:39.185
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.047 (0.047) seconds
+Test Suite 'MainVoiceAudioTests' started at 2026-10-09 20:45:39.185
+Test Case 'MainVoiceAudioTests.testActualConversationPhasesProduceOnlySanitizedSupportMetadata' started at 2026-10-09 20:45:39.185
+Test Case 'MainVoiceAudioTests.testActualConversationPhasesProduceOnlySanitizedSupportMetadata' passed (0.244 seconds)
+Test Case 'MainVoiceAudioTests.testActualIdleRecoveryDoesNotReplayStartupNotices' started at 2026-10-09 20:45:39.429
+Test Case 'MainVoiceAudioTests.testActualIdleRecoveryDoesNotReplayStartupNotices' passed (0.819 seconds)
+Test Case 'MainVoiceAudioTests.testActualStartupMissingAssetContinuesWithoutPhoneNoticeFallback' started at 2026-10-09 20:45:40.248
+Test Case 'MainVoiceAudioTests.testActualStartupMissingAssetContinuesWithoutPhoneNoticeFallback' passed (0.154 seconds)
+Test Case 'MainVoiceAudioTests.testActualStartupPreparingBeforeBrokerAndGreetingBeforeSDKCapture' started at 2026-10-09 20:45:40.402
+Test Case 'MainVoiceAudioTests.testActualStartupPreparingBeforeBrokerAndGreetingBeforeSDKCapture' passed (1.0 seconds)
+Test Case 'MainVoiceAudioTests.testActualStartupPreviewSkipsBothNoticesOnAttributedGlasses' started at 2026-10-09 20:45:41.401
+Test Case 'MainVoiceAudioTests.testActualStartupPreviewSkipsBothNoticesOnAttributedGlasses' passed (0.156 seconds)
+Test Case 'MainVoiceAudioTests.testActualStartupStopKeepsLeaseUntilCancelledNoticeReleaseAndTail' started at 2026-10-09 20:45:41.558
+Test Case 'MainVoiceAudioTests.testActualStartupStopKeepsLeaseUntilCancelledNoticeReleaseAndTail' passed (0.469 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceBLEAppearingMidReplyWaitsForFollowingResponseBoundary' started at 2026-10-09 20:45:42.027
+Test Case 'MainVoiceAudioTests.testActualVoiceBLEAppearingMidReplyWaitsForFollowingResponseBoundary' passed (0.217 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceBorrowedCueKeepsAVSessionAndLeaseUntilCueReleases' started at 2026-10-09 20:45:42.243
+Test Case 'MainVoiceAudioTests.testActualVoiceBorrowedCueKeepsAVSessionAndLeaseUntilCueReleases' passed (0.635 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceConfirmedGlassesOutputStaysLatchedAcrossLaterResponseWithoutBLE' started at 2026-10-09 20:45:42.879
+Test Case 'MainVoiceAudioTests.testActualVoiceConfirmedGlassesOutputStaysLatchedAcrossLaterResponseWithoutBLE' passed (0.077 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceDoesNotSendGlassesEchoDuringResponseAndPhysicalPlaybackTail' started at 2026-10-09 20:45:42.956
+Test Case 'MainVoiceAudioTests.testActualVoiceDoesNotSendGlassesEchoDuringResponseAndPhysicalPlaybackTail' passed (1.003 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceFailedNativeDeactivationRetainsAudioLeaseAndRefusesNewStart' started at 2026-10-09 20:45:43.959
+Test Case 'MainVoiceAudioTests.testActualVoiceFailedNativeDeactivationRetainsAudioLeaseAndRefusesNewStart' passed (0.725 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceGlassesSocketReadySendsPCMWithoutPhonePermission' started at 2026-10-09 20:45:44.685
+Test Case 'MainVoiceAudioTests.testActualVoiceGlassesSocketReadySendsPCMWithoutPhonePermission' passed (0.75 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceHeartbeatContinuesWhileSDKToolRetirementIsPending' started at 2026-10-09 20:45:45.434
+Test Case 'MainVoiceAudioTests.testActualVoiceHeartbeatContinuesWhileSDKToolRetirementIsPending' passed (0.951 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceIdleReconnectKeepsSameSDKCaptureAndDropsSuppressedFrames' started at 2026-10-09 20:45:46.385
+Test Case 'MainVoiceAudioTests.testActualVoiceIdleReconnectKeepsSameSDKCaptureAndDropsSuppressedFrames' passed (8.876 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceNewBLEPromotesOnlyAtResponseWhileHeartbeatContinuesAndNoPhoneAudioEscapes' started at 2026-10-09 20:45:55.261
+Test Case 'MainVoiceAudioTests.testActualVoiceNewBLEPromotesOnlyAtResponseWhileHeartbeatContinuesAndNoPhoneAudioEscapes' passed (0.28 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceNewOSOutputCanPromoteWithoutBLEAtNextResponse' started at 2026-10-09 20:45:55.541
+Test Case 'MainVoiceAudioTests.testActualVoiceNewOSOutputCanPromoteWithoutBLEAtNextResponse' passed (0.064 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceNoNewOutputDoesNotRestartPhoneAtEveryResponse' started at 2026-10-09 20:45:55.604
+Test Case 'MainVoiceAudioTests.testActualVoiceNoNewOutputDoesNotRestartPhoneAtEveryResponse' passed (0.079 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceOptionalOutputChoiceStopRetainsLeaseUntilNativeDeactivationCompletes' started at 2026-10-09 20:45:55.684
+Test Case 'MainVoiceAudioTests.testActualVoiceOptionalOutputChoiceStopRetainsLeaseUntilNativeDeactivationCompletes' passed (0.14 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoicePhoneSocketReadySendsPCMAndStops' started at 2026-10-09 20:45:55.824
+Test Case 'MainVoiceAudioTests.testActualVoicePhoneSocketReadySendsPCMAndStops' passed (0.047 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoicePhoneToGlassesSendsPhonePCMAndSuppressesOutputEchoTail' started at 2026-10-09 20:45:55.871
+Test Case 'MainVoiceAudioTests.testActualVoicePhoneToGlassesSendsPhonePCMAndSuppressesOutputEchoTail' passed (1.208 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoicePhoneWatchdogAllowsOnlyOneRetryWithoutFrames' started at 2026-10-09 20:45:57.078
+Test Case 'MainVoiceAudioTests.testActualVoicePhoneWatchdogAllowsOnlyOneRetryWithoutFrames' passed (0.525 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoicePhotoWaitsForSDKStopAndResumesOnlyAfterAnswerPlaybackAndDeviceAvailable' started at 2026-10-09 20:45:57.604
+Test Case 'MainVoiceAudioTests.testActualVoicePhotoWaitsForSDKStopAndResumesOnlyAfterAnswerPlaybackAndDeviceAvailable' passed (1.631 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceResponseWaitsForInFlightSDKRestartWithoutBlockingHeartbeat' started at 2026-10-09 20:45:59.234
+Test Case 'MainVoiceAudioTests.testActualVoiceResponseWaitsForInFlightSDKRestartWithoutBlockingHeartbeat' passed (1.485 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceRouteLossStopsSocketSDKAndQueuedAnswerWithoutPhoneFallback' started at 2026-10-09 20:46:00.720
+Test Case 'MainVoiceAudioTests.testActualVoiceRouteLossStopsSocketSDKAndQueuedAnswerWithoutPhoneFallback' passed (0.747 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceSDKWatchdogRestartDoesNotBlockHeartbeatOrAcceptOldCapture' started at 2026-10-09 20:46:01.466
+Test Case 'MainVoiceAudioTests.testActualVoiceSDKWatchdogRestartDoesNotBlockHeartbeatOrAcceptOldCapture' passed (1.461 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceStopDuringPhotoRetirementNeverExecutesLateTool' started at 2026-10-09 20:46:02.927
+Test Case 'MainVoiceAudioTests.testActualVoiceStopDuringPhotoRetirementNeverExecutesLateTool' passed (0.751 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceStopDuringResponseAttributionDiscardsQueuedReplyAndLateConfirmation' started at 2026-10-09 20:46:03.678
+Test Case 'MainVoiceAudioTests.testActualVoiceStopDuringResponseAttributionDiscardsQueuedReplyAndLateConfirmation' passed (0.171 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceStopWaitsForCaptureStartAndStopBeforeReleasingLease' started at 2026-10-09 20:46:03.849
+Test Case 'MainVoiceAudioTests.testActualVoiceStopWaitsForCaptureStartAndStopBeforeReleasingLease' passed (0.798 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceStopsDuringOutputChoiceBeforeBrokerAndRejectsLateConfirmation' started at 2026-10-09 20:46:04.647
+Test Case 'MainVoiceAudioTests.testActualVoiceStopsDuringOutputChoiceBeforeBrokerAndRejectsLateConfirmation' passed (0.125 seconds)
+Test Case 'MainVoiceAudioTests.testActualVoiceUnconfirmedResponseOutputTimesOutWithoutPlaybackOrPhoneFallback' started at 2026-10-09 20:46:04.772
+Test Case 'MainVoiceAudioTests.testActualVoiceUnconfirmedResponseOutputTimesOutWithoutPlaybackOrPhoneFallback' passed (15.155 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundCannotWaitForNewOutputAttribution' started at 2026-10-09 20:46:19.927
+Test Case 'MainVoiceAudioTests.testBackgroundCannotWaitForNewOutputAttribution' passed (0.157 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundDuringOutputChoiceCancelsBeforeBroker' started at 2026-10-09 20:46:20.084
+Test Case 'MainVoiceAudioTests.testBackgroundDuringOutputChoiceCancelsBeforeBroker' passed (0.126 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundDuringPermissionCancelsLateStartAndBlocksNewStarts' started at 2026-10-09 20:46:20.210
+Test Case 'MainVoiceAudioTests.testBackgroundDuringPermissionCancelsLateStartAndBlocksNewStarts' passed (0.016 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundGlassesVoiceKeepsSameSDKInputAndForegroundDoesNotRestart' started at 2026-10-09 20:46:20.226
+Test Case 'MainVoiceAudioTests.testBackgroundGlassesVoiceKeepsSameSDKInputAndForegroundDoesNotRestart' passed (0.759 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundPhoneVoiceKeepsCaptureAndCurrentControlStopsIt' started at 2026-10-09 20:46:20.985
+Test Case 'MainVoiceAudioTests.testBackgroundPhoneVoiceKeepsCaptureAndCurrentControlStopsIt' passed (0.062 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundPreviewStopsInsteadOfRetainingRecording' started at 2026-10-09 20:46:21.047
+Test Case 'MainVoiceAudioTests.testBackgroundPreviewStopsInsteadOfRetainingRecording' passed (0.046 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundReconnectPreservesOriginalOwnerAndCapture' started at 2026-10-09 20:46:21.092
+Test Case 'MainVoiceAudioTests.testBackgroundReconnectPreservesOriginalOwnerAndCapture' passed (0.741 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundStopWaitsForOwnedSDKStopBeforeDisconnectMayProceed' started at 2026-10-09 20:46:21.834
+Test Case 'MainVoiceAudioTests.testBackgroundStopWaitsForOwnedSDKStopBeforeDisconnectMayProceed' passed (0.826 seconds)
+Test Case 'MainVoiceAudioTests.testBackgroundTextChatStopsWithoutMicrophoneOrPersistentOwner' started at 2026-10-09 20:46:22.660
+Test Case 'MainVoiceAudioTests.testBackgroundTextChatStopsWithoutMicrophoneOrPersistentOwner' passed (0.023 seconds)
+Test Case 'MainVoiceAudioTests.testButtonAudioWaitsForActualSessionControlSendCompletion' started at 2026-10-09 20:46:22.683
+Test Case 'MainVoiceAudioTests.testButtonAudioWaitsForActualSessionControlSendCompletion' passed (1.348 seconds)
+Test Case 'MainVoiceAudioTests.testButtonEarlyResponseWaitsForUploadAndRegularCaptureHandoff' started at 2026-10-09 20:46:24.031
+Test Case 'MainVoiceAudioTests.testButtonEarlyResponseWaitsForUploadAndRegularCaptureHandoff' passed (1.346 seconds)
+Test Case 'MainVoiceAudioTests.testButtonExplicitRestartClosesPreviousResponseSocketBeforeNewTurn' started at 2026-10-09 20:46:25.377
+Test Case 'MainVoiceAudioTests.testButtonExplicitRestartClosesPreviousResponseSocketBeforeNewTurn' passed (1.323 seconds)
+Test Case 'MainVoiceAudioTests.testButtonGlassesPlaysPreparationOnlyAfterCompletedInputAndSkipsGreeting' started at 2026-10-09 20:46:26.699
+Test Case 'MainVoiceAudioTests.testButtonGlassesPlaysPreparationOnlyAfterCompletedInputAndSkipsGreeting' passed (1.7 seconds)
+Test Case 'MainVoiceAudioTests.testButtonInvalidCompletedAudioStopsWithoutSendingOrStartingCapture' started at 2026-10-09 20:46:28.399
+Test Case 'MainVoiceAudioTests.testButtonInvalidCompletedAudioStopsWithoutSendingOrStartingCapture' passed (0.017 seconds)
+Test Case 'MainVoiceAudioTests.testButtonReadyHoldsOrdinaryCaptureAndWatchdogUntilCompletedInputUploads' started at 2026-10-09 20:46:28.416
+Test Case 'MainVoiceAudioTests.testButtonReadyHoldsOrdinaryCaptureAndWatchdogUntilCompletedInputUploads' passed (1.613 seconds)
+Test Case 'MainVoiceAudioTests.testButtonRejectsWrongOwnerAndDuplicateCompletedQuestion' started at 2026-10-09 20:46:30.029
+Test Case 'MainVoiceAudioTests.testButtonRejectsWrongOwnerAndDuplicateCompletedQuestion' passed (1.23 seconds)
+Test Case 'MainVoiceAudioTests.testButtonStopDuringLateNativeSendRetainsLeaseAndDelaysNextOwner' started at 2026-10-09 20:46:31.260
+Test Case 'MainVoiceAudioTests.testButtonStopDuringLateNativeSendRetainsLeaseAndDelaysNextOwner' passed (0.142 seconds)
+Test Case 'MainVoiceAudioTests.testButtonStopDuringPendingPermissionDiscardsCompletedAudioAndLateReadiness' started at 2026-10-09 20:46:31.402
+Test Case 'MainVoiceAudioTests.testButtonStopDuringPendingPermissionDiscardsCompletedAudioAndLateReadiness' passed (0.125 seconds)
+Test Case 'MainVoiceAudioTests.testButtonSubmissionBeforePermissionAndSocketRetainsQuestionWithoutOpeningMic' started at 2026-10-09 20:46:31.527
+Test Case 'MainVoiceAudioTests.testButtonSubmissionBeforePermissionAndSocketRetainsQuestionWithoutOpeningMic' passed (1.276 seconds)
+Test Case 'MainVoiceAudioTests.testCapturedFramesWhileReconnectingAndDuplicateReadyMessagesCannotOpenGate' started at 2026-10-09 20:46:32.803
+Test Case 'MainVoiceAudioTests.testCapturedFramesWhileReconnectingAndDuplicateReadyMessagesCannotOpenGate' passed (0.079 seconds)
+Test Case 'MainVoiceAudioTests.testControlSendAndQueuedLocalPCMDoNotCountAsRecoveredTransportProof' started at 2026-10-09 20:46:32.881
+Test Case 'MainVoiceAudioTests.testControlSendAndQueuedLocalPCMDoNotCountAsRecoveredTransportProof' passed (0.11 seconds)
+Test Case 'MainVoiceAudioTests.testEachIdleRecoveryRequiresNewTransportAudioAndNewSpeechAgain' started at 2026-10-09 20:46:32.991
+Test Case 'MainVoiceAudioTests.testEachIdleRecoveryRequiresNewTransportAudioAndNewSpeechAgain' passed (0.156 seconds)
+Test Case 'MainVoiceAudioTests.testLateSuccessfulSendOnRetiredSocketCannotProveAudioOnNewTransport' started at 2026-10-09 20:46:33.147
+Test Case 'MainVoiceAudioTests.testLateSuccessfulSendOnRetiredSocketCannotProveAudioOnNewTransport' passed (0.187 seconds)
+Test Case 'MainVoiceAudioTests.testMutedTextSearchNeverLoadsOrPlaysProgressAudio' started at 2026-10-09 20:46:33.334
+Test Case 'MainVoiceAudioTests.testMutedTextSearchNeverLoadsOrPlaysProgressAudio' passed (0.186 seconds)
+Test Case 'MainVoiceAudioTests.testOldBackgroundControlCannotStopReplacementOrSetItsWarning' started at 2026-10-09 20:46:33.521
+Test Case 'MainVoiceAudioTests.testOldBackgroundControlCannotStopReplacementOrSetItsWarning' passed (0.045 seconds)
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceBackgroundDoesNotPromptAndDismissDenies' started at 2026-10-09 20:46:33.566
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceBackgroundDoesNotPromptAndDismissDenies' passed (0.016 seconds)
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceCapturedBeforePromptCannotAuthorizeOldQuestion' started at 2026-10-09 20:46:33.582
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceCapturedBeforePromptCannotAuthorizeOldQuestion' passed (0.013 seconds)
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceDefaultsAndReopensSeparateFromOtherGrants' started at 2026-10-09 20:46:33.595
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceDefaultsAndReopensSeparateFromOtherGrants' passed (0.009 seconds)
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceFailureAndMalformedStorageCannotEnableSearch' started at 2026-10-09 20:46:33.604
+Test Case 'MainVoiceAudioTests.testPerplexityPreferenceFailureAndMalformedStorageCannotEnableSearch' passed (0.003 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerCancellationDrainsRealOutputBeforeNextAnswer' started at 2026-10-09 20:46:33.607
+Test Case 'MainVoiceAudioTests.testProgressControllerCancellationDrainsRealOutputBeforeNextAnswer' passed (0.021 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerDoesNotLoadWhileMutedAndDoesNotReplayMissedIntervals' started at 2026-10-09 20:46:33.628
+Test Case 'MainVoiceAudioTests.testProgressControllerDoesNotLoadWhileMutedAndDoesNotReplayMissedIntervals' passed (0.379 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerIgnoresUnownedRequestMetadataAndCompletedStage' started at 2026-10-09 20:46:34.006
+Test Case 'MainVoiceAudioTests.testProgressControllerIgnoresUnownedRequestMetadataAndCompletedStage' passed (0.016 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerRechecksOwnerAfterAssetLoad' started at 2026-10-09 20:46:34.022
+Test Case 'MainVoiceAudioTests.testProgressControllerRechecksOwnerAfterAssetLoad' passed (0.015 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerRechecksStageAfterAssetLoadAndUsesObservedRepair' started at 2026-10-09 20:46:34.037
+Test Case 'MainVoiceAudioTests.testProgressControllerRechecksStageAfterAssetLoadAndUsesObservedRepair' passed (0.2 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerResetInsideAssetLoadCannotAppendOrCancelNewAnswer' started at 2026-10-09 20:46:34.237
+Test Case 'MainVoiceAudioTests.testProgressControllerResetInsideAssetLoadCannotAppendOrCancelNewAnswer' passed (0.004 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerStopsStalledPhysicalPlaybackAtSevenSecondDeadline' started at 2026-10-09 20:46:34.241
+Test Case 'MainVoiceAudioTests.testProgressControllerStopsStalledPhysicalPlaybackAtSevenSecondDeadline' passed (7.166 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerStreamsLongOriginalSizedClipWithinOutputCapacity' started at 2026-10-09 20:46:41.407
+Test Case 'MainVoiceAudioTests.testProgressControllerStreamsLongOriginalSizedClipWithinOutputCapacity' passed (0.063 seconds)
+Test Case 'MainVoiceAudioTests.testProgressControllerWaitsAndUsesFixedCategoryOnExistingPhoneOutput' started at 2026-10-09 20:46:41.470
+Test Case 'MainVoiceAudioTests.testProgressControllerWaitsAndUsesFixedCategoryOnExistingPhoneOutput' passed (0.124 seconds)
+Test Case 'MainVoiceAudioTests.testRecoveredProviderFailureIsNotSuppressedWhileAwaitingFreshSpeech' started at 2026-10-09 20:46:41.594
+Test Case 'MainVoiceAudioTests.testRecoveredProviderFailureIsNotSuppressedWhileAwaitingFreshSpeech' passed (0.064 seconds)
+Test Case 'MainVoiceAudioTests.testRecoveredSuccessfulAudioAloneCannotAuthorizeToolButNewSpeechCan' started at 2026-10-09 20:46:41.658
+Test Case 'MainVoiceAudioTests.testRecoveredSuccessfulAudioAloneCannotAuthorizeToolButNewSpeechCan' passed (0.093 seconds)
+Test Case 'MainVoiceAudioTests.testRecoveredTransportIgnoresUnsolicitedReplyTextAudioAndToolBatchBeforeFreshSpeech' started at 2026-10-09 20:46:41.751
+Test Case 'MainVoiceAudioTests.testRecoveredTransportIgnoresUnsolicitedReplyTextAudioAndToolBatchBeforeFreshSpeech' passed (0.062 seconds)
+Test Case 'MainVoiceAudioTests.testRecoveredTransportNeedsNewVADAfterDroppedOnsetEvenWhenPCMIsSentLater' started at 2026-10-09 20:46:41.813
+Test Case 'MainVoiceAudioTests.testRecoveredTransportNeedsNewVADAfterDroppedOnsetEvenWhenPCMIsSentLater' passed (0.125 seconds)
+Test Case 'MainVoiceAudioTests.testRecoveredVADIsNotRetroactivelyAcceptedAfterInFlightGraceExpires' started at 2026-10-09 20:46:41.938
+Test Case 'MainVoiceAudioTests.testRecoveredVADIsNotRetroactivelyAcceptedAfterInFlightGraceExpires' passed (0.216 seconds)
+Test Case 'MainVoiceAudioTests.testRecoveredVADMayWaitForActualPCMInFlightWithinHundredMilliseconds' started at 2026-10-09 20:46:42.155
+Test Case 'MainVoiceAudioTests.testRecoveredVADMayWaitForActualPCMInFlightWithinHundredMilliseconds' passed (0.126 seconds)
+Test Case 'MainVoiceAudioTests.testRouterCancelledChoiceRetainsOwnershipUntilDeactivationWorks' started at 2026-10-09 20:46:42.281
+Test Case 'MainVoiceAudioTests.testRouterCancelledChoiceRetainsOwnershipUntilDeactivationWorks' passed (0.125 seconds)
+Test Case 'MainVoiceAudioTests.testRouterConfirmsExactRouteUsesSDKAndDoesNotAskPhonePermission' started at 2026-10-09 20:46:42.406
+Test Case 'MainVoiceAudioTests.testRouterConfirmsExactRouteUsesSDKAndDoesNotAskPhonePermission' passed (0.031 seconds)
+Test Case 'MainVoiceAudioTests.testRouterDeniedPhonePermissionDoesNotBeginBluetoothAttributionOrActivateSession' started at 2026-10-09 20:46:42.437
+Test Case 'MainVoiceAudioTests.testRouterDeniedPhonePermissionDoesNotBeginBluetoothAttributionOrActivateSession' passed (0.0 seconds)
+Test Case 'MainVoiceAudioTests.testRouterDoesNotReadNoticeAssetWithoutAttributedGlassesOutput' started at 2026-10-09 20:46:42.437
+Test Case 'MainVoiceAudioTests.testRouterDoesNotReadNoticeAssetWithoutAttributedGlassesOutput' passed (0.0 seconds)
+Test Case 'MainVoiceAudioTests.testRouterGlassesCaptureCannotChoosePhoneSpeakerFallback' started at 2026-10-09 20:46:42.437
+Test Case 'MainVoiceAudioTests.testRouterGlassesCaptureCannotChoosePhoneSpeakerFallback' passed (0.03 seconds)
+Test Case 'MainVoiceAudioTests.testRouterInputRemainsPhoneWhenBLEConnectsDuringOutputChoice' started at 2026-10-09 20:46:42.467
+Test Case 'MainVoiceAudioTests.testRouterInputRemainsPhoneWhenBLEConnectsDuringOutputChoice' passed (0.015 seconds)
+Test Case 'MainVoiceAudioTests.testRouterLatePhonePermissionCannotOverwriteNewGlassesSelection' started at 2026-10-09 20:46:42.483
+Test Case 'MainVoiceAudioTests.testRouterLatePhonePermissionCannotOverwriteNewGlassesSelection' passed (0.046 seconds)
+Test Case 'MainVoiceAudioTests.testRouterOptionalBluetoothAttributionAllowsExplicitPhoneSpeakerChoice' started at 2026-10-09 20:46:42.529
+Test Case 'MainVoiceAudioTests.testRouterOptionalBluetoothAttributionAllowsExplicitPhoneSpeakerChoice' passed (0.016 seconds)
+Test Case 'MainVoiceAudioTests.testRouterPhoneInputCanConfirmGlassesOutputWithoutBLEAndNeverOpensSDK' started at 2026-10-09 20:46:42.544
+Test Case 'MainVoiceAudioTests.testRouterPhoneInputCanConfirmGlassesOutputWithoutBLEAndNeverOpensSDK' passed (0.016 seconds)
+Test Case 'MainVoiceAudioTests.testRouterPhoneInputRejectsOldOutputIdentityAfterOSRouteChanges' started at 2026-10-09 20:46:42.560
+Test Case 'MainVoiceAudioTests.testRouterPhoneInputRejectsOldOutputIdentityAfterOSRouteChanges' passed (0.016 seconds)
+Test Case 'MainVoiceAudioTests.testRouterPhoneRequestsPermissionAndNeverActivatesGlassesOutput' started at 2026-10-09 20:46:42.576
+Test Case 'MainVoiceAudioTests.testRouterPhoneRequestsPermissionAndNeverActivatesGlassesOutput' passed (0.0 seconds)
+Test Case 'MainVoiceAudioTests.testRouterRapidChoiceCancelAndRestartNeverDeactivatesFreshSelection' started at 2026-10-09 20:46:42.576
+Test Case 'MainVoiceAudioTests.testRouterRapidChoiceCancelAndRestartNeverDeactivatesFreshSelection' passed (0.807 seconds)
+Test Case 'MainVoiceAudioTests.testRouterRejectsStaleDisplayedRouteAndRechecksBLEAtConfirmation' started at 2026-10-09 20:46:43.384
+Test Case 'MainVoiceAudioTests.testRouterRejectsStaleDisplayedRouteAndRechecksBLEAtConfirmation' passed (0.031 seconds)
+Test Case 'MainVoiceAudioTests.testRouterStoppedConnectingSelectionCannotReplaceFreshPhoneChoice' started at 2026-10-09 20:46:43.415
+Test Case 'MainVoiceAudioTests.testRouterStoppedConnectingSelectionCannotReplaceFreshPhoneChoice' passed (0.031 seconds)
+Test Case 'MainVoiceAudioTests.testSpokenTextSearchRetiresProgressBeforeToolReceiptAndAnswer' started at 2026-10-09 20:46:43.446
+Test Case 'MainVoiceAudioTests.testSpokenTextSearchRetiresProgressBeforeToolReceiptAndAnswer' passed (0.28 seconds)
+Test Case 'MainVoiceAudioTests.testStartupGreetingStreamsBoundedPCMAndRetiresBeforeFollowingCapture' started at 2026-10-09 20:46:43.726
+Test Case 'MainVoiceAudioTests.testStartupGreetingStreamsBoundedPCMAndRetiresBeforeFollowingCapture' passed (0.298 seconds)
+Test Case 'MainVoiceAudioTests.testStartupNoticeCancellationWaitsForNativeReleaseAndPhysicalTail' started at 2026-10-09 20:46:44.024
+Test Case 'MainVoiceAudioTests.testStartupNoticeCancellationWaitsForNativeReleaseAndPhysicalTail' passed (0.377 seconds)
+Test Case 'MainVoiceAudioTests.testStartupNoticeInvalidPCMNeverActivatesNativeOutput' started at 2026-10-09 20:46:44.401
+Test Case 'MainVoiceAudioTests.testStartupNoticeInvalidPCMNeverActivatesNativeOutput' passed (0.0 seconds)
+Test Case 'MainVoiceAudioTests.testStartupNoticeOldCompletionCannotReleaseFreshPlayerOrNativeSession' started at 2026-10-09 20:46:44.401
+Test Case 'MainVoiceAudioTests.testStartupNoticeOldCompletionCannotReleaseFreshPlayerOrNativeSession' passed (0.578 seconds)
+Test Case 'MainVoiceAudioTests.testStartupNoticeRouteFailureDoesNotFallBackToPhone' started at 2026-10-09 20:46:44.979
+Test Case 'MainVoiceAudioTests.testStartupNoticeRouteFailureDoesNotFallBackToPhone' passed (0.283 seconds)
+Test Case 'MainVoiceAudioTests.testStartupNoticeUnfinishedPhysicalPlaybackHasSevenSecondDeadline' started at 2026-10-09 20:46:45.263
+Test Case 'MainVoiceAudioTests.testStartupNoticeUnfinishedPhysicalPlaybackHasSevenSecondDeadline' passed (7.248 seconds)
+Test Case 'MainVoiceAudioTests.testStopDuringRecoveredInFlightVADWaitCannotAdmitLateReply' started at 2026-10-09 20:46:52.511
+Test Case 'MainVoiceAudioTests.testStopDuringRecoveredInFlightVADWaitCannotAdmitLateReply' passed (0.08 seconds)
+Test Case 'MainVoiceAudioTests.testStoppingSearchCancelsNoticeAndLateToolCannotReviveIt' started at 2026-10-09 20:46:52.591
+Test Case 'MainVoiceAudioTests.testStoppingSearchCancelsNoticeAndLateToolCannotReviveIt' passed (0.203 seconds)
+Test Case 'MainVoiceAudioTests.testTextCancelledSlowToolCannotSendIntoFreshSession' started at 2026-10-09 20:46:52.794
+Test Case 'MainVoiceAudioTests.testTextCancelledSlowToolCannotSendIntoFreshSession' passed (0.05 seconds)
+Test Case 'MainVoiceAudioTests.testTextFailedSendTerminatesWithoutQuestionReplay' started at 2026-10-09 20:46:52.844
+Test Case 'MainVoiceAudioTests.testTextFailedSendTerminatesWithoutQuestionReplay' passed (0.044 seconds)
+Test Case 'MainVoiceAudioTests.testTextIdleExpiryStopsWithoutResendingQuestionOrOpeningMicrophone' started at 2026-10-09 20:46:52.888
+Test Case 'MainVoiceAudioTests.testTextIdleExpiryStopsWithoutResendingQuestionOrOpeningMicrophone' passed (0.032 seconds)
+Test Case 'MainVoiceAudioTests.testTextMuteCanCoexistWithBusySpeakerButSpokenToggleCannotStealIt' started at 2026-10-09 20:46:52.920
+Test Case 'MainVoiceAudioTests.testTextMuteCanCoexistWithBusySpeakerButSpokenToggleCannotStealIt' passed (0.017 seconds)
+Test Case 'MainVoiceAudioTests.testTextSessionExplicitSendRejectsDuplicateAndRendersMutedReply' started at 2026-10-09 20:46:52.937
+Test Case 'MainVoiceAudioTests.testTextSessionExplicitSendRejectsDuplicateAndRendersMutedReply' passed (0.054 seconds)
+Test Case 'MainVoiceAudioTests.testTextSessionNeverRequestsMicrophoneOrCaptureOrStartupNotice' started at 2026-10-09 20:46:52.991
+Test Case 'MainVoiceAudioTests.testTextSessionNeverRequestsMicrophoneOrCaptureOrStartupNotice' passed (0.01 seconds)
+Test Case 'MainVoiceAudioTests.testTextSessionNoInputWatchdogAndHeartbeatStillRuns' started at 2026-10-09 20:46:53.001
+Test Case 'MainVoiceAudioTests.testTextSessionNoInputWatchdogAndHeartbeatStillRuns' passed (0.261 seconds)
+Test Case 'MainVoiceAudioTests.testTextSessionProviderNoiseAndUnsolicitedAnswersAreIgnored' started at 2026-10-09 20:46:53.262
+Test Case 'MainVoiceAudioTests.testTextSessionProviderNoiseAndUnsolicitedAnswersAreIgnored' passed (0.046 seconds)
+Test Case 'MainVoiceAudioTests.testTextSessionRejectsUnreadyInvalidAndVoiceModeSubmissions' started at 2026-10-09 20:46:53.308
+Test Case 'MainVoiceAudioTests.testTextSessionRejectsUnreadyInvalidAndVoiceModeSubmissions' passed (0.018 seconds)
+Test Case 'MainVoiceAudioTests.testTextSpokenGlassesReplyWaitsAttributionWithoutSDKCapture' started at 2026-10-09 20:46:53.326
+Test Case 'MainVoiceAudioTests.testTextSpokenGlassesReplyWaitsAttributionWithoutSDKCapture' passed (0.26 seconds)
+Test Case 'MainVoiceAudioTests.testTextSpokenPhoneReplyUsesPlaybackOnlyAndWaitsPhysicalTail' started at 2026-10-09 20:46:53.585
+Test Case 'MainVoiceAudioTests.testTextSpokenPhoneReplyUsesPlaybackOnlyAndWaitsPhysicalTail' passed (0.28 seconds)
+Test Case 'MainVoiceAudioTests.testTextStopDuringAttributionKeepsLateSelectionFromReopeningOutput' started at 2026-10-09 20:46:53.866
+Test Case 'MainVoiceAudioTests.testTextStopDuringAttributionKeepsLateSelectionFromReopeningOutput' passed (0.14 seconds)
+Test Case 'MainVoiceAudioTests.testTextToolsKeepLiteralIntentAndPendingUntilFinalAnswer' started at 2026-10-09 20:46:54.006
+Test Case 'MainVoiceAudioTests.testTextToolsKeepLiteralIntentAndPendingUntilFinalAnswer' passed (0.046 seconds)
+Test Case 'MainVoiceAudioTests.testTextVoiceSwitchRetiresSocketAndNeverAutomaticallySubmitsDraft' started at 2026-10-09 20:46:54.052
+Test Case 'MainVoiceAudioTests.testTextVoiceSwitchRetiresSocketAndNeverAutomaticallySubmitsDraft' passed (0.049 seconds)
+Test Case 'MainVoiceAudioTests.testVoiceSearchWaitsForMatchingSpeechEndpointBeforeProgressAudio' started at 2026-10-09 20:46:54.101
+Test Case 'MainVoiceAudioTests.testVoiceSearchWaitsForMatchingSpeechEndpointBeforeProgressAudio' passed (0.5 seconds)
+Test Case 'MainVoiceAudioTests.testWriteConsentAppCorruptStoredRevisionNeverGrantsPermission' started at 2026-10-09 20:46:54.601
+Test Case 'MainVoiceAudioTests.testWriteConsentAppCorruptStoredRevisionNeverGrantsPermission' passed (0.004 seconds)
+Test Case 'MainVoiceAudioTests.testWriteConsentAppDefaultsPersistPerScopeAndReopenWithRevision' started at 2026-10-09 20:46:54.604
+Test Case 'MainVoiceAudioTests.testWriteConsentAppDefaultsPersistPerScopeAndReopenWithRevision' passed (0.03 seconds)
+Test Case 'MainVoiceAudioTests.testWriteConsentAppFailedPersistenceDoesNotLeaveEnabledChoice' started at 2026-10-09 20:46:54.634
+Test Case 'MainVoiceAudioTests.testWriteConsentAppFailedPersistenceDoesNotLeaveEnabledChoice' passed (0.002 seconds)
+Test Suite 'MainVoiceAudioTests' passed at 2026-10-09 20:46:54.637
+	 Executed 115 tests, with 0 failures (0 unexpected) in 75.448 (75.448) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:46:54.637
+	 Executed 134 tests, with 0 failures (0 unexpected) in 75.495 (75.495) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:46:54.637
+	 Executed 134 tests, with 0 failures (0 unexpected) in 75.495 (75.495) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

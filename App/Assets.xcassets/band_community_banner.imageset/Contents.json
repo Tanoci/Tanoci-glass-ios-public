@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "band_community_banner.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

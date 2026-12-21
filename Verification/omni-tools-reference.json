@@ -1,0 +1,1722 @@
+{
+  "recordedAtUTC": "2026-10-07T13:41:12.346413+00:00",
+  "protocolCoreTests": 23,
+  "protocolSourceConnected": true,
+  "customerToolsAdvertised": true,
+  "executionAdaptersConnected": true,
+  "nativeRuntimeVerified": false,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/OmniToolExchange.swift",
+      "sha256": "abb5c264ab4b03fa520f51c4f804d00a4aea80abe4925091346d4414b2556870"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniProtocol.swift",
+      "sha256": "bf3433e24576bf703e1c911bd75d0f7c96e0aec739d547f7538ad8ca23222650",
+      "previousCheckpointSHA256": [
+        "b6b3db33d1beb76c9598d65bda42b70cfe00f1838ba58f41c6fb2aa43ea2d1a5"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationLiveness.swift",
+      "sha256": "087e2c7f12c55cf5ec36046449111626bd287a31e5ac5f5c3c5cf9be72fd60aa"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/OmniToolExchangeTests.swift",
+      "sha256": "d66977c737b033d99faf6e6fcbbe480905f0382b7fe1c5cf7364c40d6d2ec657"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "912e225bc19a61eb706ae97d749a908fc8097f55e41c58d5b66f0c825fdfc023",
+        "8ddf5f9029d6a7ca66bdab0cee1332e922c15a6efbbb2d57987c4a7da231a9e3",
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainNavigationTools.swift",
+      "sha256": "1d2fd3a7403eeada10b1168d5f909db29174fea8cb9808a65ba547a33c49f1a1"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniToolBatchRunner.swift",
+      "sha256": "53d69240bad7ecda02dea74f89dc726552736a704576c00b3e0899a1e289e3a2"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainNavigationToolsTests.swift",
+      "sha256": "b1aff1b2b5c68c589e7eb7b96dec04f61d413cd2ac2d5c5c987a22a2f429d7c4"
+    },
+    {
+      "path": "App/Features/FeatureWorkspace.swift",
+      "sha256": "8143f2ea7ab70117df1386c5bfdf4178a28a4dad50bdbc1468a52f8121e322c2"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationToolRouter.swift",
+      "sha256": "03ccd6cc8bdc05f2b8ad6b5b381be90de5bf4cc85d5336271032213df13b1190"
+    },
+    {
+      "path": "Sources/TanosiCore/MainContextTools.swift",
+      "sha256": "d735da65b04878c7ac96e1de2cd2c26c6444b978b14155841356cccbbe210d95"
+    },
+    {
+      "path": "Sources/TanosiCore/MainLocationState.swift",
+      "sha256": "6b03b7e3ccf0bc28dc253215bbea383fcc6fd25e3399d9a6354227bef313ce1c"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainContextToolsTests.swift",
+      "sha256": "a5a6e09ed0fe7bc03ce1b5aa1c04e28c44389dca04a4ee51f4f899b3dbe3ceef"
+    },
+    {
+      "path": "App/Services/PhoneLocationState.swift",
+      "sha256": "cc6c860eeebddbb12920164dfaa0de0762caf0da1af8fcb8d613a186e9d95d2c"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "429f16b8dc068c87050ba1a6d6be327700b9e1e00c77d8687fa981f40496a714",
+        "1f9e017143426606a53d7d1c0455ef76f9bd8b73d88be3e0b4cf9330dc326afd",
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainDeviceIntentPolicy.swift",
+      "sha256": "06fa5d2ca11140a26bb5c8ff749b5c039d0b88678e3363136ce0d55b7b68107f"
+    },
+    {
+      "path": "Sources/TanosiCore/StrictToolStringObject.swift",
+      "sha256": "f5d945b4e49f7047a3e2ad23ac68c2a64a84f7b0b73fcb13293e208648a80e42"
+    },
+    {
+      "path": "Sources/TanosiCore/MainDeviceClarificationTools.swift",
+      "sha256": "9ff1f561f241ba7b8701f38b073b31487f0c599c73e17c221fd5b0bfc2a3b50e"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainDeviceIntentPolicyTests.swift",
+      "sha256": "94261b435cdc411b40bf440c0ae951d28083b4282ffea14aa0abd149e1ec49b8"
+    },
+    {
+      "path": "Sources/TanosiCore/MainFeatureTools.swift",
+      "sha256": "2127191502732eb23b7bbcb4d4fa10f19f9e86ad3da983469a4639412699d853"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainFeatureToolsTests.swift",
+      "sha256": "7cd66f28a7551f7e813eb2d1f1c33787da203eabc92439ae062e1e4903cf0dc1"
+    },
+    {
+      "path": "Sources/TanosiCore/DeviceActionConfirmation.swift",
+      "sha256": "4cc787ea722f164063734e4bee676b049ecc7792db825156c89c618c793f2941"
+    },
+    {
+      "path": "Sources/TanosiCore/MainAppScreenTools.swift",
+      "sha256": "b2a7acdd1a7aacad30e481fd4a48743ed8a77c35d06d812b136aa71de7cb9ede"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/DeviceActionConfirmationTests.swift",
+      "sha256": "d16f12c43ec3020e2d9cc79ecb28a2686f25135dfec3da1e85e745c46a77adee"
+    },
+    {
+      "path": "App/Services/DeviceConfirmationModel.swift",
+      "sha256": "9ead02cde1cf08b8542bb652f67a044749c667d711dfa18366969071d5e97c4a"
+    },
+    {
+      "path": "App/Features/DeviceActionConfirmationOverlay.swift",
+      "sha256": "4abe832f7e3ec9b63c4fba212345ea07e358308b47f20145561f4b75c11896fc"
+    },
+    {
+      "path": "App/AndroidIcons.swift",
+      "sha256": "0fe618e49fc328cedff7317e9053894ffeabe967e4c232452b9a1c31a0296e25"
+    },
+    {
+      "path": "Sources/TanosiCore/MainDeviceReceipt.swift",
+      "sha256": "3f69e68702740eca0b8eda4a5fc3898c86d5e8a4fc9bab67927350028cc128a6"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolFailureMessage.swift",
+      "sha256": "9fbdfb0dbf4b262f5f7ff69a4276611cf8df783689d9938d946216435a17e623"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainDeviceReceiptTests.swift",
+      "sha256": "77bd9b8f75f5d0e7a365d85f3a00b8f086c1d17561ca665c39d7c29a1a39be29"
+    },
+    {
+      "path": "App/Platform/PhoneConversationAudio.swift",
+      "sha256": "031e1f2205d60df1d5a152916dcc34d118d79ba60acbece92b703add464c3552",
+      "previousCheckpointSHA256": [
+        "f9e5006e820051ec4a9c97ed6e61693d12999b8b7c546c7f4efa7bc7da7a7903"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainCalendarTools.swift",
+      "sha256": "c8783ad10a108e56d9470095aeb3da95ac79a694b19df1f030a82e6d57c3a345"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainCalendarToolsTests.swift",
+      "sha256": "253ae18c45fb3e09cb45ad074f1253f9a222ca6f9cd256c216ef92f965e5f1eb"
+    },
+    {
+      "path": "App/Services/PhoneTodaySchedule.swift",
+      "sha256": "6661844bb3bd53ab6dd6f657664b79e02bf12cd595228cdd5ad0487597f0c705"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d",
+      "previousCheckpointSHA256": [
+        "2b5d4a49be3410f868e55b1a629c3ec43ab602b322030f2fe8cd542be364fb4b",
+        "c4f3b79efd67aede122686ffb4a379619e664b0e0071d75554152b36b4f0d289",
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ],
+      "preReleaseIPadSHA256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741"
+    },
+    {
+      "path": "Sources/TanosiCore/MainMemoTools.swift",
+      "sha256": "d9a78a4bead8b4aa8a7fceb785a65963694fba1c8ffd5653c562dace81ed521b"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalMemoStore.swift",
+      "sha256": "01823a87cf6117e40f944d0fb691d482080d6b4fe24d91931986e18beb59e8dd"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PersonalMemoTests.swift",
+      "sha256": "217ceba9f2d5d3a7d3a18e731ea9a1f11124ab53040bd02623dc9d4d80b1b315"
+    },
+    {
+      "path": "App/Services/PersonalMemoCrypto.swift",
+      "sha256": "3c3dd218352f4d0cefebf11fc52a6ba21133e71e2d96f3adcf9db434e1078a61"
+    },
+    {
+      "path": "Sources/TanosiCore/CalendarEventRequest.swift",
+      "sha256": "05d9e47d0dfa61466628cf9a4724c446c81f5388a89cc14933e011fed8d561fd"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/CalendarEventRequestTests.swift",
+      "sha256": "e3b434a6d3440c2b8f9c85c838acb33c5be1aa0261a00ffb731b074fa3b80fc3"
+    },
+    {
+      "path": "Sources/TanosiCore/MainContactTools.swift",
+      "sha256": "0745d1d9f35fa4f5ab0dd9f93c82995bdc95019ac0d5fe9df083b8374e469446"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainContactToolsTests.swift",
+      "sha256": "f769f0bf383c53b5512bc20e429d53e0a59ed0bc22b2be72ef24797d29fe198d"
+    },
+    {
+      "path": "App/Services/PhoneContactSearch.swift",
+      "sha256": "3cd7adc9105290b74c0b3ed96e6f6a095114b29f10cef5379808b46935f847eb"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCommunicationTools.swift",
+      "sha256": "35229a44b9de94bf12472ceb7285dd3fbd0d02b58acd5cbd5be4c388284fcc2e"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainCommunicationToolsTests.swift",
+      "sha256": "439d17ea65e08bfa7fe26cc5603371d426c6ab02aaeabf01307fae156bd7ba2c"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCommunicationActions.swift",
+      "sha256": "fed9a16d8d481eeacd73cbd66293438cd58af4baf609763035a91c211e3fdde8"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainCommunicationActionsTests.swift",
+      "sha256": "1cd13a2b85e8dc6a83f66ff18b9d0c5bf1aaf77510a5c176e23bd0e16d87bf09"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCommunicationRouter.swift",
+      "sha256": "376938eff7664529aed6919a81db3a6631f0932c9bf03994069f91019d1ce48c"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainCommunicationRouterTests.swift",
+      "sha256": "7afb1ded988ac21cdd967286c16f0722f7e92406d0cf20817a2152d1ba87b3fa"
+    },
+    {
+      "path": "App/Services/PhoneCommunicationUI.swift",
+      "sha256": "a2fc6a5c72903ebc45bd7635bf18dab6b5c3425e1b940b1bb506aed9b9781764"
+    },
+    {
+      "path": "App/Services/PhoneCommunicationAnchor.swift",
+      "sha256": "af1ae888bbdd3a87e13b7165d0eaaad5a55a028f05ae8c6744160440671d3075"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainCommunicationEvidenceTests.swift",
+      "sha256": "0d5d52dba38d6c628527a43320eda88e8050275d6e492b41c04e00b25d566c71"
+    },
+    {
+      "path": "Sources/TanosiCore/MainGlassesTools.swift",
+      "sha256": "7220b6acb221661b4d77df5928d0ba1abb94b4987ef074f26d949617f72715d6"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainGlassesToolsTests.swift",
+      "sha256": "0b34bf8885f9fcc9e80d74794ee8de64cd195dcd3236f345260966b1c259fedb"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesStoredMediaPolicy.swift",
+      "sha256": "aa9fc0603d84932393b0145b6b324c967bf956fe5040a33a056b53e42c4fa5fe"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/GlassesStoredMediaPolicyTests.swift",
+      "sha256": "2fbe0d25bb540c00177bb32fc3b247328a015c1841630a686418e23ece0b8109"
+    },
+    {
+      "path": "App/AppModel.swift",
+      "sha256": "6f5191669e7baba23a8c413eb338200d07725edcb2df4b592f3898696f3dcef6",
+      "previousCheckpointSHA256": [
+        "b0ddd8b9aa98186780a0686993665d2df0bd80756f9b223235dc13d96fc1309d"
+      ]
+    },
+    {
+      "path": "App/VendorGlassesDriver.swift",
+      "sha256": "63bcd8d7f2150a864d84c69d4a9934a017452e97fae73eed26ef353baf59df64",
+      "previousCheckpointSHA256": [
+        "6425d1d923b34c5b6c6b2e7df45ae510faab5927ccaa6f1f016262e9251fe4c5"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolEvidence.swift",
+      "sha256": "dd614ebf52ed0473d8ab572709ca33b3bd5ccb778488aec8d8aa9b8b64f45387"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainDeviceEvidenceTests.swift",
+      "sha256": "8e2bc7f039784130ea6e27001d91629b817fa6e3f5aab75b097a66dbc08e094a"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCurrentLocation.swift",
+      "sha256": "9707233223f905153e6d0da329f4b1002a2c46e0af16afbbba3a59d7cf013adc"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainCurrentLocationTests.swift",
+      "sha256": "1874d6dcc7b4fe877536cbbae3b71f816adf5749c57062358929c27d4a153cd2"
+    },
+    {
+      "path": "App/Services/PhoneCurrentLocation.swift",
+      "sha256": "8d9e5bb7bc827199e7a8053bc0b61107aa6bd1e5c7ab19d9c88222df5aedb742"
+    },
+    {
+      "path": "Sources/TanosiCore/Weather.swift",
+      "sha256": "0ddf8facdd10bbb762789ae704bda685835e5eadeef14846bc3f280663f0e010"
+    },
+    {
+      "path": "Sources/TanosiCore/MainWeatherTools.swift",
+      "sha256": "e46c76c257fbde727fcd3ea069229e0350b9a87c7f7c4106d9cbe30fca63bcec"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/WeatherTests.swift",
+      "sha256": "eeffb29528808dffcaa1db0d292c37450ce055421c6aa96ea63fe2c30bbb2918"
+    },
+    {
+      "path": "App/Services/OpenMeteoWeatherClient.swift",
+      "sha256": "9d7bf8857df96ad79e29cbf52d07d6f27d225c3af0c1dddaee9023ea153efbb9"
+    },
+    {
+      "path": "App/Services/PhoneWeatherLocation.swift",
+      "sha256": "a2aeee054f6c98fc38c302c41ab21830ddbf1c39043dbfa008b76691d40a41b6",
+      "previousCheckpointSHA256": [
+        "cf8347d4d74e279b00d8d98456aa5b6514879feef54bde2ba57d7b883405100f"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneWeatherService.swift",
+      "sha256": "8db6ff1b9b8d463a2b24445b796bff0e13ee4cc862b8cd1ad2f093404bbc9e3e",
+      "previousCheckpointSHA256": [
+        "01cc0e15dad460e499a824f0b9354608fcf4eb0a6c0d230722a387c40694bc62"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherRequest.swift",
+      "sha256": "fffbb0c03e3074df399bff43c59c9807ded53b9066ce0af69ac55138b7d4cdee"
+    },
+    {
+      "path": "Sources/TanosiCore/NamedWeatherPlace.swift",
+      "sha256": "e8df9721f43b589b9f333b42cb2542139b597e1aad1f31fc4024f2d0970b321f"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/WeatherForecastTests.swift",
+      "sha256": "4b280aa25381a60938753ec2989538a69755234a0fcc8d64ce498878ff4be060"
+    },
+    {
+      "path": "App/Services/PhoneWeatherCityAlias.swift",
+      "sha256": "86e4ffa567ce25818d0e539a311c48bf421e24293f8c41f6a845f8d949c03009",
+      "previousCheckpointSHA256": [
+        "e7612579588e4630d51ce78811d487c49493df80006e70cdaf4a1645bfc15412"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherConversationContext.swift",
+      "sha256": "99ebf0abd580f78b57c2e673eb77c702403659cc2bad5bc26aff3f12036d1009"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/WeatherConversationTests.swift",
+      "sha256": "9d06e5822daf941c3d29e9749a218fcfae49c15f279bc2e3ad32cd6367649ed1"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchPolicy.swift",
+      "sha256": "21d4e18e7680d4526e1d05eb73757e18292b88e24d577b6b7ffc07e425b133e1"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchEvidence.swift",
+      "sha256": "3c800e395c98f3832b8c9159e1c2ef7780fb36c71ec110c3ffe7d7377376ffd5"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicResearchProtocol.swift",
+      "sha256": "26f83c52a61aeb8844a019b0ff737769c4c0891dc87cd97bdc71b8c03efe294e"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PublicResearchTests.swift",
+      "sha256": "b080bdbcd28ac5cf101823bbbfec3d8619c8555ccba496d0bf2618b1ee488563"
+    },
+    {
+      "path": "App/Services/PhonePublicResearch.swift",
+      "sha256": "8ceac1afaa70c2d61dee04270f4b775daa7daa300aa1071b1490bdbb11b946c3"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchPolicy.swift",
+      "sha256": "968c9b51c6ca558a8dea6e4a9492ab01e0a79872e2ffd7f2ae2f7d4bf46caecd"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchContext.swift",
+      "sha256": "da7c93fc8dd29dea60e4dd40350fb0be221be84cccbdec6fab56829811af4558"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchRequirement.swift",
+      "sha256": "c1255d040dbf5c51fb309bf66220e662ca3c11b33f28be96dc5ea0cd1e377880"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchCoverage.swift",
+      "sha256": "597eaf0fd2d7208b351652082799236043ff123df39d9b91bf9aac3be64db738",
+      "previousCheckpointSHA256": [
+        "0c326231787a039c4248d6d700c825cbe71e7221d70ab20f06792678a7baa5b7"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchRoutingTests.swift",
+      "sha256": "194ca0145afd1e1df9ab7b29d26213eb631f97dcc255e396229f9b2c09d78140"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PublicSearchCoverageTests.swift",
+      "sha256": "3daee536df5fe09de9655a29fb97f939d61d3ab84c607002b4dec6024f1b24f6"
+    },
+    {
+      "path": "Sources/TanosiCore/ReviewedPublicSources.swift",
+      "sha256": "447f8556036df888ef9547222162675aa1b9c4cb55b2ffbc109794c6c415b8ce"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchEvidence.swift",
+      "sha256": "70374d3de435a746838ee96e9234e41f011beb7e079c5496caa3c93886d6bb54",
+      "previousCheckpointSHA256": [
+        "be050254fa60df84c2e972c97635ffabcd884294f2d88081efc9ee97b62a167e",
+        "3d6aae667553ec0c0c7ef1515cdeed2741bc172a5ee30c60984aa6cb2909e2a0",
+        "adfed23e83e64df072417787076f6bb2767f30856d036026cb044c4a8277454c"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolOutputBudget.swift",
+      "sha256": "6403b2b045b47d25e12a6b1fa5b9633d08ae8069dc4d081009b7c6e576cc3494",
+      "previousCheckpointSHA256": [
+        "19197eec4113339df9a7f1656c7d0e220bdb661c87275c194fd4b0b03f7160c5"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchEvidenceTests.swift",
+      "sha256": "86a913ee89813d9714299179b44b7d1d699b601d77a45c99c496c7b4eca59897",
+      "previousCheckpointSHA256": [
+        "560ecaea6de8dbcadc311b9e30a895b864eaacbbc6493e2f733bfbfb7cc86962"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainToolOutputBudgetTests.swift",
+      "sha256": "401ce320cc22da84d05e9a4eb70f99c19744735fc2c3b7c77c0a78858a3c5028"
+    },
+    {
+      "path": "Scripts/import_reviewed_sources.py",
+      "sha256": "dcf0eb834669c5e8958b764f4c32b35f9a62943e96b1d79d2d0927e3503e9f3f"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusSearchContract.swift",
+      "sha256": "040cfcbc9136a677d7ad265d04121c9cae5c4ac5c3d6c5f0ac9090b18f30ad80"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusQueryRelevance.swift",
+      "sha256": "52603da9934cb390834776fd0457d5e150000ced64e0d89881f9b4cebea5a4ae"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/CorpusSearchContractTests.swift",
+      "sha256": "e48ada6d0d305991c3d67bc2044b8767b7a72e11fb0fb0954395acb5d0077cd6"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusSearchClient.swift",
+      "sha256": "3bacef4d72feaa49cdc6f96f6bf8e53c704b6b462383563bbe729ff0e0a7f875"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/CorpusSearchClientTests.swift",
+      "sha256": "a1274b6f8417fd04da09fd905f40291451d2fc2bdfe29f2220c9e65a36edf6c8"
+    },
+    {
+      "path": "App/Services/PhoneCorpusSearchTransport.swift",
+      "sha256": "b3471d7dc48fbb3a825e1b9fce4ae9658a66172dbbf06c213223e11e72e7b26f"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchCoordinator.swift",
+      "sha256": "15e57404d5a144b45369b6cec34ffca71f009306737eeb2839e916bfee5b53c9",
+      "previousCheckpointSHA256": [
+        "8054b71f623ffaf1fdd25f2b491745978f1b445eb55b9e24e43f078f1c1aa7d0",
+        "ef34076081798bb590b7def31c3bb9626b6559d13b3ad40884f22615d6b06f16"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchWorkflow.swift",
+      "sha256": "0f2750eaa53770605aa2a16e87cac347c5534f3ba41e044b92b27f4c3bc60cd9"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchCoordinatorTests.swift",
+      "sha256": "0126da78effc5bfdffe49f3d8d4269a4bf3d6f6e33e168a775554aba5c9af741"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchWorkflowTests.swift",
+      "sha256": "c61c2997173fb4097ca9b69019e64e32fa8c15399ff5b4c48e211aab9e2a7e9e"
+    },
+    {
+      "path": "Sources/TanosiCore/GithubPublicQuery.swift",
+      "sha256": "6f8bba27c3a2faf221277bbb71b82576c3082f992b9a54d405c84c1e05ee2c8c"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPublicGithubSearch.swift",
+      "sha256": "6356eff476c094414df9debff54a3f3130fbaace6d1e3e4958c7b048c75f556b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainPublicGithubSearchTests.swift",
+      "sha256": "e506ab9c9614a24cf29222d839e062db7708d8e73642b5626481875d8315f153"
+    },
+    {
+      "path": "App/Services/PhoneGithubPublicTransport.swift",
+      "sha256": "3c7fef6d15afb9db55265a00873dad60e41993f26e6ec6c59b8c380b80744ded"
+    },
+    {
+      "path": "Sources/TanosiCore/MainRegionalSearch.swift",
+      "sha256": "1afb525cecdd053ac1ad66f11f9949524f439d9e9d8cad82f357d268dca6048b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainRegionalSearchTests.swift",
+      "sha256": "a54e139cd3a7c2237fd2c15cf4b1bf9af512e23b57841c78d00f24831733fdc8"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoSearchRequest.swift",
+      "sha256": "bb9ca6705a31144c69e1c351242f15d593a299364db9fc789945f40959d590c3"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSourceIdentifier.swift",
+      "sha256": "7bc18428f86e528bfd1ed64771226d25fee0d6ff9334652f3251dfd26f64ecad"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoWebEvidence.swift",
+      "sha256": "8d380e6fcdb9630dd3a793d18748027b7f3590bff7c3b16c4782a549e790b6ed"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoWebEvidenceTests.swift",
+      "sha256": "6fbcd893c5c1ba7058819f926f7c7329a673bbb044732f48fd1b25b40c4c92c3"
+    },
+    {
+      "path": "App/Services/PhoneKakaoEvidenceTransport.swift",
+      "sha256": "ffcfed684a44f974db89944b4a45c1b07501b09acfd9874f6b8e390be750a130"
+    },
+    {
+      "path": "Sources/TanosiCore/RegisteredPlaceEvidence.swift",
+      "sha256": "a07f015a14d91f21281349ad0dcff5088cd4a7f406f8492be9c80b19d5e8247a"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoLocalEvidence.swift",
+      "sha256": "37bd6c979c4ae92a08501701f705397882fa8cf8027b841e10888c0e9a655530"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceSearchEvidenceStore.swift",
+      "sha256": "ad2b53dbbd690b6ec2fe9c7d6af0c60a7761ff6b85cefa537f5633726e233ee1"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RegisteredPlaceEvidenceTests.swift",
+      "sha256": "c80ad0718079efd8b460ed581074a3198afc253710a8f200511f8123e42319d3"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoLocalEvidenceTests.swift",
+      "sha256": "c24c413afb2cbc0820fa0c5d50f7dbeaf02c19a79ea8faba20c6fa5cd6b5d841"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceSearchQuery.swift",
+      "sha256": "1b4dd0df1e69255cb72c57528c5d6cb6ba14c69c9c78ae5ba89b1365c5222e2b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PlaceSearchQueryTests.swift",
+      "sha256": "54a6637d8e2f1aef7537be13a888371536807e510a6f51bdbbc5d00d67763303"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceRegionEvidence.swift",
+      "sha256": "f3434826c225b9d4511888807e79985cf56b94925564d08aef035c08e9155d6c"
+    },
+    {
+      "path": "Sources/TanosiCore/RestaurantCandidates.swift",
+      "sha256": "6adb65413a9b4fda96080eed08dfafa8d009248090565d8ee85fbc078cade7b3"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RestaurantCandidatesTests.swift",
+      "sha256": "1aa44da588557c53e251715693dd8ecda3dcf75243928bbd49efa8e952ee9381"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceMenuEvidence.swift",
+      "sha256": "e1556052d5497d43c5ad65a96fc0cd17483544ff531f5dcc672510272bdd1b7c"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PlaceMenuEvidenceTests.swift",
+      "sha256": "68e708b06b382c6aede946208803b035dc072ed15413b3dbc32330356f52cfd3"
+    },
+    {
+      "path": "Sources/TanosiCore/RestaurantReviewReason.swift",
+      "sha256": "648989964e3d2d515118484a8904f7ccb90a5b7c60d33afa9c54723cf4da5f2b"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoRestaurantFoodEvidence.swift",
+      "sha256": "17dc5cffab3729b13428826258cd56682907968500b0796609b662dd286a7399"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RestaurantFoodEvidenceTests.swift",
+      "sha256": "082a433d743e4d1e3da0b9fd7dc1f73587e59f361a8746610fffece0922b0f7f"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalConstraints.swift",
+      "sha256": "5834a39e1eb25bb22df2b48cd871379fa442dc2cf2ebba62896c2a8584603943"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceRanking.swift",
+      "sha256": "5e81c20c07d07e21b50ec42a347b472824dec2c5f0c2b16bea2daa439890daaa"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PersonalizedPlaceRankingTests.swift",
+      "sha256": "d2fbb9a2c80d95a9d9cff59dced9f50e4c332b4bf4a4585a6b7906caa5dd2cc8"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationPlaceContext.swift",
+      "sha256": "0c71e6ddeb8e16cbc04ce6eeebb2aee6e9724a9ed35eea5d3cdb47d00ff1ded3"
+    },
+    {
+      "path": "Sources/TanosiCore/JapanTravelIntent.swift",
+      "sha256": "07b28eb22369f34dbde6002a06c7cccd2af20da1263fa257b0643c039ad3d452"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceQuery.swift",
+      "sha256": "ed4479d9dcbc22034d0547b1f09749874f08980987888d2bb1127855b3ff5f86"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/ConversationPlaceContextTests.swift",
+      "sha256": "d6dfb144314e66090c2f99e3121d6d59ee31d3cb3760f25477c43a4c92f486cd"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PersonalizedPlaceQueryTests.swift",
+      "sha256": "044ae8aa92511ff4344e52245dd9739d244f89894189d5daf4022b10e54f4749"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceProviderPlan.swift",
+      "sha256": "8d232b5718cc76b9e86da932272946ab6b8ff30dda6eb1d32e14120f41dad08f"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoRestaurantLookup.swift",
+      "sha256": "7f35045874093820053677ea577a6034a7a4e828e95b04d1ef7880c59808891c"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoRestaurantLookupTests.swift",
+      "sha256": "11087e0f5e4420b9080eb360b4645ec78671182eb3ae2f9d7599ce9f6fb70d9c"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoGenericPlaceLookup.swift",
+      "sha256": "00fda4d5a688762f789906d4aaa6961f771d053b4d6ac62ea384bc0f326e6bbe"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoGenericPlaceLookupTests.swift",
+      "sha256": "7a400e492bdef16a68e9f4c1acf01cb19f175caeeaac7e66e3fc28c05ab33fb9"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPublicSearchTools.swift",
+      "sha256": "ce6057aa3c07771569d0084b3220b6ccfd8d7c6bbd74101c0cadbde3d9b9c80b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainPublicSearchToolsTests.swift",
+      "sha256": "2f95c94b5dad29858c83e7ce168a8fc4110afb5f8b651bdd20a6728e008386ce"
+    },
+    {
+      "path": "App/Services/PhoneSearchLocation.swift",
+      "sha256": "d24d45bb7cbb76bb137c6bcab30125d017c4ae4419aa9d5692637f957b6b4228",
+      "previousCheckpointSHA256": [
+        "75a5b91aa1f7158ee3d3616150e6f8ac1a34b0f5998c1a6f64f7021b3cf6231d"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "132cdce74328b4c3c53059d1b6142c5caaab9c095f2cd350e41fff8f1c795b23",
+        "c0284bc746d9102d58aadc249b3aea5521967ab6b5989aed7961287d8f6b9660",
+        "6d4a613ca780c150a37dc612f1d9cfe7e40fba3a930e1492c46382f80d072750",
+        "15943f7ced8f89cdf197893fe9ea846058b1f5da94a2a40e60aae6f14508e25b",
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchPlaybackTests.swift",
+      "sha256": "258d52d4b984123ed336485a40f9d8da242240e9181d2a7f1e303bc9b2a82a62"
+    },
+    {
+      "path": "Sources/TanosiCore/MainNavigatePlaceTools.swift",
+      "sha256": "d89e7c512865599cd6b3d53d75b562d8f2025dd101f94a05494e662906a9d0e5"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainNavigatePlaceTests.swift",
+      "sha256": "f1ce1ec0ddb1b42497879d828ec9358990ab28c1eda1751f57ff1539c5f5367c"
+    },
+    {
+      "path": "App/Services/PhoneConversationWalking.swift",
+      "sha256": "9fad0d1c0308594f076a24aa9d98b6ba46d032028a4d93e6423eac0332f54ef7"
+    },
+    {
+      "path": "App/Services/NavigationLocation.swift",
+      "sha256": "41f50a0abd6657e69a194990f1dca096d4defbc7bc66d626bdb19e83497594b8"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesVisualPhoto.swift",
+      "sha256": "9548946d66c7de2da76be7d16dd62549863f5d1eff8681202e827a9b2372abd4"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/GlassesVisualPhotoTests.swift",
+      "sha256": "ed9dce3aae9e4fa8853859feadecb8aa03e5fc475778c114f24b3371f1138e19"
+    },
+    {
+      "path": "Sources/TanosiCore/MainInspectViewTools.swift",
+      "sha256": "d62d550757a64492f96d697fb000f3dfbf7bbaabfa63a3c7da0a2e90b73797cb"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainInspectViewTests.swift",
+      "sha256": "58d71d21c8efddfc80dc15ec8bbce9a65c0f64cc58b0f897501d722d1eeb1a9b"
+    },
+    {
+      "path": "Sources/TanosiCore/VisualAnalysisProtocol.swift",
+      "sha256": "d825072647e9242c935def5134c07fc9bf6885f9d4a368f2513100d0b5664ce7"
+    },
+    {
+      "path": "App/Platform/VendorVisualPhotoRelay.swift",
+      "sha256": "f56b0d8d1cb8feab5510a7508d3a080673d7341af16f7c16d16ee9ec6cd569fc"
+    },
+    {
+      "path": "App/Platform/PhoneVisualImage.swift",
+      "sha256": "3cbbf386492889a966a37d2281dcc85fffd3f18e3e4019ee1922db331e622a10"
+    },
+    {
+      "path": "App/Services/PhoneInspectView.swift",
+      "sha256": "c90386ae044e88ea7d47ced5989f642f0fb3d816908ab75bbb0f4ed3bf23d6d2"
+    },
+    {
+      "path": "App/Services/PhoneVisualAnalysis.swift",
+      "sha256": "97ce9390e5dfa86656c6f86b1de02a69d0e8680b094dfca04b9604b451f98383"
+    },
+    {
+      "path": "Sources/TanosiCore/MainClockTools.swift",
+      "sha256": "ce1c5fcbd686fe84fa62c967d7112e29bf8c1831a4d17405a2e060989653cd48"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainClockTests.swift",
+      "sha256": "b7072123c78aa68e0895fbb11082008edce1bb6775b725f24cfa4d0c11af2009"
+    },
+    {
+      "path": "App/Services/PhoneClockScheduler.swift",
+      "sha256": "4a8a951c8cbff434669c05e6cc1674ce4cb68d82735f15f1e38c8f3b40d0d229"
+    },
+    {
+      "path": "App/Platform/PhoneAlarmKitPort.swift",
+      "sha256": "f32de9654b2d018f0293ef8517c92c0eceaee2f88c1290ce40bf5803d4df7828"
+    },
+    {
+      "path": "App/Features/ClockSettingsView.swift",
+      "sha256": "5eba45efb1dc74af43cbf27e395b3c261a251dc0a15b41e6d7c5fcf0715868bc"
+    },
+    {
+      "path": "ClockShared/TanosiAlarmMetadata.swift",
+      "sha256": "5368afbe8ca8944634439e5f84d9e2be00d22ce8bb8e3256cd744b332d479f47"
+    },
+    {
+      "path": "ClockShared/TanosiClockIntents.swift",
+      "sha256": "331bc3fe41f587bb16bcf6f537a9ad3dc759bc09f92ff2099749ecb01a166381"
+    },
+    {
+      "path": "ClockWidget/TanosiClockWidget.swift",
+      "sha256": "2480fd7f5299591165f475bc8f9573cf8f493b626403d317f93bbea3f2f02f7d"
+    },
+    {
+      "path": "ClockWidget/Info.plist",
+      "sha256": "2c00d7593f3a77dfa8a8d69b941ba7736f8c8bbb981f8bba85e3a74a9bf0ce61"
+    },
+    {
+      "path": "Config/Base.xcconfig",
+      "sha256": "a4d9445ca8b0a4a474589629c523ee7978ef62a8cf222fac714f23d42d698673"
+    },
+    {
+      "path": "Scripts/generate_project.py",
+      "sha256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3",
+      "preReleasePreparationSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a"
+    },
+    {
+      "path": "Scripts/verify-macos.sh",
+      "sha256": "61799da7b242431498dd0b7ab893cfacce9695dd8769ca12651db8e966dbbb00"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\ChinaOmniRealtimeClient.kt",
+      "sha256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolOutputBudget.kt",
+      "sha256": "82da7d9f360f7879741eafbc9112ab108316520ab6cdc992dda4b7ef4380c6e7"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniTools.kt",
+      "sha256": "4344f53da1596d0314f78704d21d6396ec4bf650c622932f59c9251a39d281b4"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainCommunicationTools.kt",
+      "sha256": "37dce26e7e48842689c4ee305c72872dc9651bafd4b0b360ef0cdac19e12b5af"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\HermesOmniBridge.kt",
+      "sha256": "44c92e2522aacb4d63d070f25167721035a5fe3777cc1b3b3e6412c034136b16"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainDeviceIntentPolicy.kt",
+      "sha256": "cae936817040f18ac65d13b2c86d5f777424f2b176aab02b307401f419bcb7c4"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\travel\\ChinaDeviceActionTools.kt",
+      "sha256": "c40b60292d2c56d892b55729abbb3753a8785783bb23ad259190ff9962d8dfb1"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\navigation\\NavigationConversationSnapshot.kt",
+      "sha256": "4df7c267962204bf4dfef2520bef0c163c5e741dd162702a5d64792fe4666b95"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniLocationState.kt",
+      "sha256": "607b4a90b26a499164ba05f1572a8101ddc543a2e125827a75f7b1a5deec31f2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\data\\RecordsRepository.kt",
+      "sha256": "fd3231f2518ff077f402f367efd31657a80eac9ea1b5e2887a23870d6fb81407"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniVisualRequest.kt",
+      "sha256": "b5affd7a5dce0135af2528713a134622a80ebce5a19f75a1d9978bca95bf1fc9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\MainDeviceIntentPolicyTest.kt",
+      "sha256": "96fbd80c1a6e23dc836b0cd600a733dd445635554d4b49dc6e40a7a9fdd69fab"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\travel\\ChinaDeviceActionConfirmation.kt",
+      "sha256": "c07c3235864d3a80950ceac8f40b2ef4d5a7e8ab38da056b4f4b93333546df55"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\travel\\ChinaDeviceActionGateway.kt",
+      "sha256": "292c3795c4d62cc3993de46f0228d51365992f3c67a9459ff12c981facd1914d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\actions\\confirmation\\ActionConfirmationController.kt",
+      "sha256": "0664acb56ab022032d8e7d513e8be476a8df0c900d62fe0d909e0fd0d86b7fcd"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\actions\\confirmation\\ActionRequest.kt",
+      "sha256": "ce192dcdc9e1ce50cf2df95dd718044d7aa87e1ebcb259bb0dc37f61db1474cd"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\actions\\ui\\ActionConfirmationCard.kt",
+      "sha256": "436944aad972483b999800047d183b91a79deb6884b9eda27810814026717816"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainDeviceReceipt.kt",
+      "sha256": "5c769143799841a988f3563040a4a74bb1c9ec9c8915caf836eba47e4d2ff549"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolFailureMessage.kt",
+      "sha256": "e6ebef32dd5b6f77892b38a1c0ca768da20e4a73ad94d3e3bc9bce6fc4e2a5e9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\actions\\data\\AndroidPersonalDataRepository.kt",
+      "sha256": "162d360512986a7ab6fb54268561ebe395fb3702b23bff6b6f16dbd59e0a470e"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\skill\\memo\\MemoStore.kt",
+      "sha256": "79310e707a8e75c2c55ea610cdd6077165212ed866c65c6316b440152ee59ccd"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\repository\\RoomPersonalContextRepository.kt",
+      "sha256": "4541e49ca1686777a9f36414f36af77b7b14a41f3f957adfb7a821426ca81828"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\repository\\ContextRelationPolicy.kt",
+      "sha256": "a35b833532a673efce022789bc5313115a23120341171efe124742299ec91a03"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\security\\SilentGraphCrypto.kt",
+      "sha256": "32fac796cec8ab410333fc5580d7eca8ac3001a4a66715e9fb35664c88b7e84b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\data\\SilentGraphDao.kt",
+      "sha256": "dadb564cca7b8cd3deaa94edb290e0182dd50ef0bacb9974b9b9f56fb665b465"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainCurrentLocation.kt",
+      "sha256": "7e1feddcba906ef9ec8c23f0fae55e70fc44af344bb9aa8cd0f5ad79c0f02b88"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainLocationScope.kt",
+      "sha256": "3ef9c271851d70a2256dee8bdce6c746ff0e39ac7f9bcb44e2a855f298909460"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/NearbySearchLocationPolicy.kt",
+      "sha256": "0bef783c47239e48a8d8dc979252822769f4410109c7ed6c9ab81aeb08d39a70"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/LiveAssistantTools.kt",
+      "sha256": "c779aa0dc0f71a5ef8607cb8e4aefaf3e9affbedb671ab0d7e6070ec98ae67ec"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainWeatherLookup.kt",
+      "sha256": "54b32cffcd077d73a339c2efe5f0fe11726676f5782bf41a19afe67111a6fc3b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/WeatherModels.kt",
+      "sha256": "24f7d8188968dd96815d18c94c8142b338c838954bf9d9b3632c062d4f14b688"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/WeatherRepository.kt",
+      "sha256": "86afbf0f1f059d5b1e078b860c1f2e84130f981b65648ed37157da72412c1653"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/OpenMeteoWeatherProvider.kt",
+      "sha256": "96497b84167e190580936cc4706e4b06c7990a100be0d5583a73228bb566f340"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/WeatherToolResult.kt",
+      "sha256": "df58c7dc04e9c1fa7af23414afbc2f34ccf998214ea44cc3d262a0ef0ddd6ac0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/WeatherRequestPolicy.kt",
+      "sha256": "ba3b7945fa496a0c9198aa94a1a331aa44bbfaeaa4b0df3bb258a72e53b9989d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/WeatherDateRequest.kt",
+      "sha256": "04aa10a8c0bc0bade09eefdb5fb9d01e405abf971350a1fb178cace89a5ff18a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/WeatherPrefetchWorker.kt",
+      "sha256": "fe79ece1d27a50adb60d12815b8fcdfc41bda9da4612afda39828626e05d54fa"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/home/ui/HomeWeatherCard.kt",
+      "sha256": "b5eced40ef8f8b26841f565d1aeaf8cab200673e010712583f4f06e9daf35645"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/weather/OpenMeteoNamedPlaceResolver.kt",
+      "sha256": "925f7bf754e5e9c206e1f738e1813e8153af0094bf6835be124d8b42a45c0fc6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchPolicy.kt",
+      "sha256": "dc022c1396d9720c6f647970d4ddde993d07459e439a5ed52bdb15038e7a9612"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/WebSearchEvidence.kt",
+      "sha256": "3a9942d4376ddcffb0d77635da036bd67f8efbd7787781f295347c9512937c51"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchEvidence.kt",
+      "sha256": "9810ff88ff12a6716a71aa2fbd53efee976149c95c519c7aaddcd9785693cbc2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/OmniWebResearch.kt",
+      "sha256": "677e7341819b202ded4a3d5b6f6a10c9c89757b106a7a01cfc27b309bc895c3b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+      "sha256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchContext.kt",
+      "sha256": "dcd15ff32582b6cda6e4e93033b11b3df9ce4fc01d01f181576418be25007867"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchTurnContext.kt",
+      "sha256": "eadd5c5b11fe034f0cfdd9adde4be42e3c16697506c65401b98d31b06599426e"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchRequirement.kt",
+      "sha256": "2fd30a6218cfacfb380565da8a61800b7efe5f0719f1c3ad18da93476499bb12"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainMarketNewsSearch.kt",
+      "sha256": "f40ffa36efa0b8880c782ecde544a16dbd616a2cf6311412eed45327a5fc4f0f"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchReview.kt",
+      "sha256": "0142aec675dffe7a06787477e96f18203721cd5e6756c88c009f63a0d30189c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/SearchQueryCleaner.kt",
+      "sha256": "0d1e4f277f653c03b701337e1edb5cb1f0277cbbd8e713dad8aae9870a65a7e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchPolicyTest.kt",
+      "sha256": "26b87f0d96b2ce38d05b5b3d4a83d899b300956defbc8b97bcb38d38d039cdb2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchContextTest.kt",
+      "sha256": "0edf2dc72a8eeb147cebb7efdcf5ada6d52abafc5bef9a3e122e6216043954fd"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchTurnContextTest.kt",
+      "sha256": "f63d57c83318aadfc20cb05d799e7644501452ed8d2b53d42c9ab63ba7af7356"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainMarketNewsSearchTest.kt",
+      "sha256": "5971d24fb746a99e67829029782061276702e106e99ce73ef6d1b098daada8a2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainFootballSearchReviewTest.kt",
+      "sha256": "43d63ef3908f6c534c14dc5a471cc28853ba6a0e2d5fa7c772637e521fee417d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchTargetReviewTest.kt",
+      "sha256": "6a81c9c26beacf066d2f5a1d4d72986d7938545d0b3e7b7c421d365af3d1c731"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/ReviewedPublicSources.kt",
+      "sha256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusSearchClient.kt",
+      "sha256": "1794cc7faff57e3b28e44a27885866d98d8c7d19127cd5f52ffe5f618c9205f0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchEvidenceTest.kt",
+      "sha256": "6509f103873b53aef37b62f348b2462c1edd492050f676d8323586669352327b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainToolOutputBudgetTest.kt",
+      "sha256": "ada2582f04164f017de3031805f3dd2bae04e8946912e415396fbf556dae444f"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusQueryRelevance.kt",
+      "sha256": "94fe23be854f5226305941e44f36647a95c28f05a2686809433a0f7e359c0a83"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/HermesProtocol.kt",
+      "sha256": "64f4a4cc5cef2c4bd1bffddacd37638b7340b0bb9c5385580ac26a11fcba6d07"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/CorpusSearchClientTest.kt",
+      "sha256": "2383e4990fc4d9f6fffa6f58775ff4f7c2c3b47c6ed5ec6ee3c579f913acb4a6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/CorpusQueryRelevanceTest.kt",
+      "sha256": "4c336d654df19d70464d5486fec9730f5c301351922277d2832b9b83e9dfc2f4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchWorkflow.kt",
+      "sha256": "d3d28f7bec8d30a583aeb9c120ef8a33ecc7329d2742f42203dd36a80682a317"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchCoordinatorTest.kt",
+      "sha256": "fad7dea7cff14f238ca6e94171e27d25450e558f069359959c088087c05eae20"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainPublicGithubSearch.kt",
+      "sha256": "fdbd16b76b5f924ceffe855859cee023872917fb2368312de74f1caf884d4bf2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainPublicGithubSearchTest.kt",
+      "sha256": "59a6f536bae4771c350ea4f608cfac44e24ce070aa8c57e07ba2aa7b068dd050"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainRegionalSearch.kt",
+      "sha256": "49846cd075a2b08238b0b5da3c2346fa0bf50b3384463eefd8524bd325882c28"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainRegionalRepairTest.kt",
+      "sha256": "3005006e10ebf54f9483e6330fd3571220b5511bbaeb1c5665b4b7573f2345e8"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/KakaoSearchTransport.kt",
+      "sha256": "872fe69fe8281ea4c117c8205ebf85eec7a6f58210ab8bda62fb220330027b57"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/WebSearchClient.kt",
+      "sha256": "56eb25680b7e50b502bccb827459c709b0e2c4e0cbc34061d7ec178f70431090"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/NearbySearchPolicy.kt",
+      "sha256": "40d69aa4a723cfdf8996d11a2978cb0729c36f8e8c4d74d5c405de4051ca05a4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/WebSearchEvidenceTest.kt",
+      "sha256": "7493bf4aac41f7ee06e689ba025c3a68467b8da9ade5205879afaf82f68639d2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RegisteredPlaceEvidence.kt",
+      "sha256": "7734cdc040bc024208f906efb4278a77a55dcf3a179b0ee03ce4b88e619639c8"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PlaceMenuEvidencePolicy.kt",
+      "sha256": "735d1875f5d1018104502151a5358e6c96050353cbdbceb024ba9d8b6b3e5899"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/NaverPlaceEvidencePolicy.kt",
+      "sha256": "32d51f26d39deef196ae49c60375b9598e90621c08042089d3ea8a0448d91869"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/RegisteredPlaceEvidencePolicyTest.kt",
+      "sha256": "b14fa9cbef2fb274ef83e4b14584dee7df54ab89e856fbc00ccedc7ec5e6db95"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/KakaoLocalEvidenceTest.kt",
+      "sha256": "103f249b6b9e3f6d6ad1411abf730fbce34e87b04c341b716beb057ae19612eb"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/stt/ConversationSpacing.kt",
+      "sha256": "b1e6c1295fa198a381fc773ad70c42d5a548d876da5ce5e1f347d70d9afeffe1"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/SearchQueryCleanerTest.kt",
+      "sha256": "49f469f23a1ec24cef46b32b457490da2d58181e04fc2278e9fbcbd7049bb565"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/NearbySearchPolicyTest.kt",
+      "sha256": "32b7e65313eb94510341de43868dcaeeb235958c3a7c711d88f029715c409c7b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/stt/ConversationSpacingTest.kt",
+      "sha256": "3bea9cda4276b8d00eb08d3a0b474c2268cad499533541fca6ed6ece198995c4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/KoreanPublicRegionPolicy.kt",
+      "sha256": "db96a165b4f64aeb55ba47433f03e4957dc8bdc56647f94f7be3ab26037274de"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RestaurantCandidatePoolPolicy.kt",
+      "sha256": "6f3f0c16aacb4ef3ea476a0b1b614bec9430455b18bb55a9efa718a7cabf5524"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/RestaurantCandidatePoolPolicyTest.kt",
+      "sha256": "5f3da51e4e3d1f11349db8f5b95bd8991351f1d900481bf28d49e60ebed036ba"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/ExplicitKoreanRegionScopeTest.kt",
+      "sha256": "37bd639eccaefc1258e02bbe33129f00977140c13268c140c3c7f4e3074bdd6d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/stt/TranscriptOutputGuard.kt",
+      "sha256": "f408d77ff73d22c1ffba812c78cb6735f6a0601a377d59b41ea0387a52fda629"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PlaceMenuEvidencePolicyTest.kt",
+      "sha256": "9bdc29b2bf5c7bd29bbfb706b04a763abd3e22e6e450ae3337b235b40db61186"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RestaurantRecommendationPolicy.kt",
+      "sha256": "ed80bdb57a3afd35c900b484a5e77e23188af78f15fda244439f70340bebd9bd"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/KakaoRestaurantEvidencePolicy.kt",
+      "sha256": "024c54536fb9a8cabb61f0f5180aeb220a158ba1b2a24d7554f4e30bef86e9e0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RemoteChatClient.kt",
+      "sha256": "b8cafb0cc82f084251f22c5ef5a32f6eddb33858f3f7c439f329bba1427e326a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/KakaoRestaurantEvidencePolicyTest.kt",
+      "sha256": "cebc2b5742edc6e548eece4b1c0f3533cd6588cdddebad1a8502d2965468ffa5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalConstraintPrompt.kt",
+      "sha256": "364182561300a5592b58a14c385876751ae636e580a6fa5f72a8c3359fd658c1"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicy.kt",
+      "sha256": "1e95722dd46aa93a9ff1c0167af9c93aedec36904d7a33a709158dc5a60a9bd7"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedNaverPlacePolicy.kt",
+      "sha256": "208219865ef5c24a1f7259062afef4af8ea0c0b2bc448b8dc77773b729a9f1b5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/context/processing/SilentContextModels.kt",
+      "sha256": "c035e0d36b818cdde83244f0f4768412eaa350f40c3373e2afb41eca774b5fe6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/context/model/ContextModels.kt",
+      "sha256": "5d8cc53a95b9fa3929aad3924814db7257b8dd5dee262b4cb2bbd2f9bb44ade5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/routing/ServerRequestAnonymizer.kt",
+      "sha256": "debc006cfd8d1cbdf6d7cfb027452feb3573059280cf07ced665de503a13df31"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalConstraintPromptTest.kt",
+      "sha256": "3ac3f1b8e08722660b0ecd469a144b8cf55d32e576ca217979ede643d7f61723"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicyTest.kt",
+      "sha256": "37569e35620f72b9c9d201c174d60f94e203009da6ebc6084380dd4029bea08a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalizedNaverPlacePolicyTest.kt",
+      "sha256": "3c41a82893531de50b99aa65f94320bdb2067453fbaa3fc148e183c01f85d6d5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/ConversationPlaceContext.kt",
+      "sha256": "ee5ddda049931e2ed1e9d419399434cff96266183ec181945dc9f1e2e0ace4ae"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/routing/JapanTravelIntent.kt",
+      "sha256": "4ced5b571cdeeefb3911a40fd2d3f8d9dc40c66fce6c7c66a8e3179a1019c37a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/stt/ConversationTranscriptRefiner.kt",
+      "sha256": "a33599c9abd3baf3851886ab95bf7391ecf732b0c2c56d405639fc84fb58beed"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/ConversationSearchHarness.kt",
+      "sha256": "c87407d700208b2d0a961b1752905aee131e7e83a3ea74edeea0c8b451d224cc"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/ConversationPlaceContextTest.kt",
+      "sha256": "7aceab2e887f1025bf681de690a5ecb18876f70bc63d3ad7ffeccb00e85c2e11"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/NearbyRescopeContextTest.kt",
+      "sha256": "5ceeaf59173a57ac4136f214123d5cf61d454b8116e3a3306b4ca719c5d15139"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/SelectedPlaceContinuationTest.kt",
+      "sha256": "33abedb434ecf95f28b3df22e26242edaf65ff827265bd2f2bd8bd994f4dbe64"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/routing/JapanAirportRoutingRegressionTest.kt",
+      "sha256": "6a382456ba9b61155fe0e57483242f9ca58f05ec35db25e43f75a9ca9d1ae446"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/LocationAwareSearchPolicy.kt",
+      "sha256": "2a89cd943659dd6a3d39d2753ce5b4189de4d3822f84daf3f53f5318b20e85c8"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/TravelDocumentPolicy.kt",
+      "sha256": "c7f3a19122a4d16e2066bad6eeb876c5d205deb3320cd2557794e8c783e34d20"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/TravelGuidePlan.kt",
+      "sha256": "98b580256f1b08648a31a41af64a8e4b72ea371adfabd9473573138e4ada61f6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/travel/TravelDocumentModels.kt",
+      "sha256": "84caa1ff0e156a2b40a1ebdb5cf70d34b8329b1630cc74b7338a4398c2461df9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/LocationAwareSearchPolicyTest.kt",
+      "sha256": "f3c048504dae7559b84cd8cd4cbccf25462639ffde76f02cd58e30f3ba723655"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/NaverPlaceEvidencePolicyTest.kt",
+      "sha256": "1075f19f141489d66dd475cfc52ce07cf985cf47c9b2980cc58b073e4e941a73"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainToolEvidence.kt",
+      "sha256": "a6de803061b496fdb4473d16ddbac9fdee1b3f0079571117b581f566efef5d2e"
+    }
+  ],
+  "officialReferences": [
+    "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/server-events",
+    "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/client-events",
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/authorizationstatus-swift.property",
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/accuracyauthorization",
+    "https://developer.apple.com/documentation/corelocation/clauthorizationstatus/denied",
+    "https://developer.apple.com/documentation/corelocation/cllocationmanager/locationservicesenabled()",
+    "https://developer.apple.com/documentation/swiftui/accessibilitytraits/ismodal",
+    "https://www.alibabacloud.com/help/en/model-studio/server-events",
+    "https://developer.apple.com/documentation/eventkit/ekeventstore/requestfullaccesstoevents(completion:)",
+    "https://developer.apple.com/documentation/eventkit/accessing-calendar-using-eventkit-and-eventkitui",
+    "https://developer.apple.com/documentation/cryptokit/aes/gcm",
+    "https://developer.apple.com/documentation/security/ksecattraccessiblewhenunlockedthisdeviceonly",
+    "https://developer.apple.com/documentation/eventkit/creating-events-and-reminders",
+    "https://developer.apple.com/documentation/eventkit/ekeventstore/save(_:span:commit:)",
+    "https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/LocalDateTime.html",
+    "https://developer.apple.com/documentation/contacts/cncontactstore",
+    "https://developer.apple.com/documentation/contacts/accessing-the-contact-store",
+    "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/cncontactstoredidchange",
+    "https://developer.apple.com/documentation/messageui/mfmessagecomposeviewcontroller",
+    "https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/PhoneLinks/PhoneLinks.html",
+    "https://developer.apple.com/documentation/messageui/mfmessagecomposeviewcontrollerdelegate/messagecomposeviewcontroller(_:didfinishwith:)",
+    "https://developer.apple.com/documentation/uikit/uiapplication/canopenurl(_:)"
+  ],
+  "remaining": [
+    "Three conditional Android tools remain unconnected: read_personalization, remember_interest, prepare_personalized_sources.",
+    "Main app still supports iOS 17, but public AlarmKit scheduling and its countdown extension require iOS 26. Older OS returns unsupported before scheduling. Product minimum OS is not finalized; this is not full cross-version Android parity.",
+    "public_search still lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse.",
+    "General conversation persistent memory, complete personal context graph/UI, weather web fallback/prefetch and glasses main-conversation audio parity remain incomplete.",
+    "Xcode build, real alarm authorization/scheduling/ringing, widget intents/rendering, Android/iOS screenshot comparison and physical provider/BLE/audio/iPhone acceptance remain unverified. Broker mapping/access and signing are unresolved."
+  ],
+  "declarationWireShape": "Exact Android: type=function with nested function.name/description/parameters; flat or mixed declarations rejected.",
+  "currentAndroidCatalog": {
+    "base": 20,
+    "withPersonalizationConsent": 23,
+    "preview": 0,
+    "composition": "11 MainOmniTools + 8 device actions (two legacy contact composer declarations excluded) + phone_action; 3 Hermes tools only with consent lease."
+  },
+  "connectedToolNames": [
+    "navigation_state",
+    "stop_navigation",
+    "device_location_state",
+    "read_memory",
+    "clarify_device_request",
+    "open_feature",
+    "open_app_screen",
+    "read_today_schedule",
+    "save_note",
+    "read_recent_notes",
+    "create_calendar_event",
+    "find_contacts",
+    "phone_action",
+    "control_glasses",
+    "current_location",
+    "current_weather",
+    "public_search",
+    "navigate_place",
+    "inspect_view",
+    "set_clock",
+    "read_personalization",
+    "remember_interest",
+    "prepare_personalized_sources"
+  ],
+  "navigationToolCoreTests": 19,
+  "fullAndroidToolParity": false,
+  "partiallyConnectedToolNames": [
+    "public_search"
+  ],
+  "contextToolAndRouterCoreTests": 23,
+  "locationStateAdapterMockTests": 8,
+  "conversationMemoryPersistenceImplemented": true,
+  "deviceIntentAndClarificationCoreTests": 18,
+  "featureToolAndHandoffCoreTests": 15,
+  "deviceConfirmationAndAppScreenCoreTests": 18,
+  "deviceConfirmationNativeUIVerified": false,
+  "deviceReceiptSpeechVerificationImplemented": true,
+  "deviceReceiptCoreTests": 21,
+  "deviceReceiptNativePlaybackVerified": false,
+  "deviceReceiptAcousticsVerified": false,
+  "calendarToolCoreTests": 15,
+  "calendarToolNativeRuntimeVerified": false,
+  "calendarAdapterMockTests": 19,
+  "memoToolAndStoreCoreTests": 22,
+  "memoToolNativeRuntimeVerified": false,
+  "memoGraphSubsetSourceImplemented": true,
+  "memoWindowsFileIOWithCodecDoubleVerified": true,
+  "memoCryptoKitKeychainRuntimeVerified": false,
+  "fullPersonalContextGraphImplemented": false,
+  "memoFinalParserReview": "Replaced await-property condition in a test loop with an explicit local variable for tree-sitter compatibility. Exact final Core/test source suite re-executed: 1041 passed. Production behavior unchanged.",
+  "calendarCreationCoreTests": 16,
+  "calendarCreationAdapterMockTests": 9,
+  "calendarCreationSourceImplemented": true,
+  "calendarCreationNativeRuntimeVerified": false,
+  "contactSearchCoreTests": 15,
+  "contactSearchAdapterMockTests": 18,
+  "contactSearchSourceImplemented": true,
+  "contactSearchNativeRuntimeVerified": false,
+  "phoneActionSourceImplemented": true,
+  "communicationSlotsCoreTests": 29,
+  "communicationSlotsCoreImplemented": true,
+  "communicationNativeHandoffConnected": true,
+  "communicationAndroidReferences": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainCommunicationTools.kt",
+      "sha256": "37dce26e7e48842689c4ee305c72872dc9651bafd4b0b360ef0cdac19e12b5af"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainCommunicationHandoff.kt",
+      "sha256": "ad4e3d8752a555ded258f95c8fb2e41d53f2a2f6201b929cf151d1076cd3f5e2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\MainCommunicationToolsTest.kt",
+      "sha256": "4a7322724bc759891e68c02426930f259c702204c73bf7c4c6c6d8e68dc0f4b0"
+    }
+  ],
+  "communicationConfirmationCoreTests": 18,
+  "communicationConfirmationSourceImplemented": true,
+  "contactSelectionRevalidationSourceImplemented": true,
+  "communicationRouterCoreTests": 8,
+  "communicationUIAdapterMockTests": 21,
+  "communicationUIRuntimeVerified": false,
+  "communicationAudioRetirementRuntimeVerified": false,
+  "communicationMissingToolRepairImplemented": true,
+  "communicationEvidenceCoreTests": 23,
+  "communicationProtocolWrongToolAutoRejection": true,
+  "communicationToolIdleDeadlineMS": 110000,
+  "lateASRCanOnlyStopRemainingPlayback": true,
+  "communicationEvidenceAndroidReferences": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolEvidence.kt",
+      "sha256": "a6de803061b496fdb4473d16ddbac9fdee1b3f0079571117b581f566efef5d2e"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\MainCommunicationSessionTest.kt",
+      "sha256": "500a3cbfb21eba9c407d3261c449758b478db49a14ba77d35c9fb7817398fe02"
+    }
+  ],
+  "glassesControlCoreTests": 24,
+  "glassesControlToolCoreImplemented": true,
+  "glassesControlNativeAdapterConnected": true,
+  "glassesControlNativeRuntimeVerified": false,
+  "glassesControlAndroidReferences": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\travel\\ChinaDeviceActionTools.kt",
+      "sha256": "c40b60292d2c56d892b55729abbb3753a8785783bb23ad259190ff9962d8dfb1"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\travel\\ChinaDeviceActionGateway.kt",
+      "sha256": "292c3795c4d62cc3993de46f0228d51365992f3c67a9459ff12c981facd1914d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08EConnection.kt",
+      "sha256": "078acdce18d6d66c92f0ebf190f89fce648d7ea70f86e9c6d849b875e7fd1c3e"
+    }
+  ],
+  "glassesStoredMediaPolicyCoreTests": 25,
+  "glassesStoredMediaDriverMockTests": 32,
+  "deviceToolIdleDeadlineMS": 65000,
+  "glassesCameraPrivacyGateSourceImplemented": true,
+  "glassesCameraPrivacyControlUIImplemented": false,
+  "glassesStoredMediaFilesOrRecordingCompletionVerified": false,
+  "glassesStoredMediaSDKReferences": [
+    {
+      "path": "outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12"
+    },
+    {
+      "path": "work\\sdk-review\\ios-4-ViewController.swift",
+      "sha256": "6305f197baf9189b529f5e05f2b95f0d40e8ac1cb1b1359f466ce3919f10974c"
+    },
+    {
+      "path": "work\\sdk-review\\ios-guide.txt",
+      "sha256": "6736932700e1061f679ea699138f4791702a3b503744917045ebd32fe8a99d46"
+    }
+  ],
+  "deviceEvidenceCoreTests": 19,
+  "deviceMissingToolRepairImplemented": true,
+  "lateASRWrongToolInputAuthorityBlocked": true,
+  "evidenceRepairRequiresDeclaredAdapter": true,
+  "currentLocationCoreTests": 20,
+  "currentLocationAdapterMockTests": 16,
+  "currentLocationSourceConnected": true,
+  "currentLocationNativeRuntimeVerified": false,
+  "currentLocationToolIdleDeadlineMS": 55000,
+  "weatherCoreTests": 80,
+  "weatherAdapterMockTests": 28,
+  "currentWeatherSourceConnected": true,
+  "weatherNativeRuntimeVerified": false,
+  "weatherLiveHTTPVerified": false,
+  "weatherNamedDateLookupConnected": true,
+  "weatherWebFallbackConnected": true,
+  "weatherPeriodicPrefetchConnected": true,
+  "weatherDateFollowupRuntimeConnected": true,
+  "weatherDateFollowupCoreTests": 21,
+  "weatherDateFollowupNativeRuntimeVerified": false,
+  "publicResearchCoreTests": 31,
+  "publicResearchNativeProviderSourceImplemented": true,
+  "publicSearchCustomerToolConnected": false,
+  "publicResearchNativeRuntimeVerified": false,
+  "publicSearchRoutingContextCoreTests": 47,
+  "publicSearchCoverageCoreTests": 26,
+  "publicSearchPolicySourceImplemented": true,
+  "publicSearchPolicyCustomerConnected": false,
+  "publicSearchPolicyNativeRuntimeVerified": false,
+  "publicSearchSourceEvidenceCoreTests": 22,
+  "publicSearchOutputBudgetCoreTests": 19,
+  "publicSearchReviewedRegistryURLs": 83,
+  "publicSearchLicensedMergeSourceImplemented": true,
+  "publicSearchBudgetSourceImplemented": true,
+  "corpusContractCoreTests": 24,
+  "corpusAdmissionSourceImplemented": true,
+  "corpusQueryRelevanceSourceImplemented": true,
+  "corpusLeaseContractImplemented": true,
+  "corpusTransportImplemented": true,
+  "corpusClientImplemented": true,
+  "corpusNativeRuntimeVerified": false,
+  "corpusClientCoreTests": 16,
+  "corpusHTTPFixtureTests": 12,
+  "publicSearchCoordinatorCoreTests": 24,
+  "publicSearchWorkflowCoreTests": 5,
+  "publicSearchCoordinatorImplemented": true,
+  "publicSearchWorkflowPlanImplemented": true,
+  "githubPublicCoreTests": 18,
+  "githubHTTPFixtureTests": 8,
+  "githubPublicClientImplemented": true,
+  "githubPublicTransportImplemented": true,
+  "githubNativeRuntimeVerified": false,
+  "regionalSearchCoreTests": 19,
+  "regionalSearchRoutingImplemented": true,
+  "regionalSearchProvidersConnected": false,
+  "regionalSearchNativeRuntimeVerified": false,
+  "kakaoEvidenceCoreTests": 16,
+  "kakaoHTTPFixtureTests": 19,
+  "kakaoEvidenceClientImplemented": true,
+  "kakaoEvidenceBrokerTransportImplemented": true,
+  "kakaoEvidenceNativeRuntimeVerified": false,
+  "localPlaceEvidenceCoreTests": 27,
+  "localPlaceEvidenceImplemented": true,
+  "localPlaceEvidenceNativeRuntimeVerified": false,
+  "queryFormatterFollowupReference": "place-query-reference.json",
+  "placeQueryCoreTests": 17,
+  "placeQueryFormattingImplemented": true,
+  "placeQueryNativeRuntimeVerified": false,
+  "restaurantCandidateFollowupReference": "restaurant-candidates-reference.json",
+  "restaurantCandidateCoreTests": 20,
+  "restaurantCandidatePoolImplemented": true,
+  "restaurantPersonalizedRankerImplemented": true,
+  "restaurantCandidateNativeRuntimeVerified": false,
+  "menuExtractionFollowupReference": "place-menu-evidence-reference.json",
+  "placeMenuEvidenceCoreTests": 28,
+  "placeMenuEvidenceImplemented": true,
+  "placeMenuEvidenceNativeRuntimeVerified": false,
+  "foodEvidenceFollowupReference": "restaurant-food-evidence-reference.json",
+  "restaurantFoodEvidenceCoreTests": 23,
+  "restaurantFoodEvidenceImplemented": true,
+  "restaurantFoodEvidenceNativeRuntimeVerified": false,
+  "personalizedRankingFollowupReference": "personalized-place-ranking-reference.json",
+  "personalizedPlaceRankingCoreTests": 29,
+  "personalizedPlaceRankingNativeRuntimeVerified": false,
+  "placeContextFollowupReference": "conversation-place-context-reference.json",
+  "conversationPlaceContextCoreTests": 52,
+  "conversationPlaceContextImplemented": true,
+  "conversationPlaceContextNativeRuntimeVerified": false,
+  "restaurantLookupFollowupReference": "restaurant-lookup-reference.json",
+  "restaurantLookupCoreTests": 26,
+  "kakaoRestaurantPipelineImplemented": true,
+  "restaurantLookupNativeRuntimeVerified": false,
+  "genericPlaceFollowupReference": "generic-place-lookup-reference.json",
+  "genericPlaceLookupCoreTests": 22,
+  "genericLocalContinuationImplemented": true,
+  "genericPlaceNativeRuntimeVerified": false,
+  "publicSearchExecutorCoreTests": 20,
+  "publicSearchExecutorImplemented": true,
+  "publicSearchHistorySourceConnected": true,
+  "publicSearchIdleDeadlineMS": 39000,
+  "publicSearchToolFollowupReference": "public-search-tool-reference.json",
+  "phoneSearchLocationMockTests": 10,
+  "phoneSearchCompositionMockTests": 9,
+  "phoneSearchProviderCompositionImplemented": true,
+  "phoneSearchProviderReference": "phone-public-search-reference.json",
+  "searchPlaybackFollowupReference": "search-playback-reference.json",
+  "earlierStageNotes": [
+    "7 other Android tools remain unconnected: public_search, inspect_view, navigate_place, set_clock and the three personalization tools. phone_action and control_glasses now connect actual platform/SDK adapter source. Actual Apple SDK build, OS UI, BLE and hardware acceptance remain unverified.",
+    "read_memory now reads recent stored conversation pairs and older topics as well as meeting records; source-connected with 23 Core and 3 voice App cases. Native runtime and wider personal-context extraction remain pending.",
+    "Actual broker mapping, WebSocket/ASR identity/timing, voice response accuracy and physical walking/audio/device validation remain.",
+    "Mac typecheck/build and iPhone validation remain; Core and mocked App tests do not validate native execution.",
+    "Receipt buffering/final spoken-text comparison and bounded playback source implemented. Actual provider event order, acoustic correspondence, AVAudioEngine queue callbacks, interruption and long receipt playback remain unverified on iPhone.",
+    "The memo user/relation/evidence subset is source implemented; general entity relationships, subgraph reasoning, Android database import and full personal context UI are not implemented. Actual CryptoKit/Keychain/file protection and iPhone encrypted-store relaunch/lock acceptance remain.",
+    "Phone missing-tool suppression and one bounded repair now connect in source, with original ASR item identity retained and wrong-tool batches rejected before dispatch. Actual provider/ASR timing, acoustics, late transcripts and iPhone end-to-end acceptance remain. Audio played before a late first ASR reveals phone intent cannot be retracted; remaining output and captions are stopped/cleared.",
+    "control_glasses now connects Core, Main tool composition, AppModel and VendorGlassesDriver. Fresh idle status and saved configuration readback precede dispatch; media reservations, stale connection tokens, cancellation and late callbacks are checked with 25 policy Core tests and 16 exact driver-source mock tests. Real SDK/firmware status timing, file creation, recording, camera privacy debug UI still need parity/runtime work. Untagged vendor status does not establish command causality or file completion. Camera privacy gate has no customer/debug toggle yet; fail/unknown reservations require a physical reconnect.",
+    "Declared device tools now share Android MainToolEvidence priority, output suppression, original-ASR identity and one bounded missing-tool retry. Late ASR also withholds authority from an already emitted wrong-tool batch before executor invocation. Existing phone cases remain passing. The classifier recognizes future declared visual/clock adapters but does not advertise or implement them. Actual provider timing/acoustics remain unverified, including already heard audio before a late first ASR.",
+    "current_location now connects explicit original intent, permission, 120s/250m valid nearby fix and Korean Apple reverse-geocoding source. 20 Core and 16 exact adapter mock tests pass. Coordinates stay outside AI output; Apple geocoding still receives the fix. Actual reduced-accuracy fixes can fail the Android 250m policy; no precision escalation is requested. iPhone authorization sheet timing, real GPS, geocoder, provider answers and cancellation remain unverified.",
+    "current_weather connects current/cache, named-city/date/followup lookup, regional web fallback and OS weather prefetch. Prefetch uses already granted positions without new GPS, shares the coarse durable cache and preserves pending schedules. 16 new Core and 23 App prefetch mocks; 23 Core and 4 App fallback cases are source evidence only. Apple scheduling, live HTTP/provider and rendered UI remain unverified; iOS timing is OS-managed.",
+    "Public search now has a public-query boundary, source metadata normalization, confirmed text-only native search protocol, cancellation-safe exchange and a native provider source. 31 Core fixtures pass. The coordinator and main public_search tool remain unconnected; no native/provider runtime success is claimed. See public-research-reference.json for the remaining Android routes, licensed registry, corpus, page review and source-aware synthesis requirements.",
+    "Local search routing/context/repair classification and typed evidence coverage now have 73 Core tests; see public-search-policy-reference.json. These policies are not yet connected to live conversation history, playback repair or the customer public_search tool. Source registry, licensed merge, coordinator, providers and native acceptance remain pending.",
+    "Source normalization/licensed attribution merge and whole-output budgeting are now implemented with 41 Core tests; Android reviewed registry metadata has 83 exact URLs and deterministic import. Corpus admission/relevance/transport and coordinator/customer composition remain pending. See search-evidence-reference.json; this does not certify current source licenses or native runtime.",
+    "Corpus exact source/terms/TTL/complete notice admission, original-query relevance and lease parsing now have 24 Core tests. The actual HTTP client, retry/cancellation/deadline lifecycle and customer search composition remain pending. See corpus-contract-reference.json.",
+    "Corpus client and HTTP source now have 16 Core and 12 URLProtocol fixture tests; customer public_search composition and native/live execution remain pending. See corpus-client-reference.json.",
+    "Search coordinator scheduling/receipts and local workflow metadata now have 24+5 Core tests; adapters and customer conversation composition remain pending. See search-coordinator-reference.json.",
+    "Public GitHub client/HTTP source now has 18 Core and 8 URLProtocol fixture tests, including coordinator and transport compositions. Customer and live/native execution remain pending. See github-search-reference.json.",
+    "Regional routing and coordinator deadline correction now have 19 Core tests. Nearby/restaurant/overseas native providers and customer composition remain pending. See regional-search-reference.json.",
+    "Kakao fixed request/web evidence/broker HTTP sources now have 16 Core and 9 URLProtocol tests. Local/restaurant, legacy direct-key and customer composition remain pending. See kakao-evidence-reference.json.",
+    "Generic registered-place policy/local client/named anchor/request-scoped store now have 27 Core tests, and Kakao HTTP fixtures total 12. Restaurant recommendation, source cards, navigate_place/public_search composition and native/live acceptance remain pending. See local-place-evidence-reference.json.",
+    "Place keyword/nearby/known-spacing policy has 17 Core tests; broader scope, restaurant provider and customer composition remain pending. See place-query-reference.json.",
+    "Restaurant regional/review matching, candidate client/parser and nearest-before-ranking implemented with 20 Core tests; actual preference ranker/Naver/menu/customer composition remain. See restaurant-candidates-reference.json.",
+    "Literal menu extraction and branch-admission integration verified with 28 Core tests and a broker web-evidence fixture; food-reason enrichment, actual preferences/Naver/customer flow remain. See place-menu-evidence-reference.json.",
+    "Food reason extraction/grouped Kakao web-blog enrichment now has separate verification in restaurant-food-evidence-reference.json; older scope descriptions remain historical. Customer composition remains pending.",
+    "Observed-food scoring and bundle ranking now have 29 Core follow-up tests. Original-query gate, preferred-query specialization, explicit-food filter and customer/personal-graph composition remain pending. See personalized-place-ranking-reference.json.",
+    "Conversation scope/verified-place references and original-query preference policies now have 52 Core follow-up tests. Actual customer history/provider/publication composition remains pending. See conversation-place-context-reference.json.",
+    "Domestic restaurant lookup/provider planning and current-ticket restaurant publication now have separate 26 Core/17 HTTP follow-up evidence. Customer/general/named-anchor/overseas composition remains pending. See restaurant-lookup-reference.json.",
+    "Core public_search declaration, executor and confirmed history now have 20 tests; App confirmed history is connected; provider/consent composition and registration remain pending. See public-search-tool-reference.json.",
+    "Phone provider composition now has 9 integration cases and the nearby-location adapter has 10 cases. Customer tool registration, grounded playback and source UI remain pending. See phone-public-search-reference.json.",
+    "Six Android tools remain unconnected: inspect_view, navigate_place, set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search is source-connected to domestic nearby Kakao, ordinary web/native research, Corpus/GitHub, confirmed local history and source UI. Page-body reading, overseas Google/Naver, market-specific lookup, stored personalization, recent-place fact reuse and voice navigation are incomplete.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Phone and glasses native actions remain subject to existing foreground/confirmation/state rules. Real Apple SDK build, native UI, BLE, firmware, location and provider acceptance remain unverified.",
+    "Search/device audio guards can stop remaining playback after late final ASR, but cannot retract audio already heard before that final arrived. Native provider timing/acoustic behavior remains unverified.",
+    "Broker access/version approval and actual service configuration, Apple signing/build, Android screenshot comparison and iPhone/glasses test are still required. Windows source/mocked tests are not native acceptance.",
+    "Five Android tools remain unconnected: inspect_view, set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search still lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse. Typed current-session search places now feed navigate_place.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Native Apple build, Android/iOS screenshot comparison, actual provider/GPS/BLE/firmware/audio and iPhone acceptance remain unverified. Broker version/access configuration is unresolved; Windows tests are not native acceptance.",
+    "Four Android tools remain unconnected: set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Native Apple build, Android/iOS screenshot comparison, ImageIO/JPEG, actual provider/BLE/firmware/audio and iPhone acceptance are unverified. Broker version/access configuration remains unresolved. Main conversation still uses phone audio; Android glasses-audio parity remains."
+  ],
+  "searchPlaybackCoreTests": 8,
+  "publicSearchCustomerSourceConnected": true,
+  "answerSourcesSourceConnected": true,
+  "nearbyLocationButtonSourceConnected": true,
+  "conversationNavigationFollowupReference": "conversation-navigation-reference.json",
+  "conversationNavigationCoreTests": 20,
+  "conversationNavigationAdapterTests": 14,
+  "customerNavigationSourceConnected": true,
+  "inspectViewFollowupReference": "inspect-view-reference.json",
+  "inspectViewFollowupReview": "Updated source hashes after current full Core/driver/dependent adapter runs and four syntax configurations. RootView changes were limited to two explicit-photo disclosures; existing AppModel methods and App lifecycle remained byte-equivalent after line-ending normalization. This is not a native or UI execution claim.",
+  "inspectViewCoreTests": 31,
+  "inspectViewFacadeMockTests": 14,
+  "inspectViewToolIdleDeadlineMS": 100000,
+  "customerInspectViewConnected": true,
+  "clockFollowupReference": "clock-reference.json",
+  "clockFollowupReview": "Current full Core, actual clock-source mock tests, dependent harnesses and syntax configurations passed. RootView differs only by a settings management button/state/sheet, live App lifecycle is unchanged, and old Info.plist fields are identical. Existing app dependencies and vendor frameworks are retained; the additional target is only the clock widget. Native build/UI/system actions remain unverified.",
+  "clockCoreTests": 16,
+  "clockAdapterMockTests": 21,
+  "customerClockSourceConnected": true,
+  "clockToolIdleDeadlineMS": 65000,
+  "clockSyntaxFollowup": "Reformatted only multiple trailing-closure line breaks for tree-sitter compatibility; actual scheduler mock 21 cases and all App/widget frontend syntax configurations rerun successfully.",
+  "hermesClientFollowupReference": "hermes-client-reference.json",
+  "hermesClientFollowupReview": "Compared previous ZIP: FeatureWorkspace adds only one personalization model property; RootView adds dependency injection and replaces the personalization placeholder/disclosure. Other prior Swift sources byte-identical. New controller full Core tests and actual HTTP fixture source pass; settings/keychain remain native-unverified.",
+  "hermesVoiceFollowupReference": "hermes-voice-reference.json",
+  "hermesVoiceFollowupReview": "Previous-source diff saved in hermes-voice-review; four existing Swift changes reviewed. Current 1999 Core tests, exact voice App source 8 mock cases and HTTP 12 fixtures pass. Original counts and native flags remain historical scope.",
+  "baseToolNames": [
+    "navigation_state",
+    "stop_navigation",
+    "device_location_state",
+    "read_memory",
+    "clarify_device_request",
+    "open_feature",
+    "open_app_screen",
+    "read_today_schedule",
+    "save_note",
+    "read_recent_notes",
+    "create_calendar_event",
+    "find_contacts",
+    "phone_action",
+    "control_glasses",
+    "current_location",
+    "current_weather",
+    "public_search",
+    "navigate_place",
+    "inspect_view",
+    "set_clock"
+  ],
+  "conditionalToolNames": [
+    "read_personalization",
+    "remember_interest",
+    "prepare_personalized_sources"
+  ],
+  "personalizationVoiceCoreTests": 16,
+  "personalizationVoiceAppMockTests": 9,
+  "personalizationToolsRequireFreshConsentLease": true,
+  "hermesTransientFollowupReference": "hermes-transient-reference.json",
+  "hermesEventsFollowupReference": "hermes-events-reference.json",
+  "hermesEventsFollowupReview": "Five existing Swift files changed: shared typed metadata queue wiring, session-generation tracking and foreground ownership/fresh-snapshot wait. Previous-source diff retained. Core 2021 and HTTP/voice mocks 13/9 pass; earlier counts and event flags are historical scope.",
+  "personalizationFeatureEventsConnected": true,
+  "personalizationEventCoreTests": 18,
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherSearchFallbackFollowupReference": "weather-search-fallback-reference.json",
+  "weatherSearchFallbackFollowupReview": "Four existing source changes reviewed against previous archive; diff retained. Regional weather evidence fallback, scoped exact-message exception and Android 50-second tool budget connected. Core 2103 and search App 16 plus affected mocks current. Historical per-stage counts remain scoped to their original runs.",
+  "weatherSearchFallbackCoreTests": 23,
+  "weatherSearchFallbackAppMockTests": 4,
+  "weatherToolIdleDeadlineMS": 50000,
+  "weatherPrefetchFollowupReference": "weather-prefetch-reference.json",
+  "weatherPrefetchFollowupReview": "Nine existing source/plist changes reviewed against previous archive; diff retained. Forced prefetch, shared-cache compare-before-save, passive location handoff, launch registration, permitted identifier and permission disclosure updated. Core 2119 and prefetch App 23 plus affected mocks current. Historical per-stage counts and native-unverified flags retain their scope.",
+  "weatherPrefetchCoreTests": 16,
+  "weatherPrefetchAppMockTests": 23,
+  "rollingConversationStateFollowupReference": "rolling-conversation-state-reference.json",
+  "rollingConversationStateFollowupReview": "Three existing source changes reviewed against previous archive; diff retained. Accepted-turn quiet summary, versioned TTL state and E2B-only scoped native generation connected. Core2141, Gemma App38 and affected mocks current. Main online prompt remains unchanged; local voice consumer/native inference pending. Historical stage counts and flags retain original scope.",
+  "rollingStateSummarizerImplemented": true,
+  "rollingStateCoreTests": 22,
+  "rollingStateRuntimeMockTests": 7,
+  "rollingStateLocalVoiceConsumerConnected": false,
+  "voicePreviewFollowupReference": "voice-preview-reference.json",
+  "voicePreviewFollowupReview": "Only LiveVoiceConversation changed; diff preserved. Preview freezes before permission and declares no tools. Exact App mocks19 pass, source hash current. Normal base/personal registration remains covered; original stage counts and native flags keep historical scope.",
+  "mainAudioPortsFollowupReference": "main-audio-ports-reference.json",
+  "mainAudioPortsFollowupReview": "Only existing AppModel gains input-link projection and actual SDK capture factory; diff retained. New capture/output ports pass Core23 plus native-output mocks13. Customer main voice wiring remains pending. Historical stage/native flags retain their prior scope.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "independentOutputFollowupReference": "main-independent-output-reference.json",
+  "independentOutputFollowupReview": "Current App source hashes reviewed against previous packaged ZIP diff. Initial phone capture plus independently attributed A2DP output is connected, with async exact-route settlement, native retirement and echo gating. Actual App48 and exact phone adapter21 mocks plus parser4 pass. Historical stage counts/flags retain their prior scope; later response-boundary promotion remains pending and native/live execution is unverified.",
+  "responseOutputFollowupReference": "main-response-output-reference.json",
+  "responseOutputFollowupReview": "Current hashes reviewed against saved previous ZIP diff. New response-boundary output promotion, latched glasses target, async attribution barrier/15s deadline, kept phone input/native ownership and previous-response queue retirement are covered by App56/phone30 mocks and parser4. Historical counts/flags retain original stage scope. No Apple/hardware/real socket/UI success claim.",
+  "recoveredSpeechFollowupReference": "recovered-speech-reference.json",
+  "recoveredSpeechFollowupReview": "Current hashes reviewed against saved previous ZIP diff; fresh recovered-transport PCM/VAD admission, actual100ms in-flight race and stale completion isolation covered by App67/parse4. Historical counts/flags retain original stage scope; native success not claimed.",
+  "mainStartupNoticeFollowupReference": "main-startup-notice-reference.json",
+  "mainStartupNoticeFollowupReview": "Current source hashes reviewed against saved previous ZIP diff. Main notice playback, bounded chunks, actual completion/native retirement/tail before input, preview/recovery skip and28s connection boundary covered by App79/phone31/parser4. Historical counts/flags retain original scope; Apple runtime not claimed.",
+  "buttonSessionFollowupReference": "button-session-reference.json",
+  "buttonSessionFollowupReview": "Historical scope/count retained. Updated shared source hashes are covered by reviewed previous-source.diff and current89 main-loop/14 uploader tests; native and physical SDK acceptance remain unverified.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchClaimsFollowupReference": "search-claims-reference.json",
+  "searchClaimsFollowupReview": "Historical scope/count retained, changed shared source reviewed in saved diff and current Core2308/searchApp24/voiceApp110/HTTP13. Not every historical harness rerun; prior changed source hashes retained. Android reference hashes preserved.",
+  "sourceContextFollowupReference": "source-context-reference.json",
+  "sourceContextFollowupReview": "Historical scope/count retained, App source change reviewed in saved diff and current Core2318/searchApp26/frontend4. Not every historical harness rerun; prior changed source hash retained. Original Android reference hashes preserved.",
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "normalizationFollowupReference": "search-normalization-reference.json",
+  "normalizationFollowupReview": "Saved source diff reviewed with fullCore2412 and actualAppsearch35. Historical scope/counts retained; remaining harnesses not all rerun; prior hashes retained. App/frontend source unchanged; original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review.",
+  "releaseIPadReview": "release-ipad-review/review.json",
+  "releaseIPadCaveat": "Only the iPad-specific four-orientation array was added. All existing Info.plist values and product Swift sources unchanged. Plist configuration checked; native layout/build unverified. Prior full record preserved."
+}

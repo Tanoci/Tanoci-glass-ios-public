@@ -1,0 +1,83 @@
+{
+  "recordedAtUTC": "2026-10-09T18:37:33.617872+00:00",
+  "fullCoreTests": 2527,
+  "additionalCoreTests": 56,
+  "derivationTests": 32,
+  "storeTests": 24,
+  "androidJVMComparedCases": 175,
+  "failures": 0,
+  "customerSettingsConnected": false,
+  "phoneDataReaderConnected": false,
+  "conversationConnected": false,
+  "productionCryptoConnected": false,
+  "productionCryptoVerified": false,
+  "nativeBuildVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PhoneContextDerivation.swift",
+      "sha256": "8cc1b34219fbc829dff71c8e2b2c671e4b26b31415bfb790b9edf9bf86ebbf87"
+    },
+    {
+      "path": "Sources/TanosiCore/PhoneContextStore.swift",
+      "sha256": "a05f8bb9f860875bd60a6da47d336bdef042867f0772396ec83b883cfa5260cf"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PhoneContextDerivationTests.swift",
+      "sha256": "7d02dfdf00515972a0092e074c09ca06d97f0b5091512c7218ac606d033044e5"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PhoneContextStoreTests.swift",
+      "sha256": "69ac2ed47a9fadabf5312765386897d945199f00e28f84d3c06f5077ac1a0f96"
+    },
+    {
+      "path": "Verification/phone-context-foundation-review/previous-source.diff",
+      "sha256": "d521b8a269023e27d67632356eb1a3a4d090c7f470da18025775fd2fb34e32aa"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextDerivation.kt",
+      "sha256": "48c4cf62415fdc9bff03249c0272ef55be8bce5debe3e2c913b576c7814e01c6"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextIngestionModels.kt",
+      "sha256": "b5e536cc508b8e8310b8265418414c74ed7f241ab3166f650dbdeefb0cc10f05"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextBootstrapper.kt",
+      "sha256": "b128ccec4ecf3253617a987c5620c12f5595dc0ba6fca472a004e3d7bda78ca4"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\AndroidPhoneDataReader.kt",
+      "sha256": "dcc4dd99c74a02112c2aa8be9e963f3bd585c4c8472cd18dea46fa169f066bc6"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\extraction\\KoreanRoleLexicon.kt",
+      "sha256": "4a9f998248cefc186264a704f5bf88e6ec0968e0c67b93f95d03c00319e98c7d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\model\\ContextModels.kt",
+      "sha256": "5d8cc53a95b9fa3929aad3924814db7257b8dd5dee262b4cb2bbd2f9bb44ade5"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\repository\\ContextRelationPolicy.kt",
+      "sha256": "a35b833532a673efce022789bc5313115a23120341171efe124742299ec91a03"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\repository\\RoomPersonalContextRepository.kt",
+      "sha256": "4541e49ca1686777a9f36414f36af77b7b14a41f3f957adfb7a821426ca81828"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\security\\SilentGraphCrypto.kt",
+      "sha256": "32fac796cec8ab410333fc5580d7eca8ac3001a4a66715e9fb35664c88b7e84b"
+    }
+  ],
+  "review": [
+    "Ported phone-context derivation and all29 role terms with original order. Kotlin UTF16 bounds, ASCII-regex whitespace, Kotlin trim and first-encounter tie resolution remain explicit. Decomposed names remain distinct during derivation, while graph lookup normalizes NFKC like Android. Extreme Int64 expiry overflow saturates instead of wrapping; ordinary dates match Android.",
+    "All16 existing Android derivation/role examples plus16 boundary cases run in Core. Independently compiled exact Android Kotlin sources with cached Kotlin2.3.21 JVM17, generated175 input/output fixtures and compared all plans/scan counts with actual Swift source. Includes all24 hours across3 zones, caps, aliases, overlaps and whitespace/Unicode boundaries. Initial oracle stdout used Windows default encoding; rerun explicitly UTF8 before creating fixtures.",
+    "Added actor-owned phone-bootstrap graph subset with injected authenticated-encryption contract. No production cipher or UI hookup yet. Repeated plans reinforce confidence with Android formula, preserve canonical names, merge aliases and append bounded evidence. Stored count includes expired relations like Android settings; usable queries omit expired/future facts. User memos are a separate existing store.",
+    "Whole batch commits atomically, a stricter failure boundary than Android per-plan best effort. Readback confirms cipher bytes after write. Broken/decryption-failed/schema-invalid files are not replaced with an empty graph. Clear can remove only its own regular data file even if corrupt; unrelated files and symlink targets are preserved. Limits50 input plans/5000 relations/50000 evidence/8MiB are additional local bounds.",
+    "Core2527 passed with56 additions; storage24 exercise actual Windows Foundation I/O and explicit NON-cryptographic test codec. This is not evidence of AES-GCM, Keychain, Apple file protection, real phone data collection or local AI integration. UIKit permissions20+14 remain prior checkpoint evidence. No historical source hashes changed in this Core-only stage."
+  ]
+}

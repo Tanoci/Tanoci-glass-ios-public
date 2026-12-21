@@ -1,0 +1,165 @@
+{
+  "recordedAtUTC": "2026-10-07T07:13:56.801584+00:00",
+  "storagePolicyTests": 24,
+  "modelMockTests": 25,
+  "customerFlowSourceConnected": true,
+  "aacRuntimeVerified": false,
+  "speechRuntimeVerified": false,
+  "languageModelImplemented": true,
+  "backgroundContinuationParity": false,
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\KeiOneApp.kt",
+      "sha256": "c32c6395e3e70a0a35a7ee42d4307cc67bf72a68f499bcf39921e8a3072b3e58",
+      "readScope": "PhoneSimulatorDevice/DeviceManager binding and RecordsController AIProviderManager wiring"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\PhoneSimulatorDevice.kt",
+      "sha256": "a5253567a60d1500461b0a27399d74625e48a8803316108fd6d966cee404bcd5",
+      "readScope": "phone recorder start/stop implementation"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\PhoneAudioRecorder.kt",
+      "sha256": "e1cc109d44ff7519b43fa4581c4bdf4843ac8b5f043935ffbdc32b6990a708be",
+      "readScope": "AAC 44100 Hz/128000 bps m4a start/stop/release"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\RecordsController.kt",
+      "sha256": "7a65e13153a8b1114fc2472ab0f09be08dc0d5833cfcf03efec4acfded1d475a",
+      "readScope": "voice memo start/stop, independent system recognition, optional summary, 1500 ms final wait, failure preservation"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\data\\RecordsRepository.kt",
+      "sha256": "fd3231f2518ff077f402f367efd31657a80eac9ea1b5e2887a23870d6fb81407",
+      "readScope": "audio record ID/title/start date/duration/media association/default date title/deletion"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\ui\\RecordsScreen.kt",
+      "sha256": "9307625714232b24f7ec9bb7330b7a88451234df25a8496c9341828dce9d9ead",
+      "readScope": "title field, recording/saving/button labels, selector disabled state, transcript and warning display; text-only nonmeeting detail"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\MockAIProvider.kt",
+      "sha256": "4a9ec369c78f4df884ef1cf4ef3ffe2669e8a57915d8eb4e0c38c98373e2b17d",
+      "readScope": "RecordTranscript deterministic 120 UTF16 excerpt branch and no invented tasks"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Theme.kt",
+      "sha256": "e1fab7b137a2cddd60219b7d3022c90e1a254da7f38e0b37bc01c36de1608ad2",
+      "readScope": "error color wiring"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Color.kt",
+      "sha256": "0a7fbe741fcce86b560aa14f5804ca484fcce64ce4a5e72838ec8a963974469f",
+      "readScope": "danger stop-button color"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\SilentContextAIProvider.kt",
+      "sha256": "c013356aa70a04987d1cfd586408d907424db05fe154c88bc87378a8aa7d5149",
+      "readScope": "Memo local model selection, prompt, deterministic fallback, disposal/cancellation, output disclosure guard"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaOnDeviceRouter.kt",
+      "sha256": "81d9f45e0fac471bc60864586e58571d1a621c328526551bbb4c1ef3f1f6daae",
+      "readScope": "Memo local model selection, prompt, deterministic fallback, disposal/cancellation, output disclosure guard"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaLiteRtProvider.kt",
+      "sha256": "b5994dee973fb7d29e8453509e74773135a96c8d2c55a27d1f013b49dab3023f",
+      "readScope": "Memo local model selection, prompt, deterministic fallback, disposal/cancellation, output disclosure guard"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\processing\\ResponseDisclosureGuard.kt",
+      "sha256": "24eccd694580e5c0ccf7e5f6ced50a79a6b9b1785c8f77714ec3ab67a1a4a37f",
+      "readScope": "Memo local model selection, prompt, deterministic fallback, disposal/cancellation, output disclosure guard"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\voice\\SpokenPersona.kt",
+      "sha256": "c8fa462d514f6f157544c81e23c8c4723e9e8745c9736d231e961fe020101572",
+      "readScope": "Memo local model selection, prompt, deterministic fallback, disposal/cancellation, output disclosure guard"
+    }
+  ],
+  "languageModelRuntimeVerified": false,
+  "summaryBeforePublicationSourceConnected": true,
+  "durableOriginalBeforeInference": true,
+  "publicationAttemptLocksSummary": true,
+  "gemmaRuntimeMockTests": 31,
+  "sourceFiles": [
+    {
+      "path": "App/Features/FeatureWorkspace.swift",
+      "sha256": "8143f2ea7ab70117df1386c5bfdf4178a28a4dad50bdbc1468a52f8121e322c2"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741",
+      "previousCheckpointSHA256": [
+        "2b5d4a49be3410f868e55b1a629c3ec43ab602b322030f2fe8cd542be364fb4b",
+        "c4f3b79efd67aede122686ffb4a379619e664b0e0071d75554152b36b4f0d289",
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ]
+    },
+    {
+      "path": "App/Platform/GemmaPhotoRuntime.swift",
+      "sha256": "cf1a9aca40bc361c7ae0017710998b62b2fa27982d4f03949e8f9755f4772236"
+    },
+    {
+      "path": "App/Platform/PhoneVoiceMemoAudio.swift",
+      "sha256": "082134c267e04870a9407054650f821fb5210965cdfffc8904248475ba5ccc53"
+    },
+    {
+      "path": "App/Platform/VoiceMemoSaveWindow.swift",
+      "sha256": "f467a91288b7c4920e508f15c57cbef37c2ad1b14f6c6de4d0d879cf231538a9"
+    },
+    {
+      "path": "App/Services/VoiceMemoRecorderModel.swift",
+      "sha256": "272116801b34907faf24c30c1872c86ddfe7290fd46169c897b47733a3c15abe"
+    },
+    {
+      "path": "Sources/TanosiCore/VoiceMemoStore.swift",
+      "sha256": "2acb703bb81877554a897550436880e92b4a37c00b63820293dfdf78e4ed74a3"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/VoiceMemoStoreTests.swift",
+      "sha256": "e89ab12d8f6e3d2a1d9aa38ce1dfaaa8ece2ed34013d5df434a640b53911219a"
+    }
+  ],
+  "backgroundContinuationSourceImplemented": true,
+  "backgroundContinuationRuntimeVerified": false,
+  "finiteSavingWindowSourceImplemented": true,
+  "lockedFileProtectionVerified": false,
+  "draftProtectionClass": "completeUntilFirstUserAuthentication",
+  "permanentLibraryProtectionUnchanged": true,
+  "appleReferences": [
+    "https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/record",
+    "https://developer.apple.com/documentation/foundation/fileprotectiontype/completeuntilfirstuserauthentication",
+    "https://developer.apple.com/documentation/uikit/extending-your-app-s-background-execution-time",
+    "https://developer.apple.com/documentation/uikit/uiapplication/beginbackgroundtask(expirationhandler:)"
+  ],
+  "navigationToolCompositionReview": "Only shared workspace navigation tool state/stop methods and TanosiApp tool injection added. Existing memo/Gemma/live adapter code unchanged; App syntax parsing refreshed, native runtime still unverified.",
+  "calendarUsageDescriptionReview": "Compared parsed plist against previous verified package. Only NSCalendarsFullAccessUsageDescription changed for confirmed calendar AI transfer; photo permissions, audio background modes and all other keys identical. Existing Photos/voice-memo mock source unchanged; native runtime still unverified.",
+  "calendarCreationCompositionReview": "TanosiApp adds calendar creation through the existing EventKit reader and confirmation/receipt gates. Parsed Info.plist differs from the prior verified package only in NSCalendarsFullAccessUsageDescription, now explaining confirmed event creation. Live broadcast, Photos and voice-memo runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "contactSearchCompositionReview": "TanosiApp composes contact search with shared confirmation/receipt gates; RootView discloses name/type transfer and session-only numbers. Parsed Info.plist adds only NSContactsUsageDescription. Gemma/live/Photos/voice-memo runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "communicationCompositionReview": "RootView adds an invisible window-bound native presenter and explicitly discloses candidate last-four-digit transfer. TanosiApp composes phone_action and communication routing/confirmation. Info.plist adds only tel to LSApplicationQueriesSchemes and revises contact disclosure; all other keys unchanged. Gemma/live/Photos/voice-memo runtime paths unchanged; App syntax refreshed, native build remains unverified.",
+  "currentLocationCompositionReview": "Location-only tool composition and location usage-description changes reviewed; no new Photos, voice memo or network runtime claim.",
+  "weatherCompositionReview": "Weather tool composition and location usage-description changes only; unrelated feature runtime not newly verified.",
+  "conversationNavigationFollowupReference": "conversation-navigation-reference.json",
+  "navigationCompositionReview": "Navigation-only workspace methods and App registration changed. Non-navigation workspace implementation and App live lifecycle body compared exactly with prior verified ZIP. Four syntax configurations passed; native execution not verified.",
+  "clockFollowupReference": "clock-reference.json",
+  "clockFollowupReview": "Current full Core, actual clock-source mock tests, dependent harnesses and syntax configurations passed. RootView differs only by a settings management button/state/sheet, live App lifecycle is unchanged, and old Info.plist fields are identical. Existing app dependencies and vendor frameworks are retained; the additional target is only the clock widget. Native build/UI/system actions remain unverified.",
+  "hermesClientFollowupReference": "hermes-client-reference.json",
+  "hermesClientFollowupReview": "Compared previous ZIP: FeatureWorkspace adds only one personalization model property; RootView adds dependency injection and replaces the personalization placeholder/disclosure. Other prior Swift sources byte-identical. New controller full Core tests and actual HTTP fixture source pass; settings/keychain remain native-unverified.",
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherPrefetchFollowupReference": "weather-prefetch-reference.json",
+  "weatherPrefetchFollowupReview": "Nine existing source/plist changes reviewed against previous archive; diff retained. Forced prefetch, shared-cache compare-before-save, passive location handoff, launch registration, permitted identifier and permission disclosure updated. Core 2119 and prefetch App 23 plus affected mocks current. Historical per-stage counts and native-unverified flags retain their scope.",
+  "rollingConversationStateFollowupReference": "rolling-conversation-state-reference.json",
+  "rollingConversationStateFollowupReview": "Three existing source changes reviewed against previous archive; diff retained. Accepted-turn quiet summary, versioned TTL state and E2B-only scoped native generation connected. Core2141, Gemma App38 and affected mocks current. Main online prompt remains unchanged; local voice consumer/native inference pending. Historical stage counts and flags retain original scope.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged."
+}

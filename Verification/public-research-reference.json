@@ -1,0 +1,77 @@
+{
+  "recordedAtUTC": "2026-10-07T11:57:45.026508+00:00",
+  "coreTests": 31,
+  "coreFailures": 0,
+  "nativeProviderSourceImplemented": true,
+  "customerToolConnected": false,
+  "coordinatorImplemented": true,
+  "nativeSocketRuntimeVerified": false,
+  "liveBrokerSearchVerified": false,
+  "sourceLicensingRegistryPorted": true,
+  "localSearchAndCorpusConnected": false,
+  "scope": "Exact query boundary, source normalization, search-only protocol and transport exchange on Windows Core tests with an injected connection fixture. Native PhonePublicResearch has syntax-only frontend verification. No broker, WebSocket, Qwen plugin, Apple runtime or public_search customer composition was executed. Coordinator source and local workflow routing are now separately verified in search-coordinator-reference.json; this earlier record does not certify that later stage.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PublicSearchPolicy.swift",
+      "sha256": "21d4e18e7680d4526e1d05eb73757e18292b88e24d577b6b7ffc07e425b133e1"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchEvidence.swift",
+      "sha256": "3c800e395c98f3832b8c9159e1c2ef7780fb36c71ec110c3ffe7d7377376ffd5"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicResearchProtocol.swift",
+      "sha256": "26f83c52a61aeb8844a019b0ff737769c4c0891dc87cd97bdc71b8c03efe294e"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PublicResearchTests.swift",
+      "sha256": "b080bdbcd28ac5cf101823bbbfec3d8619c8555ccba496d0bf2618b1ee488563"
+    },
+    {
+      "path": "App/Services/PhonePublicResearch.swift",
+      "sha256": "8ceac1afaa70c2d61dee04270f4b775daa7daa300aa1071b1490bdbb11b946c3"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchPolicy.kt",
+      "sha256": "dc022c1396d9720c6f647970d4ddde993d07459e439a5ed52bdb15038e7a9612"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/WebSearchEvidence.kt",
+      "sha256": "3a9942d4376ddcffb0d77635da036bd67f8efbd7787781f295347c9512937c51"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchEvidence.kt",
+      "sha256": "9810ff88ff12a6716a71aa2fbd53efee976149c95c519c7aaddcd9785693cbc2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/OmniWebResearch.kt",
+      "sha256": "677e7341819b202ded4a3d5b6f6a10c9c89757b106a7a01cfc27b309bc895c3b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/ChinaOmniRealtimeClient.kt",
+      "sha256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+      "sha256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniTools.kt",
+      "sha256": "4344f53da1596d0314f78704d21d6396ec4bf650c622932f59c9251a39d281b4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    }
+  ],
+  "remaining": [
+    "Routing/public subject context and coverage review have 73 Core tests; registry import/source merge/whole-output budget have a separate 41-test stage. See public-search-policy-reference.json and search-evidence-reference.json. Customer wiring, regional/local search, market/specialist providers, corpus admission/relevance/transport, page enrichment, coordinator and weather fallback remain incomplete.",
+    "Actual broker entitlement and search-only WebSocket/plugin behavior; Xcode type checking, native cancellation/deadline/foreground lifecycle and real-device acceptance."
+  ],
+  "sourceLicensingRegistryVerification": "search-evidence-reference.json",
+  "coordinatorVerification": "search-coordinator-reference.json",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained."
+}

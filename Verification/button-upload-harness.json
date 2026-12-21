@@ -1,0 +1,19 @@
+{
+  "recordedAtUTC": "2026-10-09T20:33:33.980766+00:00",
+  "testsExecuted": 14,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "hardwareButtonConnected": false,
+  "liveWSSVerified": false,
+  "scope": "Exact ConversationButtonUpload App source on Windows with controlled clock/sleep, preparation and send closures. Tests valid/invalid PCM, Android32767 clipped/truncated conversion,45-second bounds,3200byte/100ms pacing,ten silence frames,28s readiness boundary,notice ordering,duplicate/consumed guard,explicit reset,cancel/owner loss/failed and late native sends,owned buffer release. This is the completed-utterance upload component only; no SDK callback admission, decoder completion guarantee, main conversation wiring, native transport or hardware success is claimed.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/ConversationButtonUpload.swift",
+      "sha256": "aa90e3c20b3236684a76b84a510d9c7bd1a56133191d4c27dd47ac9231b64d6c"
+    },
+    {
+      "path": "Verification/button-upload-harness/Tests.swift",
+      "sha256": "f2e9a75337a5f0c9edbd3c23472f8e1d3cad55228498df2bf213e8cc32afd793"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "recordedAtUTC": "2026-10-09T20:52:20.702484+00:00",
+  "testsExecuted": 6,
+  "failures": 0,
+  "scope": "Exact App/Services/GlassesLiveVideoSource.swift compiled and executed on Windows against mock decoded-frame and owned RTSP connection ports; no actual VideoToolbox decode, pixel content or privacy rendering. NOT an Apple SDK typecheck, iOS app build, or device test.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/GlassesLiveVideoSource.swift",
+      "sha256": "2f7afa9620732741736bb19f9222cab57f99f5b9a9bf8e4d053227ca23ff0d3a"
+    },
+    {
+      "path": "Verification/live-video-source-harness/Stubs.swift",
+      "sha256": "c96b097e2600592570a60666c79ecd9c34c0d16ff32f6585a0b20ee79756c877"
+    },
+    {
+      "path": "Verification/live-video-source-harness/Tests.swift",
+      "sha256": "64f77246bb7c5d1af0e3f97cffd964a5fa9cd42739fd331460e1df8312245742"
+    }
+  ],
+  "coreSourceHashes": "See windows-core-tests.json; same unmodified copied Core sources reused."
+}

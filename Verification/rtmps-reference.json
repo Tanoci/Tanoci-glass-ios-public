@@ -1,0 +1,107 @@
+{
+  "recordedAtUTC": "2026-10-07T04:05:01.540795+00:00",
+  "preflightCoreTests": 8,
+  "haishinVersion": "2.2.5",
+  "haishinCommit": "dc880cb540b8feeb98f64e8b7dcfaaf320b6b2bd",
+  "logboardVersion": "2.6.0",
+  "logboardCommit": "8f41c63afb903040b77049ee2efa8c257b8c0d50",
+  "appleBuildVerified": false,
+  "rtmpsRequestsSent": 0,
+  "customerFlowConnected": true,
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\LiveStreamController.kt",
+      "sha256": "2da9d51631ac9a5855709ebc3985f07bfb46e3449b6a6bb496f65b4a023c8200"
+    }
+  ],
+  "licenses": [
+    {
+      "path": "LICENSES/HaishinKit-BSD-3-Clause.txt",
+      "sha256": "cfd57328e746680cae9a74c495913b84397058c533c0ab1045574960e2128b09"
+    },
+    {
+      "path": "LICENSES/Logboard-BSD-3-Clause.txt",
+      "sha256": "e3ed1e7902df0ede39d153b8f76c7ea3c95a79d56df1ca5653443523a0f00c4c"
+    }
+  ],
+  "apiSources": [
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Codec/AudioCodecSettings.swift",
+      "sha256": "0c899c0635495d60fd66cc6bae1cad5ef67014fd2d82c5fbd8bedbf0c1eb1d79"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Codec/VideoCodec.swift",
+      "sha256": "0cdf92f4e38f31205a2a2def9e5905d7748878c4938790cfebdf9cc2fcca42c1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Codec/VideoCodecSettings.swift",
+      "sha256": "9f351b226f20382c6ddda44300947d45a646b8ef8d249e42946eb697e4273176"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Network/NetworkMonitorEvent.swift",
+      "sha256": "b094f87eba2ff5e85af927883886d94f768650eda022f39bc1a647066136631d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Network/NetworkMonitorReport.swift",
+      "sha256": "16cf65423ff6cf95d7438a776ac292f41342772c289a75d3ef03870501c86067"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Stream/OutgoingStream.swift",
+      "sha256": "131be6b9a0f9996d9f3b18aac50aa76de59b603699f38e0742f2cc12a17d5981"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Stream/StreamBitRateStrategy.swift",
+      "sha256": "0197e37a87eb67292fd8ad6e4046fe88f26c0a59d645806a498bf43df3376827"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Stream/StreamConvertible.swift",
+      "sha256": "808b79061628f1388fefbc05bd3a8cd4db66e1783c26c85188d92efc0901c2b3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Stream/StreamReadyState.swift",
+      "sha256": "e09565a2010199f1c557b8cbbd5dfeb5de4275bca4f930d2d02492698142963f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/HaishinKit/Sources/Util/Constants.swift",
+      "sha256": "cdd496360b39805d80fe7088c9b36f0efda2f19bc51ab59d308b9979acbe0daf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPConnection.swift",
+      "sha256": "403f2acf35f6884d080fec75c96cc7fbdad792ddb3711a231224c9f018ec1060"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPSocket.swift",
+      "sha256": "b336250a9c812886db3a9db4e0f4690d83ba74177088fd2eb3599793a839a183"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPStream.swift",
+      "sha256": "8e1cebf448cb5d67416586fc3ad6f96f21363e5563083c2354980de80d2a8686"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPStreamInfo.swift",
+      "sha256": "29c832c7bf450d70dc20462714f7df5828251e71cedda3c7449809e16f86e4a3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPTimestamp.swift",
+      "sha256": "6b4a65d7f69d2eb88799fe79806d3be0d18e942a59969fc8dc7ef837d791c4c2"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/Util/Constants.swift",
+      "sha256": "e744593b058835149776cd7b5def1199ac9238873386f8c273c8da2fdb519cbb"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPResponse.swift",
+      "sha256": "2859e68fecfa5fe55422e7fb3c561cf52d0da0f45940703205833533ae47497c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HaishinKit/HaishinKit.swift/2.2.5/RTMPHaishinKit/Sources/RTMP/RTMPStatus.swift",
+      "sha256": "2eaa91c0dd1b81b720195fda3521a001979c6c9b17b6fc8fd4716f1e30d6d47a"
+    }
+  ],
+  "customerWiringNote": "Source wired through LiveBroadcastModel; 40 mock orchestration tests including initial and later RTMPS recovery plus HFP recovery. Native runtime not verified.",
+  "publisherMockTests": 28,
+  "openingDeadlineSeconds": 30,
+  "openingClosePollMilliseconds": 100,
+  "recoverySilenceSourceImplemented": true,
+  "sanitizedFailureClassification": true
+}

@@ -1,0 +1,113 @@
+{
+  "recordedAtUTC": "2026-10-07T14:06:43.042402+00:00",
+  "coreTests": 52,
+  "contextCoreTests": 34,
+  "queryAndTravelCoreTests": 18,
+  "coreFailures": 0,
+  "userScopeHistoryPolicyImplemented": true,
+  "verifiedPlaceReferencePolicyImplemented": true,
+  "selectionContinuationImplemented": true,
+  "recentSessionEvidencePolicyImplemented": true,
+  "literalWordingGuardsImplemented": true,
+  "japanTravelIntentImplemented": true,
+  "originalRequestPreferenceGateImplemented": true,
+  "preferredQuerySpecializationImplemented": true,
+  "explicitFoodQueryFilterImplemented": true,
+  "customerHistoryCompositionImplemented": false,
+  "phoneticTranscriptRepairImplemented": false,
+  "travelProviderImplemented": false,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "scope": "Full Android ConversationPlaceContext pure policy: user-only last-20-turn scope fold, new-region precedence, current-location correction, named anchors, category rescope, ambiguity/detail clarification, actual verified branch references, spoken-list ordinal continuation, cached facts and five-minute session evidence. Japan travel intent/anchor vocabulary and literal transcript guards, plus original-query preference gate, generic-only food specialization, explicit-food registration filtering and rating keyword cleanup. 52 Core tests. Does not connect customer history, providers, source cards, speech or navigation.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/ConversationPlaceContext.swift",
+      "sha256": "0c71e6ddeb8e16cbc04ce6eeebb2aee6e9724a9ed35eea5d3cdb47d00ff1ded3"
+    },
+    {
+      "path": "Sources/TanosiCore/JapanTravelIntent.swift",
+      "sha256": "07b28eb22369f34dbde6002a06c7cccd2af20da1263fa257b0643c039ad3d452"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceQuery.swift",
+      "sha256": "ed4479d9dcbc22034d0547b1f09749874f08980987888d2bb1127855b3ff5f86"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceRanking.swift",
+      "sha256": "5e81c20c07d07e21b50ec42a347b472824dec2c5f0c2b16bea2daa439890daaa"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/ConversationPlaceContextTests.swift",
+      "sha256": "d6dfb144314e66090c2f99e3121d6d59ee31d3cb3760f25477c43a4c92f486cd"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PersonalizedPlaceQueryTests.swift",
+      "sha256": "044ae8aa92511ff4344e52245dd9739d244f89894189d5daf4022b10e54f4749"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/ConversationPlaceContext.kt",
+      "sha256": "ee5ddda049931e2ed1e9d419399434cff96266183ec181945dc9f1e2e0ace4ae"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/routing/JapanTravelIntent.kt",
+      "sha256": "4ced5b571cdeeefb3911a40fd2d3f8d9dc40c66fce6c7c66a8e3179a1019c37a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/stt/ConversationTranscriptRefiner.kt",
+      "sha256": "a33599c9abd3baf3851886ab95bf7391ecf732b0c2c56d405639fc84fb58beed"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicy.kt",
+      "sha256": "1e95722dd46aa93a9ff1c0167af9c93aedec36904d7a33a709158dc5a60a9bd7"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedNaverPlacePolicy.kt",
+      "sha256": "208219865ef5c24a1f7259062afef4af8ea0c0b2bc448b8dc77773b729a9f1b5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/ConversationSearchHarness.kt",
+      "sha256": "c87407d700208b2d0a961b1752905aee131e7e83a3ea74edeea0c8b451d224cc"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RemoteChatClient.kt",
+      "sha256": "b8cafb0cc82f084251f22c5ef5a32f6eddb33858f3f7c439f329bba1427e326a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/ConversationPlaceContextTest.kt",
+      "sha256": "7aceab2e887f1025bf681de690a5ecb18876f70bc63d3ad7ffeccb00e85c2e11"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/NearbyRescopeContextTest.kt",
+      "sha256": "5ceeaf59173a57ac4136f214123d5cf61d454b8116e3a3306b4ca719c5d15139"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/SelectedPlaceContinuationTest.kt",
+      "sha256": "33abedb434ecf95f28b3df22e26242edaf65ff827265bd2f2bd8bd994f4dbe64"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicyTest.kt",
+      "sha256": "37569e35620f72b9c9d201c174d60f94e203009da6ebc6084380dd4029bea08a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalizedNaverPlacePolicyTest.kt",
+      "sha256": "3c41a82893531de50b99aa65f94320bdb2067453fbaa3fc148e183c01f85d6d5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/routing/JapanAirportRoutingRegressionTest.kt",
+      "sha256": "6a382456ba9b61155fe0e57483242f9ca58f05ec35db25e43f75a9ca9d1ae446"
+    }
+  ],
+  "differences": [
+    "NSRegularExpression/NSString ranges use UTF-16. Java IsHan is mapped to ICU Han. Known Japanese marker precedence is retained before administrative fallback (京都市 prefix is 京都, while unknown 神奈川県 keeps the full administrative token).",
+    "Recent evidence uses overflow-checked time subtraction instead of wrapping arithmetic. It still accepts age exactly 300000ms and rejects future/different/nil sessions.",
+    "Typed candidate bundles make name/row/JSON/source-owner misalignment impossible during explicit-food filtering. Original query gate must be applied by the eventual customer composer, not treated as a permission grant.",
+    "Only literal wording and taste-evaluation predicates were ported from ConversationTranscriptRefiner; phonetic spelling repair remains a separate dependency."
+  ],
+  "remaining": [
+    "Compose current domestic Kakao restaurant and generic place execution, region/origin routing, provider attempts/fallback, turn-owned publication and navigation evidence.",
+    "Wire confirmed chronological customer turns and verified evidence lifetime; complete source cards/narration and public_search/navigate_place tools.",
+    "Travel provider/reference composition, phonetic transcript repair, personal graph and native/live/rendered/physical acceptance."
+  ]
+}

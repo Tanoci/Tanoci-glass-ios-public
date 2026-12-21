@@ -1,0 +1,4 @@
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.336 (0.336) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.336 (0.336) seconds
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\core-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCoreTests.build\\MainSearchCoordinatorTests.swift.o: locally defined symbol imported: $s10TanosiCore18MainSearchWorkflowO4PlanV2id5topic5roles14metadataOrigin14hermesExecutedAESS_SSSaySSGSSSbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\core-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainSearchWorkflow.swift.o) [LNK4217]
+Build complete! (33.82s)

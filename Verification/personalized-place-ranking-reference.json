@@ -1,0 +1,82 @@
+{
+  "recordedAtUTC": "2026-10-07T13:55:51.813569+00:00",
+  "coreTests": 29,
+  "coreFailures": 0,
+  "anonymousConstraintBoundaryImplemented": true,
+  "typedConstraintFormattingImplemented": true,
+  "observedFoodScoringImplemented": true,
+  "registeredBundlePermutationImplemented": true,
+  "nearestPoolRankingIntegrationTested": true,
+  "categoryDisclosurePolicyImplemented": true,
+  "originalRequestPreferenceGateImplemented": true,
+  "preferredQuerySpecializationImplemented": true,
+  "explicitFoodQueryFilterImplemented": true,
+  "personalGraphConnected": false,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "scope": "Android-referenced typed derived constraints, active anonymous boundary and bounded data formatter; stable observed name/category scoring with exclusion/downrank/include/preference priority and strength-weight sums; legacy Kakao summary byte-preserving line permutations; typed registered candidate bundle ranking and nearest-pool integration; category-only explicitly disclosable preference explanations. 29 Core tests. No original-user-query gate, search specialization, explicit-food filtering, personal graph or customer connection. Follow-up: original-query gate, generic-only preferred query and explicit-food filter now separately tested in conversation-place-context-reference.json; original 29 tests remain score/constraint scope.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PersonalConstraints.swift",
+      "sha256": "5834a39e1eb25bb22df2b48cd871379fa442dc2cf2ebba62896c2a8584603943"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceRanking.swift",
+      "sha256": "5e81c20c07d07e21b50ec42a347b472824dec2c5f0c2b16bea2daa439890daaa"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PersonalizedPlaceRankingTests.swift",
+      "sha256": "d2fbb9a2c80d95a9d9cff59dced9f50e4c332b4bf4a4585a6b7906caa5dd2cc8"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalConstraintPrompt.kt",
+      "sha256": "364182561300a5592b58a14c385876751ae636e580a6fa5f72a8c3359fd658c1"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicy.kt",
+      "sha256": "1e95722dd46aa93a9ff1c0167af9c93aedec36904d7a33a709158dc5a60a9bd7"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PersonalizedNaverPlacePolicy.kt",
+      "sha256": "208219865ef5c24a1f7259062afef4af8ea0c0b2bc448b8dc77773b729a9f1b5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/context/processing/SilentContextModels.kt",
+      "sha256": "c035e0d36b818cdde83244f0f4768412eaa350f40c3373e2afb41eca774b5fe6"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/context/model/ContextModels.kt",
+      "sha256": "5d8cc53a95b9fa3929aad3924814db7257b8dd5dee262b4cb2bbd2f9bb44ade5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/routing/ServerRequestAnonymizer.kt",
+      "sha256": "debc006cfd8d1cbdf6d7cfb027452feb3573059280cf07ced665de503a13df31"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalConstraintPromptTest.kt",
+      "sha256": "3ac3f1b8e08722660b0ecd469a144b8cf55d32e576ca217979ede643d7f61723"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalizedPlaceSearchPolicyTest.kt",
+      "sha256": "37569e35620f72b9c9d201c174d60f94e203009da6ebc6084380dd4029bea08a"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PersonalizedNaverPlacePolicyTest.kt",
+      "sha256": "3c41a82893531de50b99aa65f94320bdb2067453fbaa3fc148e183c01f85d6d5"
+    }
+  ],
+  "differences": [
+    "Typed RestaurantCandidateBatch derives JSON/names/rows from immutable bundles instead of accepting separately mutable representations; impossible cross-representation misalignment is prevented by construction.",
+    "Registered sources are derived in current candidate order; every source object and its owning candidate remain intact. No menu evidence is synthesized from scoring.",
+    "ConstraintTemporalScope and ConstraintDisclosurePolicy are namespaced Swift DTO enums; their serialized values mirror Android. They do not implement the personal context graph."
+  ],
+  "remaining": [
+    "Port original request preference gate and query specialization with the full conversation scope/travel policy; explicit requested food filtering remains separate.",
+    "Compose current restaurant primary/fallback lookup, scoped evidence publication, customer search cards/narration and navigation.",
+    "Personal graph/consent adapters and Apple/live-provider/rendered/physical validation.",
+    "Conversation scope/verified-place references and original-query preference policies now have 52 Core follow-up tests. Actual customer history/provider/publication composition remains pending. See conversation-place-context-reference.json."
+  ],
+  "placeContextFollowupReference": "conversation-place-context-reference.json"
+}

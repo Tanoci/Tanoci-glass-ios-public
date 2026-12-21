@@ -1,0 +1,48 @@
+{
+  "recordedAtUTC": "2026-10-07T00:42:31.010362+00:00",
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\GlassesMediaSettings.kt",
+      "sha256": "e27df3d231052ff3fd820d7bd92c9f24e13bc265a45ba51a1b56a9a81b4fae82",
+      "readScope": "full"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\MediaSettingsCard.kt",
+      "sha256": "db6492ae33bf49351827faf5c3dc269458b843b15ba5873df1e40979bd538eb2",
+      "readScope": "full"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08EConnection.kt",
+      "sha256": "078acdce18d6d66c92f0ebf190f89fce648d7ea70f86e9c6d849b875e7fd1c3e",
+      "readScope": "mediaSettings initialization and endpoint read/write guards"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12",
+      "readScope": "CRPVideoConfig/getVideoConfig/setVideoConfig/readRunningStatus declarations"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Headers\\CRPSmartGlasses-Swift.h",
+      "sha256": "ca0b5cd19274215cad9e3f0536dfe3f405e1887ea79b28b3d5c59c4df9c2dcd0",
+      "readScope": "CRPVideoConfig, CRPRunningStatus, ACK/action result and SDK API declarations"
+    }
+  ],
+  "durations": [
+    30,
+    60,
+    180,
+    300,
+    600
+  ],
+  "frameRates": [
+    15,
+    24,
+    30
+  ],
+  "resolutionControlsSupported": false,
+  "sourceConnected": true,
+  "coreTests": 13,
+  "writeAckCorrelated": false,
+  "readbackRequired": true,
+  "runtimeVerified": false
+}

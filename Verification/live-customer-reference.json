@@ -1,0 +1,15 @@
+{
+  "recordedAtUTC": "2026-10-07T05:01:00.141352+00:00",
+  "modelMockTests": 40,
+  "customerSourceConnected": true,
+  "uiRendered": false,
+  "nativeRuntimeVerified": false,
+  "backgroundRuntimeVerified": false,
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\ui\\LiveStreamSection.kt",
+      "sha256": "1a9f349ee5fea106512e82c6fd96584594026969754956813b40a87463954af7"
+    }
+  ],
+  "customerWiringNote": "Source wired through LiveBroadcastModel; 40 mock orchestration tests including initial and later RTMPS recovery plus HFP recovery. Native runtime not verified."
+}

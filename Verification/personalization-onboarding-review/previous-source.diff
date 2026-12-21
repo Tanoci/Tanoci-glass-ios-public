@@ -1,0 +1,86 @@
+--- previous/App/Features/FeatureWorkspace.swift
+
++++ current/App/Features/FeatureWorkspace.swift
+
+@@ -5,7 +5,7 @@
+
+ /// Application-level state survives tab changes. Hardware remains owned by
+ /// AppModel; persisted content is owned by LibraryRepository, not a screen.
+ @MainActor final class FeatureWorkspace: ObservableObject {
+-    let personalization = PhoneHermesPersonalization()
++    let personalization: PhoneHermesPersonalization
+     @Published private(set) var navigation = AppNavigation()
+     @Published var preferences: FeaturePreferences {
+         didSet {
+@@ -103,8 +103,9 @@
+
+ 
+     init(repository: (any LibraryRepository)? = nil, textRecognizer: (any TextRecognizing)? = nil,
+          placeSearch: (any PlaceSearching)? = nil, defaults: UserDefaults = .standard,
+-         activities: ActivityCoordinator? = nil) {
++         activities: ActivityCoordinator? = nil, personalization: PhoneHermesPersonalization? = nil) {
+         self.defaults = defaults
++        self.personalization = personalization ?? PhoneHermesPersonalization()
+         let imageModels = GemmaPhotoRuntime()
+         self.localImageModels = imageModels
+         self.gemmaModels = GemmaModelController(runtime: imageModels, defaults: defaults)
+--- previous/App/Services/PhoneHermesPersonalization.swift
+
++++ current/App/Services/PhoneHermesPersonalization.swift
+
+@@ -6,8 +6,8 @@
+
+     let service: HermesPersonalization
+     let events: HermesFeatureEvents
+     @Published private(set) var state: HermesPersonalizationState
+-    init() {
+-        let service = HermesPersonalization(store:PhoneHermesCredentials(),transport:PhoneHermesTransport())
++    init(service supplied: HermesPersonalization? = nil) {
++        let service = supplied ?? HermesPersonalization(store:PhoneHermesCredentials(),transport:PhoneHermesTransport())
+         self.service = service; events = HermesFeatureEvents(service:service); state = service.state
+         service.onChange = { [weak self] in guard let self else { return }; self.state = self.service.state }
+     }
+--- previous/App/TanosiApp.swift
+
++++ current/App/TanosiApp.swift
+
+@@ -6,7 +6,7 @@
+
+ struct TanosiApp: App {
+     @UIApplicationDelegateAdaptor(TanosiApplicationDelegate.self) private var appDelegate
+     var body: some Scene {
+-        WindowGroup { FirstUseGate { TanosiMainContent() } }
++        WindowGroup { FirstUseGate { PersonalizationConsentGate { personalization in TanosiMainContent(personalization:personalization) } } }
+     }
+ }
+ 
+@@ -18,8 +18,8 @@
+
+     @State private var lifecycle = UUID()
+     @Environment(\.scenePhase) private var scenePhase
+ 
+-    init() {
+-        let workspace = FeatureWorkspace()
++    init(personalization: PhoneHermesPersonalization) {
++        let workspace = FeatureWorkspace(personalization:personalization)
+         let model = AppModel(activities: workspace.activities)
+         workspace.gallery.configure(currentDevice: { !model.demoEnabled && model.live.phase == .connected ? model.live.selected?.id : nil },
+             makeConnection: { model.makeMediaConnection() })
+--- previous/Sources/TanosiCore/HermesPersonalization.swift
+
++++ current/Sources/TanosiCore/HermesPersonalization.swift
+
+@@ -112,6 +112,12 @@
+
+             preparedSources:active ? sources.filter { HermesProtocol.validateSource($0,nowMS:time) } : [],message:message)
+     }
+     public var hasPriorEnrollmentFootprint: Bool { footprint || record != nil || storageUnavailable }
++    public func localStopIsPersisted() -> Bool {
++        guard !storageUnavailable else { return false }
++        guard let record else { return true }
++        guard !record.enabled, let data = try? store.readRecord(), let saved = try? HermesLocalRecord.decode(data) else { return false }
++        return !saved.enabled && saved.token == record.token && saved.installationID == record.installationID
++    }
+     public func snapshot() -> HermesConsentSnapshot? {
+         guard !storageUnavailable, let value = record, gate.active(enabled:value.enabled,pending:value.pending,expiresAtMS:value.expiresAtMS,nowMS:now()) else { return nil }
+         return .init(context:value.context,generation:value.generation)

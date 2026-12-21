@@ -1,0 +1,28 @@
+{
+  "recordedAtUTC": "2026-10-09T20:44:11.039706+00:00",
+  "testsExecuted": 10,
+  "failures": 0,
+  "scope": "Exact App GlassesH264Decoder executed against mock CoreMedia/CoreVideo/VideoToolbox. Tests ownership, bounded queue, format transitions and callback handling. Mock parameter bytes are NOT a decodable H.264 stream. No Apple SDK typecheck, real codec, pixel content, hardware decode or rendering verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/GlassesH264Decoder.swift",
+      "sha256": "2b9637e891e71e38c1b627c47a03d4d1d0beb64161fae59df053429c4fdd88bd"
+    },
+    {
+      "path": "Verification/h264-decoder-harness/h264-corevideo-stub.swift",
+      "sha256": "09826aa3da6145a9f968e5e57038c9d37e39a884f605f0b85bf81364947013b0"
+    },
+    {
+      "path": "Verification/h264-decoder-harness/h264-coremedia-stub.swift",
+      "sha256": "3f6fbee67dda7c9ebc4c4651848f372bf2293f4cc40644d33048a7c15e34e516"
+    },
+    {
+      "path": "Verification/h264-decoder-harness/h264-videotoolbox-stub.swift",
+      "sha256": "ab2d899466c382cdca1722b7286db5fa3dc2fc74caa729795ef5f91c94759256"
+    },
+    {
+      "path": "Verification/h264-decoder-harness/h264-decoder-tests.swift",
+      "sha256": "071a64f443051848c255929a40e5f5a3795a9571e99a0c9095cb4b687833c5e2"
+    }
+  ]
+}

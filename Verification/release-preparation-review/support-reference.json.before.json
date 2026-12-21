@@ -1,0 +1,174 @@
+{
+  "recordedAtUTC": "2026-10-09T18:08:28.072620+00:00",
+  "fullCoreTests": 2471,
+  "additionalCoreTests": 25,
+  "voiceTests": 133,
+  "searchTests": 42,
+  "adapterTests": 7,
+  "additionalVoiceAndSearchTests": 2,
+  "failures": 0,
+  "maximumEvents": 1024,
+  "windowMS": 600000,
+  "eventBytes": 262144,
+  "reportBytes": 524288,
+  "retentionDays": 7,
+  "retainedReports": 10,
+  "descriptionUTF16": 1000,
+  "rawLogsRetained": false,
+  "nativeCrashCaptured": false,
+  "automaticUpload": false,
+  "entrySnapshotFrozen": true,
+  "immutableVerifiedAttachments": true,
+  "explicitShareConsent": true,
+  "nativeBuildVerified": false,
+  "UIRendered": false,
+  "physicalShareVerified": false,
+  "appleFileProtectionVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/Settings/BugReportCard.swift",
+      "sha256": "5bf53243fdb87dc3b78f5c456f2cb672ce5c5542d56e017de47304dd2979caba"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/LiveTranslationModel.swift",
+      "sha256": "3bfe358534d49a386683a802562ab033cce11b6f9829f2c3ea11b32d0cd6d991"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8"
+    },
+    {
+      "path": "App/Services/PhoneSupportDiagnostics.swift",
+      "sha256": "fc9debafb1fbdc8f27426e0d4d14c7cd5a48d94d82dcbc8c88b67e21f5ab8f61"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6"
+    },
+    {
+      "path": "Sources/TanosiCore/SupportDiagnostics.swift",
+      "sha256": "9cbc4317e588934d31047f176351799b2e848950fbe2d5756c736f79bdb3656f"
+    },
+    {
+      "path": "Sources/TanosiCore/SupportReportStore.swift",
+      "sha256": "a324273a7c7307a7097ab27e8fb84d16384cfa20d0682f2dd4763d364f4724c1"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "previousCheckpointSHA256": [
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/SupportDiagnosticsTests.swift",
+      "sha256": "7470734d18704d8d96d1f977fa3c36b3ebba5bca58acde04f31f83d6a29657f0"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd"
+    },
+    {
+      "path": "Verification/support-harness/AVFoundation.swift",
+      "sha256": "45cefde0d6923e72d3d1b7e6b19784e525ca9616c84d5e17e3b39cf233a1c37a"
+    },
+    {
+      "path": "Verification/support-harness/CoreBluetooth.swift",
+      "sha256": "7b8685cdb819b97b40aabe4564b4bf70a92d235cc2e2a67af98462e342598708"
+    },
+    {
+      "path": "Verification/support-harness/CoreLocation.swift",
+      "sha256": "299c6d4d2575f3bbff3234875f50f58d2be05b5c760de4f696632f5d85632b2c"
+    },
+    {
+      "path": "Verification/support-harness/Tests.swift",
+      "sha256": "b5bdcaf2bb806a881e131f70cf6e7bbb2c7342c1483b76cd2aad6faa6459499c"
+    },
+    {
+      "path": "Verification/support-harness/UIKit.swift",
+      "sha256": "2678ab62aa2ffb731f52af7e3158e40685eba4e85f5e89ef70c122bb3561c8de"
+    },
+    {
+      "path": "Verification/support-review/allowlist-comparison.json",
+      "sha256": "8c80ef9a9fd90be5fd26dffd30a2a4af06b5253db0cceed6e7a39eb2275cea22"
+    },
+    {
+      "path": "Verification/support-review/previous-source.diff",
+      "sha256": "ee9e680f5926f4c27083206d50f86567ef5e4a7afa361de6531d8ebf9dc94058"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\support\\BugReportData.kt",
+      "sha256": "9f26e79825cd21af3ffbd0d73828a15ccc9b74cc3c2e1c44259c439946547467"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\support\\BugReportDiagnostics.kt",
+      "sha256": "2260e6eeaf07caf5f2a46a308419cc93f2489a8bf056b744ae1ee7b48e4e1dc7"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\support\\BugReportFileStore.kt",
+      "sha256": "6d8b566423cc6692885fa1dc7a636aac334294cc464f54cc8df4ae32de9ee716"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\support\\BugReportShare.kt",
+      "sha256": "be2018b8ff2aa3c8d9bff94a9cb82368d54489bcb2e6c64a7189de93ffe30f14"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\support\\BugReportCard.kt",
+      "sha256": "d7dcb57ed4c11b589284df07586d455f928022f1a99a87cddba8c0120a0ec50f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Type.kt",
+      "sha256": "d326c07c2d70662c191232b36ff1973f5522dfe54c467a2465bf48a759fda307"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "sha256": "226fdd1a3e4d0bac47abfe8b404ca772532ab84942b61c822a0c151d2830c5d1"
+    }
+  ],
+  "appleDocumentation": [
+    "https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller/init(forexporting:ascopy:)"
+  ],
+  "review": [
+    "Ported Android allowlist arrays exactly and checked order:25 numeric keys,43 boolean keys,22 markers,31 reasons,10 tools. Text values, unknown reasons, secrets, URLs, IDs, coordinates and arbitrary errors are dropped before retention. Persisted values are reconstructed and type/range checked; booleans and enumerated stored codes are stricter than Android recovery.",
+    "Bounded lock-protected ring stores recent10 minutes/max1024; batched2-second App checkpoints run outside audio callbacks. Current voice/translation phases, scene/connection states and actual search count metadata are wired. Parallel search required a final-receipt metadata hook, caught by the new actual-source test. No transcription, raw HTTP or PCM logging.",
+    "Report entry freezes snapshot. User description is capped1000 UTF16 and explicit sharing/storage consent required. Unique immutable TXT files are read back before handoff; exported destination is compared byte-for-byte while scoped access is held. Cancellation never claims save or delivery. Dedicated directory cleanup keeps10 files/7 days; symlink and unrelated-file boundaries run on Windows. Apple protection/backup exclusion remains source-only.",
+    "Customer settings bug-report card uses Android content order,21 bold title,12 caption,15 semibold buttons,20 inset/12 spacing and16 dialog corners with scalable fonts. Manual system share and document picker perform no automatic send. iOS native crash/OS-kill collection is explicitly absent, unlike Android previous JVM crash metadata. No rendered parity claim.",
+    "Core2471 incl25 new, actual voice133/search42 incl1 each, actual PhoneSupportDiagnostics7 with Apple permission/security-scope mocks and frontend4 passed. First support runner attempt failed only synchronous MainActor XCTest discovery; three fixtures were made async. No Apple build, UIKit render, real picker/iCloud/share receiver delivery, actual protection or live service execution.",
+    "Other historical suites were not all rerun. Follow-up snapshot hashes below record source review against the saved diff; execution counts/scopes and original source hashes remain preserved. Old Android reference drift stays visible."
+  ],
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

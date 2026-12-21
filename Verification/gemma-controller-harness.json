@@ -1,0 +1,40 @@
+{
+  "recordedAtUTC": "2026-10-09T20:40:06.942462+00:00",
+  "testsExecuted": 19,
+  "failures": 0,
+  "scope": "Exact App controller, protocol, store, catalog and HTTP source compiled on Windows; controller executed with mock Combine/store/runtime/transport and real isolated UserDefaults. No real file import security scope, UI rendering, Apple Combine, engine execution, URLSession, model download or iPhone lifecycle verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/GemmaModelController.swift",
+      "sha256": "f958c9000a555cfc019b76c4a2b2e89c51cb434a490e8f0f2715a9da593b2aac"
+    },
+    {
+      "path": "App/Services/GemmaModelManaging.swift",
+      "sha256": "2ff38b84d31553005e92ca84ac0a7be51135c07f4b6a848bd1810238b56194f7"
+    },
+    {
+      "path": "App/Services/GemmaModelStore.swift",
+      "sha256": "8c63de1585d61f7cedc8976004cabace26a5383899e69d12544787cfbdcb0246"
+    },
+    {
+      "path": "App/Services/GemmaModelCatalog.swift",
+      "sha256": "b979de36b51564c6ceb305996329a44d9cfdad5409ead7949338c40b0e3d4f96"
+    },
+    {
+      "path": "App/Platform/GemmaModelHTTPTransport.swift",
+      "sha256": "70566ae08f006e9a490a48e057da2cac81d0cb9b471d18b8633fd028b297cbcb"
+    },
+    {
+      "path": "Verification/gemma-controller-harness/FileVerifier.swift",
+      "sha256": "61b32ab0f3625101b00dc6ddf1f2cea8763f3892d70600aed50cda013aa9bf1b"
+    },
+    {
+      "path": "Verification/gemma-controller-harness/gallery-combine-stub.swift",
+      "sha256": "1410662c57cd730d61c5fe3e0a3e421970c2d2dccc7b57b979ee80fd3bde4828"
+    },
+    {
+      "path": "Verification/gemma-controller-harness/Tests.swift",
+      "sha256": "a7dc89cbcee2d6f63373cb8e30071871e799cc5d1dccad1d6e349f1cc839302c"
+    }
+  ]
+}

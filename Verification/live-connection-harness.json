@@ -1,0 +1,25 @@
+{
+  "recordedAtUTC": "2026-10-09T20:51:04.720855+00:00",
+  "testsExecuted": 12,
+  "failures": 0,
+  "scope": "Exact App/Services/GlassesLiveConnection.swift compiled and executed on Windows against mock RTSP/hotspot and LIVE SDK ports. NOT an Apple SDK typecheck, iOS app build, or device test.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/GlassesLiveConnection.swift",
+      "sha256": "a9cac4b86810114b9bc3ba1fe78396a98726d02c358d6c8ae8f259c344a3c18a"
+    },
+    {
+      "path": "App/Services/M08LiveEndpoint.swift",
+      "sha256": "41683936d4d4f85e4fbbffaa0a6b1d1376e48ef406cd521dd8731ba3cc563e73"
+    },
+    {
+      "path": "Verification/live-connection-harness/Stubs.swift",
+      "sha256": "7ce0993e56615ad6318b4f0f65df71ce2a86431ceab3cafeb11c44c6e82c55cb"
+    },
+    {
+      "path": "Verification/live-connection-harness/Tests.swift",
+      "sha256": "f6c52042649bb41d81179a9e9c39402d121bf87fa3abf6589b43fecbf9f5164e"
+    }
+  ],
+  "coreSourceHashes": "See windows-core-tests.json; same unmodified copied Core sources reused."
+}

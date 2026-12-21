@@ -1,0 +1,5 @@
+
+before-index: process killed, separate process recovery passed
+after-index: process killed, separate process recovery passed
+delete-after-index: process killed, separate process recovery passed
+partial-migration: process killed, separate process recovery passed

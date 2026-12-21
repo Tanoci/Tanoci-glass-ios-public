@@ -1,0 +1,59 @@
+{
+  "checkedAtUTC": "2026-10-06T20:43:27.737424+00:00",
+  "iosVersionCode": 2026100701,
+  "method": "Python synthetic contract probe; not Swift/iOS execution",
+  "brokerRequests": 1,
+  "webSocketConnections": 0,
+  "audioBytesSent": 0,
+  "photoBytesSent": 0,
+  "responseCreateSent": false,
+  "credentialsPersisted": false,
+  "redirectsAllowed": false,
+  "sessionCreated": false,
+  "sessionUpdated": false,
+  "swiftProtocolSHA256": "5aa08b5049e7394e1d848c1d4e1b605f13b61e3c8dcda921ad03375fcbbe7b29",
+  "outgoingSessionUpdate": {
+    "type": "session.update",
+    "session": {
+      "modalities": [
+        "text",
+        "audio"
+      ],
+      "audio": {
+        "input": {
+          "format": {
+            "type": "pcm",
+            "sample_rate": 16000,
+            "sample_format": "s16le",
+            "channels": 1,
+            "packing": "interleaved",
+            "channel_layout": "mono"
+          }
+        },
+        "output": {
+          "voice": "Tina",
+          "format": {
+            "type": "pcm",
+            "sample_rate": 24000
+          }
+        }
+      },
+      "turn_detection": {
+        "type": "server_vad",
+        "threshold": 0.5,
+        "silence_duration_ms": 500
+      },
+      "input_audio_transcription": {
+        "model": "qwen3-asr-flash-realtime"
+      },
+      "tools": [],
+      "instructions": "당신은 타노시입니다. 사용자의 말에 자연스러운 한국어로 간결하게 답하세요. 다른 언어를 명시적으로 요청하면 따르세요. 현재 실시간 검색, 위치, 카메라, 일정, 전화 및 외부 작업 도구는 연결되지 않았습니다. 확인하지 않은 최신 정보나 실행하지 않은 작업을 완료했다고 말하지 마세요."
+    }
+  },
+  "passed": false,
+  "failedStage": "broker",
+  "errorType": "HTTPError",
+  "brokerStatus": 403,
+  "brokerErrorCode": "unclassified",
+  "failureClassification": "web_access_challenge"
+}

@@ -1,0 +1,44 @@
+[0/1] Planning build
+Building for debugging...
+[0/4] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\button-upload-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.43s)
+Test Suite 'All tests' started at 2026-10-09 20:33:33.609
+Test Suite 'debug.xctest' started at 2026-10-09 20:33:33.611
+Test Suite 'ButtonUploadTests' started at 2026-10-09 20:33:33.611
+Test Case 'ButtonUploadTests.testCallerCancellationDuringNoticeAndCallerBufferMutationDoNotLeakPackets' started at 2026-10-09 20:33:33.611
+Test Case 'ButtonUploadTests.testCallerCancellationDuringNoticeAndCallerBufferMutationDoNotLeakPackets' passed (0.25 seconds)
+Test Case 'ButtonUploadTests.testCancelDuringNativeSendRetainsOwnershipUntilLateSendReturns' started at 2026-10-09 20:33:33.861
+Test Case 'ButtonUploadTests.testCancelDuringNativeSendRetainsOwnershipUntilLateSendReturns' passed (0.02 seconds)
+Test Case 'ButtonUploadTests.testDuplicateSubmissionCannotReplaceHeldUtteranceOrResetOwner' started at 2026-10-09 20:33:33.881
+Test Case 'ButtonUploadTests.testDuplicateSubmissionCannotReplaceHeldUtteranceOrResetOwner' passed (0.016 seconds)
+Test Case 'ButtonUploadTests.testExactChunksThenTenSilencePacketsAtHundredMilliseconds' started at 2026-10-09 20:33:33.896
+Test Case 'ButtonUploadTests.testExactChunksThenTenSilencePacketsAtHundredMilliseconds' passed (0.001 seconds)
+Test Case 'ButtonUploadTests.testFloatConversionUsesClipped32767TruncationAndLittleEndian' started at 2026-10-09 20:33:33.897
+Test Case 'ButtonUploadTests.testFloatConversionUsesClipped32767TruncationAndLittleEndian' passed (0.0 seconds)
+Test Case 'ButtonUploadTests.testInvalidFloatInputAndOverlongUtteranceAreRejected' started at 2026-10-09 20:33:33.898
+Test Case 'ButtonUploadTests.testInvalidFloatInputAndOverlongUtteranceAreRejected' passed (0.001 seconds)
+Test Case 'ButtonUploadTests.testInvalidPCMNeverRetainsNoticesOrSends' started at 2026-10-09 20:33:33.899
+Test Case 'ButtonUploadTests.testInvalidPCMNeverRetainsNoticesOrSends' passed (0.001 seconds)
+Test Case 'ButtonUploadTests.testMaximumFortyFiveSecondsIsAcceptedWithoutExtraVoicePackets' started at 2026-10-09 20:33:33.899
+Test Case 'ButtonUploadTests.testMaximumFortyFiveSecondsIsAcceptedWithoutExtraVoicePackets' passed (0.002 seconds)
+Test Case 'ButtonUploadTests.testMissingReadinessFailsAtTwentyEightSecondsAndClearsBuffer' started at 2026-10-09 20:33:33.901
+Test Case 'ButtonUploadTests.testMissingReadinessFailsAtTwentyEightSecondsAndClearsBuffer' passed (0.0 seconds)
+Test Case 'ButtonUploadTests.testOwnerLossDuringSilenceStopsRemainingPadding' started at 2026-10-09 20:33:33.901
+Test Case 'ButtonUploadTests.testOwnerLossDuringSilenceStopsRemainingPadding' passed (0.0 seconds)
+Test Case 'ButtonUploadTests.testPreparationFinishesBeforeReadinessWaitAndUpload' started at 2026-10-09 20:33:33.901
+Test Case 'ButtonUploadTests.testPreparationFinishesBeforeReadinessWaitAndUpload' passed (0.0 seconds)
+Test Case 'ButtonUploadTests.testReadinessAfterDeadlineCannotAuthorizeLateUpload' started at 2026-10-09 20:33:33.901
+Test Case 'ButtonUploadTests.testReadinessAfterDeadlineCannotAuthorizeLateUpload' passed (0.0 seconds)
+Test Case 'ButtonUploadTests.testRetiredOwnerBeforeSubmitOrAfterNoticeNeverSends' started at 2026-10-09 20:33:33.902
+Test Case 'ButtonUploadTests.testRetiredOwnerBeforeSubmitOrAfterNoticeNeverSends' passed (0.0 seconds)
+Test Case 'ButtonUploadTests.testSendFailureIsNotRetriedAndFreshTurnRequiresExplicitReset' started at 2026-10-09 20:33:33.902
+Test Case 'ButtonUploadTests.testSendFailureIsNotRetriedAndFreshTurnRequiresExplicitReset' passed (0.0 seconds)
+Test Suite 'ButtonUploadTests' passed at 2026-10-09 20:33:33.902
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.291 (0.291) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:33:33.902
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.291 (0.291) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:33:33.902
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.291 (0.291) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

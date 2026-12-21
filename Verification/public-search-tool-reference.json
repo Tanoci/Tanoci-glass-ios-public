@@ -1,0 +1,216 @@
+{
+  "recordedAtUTC": "2026-10-07T14:59:32.885257+00:00",
+  "coreTests": 20,
+  "coreFailures": 0,
+  "publicSearchExecutorImplemented": true,
+  "confirmedUserHistoryImplemented": true,
+  "nearbyOriginalScopePreserved": true,
+  "postLookupExecutionUnknownPreserved": true,
+  "lateResultFencingImplemented": true,
+  "outputBudgetApplied": true,
+  "publicSearchIdleDeadlineMS": 39000,
+  "customerToolConnected": true,
+  "customerHistoryConnected": true,
+  "nativeRuntimeVerified": false,
+  "liveSearchVerified": false,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainPublicSearchTools.swift",
+      "sha256": "ce6057aa3c07771569d0084b3220b6ccfd8d7c6bbd74101c0cadbde3d9b9c80b"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniProtocol.swift",
+      "sha256": "bf3433e24576bf703e1c911bd75d0f7c96e0aec739d547f7538ad8ca23222650",
+      "previousCheckpointSHA256": [
+        "b6b3db33d1beb76c9598d65bda42b70cfe00f1838ba58f41c6fb2aa43ea2d1a5"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationLiveness.swift",
+      "sha256": "087e2c7f12c55cf5ec36046449111626bd287a31e5ac5f5c3c5cf9be72fd60aa"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainPublicSearchToolsTests.swift",
+      "sha256": "2f95c94b5dad29858c83e7ce168a8fc4110afb5f8b651bdd20a6728e008386ce"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "912e225bc19a61eb706ae97d749a908fc8097f55e41c58d5b66f0c825fdfc023",
+        "8ddf5f9029d6a7ca66bdab0cee1332e922c15a6efbbb2d57987c4a7da231a9e3",
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniTools.kt",
+      "sha256": "4344f53da1596d0314f78704d21d6396ec4bf650c622932f59c9251a39d281b4"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainLocationScope.kt",
+      "sha256": "3ef9c271851d70a2256dee8bdce6c746ff0e39ac7f9bcb44e2a855f298909460"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchContext.kt",
+      "sha256": "dcd15ff32582b6cda6e4e93033b11b3df9ce4fc01d01f181576418be25007867"
+    }
+  ],
+  "dependentHarnesses": [
+    {
+      "record": "capture-background-harness.json",
+      "tests": 8
+    },
+    {
+      "record": "corpus-http-harness.json",
+      "tests": 12
+    },
+    {
+      "record": "current-location-harness.json",
+      "tests": 16
+    },
+    {
+      "record": "gallery-integration-harness.json",
+      "tests": 18
+    },
+    {
+      "record": "github-http-harness.json",
+      "tests": 8
+    },
+    {
+      "record": "kakao-http-harness.json",
+      "tests": 19
+    },
+    {
+      "record": "library-crash-harness.json",
+      "tests": null
+    },
+    {
+      "record": "phone-communication-ui-harness.json",
+      "tests": 21
+    },
+    {
+      "record": "phone-contact-search-harness.json",
+      "tests": 18
+    },
+    {
+      "record": "phone-location-state-harness.json",
+      "tests": 8
+    },
+    {
+      "record": "phone-today-schedule-harness.json",
+      "tests": 19
+    },
+    {
+      "record": "photo-speech-harness.json",
+      "tests": 10
+    },
+    {
+      "record": "rtsp-receiver-harness.json",
+      "tests": 9
+    },
+    {
+      "record": "stored-media-driver-harness.json",
+      "tests": 16
+    },
+    {
+      "record": "voice-memo-model-harness.json",
+      "tests": 25
+    },
+    {
+      "record": "weather-harness.json",
+      "tests": 28
+    }
+  ],
+  "scope": "Core public_search tool declaration/executor, confirmed current-VAD final-ASR history, Android public-query/context/nearby restoration, actual location-state failure explanation, result budget and per-call/turn/session cancellation fencing. Twenty tests; App confirmed-history reception/reset is source-connected; actual provider/consent composition and tool registration remain pending.",
+  "differences": [
+    "The iOS protocol exposes final input only for the current valid VAD item with no conflicting or failed final. Context holds at most 20 local user turns, with missing/oversized turns as boundaries. It never sends history itself.",
+    "Unlike Android reference-optional search captions, this executor requires the confirmed original input. This preserves the existing iOS Omni execution boundary and will be assessed with actual speech timing on hardware.",
+    "Post-provider exceptions, malformed JSON or missing/invalid ok cannot claim zero requests. Search execution/count remain unknown, while preflight failures explicitly report no search.",
+    "The voice idle window is 39 seconds for a single public_search even if model arguments omit locality. The executor may restore the original nearby scope; the regional provider has its own 37-second deadline and the ordinary web coordinator retains its shorter 23-second deadline.",
+    "Reset/new utterance/background/cancellation reject late results. Reset keeps a physical operation owner busy until it retires. App provider cancellation and shared result-store publication must also fence their own effects."
+  ],
+  "remaining": [
+    "Five Android tools remain unconnected: inspect_view, set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search still lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse. Typed current-session search places now feed navigate_place.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Native Apple build, Android/iOS screenshot comparison, actual provider/GPS/BLE/firmware/audio and iPhone acceptance remain unverified. Broker version/access configuration is unresolved; Windows tests are not native acceptance."
+  ],
+  "searchPlaybackFollowupReference": "search-playback-reference.json",
+  "conversationNavigationFollowupReference": "conversation-navigation-reference.json",
+  "earlierNavigationStageRemaining": [
+    "Six Android tools remain unconnected: inspect_view, navigate_place, set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search is source-connected to domestic nearby Kakao, ordinary web/native research, Corpus/GitHub, confirmed local history and source UI. Page-body reading, overseas Google/Naver, market-specific lookup, stored personalization, recent-place fact reuse and voice navigation are incomplete.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Phone and glasses native actions remain subject to existing foreground/confirmation/state rules. Real Apple SDK build, native UI, BLE, firmware, location and provider acceptance remain unverified.",
+    "Search/device audio guards can stop remaining playback after late final ASR, but cannot retract audio already heard before that final arrived. Native provider timing/acoustic behavior remains unverified.",
+    "Broker access/version approval and actual service configuration, Apple signing/build, Android screenshot comparison and iPhone/glasses test are still required. Windows source/mocked tests are not native acceptance."
+  ],
+  "inspectViewFollowupReference": "inspect-view-reference.json",
+  "inspectViewFollowupReview": "Updated source hashes after current full Core/driver/dependent adapter runs and four syntax configurations. RootView changes were limited to two explicit-photo disclosures; existing AppModel methods and App lifecycle remained byte-equivalent after line-ending normalization. This is not a native or UI execution claim.",
+  "clockFollowupReference": "clock-reference.json",
+  "clockFollowupReview": "Current full Core, actual clock-source mock tests, dependent harnesses and syntax configurations passed. RootView differs only by a settings management button/state/sheet, live App lifecycle is unchanged, and old Info.plist fields are identical. Existing app dependencies and vendor frameworks are retained; the additional target is only the clock widget. Native build/UI/system actions remain unverified.",
+  "hermesVoiceFollowupReference": "hermes-voice-reference.json",
+  "hermesVoiceFollowupReview": "Previous-source diff saved in hermes-voice-review; four existing Swift changes reviewed. Current 1999 Core tests, exact voice App source 8 mock cases and HTTP 12 fixtures pass. Original counts and native flags remain historical scope.",
+  "hermesEventsFollowupReference": "hermes-events-reference.json",
+  "hermesEventsFollowupReview": "Five existing Swift files changed: shared typed metadata queue wiring, session-generation tracking and foreground ownership/fresh-snapshot wait. Previous-source diff retained. Core 2021 and HTTP/voice mocks 13/9 pass; earlier counts and event flags are historical scope.",
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherSearchFallbackFollowupReference": "weather-search-fallback-reference.json",
+  "weatherSearchFallbackFollowupReview": "Four existing source changes reviewed against previous archive; diff retained. Regional weather evidence fallback, scoped exact-message exception and Android 50-second tool budget connected. Core 2103 and search App 16 plus affected mocks current. Historical per-stage counts remain scoped to their original runs.",
+  "voicePreviewFollowupReference": "voice-preview-reference.json",
+  "voicePreviewFollowupReview": "Only LiveVoiceConversation changed; diff preserved. Preview freezes before permission and declares no tools. Exact App mocks19 pass, source hash current. Normal base/personal registration remains covered; original stage counts and native flags keep historical scope.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "independentOutputFollowupReference": "main-independent-output-reference.json",
+  "independentOutputFollowupReview": "Current App source hashes reviewed against previous packaged ZIP diff. Initial phone capture plus independently attributed A2DP output is connected, with async exact-route settlement, native retirement and echo gating. Actual App48 and exact phone adapter21 mocks plus parser4 pass. Historical stage counts/flags retain their prior scope; later response-boundary promotion remains pending and native/live execution is unverified.",
+  "responseOutputFollowupReference": "main-response-output-reference.json",
+  "responseOutputFollowupReview": "Current hashes reviewed against saved previous ZIP diff. New response-boundary output promotion, latched glasses target, async attribution barrier/15s deadline, kept phone input/native ownership and previous-response queue retirement are covered by App56/phone30 mocks and parser4. Historical counts/flags retain original stage scope. No Apple/hardware/real socket/UI success claim.",
+  "recoveredSpeechFollowupReference": "recovered-speech-reference.json",
+  "recoveredSpeechFollowupReview": "Current hashes reviewed against saved previous ZIP diff; fresh recovered-transport PCM/VAD admission, actual100ms in-flight race and stale completion isolation covered by App67/parse4. Historical counts/flags retain original stage scope; native success not claimed.",
+  "mainStartupNoticeFollowupReference": "main-startup-notice-reference.json",
+  "mainStartupNoticeFollowupReview": "Current source hashes reviewed against saved previous ZIP diff. Main notice playback, bounded chunks, actual completion/native retirement/tail before input, preview/recovery skip and28s connection boundary covered by App79/phone31/parser4. Historical counts/flags retain original scope; Apple runtime not claimed.",
+  "buttonSessionFollowupReference": "button-session-reference.json",
+  "buttonSessionFollowupReview": "Historical scope/count retained. Updated shared source hashes are covered by reviewed previous-source.diff and current89 main-loop/14 uploader tests; native and physical SDK acceptance remain unverified.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

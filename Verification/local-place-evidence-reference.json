@@ -1,0 +1,83 @@
+{
+  "recordedAtUTC": "2026-10-07T13:22:19.994542+00:00",
+  "coreTests": 27,
+  "coreFailures": 0,
+  "httpFixtureTests": 19,
+  "registeredPlacePolicyImplemented": true,
+  "localEvidenceParserImplemented": true,
+  "localEvidenceClientImplemented": true,
+  "namedAnchorLookupImplemented": true,
+  "requestScopedStoreImplemented": true,
+  "restaurantRecommendationImplemented": false,
+  "customerToolConnected": false,
+  "navigationToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveKakaoVerified": false,
+  "scope": "Exact Android-referenced registered business identity/display validation, generic Kakao local parsing and request clients, named-anchor two-stage lookup, and actor-isolated request/session/turn store. 27 new Core tests plus 12 broker HTTP fixture tests (three added). These are bounded provider registrations, not independent truth verification or finished restaurant recommendation/navigation/customer UI.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/RegisteredPlaceEvidence.swift",
+      "sha256": "a07f015a14d91f21281349ad0dcff5088cd4a7f406f8492be9c80b19d5e8247a"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoLocalEvidence.swift",
+      "sha256": "37bd6c979c4ae92a08501701f705397882fa8cf8027b841e10888c0e9a655530"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceSearchEvidenceStore.swift",
+      "sha256": "ad2b53dbbd690b6ec2fe9c7d6af0c60a7761ff6b85cefa537f5633726e233ee1"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RegisteredPlaceEvidenceTests.swift",
+      "sha256": "c80ad0718079efd8b460ed581074a3198afc253710a8f200511f8123e42319d3"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/KakaoLocalEvidenceTests.swift",
+      "sha256": "c24c413afb2cbc0820fa0c5d50f7dbeaf02c19a79ea8faba20c6fa5cd6b5d841"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RegisteredPlaceEvidence.kt",
+      "sha256": "7734cdc040bc024208f906efb4278a77a55dcf3a179b0ee03ce4b88e619639c8"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PlaceMenuEvidencePolicy.kt",
+      "sha256": "735d1875f5d1018104502151a5358e6c96050353cbdbceb024ba9d8b6b3e5899"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/NaverPlaceEvidencePolicy.kt",
+      "sha256": "32d51f26d39deef196ae49c60375b9598e90621c08042089d3ea8a0448d91869"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/WebSearchClient.kt",
+      "sha256": "56eb25680b7e50b502bccb827459c709b0e2c4e0cbc34061d7ec178f70431090"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/RegisteredPlaceEvidencePolicyTest.kt",
+      "sha256": "b14fa9cbef2fb274ef83e4b14584dee7df54ab89e856fbc00ccedc7ec5e6db95"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/KakaoLocalEvidenceTest.kt",
+      "sha256": "103f249b6b9e3f6d6ad1411abf730fbce34e87b04c341b716beb057ae19612eb"
+    }
+  ],
+  "differences": [
+    "Use actor-owned opaque UUID tickets instead of Android synchronized Long generation; cross-store tickets cannot publish. Invalidation revokes pending publication; reads can require matching session and turn.",
+    "Named-anchor response is bounded and both queries validated before IO. First actual result determines origin, matching Android; no phone-location fallback. Coordinate relay still requires separate native consent even for named public anchors.",
+    "Oversized input reports RESPONSE_TOO_LARGE consistently with the existing iOS Kakao parser. Provider data does not grant navigation; the generic store currently holds Kakao batches, without restaurant review/reason enrichment.",
+    "Core client reports transport attempts. A native permission rejection may occur before physical IO, so attempt counts must not be represented as successful network searches. Native consent errors are sanitized to NETWORK by this low-level facade; customer composition must preserve preflight permission semantics."
+  ],
+  "remaining": [
+    "Restaurant regional/branch matching, Kakao candidate client/pool and shortlist now have separate verification; query scoping, actual preference scoring, menu/food extraction and full recommendation orchestration remain.",
+    "Public-search customer composition and source cards, navigate_place candidate admission/execution, named-anchor product consent presentation.",
+    "Overseas Places, market/general search/page reader/workflow providers; legacy direct key if enabled; Apple/live broker validation.",
+    "Food reason extraction/grouped Kakao web-blog enrichment now has separate verification in restaurant-food-evidence-reference.json; older scope descriptions remain historical. Customer composition remains pending.",
+    "Domestic restaurant lookup/provider planning and current-ticket restaurant publication now have separate 26 Core/17 HTTP follow-up evidence. Customer/general/named-anchor/overseas composition remains pending. See restaurant-lookup-reference.json."
+  ],
+  "restaurantCandidateFollowupReference": "restaurant-candidates-reference.json",
+  "menuExtractionFollowupReference": "place-menu-evidence-reference.json",
+  "foodEvidenceFollowupReference": "restaurant-food-evidence-reference.json",
+  "restaurantLookupFollowupReference": "restaurant-lookup-reference.json",
+  "genericPlaceFollowupReference": "generic-place-lookup-reference.json"
+}

@@ -1,0 +1,166 @@
+{
+  "recordedAtUTC": "2026-10-09T17:11:06.652383+00:00",
+  "fullCoreTests": 2422,
+  "additionalCoreTests": 10,
+  "voiceTests": 132,
+  "glassesOutputTests": 18,
+  "phoneAudioTests": 33,
+  "translationAudioTests": 10,
+  "translationPlayerTests": 6,
+  "failures": 0,
+  "sampleValuesCompared": 65536,
+  "referencePCMHash": "82e2b31fe819ed0f8ab320bd8f5787eb497763ca5cff3070f2e8d31dfbaff2ea",
+  "defaultEnabled": false,
+  "phoneOutputUnchanged": true,
+  "microphoneUnchanged": true,
+  "responsePreferenceFrozen": true,
+  "nativeBuildVerified": false,
+  "physicalAudioVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/Settings/GlassesSpeechOutputCard.swift",
+      "sha256": "1006ee128a06d0eae28902d5eedcdc7b0ba26bacc4fbfea5723f5071db9f3107"
+    },
+    {
+      "path": "App/Platform/ConversationAudioRouter.swift",
+      "sha256": "7f84717c567cbb160cc6871fe74f2083f7abb8f6169692892cc63086f1ba9239"
+    },
+    {
+      "path": "App/Platform/ConversationGlassesOutput.swift",
+      "sha256": "29fe580ee7c01c78a0f69a9b3876f4236901ad50a30dc6234ddb3415f5a843cd"
+    },
+    {
+      "path": "App/Platform/PhoneConversationAudio.swift",
+      "sha256": "031e1f2205d60df1d5a152916dcc34d118d79ba60acbece92b703add464c3552"
+    },
+    {
+      "path": "App/Platform/TranslationAudioSession.swift",
+      "sha256": "5fa47f8722f1b2c97ff424eac09cc4542545398ac73504968f81c9dd5a33ab5e"
+    },
+    {
+      "path": "App/Platform/TranslationPCMPlayer.swift",
+      "sha256": "c12531f59fd3e7dbd9510352d2de6693a630f582ce7a779e0d42d659969c2a20"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesSpeechLoudness.swift",
+      "sha256": "da16093fbefb06f812a9d5eb330911e912ac0fdd5757e45045c525806543df23"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "previousCheckpointSHA256": [
+        "3abdd0a9a8990d92ad1be1250d23c91b62c6492139633a1ca40c94a166c7b654",
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/GlassesSpeechLoudnessTests.swift",
+      "sha256": "2e852b5d333cdd188d4f929dcce5877bde4f50c058c0d1081360845220873548"
+    },
+    {
+      "path": "Verification/glasses-output-harness/Tests.swift",
+      "sha256": "ca8554c953bc70dc02fcbfdb0d549fa955dda31c2aa55c49de4a0e349e950f98"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Stubs.swift",
+      "sha256": "5092fc657525674a97c39b49628f18acc382f16887793684864b9d00f6405bb3"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    },
+    {
+      "path": "Verification/phone-conversation-audio-harness/Tests.swift",
+      "sha256": "f5d4726c24566d668c8c2f9e9e10ba898f5cb28eba986d61501c2b5e6d4aedef"
+    },
+    {
+      "path": "Verification/speech-enhancement-review/LoudnessReference.java",
+      "sha256": "e61f0285d83f0f110654d72bbadd5f28c02f972a9e07eed6b7554e474d56e8ad"
+    },
+    {
+      "path": "Verification/speech-enhancement-review/jvm-reference.txt",
+      "sha256": "8884c01b1e1d7eed59934c393ae3cc69f8b956c25626130046dfe5969a197972"
+    },
+    {
+      "path": "Verification/speech-enhancement-review/previous-source.diff",
+      "sha256": "f1312da3b21819c2e75c6ab6907a978216b181e1a52a5980c90590052fed5d47"
+    },
+    {
+      "path": "Verification/translation-audio-harness/Player.swift",
+      "sha256": "a0ccfdeeab13617cedd165661a32d038c1ca6416a77d87744f1a63479377bd86"
+    },
+    {
+      "path": "Verification/translation-player-harness/AVFoundation.swift",
+      "sha256": "acbe8246edd7d85c5408ed50992ff9c46661de4881068d5bc7387c7a122ce6ad"
+    },
+    {
+      "path": "Verification/translation-player-harness/Tests.swift",
+      "sha256": "0df8e28dee3f7be3d8feb554eba09a8690c4ac6ee3912448440c347b05e4de7e"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\china\\BoundedSpeechLoudnessProcessor.kt",
+      "sha256": "0cae3883f041099e55ed681d921d3e74f06778787844a497a07f4b3a9f945a74"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\china\\ChinaOmniPcmPlayer.kt",
+      "sha256": "c16e7f25beacb5464e3ee89d0cdb52e83de2158343b3b109df2bebb9fed9b6f6"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeTranslationSpeakerFactory.kt",
+      "sha256": "4a8a83c1e19ce2e8f0d7ea30f8f1e494c01e36e6dbac834daf905c24daa1b450"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\voice\\GlassesSpeechOutputSettings.kt",
+      "sha256": "ab9e625110d49954f94a9fbebda81949b4afc2f864154a54ccd0884fb927fd36"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\GlassesSpeechOutputCard.kt",
+      "sha256": "399683a825b8be3cf41d9f4507cc51e88d2dfa3d2d56f8750170ca49c899782f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\StartupGlassesNotice.kt",
+      "sha256": "794d263d416a00ee2b331d414e0c9f1f029900f6f0e30cc50d1eb0c41e1975d5"
+    }
+  ],
+  "review": [
+    "Ported Android fixed Float gain1.8/ceiling0.96 and Kotlin half-tie rounding. Exhaustive PCM16 output agrees with independent Java Float transcription SHA256. Core split-byte support is response-local; existing native playback rejects malformed odd PCM and keeps byte budgets unchanged.",
+    "Default off explicit preference; exact enabled/disabled strings in app-specific UserDefaults key avoid coercing corrupt Boolean values. Same Android customer card title/body, no system volume command.",
+    "Actual A2DP players apply enhancement after route/budget checks; phone-only output never reads the preference, capture unchanged. Main router refreshes on response boundaries, startup output on start, translation on begin before route awaits. Settings changes never reprocess queued audio.",
+    "FullCore2422, voice132, output18, phone33, translationAudio10 and new exactTranslationPlayer+AudioSession6 rerun; frontend4 parse passes. Other historical suites not all rerun; prior hashes and source diffs retained. Original21 Android reference drift remains. No Apple build/UI rendering/physical acoustic/full-parity claim."
+  ],
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

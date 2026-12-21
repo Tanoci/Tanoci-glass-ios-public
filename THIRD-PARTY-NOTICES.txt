@@ -1,0 +1,38 @@
+AndroidX Compose Material icons 1.7.8
+Copyright The Android Open Source Project / Google.
+Licensed under the Apache License, Version 2.0.
+License text: LICENSES/Apache-2.0.txt
+
+App/AndroidIcons.swift adapts vector paths from the Android application's
+locally cached material-icons-core-android and material-icons-extended-android
+dependencies. The adaptation converts PathBuilder relative coordinates and
+reflective Bezier curves to SwiftUI Path absolute coordinates.
+Original command data and dependency hashes are retained in
+Verification/android-design-reference.json.
+
+The TANOCI product image is copied from the user-provided Android project.
+Its original ownership is retained; it is not covered by this icon license.
+
+Vendor frameworks retain their separate vendor terms; see Vendor/README.md.
+
+Weather forecasts: Norwegian Meteorological Institute (MET Norway).
+Source: https://www.met.no/en
+Data licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The app converts hourly forecasts into daily temperature ranges and Korean summaries.
+
+HaishinKit.swift / RTMPHaishinKit 2.2.5
+Copyright (c) 2015, shogo4405. BSD 3-Clause License.
+Source: https://github.com/HaishinKit/HaishinKit.swift/tree/2.2.5
+License text: LICENSES/HaishinKit-BSD-3-Clause.txt
+
+Logboard 2.6.0
+BSD 3-Clause License; complete copyright notice and conditions:
+LICENSES/Logboard-BSD-3-Clause.txt
+Source: https://github.com/shogo4405/Logboard/tree/2.6.0
+These libraries resolve through SwiftPM when building on macOS; no compiled
+HaishinKit/Logboard binary is included in this source checkpoint.
+
+Google AI Edge LiteRT-LM 0.18.0
+https://github.com/google-ai-edge/LiteRT-LM/tree/v0.18.0
+Copyright 2026 Google LLC. Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+Official Swift package and CLiteRTLM binary are fetched by Xcode SwiftPM; model weights are not included. Model licenses/terms are separate from this runtime license.

@@ -1,0 +1,49 @@
+{
+  "recordedAtUTC": "2026-10-07T12:52:10.563187+00:00",
+  "coreTests": 18,
+  "coreFailures": 0,
+  "httpFixtureTests": 8,
+  "clientImplemented": true,
+  "transportImplemented": true,
+  "coordinatorFixtureConnected": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveGithubVerified": false,
+  "scope": "Exact public query/repository/README Core client on Windows and exact URLSession adapter with FoundationNetworking URLProtocol fixtures. Includes Core client-to-coordinator fast path and client-to-HTTP fixture round trip. No live GitHub, Apple SDK, current API-version acceptance or customer conversation execution.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/GithubPublicQuery.swift",
+      "sha256": "6f8bba27c3a2faf221277bbb71b82576c3082f992b9a54d405c84c1e05ee2c8c"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPublicGithubSearch.swift",
+      "sha256": "6356eff476c094414df9debff54a3f3130fbaace6d1e3e4958c7b048c75f556b"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainPublicGithubSearchTests.swift",
+      "sha256": "e506ab9c9614a24cf29222d839e062db7708d8e73642b5626481875d8315f153"
+    },
+    {
+      "path": "App/Services/PhoneGithubPublicTransport.swift",
+      "sha256": "3c7fef6d15afb9db55265a00873dad60e41993f26e6ec6c59b8c380b80744ded"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainPublicGithubSearch.kt",
+      "sha256": "fdbd16b76b5f924ceffe855859cee023872917fb2368312de74f1caf884d4bf2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainPublicGithubSearchTest.kt",
+      "sha256": "59a6f536bae4771c350ea4f608cfac44e24ce070aa8c57e07ba2aa7b068dd050"
+    }
+  ],
+  "differences": [
+    "Clock bounds prevent invalid retrieval-date conversion; output passes the complete source-aware budget.",
+    "Native URLSession request interval is two seconds and explicit total deadline 2.5 seconds. Android separate one-second connection timeout and platform-internal retry behavior are not asserted as equivalent. No application-level retries are implemented."
+  ],
+  "remaining": [
+    "Regional/market search, reviewed page reading and workflow metadata adapters; customer public_search composition and history/playback safeguards.",
+    "Apple type/link/runtime, live anonymous GitHub version/status/rate-limit behavior and physical network cancellation acceptance."
+  ]
+}

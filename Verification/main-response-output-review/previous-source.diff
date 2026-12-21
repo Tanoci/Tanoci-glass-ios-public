@@ -1,0 +1,501 @@
+--- previous/App/Platform/ConversationAudioRouter.swift
+
++++ current/App/Platform/ConversationAudioRouter.swift
+
+@@ -14,14 +14,15 @@
+
+     var onChange: (@MainActor ()->Void)?
+     private(set) var choosingOutput = false
+     private(set) var candidate: ConversationOutputCandidate?
+-    var routeLabel: String { fromGlasses ? "안경 마이크 · 안경 출력" : (uid == nil ? "폰 마이크 · 폰 스피커" : "폰 마이크 · 안경 출력") }
++    var routeLabel: String { fromGlasses ? "안경 마이크 · 안경 출력" : (uid != nil ? "폰 마이크 · 안경 출력" : (phone.outputNeedsResolution ? "폰 마이크 · 출력 확인 대기" : "폰 마이크 · 폰 스피커")) }
+     var fromGlasses: Bool { if case .glasses = selected { return true }; return false }
+-    var requiresEchoSuppression: Bool { fromGlasses || uid != nil }
+-    var canChoosePhoneOutput: Bool { choosingOutput && !fromGlasses }
++    var requiresEchoSuppression: Bool { fromGlasses || glassesExpected || phone.outputNeedsResolution }
++    var canChoosePhoneOutput: Bool { choosingOutput && !fromGlasses && !glassesExpected }
+     var inputEchoTailUntil: Double { fromGlasses ? glasses.inputResumeAfter : phone.inputResumeAfter }
+-    var isPlaying: Bool { fromGlasses ? glasses.isPlaying : phone.isPlaying }
++    var isPlaying: Bool { promoting || (fromGlasses ? glasses.isPlaying : phone.isPlaying) }
+     var availablePlaybackBytes: Int { fromGlasses ? glasses.availablePlaybackBytes : phone.availablePlaybackBytes }
+-    var inputReady: Bool { fromGlasses ? input?.phase == .active && !toolPaused : started }
++    var inputReady: Bool { !promoting && (fromGlasses ? input?.phase == .active && !toolPaused : started) }
++    var allowsBorrowedOutput: Bool { inputReady && !phone.outputNeedsResolution }
+     var inputSuspended: Bool { toolPaused }
+     var needsResume: Bool { toolPaused && input?.phase == .suspended && canResume() }
+     private let phone = PhoneConversationAudio(), glasses = ConversationGlassesOutput()
+@@ -32,10 +33,11 @@
+
+     private var input: MainConversationGlassesInput?
+     private var uid: String?
+     private var started = false, toolPaused = false, suppressed = false
++    private var glassesExpected = false, promoting = false
+     private var generation = UUID()
+     private var receive: (@MainActor (Data)->Void)?, failure: (@MainActor (VoiceFailure)->Void)?
+     private var choiceWaiter: CheckedContinuation<String?,Error>?
+-    private var choicePoll: Task<Void,Never>?
++    private var choicePoll: Task<Void,Never>?, choiceDeadline: Task<Void,Never>?
+     private var choiceOwnsSession = false
+     private var choiceGeneration: UUID?
+     private var choiceRetirement: Task<Void,Never>?, inputRetirement: Task<Void,Never>?
+@@ -44,6 +46,7 @@
+
+          makeInput: (@MainActor ()->MainConversationGlassesInput)? = nil,
+          canResume: @escaping @MainActor ()->Bool = { true }) {
+         self.link = link; self.makeInput = makeInput; self.canResume = canResume
++        phone.onOutputAvailable = { [weak self] in self?.onChange?() }
+     }
+     func prepare() async throws {
+         guard !started, input == nil, choiceRetirement == nil, inputRetirement == nil else { throw VoiceFailure.busy }
+@@ -59,9 +62,10 @@
+
+             // attribution of the exact OS output, with explicit phone choice.
+             if AVAudioSession.sharedInstance().currentRoute.outputs.contains(where:{ $0.portType == .bluetoothA2DP }) {
+                 let output = try await chooseOutput(ticket:ticket)
+-                try requireCurrent(ticket); uid = output
++                try requireCurrent(ticket); uid = output; glassesExpected = output != nil
+             }
+         case .glasses:
++            glassesExpected = true
+             guard let makeInput else { throw VoiceFailure.audioUnavailable }
+             input = makeInput()
+             let output = try await chooseOutput(ticket:ticket)
+@@ -95,7 +99,7 @@
+
+         guard canChoosePhoneOutput else { return }
+         finishChoice(.success(nil))
+     }
+-    private func chooseOutput(ticket: UUID) async throws -> String? {
++    private func chooseOutput(ticket: UUID, responseBoundary: Bool = false) async throws -> String? {
+         do {
+             let session = AVAudioSession.sharedInstance()
+             try session.setCategory(.playback,mode:.default)
+@@ -103,6 +107,13 @@
+
+             let result = try await withTaskCancellationHandler {
+                 try await withCheckedThrowingContinuation { reply in
+                     choiceWaiter = reply; choosingOutput = true; refreshOutput()
++                    if responseBoundary {
++                        choiceDeadline = Task { [weak self] in
++                            do { try await Task.sleep(nanoseconds:15_000_000_000) } catch { return }
++                            guard let self, self.generation == ticket, self.choosingOutput else { return }
++                            self.finishChoice(.failure(VoiceFailure.timeout))
++                        }
++                    }
+                     choicePoll = Task { [weak self] in
+                         while !Task.isCancelled {
+                             do { try await Task.sleep(nanoseconds:200_000_000) } catch { return }
+@@ -121,7 +132,7 @@
+
+         } catch { await releaseChoice(ticket:ticket).value; throw error }
+     }
+     private func finishChoice(_ result: Result<String?,Error>) {
+-        choicePoll?.cancel(); choicePoll = nil; choosingOutput = false
++        choicePoll?.cancel(); choicePoll = nil; choiceDeadline?.cancel(); choiceDeadline = nil; choosingOutput = false
+         candidate = nil
+         let reply = choiceWaiter; choiceWaiter = nil; reply?.resume(with:result); onChange?()
+     }
+@@ -140,6 +151,9 @@
+
+         choiceRetirement = work; return work
+     }
+     func start(onPCM: @escaping @MainActor (Data)->Void,onFailure: @escaping @MainActor (VoiceFailure)->Void) async throws {
++        guard !promoting else { throw VoiceFailure.busy }
++        guard !phone.outputNeedsResolution else { throw VoiceFailure.audioUnavailable }
++        if !fromGlasses, glassesExpected, uid == nil { throw VoiceFailure.audioUnavailable }
+         let ticket = generation; receive = onPCM; failure = onFailure
+         if case .glasses(let target) = selected {
+             guard link() == .glasses(target), let input, let uid else { throw VoiceFailure.interrupted }
+@@ -162,6 +176,40 @@
+
+         }
+         try requireCurrent(ticket); started = true; toolPaused = false; suppressMicrophone(suppressed)
+     }
++    /// Called before accepting the first audio of each response. A later BLE
++    /// connection (including connecting) or OS A2DP candidate latches glasses
++    /// expectation. Capture remains the phone; no streaming reply moves midway.
++    /// The reader awaits this barrier while its independent heartbeat/deadline
++    /// supervisor stays live. No response PCM is appended during attribution.
++    func beginResponse() async throws {
++        guard started, !promoting else { throw VoiceFailure.busy }
++        // Android beginPlayback retires the previous response even when its
++        // physical player still has a tail queued on the same output.
++        interruptOutput()
++        guard !fromGlasses, uid == nil else { return }
++        let hasCandidate = AVAudioSession.sharedInstance().currentRoute.outputs.contains { $0.portType == .bluetoothA2DP }
++        guard glassesExpected || link() != .phone || phone.outputNeedsResolution || hasCandidate else { return }
++        guard let receive, let failure else { throw VoiceFailure.audioUnavailable }
++        let ticket = generation
++        glassesExpected = true; promoting = true; onChange?()
++        // This app still owns its microphone/speaker lease throughout native
++        // retirement, user attribution and rebuilding the same phone input.
++        phone.stopDevicesKeepingSession()
++        do {
++            while !phone.stop() { try await Task.sleep(nanoseconds:100_000_000); try requireCurrent(ticket) }
++            try requireCurrent(ticket)
++            let selectedOutput = try await chooseOutput(ticket:ticket,responseBoundary:true)
++            try requireCurrent(ticket)
++            guard let selectedOutput else { throw VoiceFailure.audioUnavailable }
++            uid = selectedOutput
++            try await phone.start(outputUID:selectedOutput,onPCM:receive,onFailure:failure)
++            try requireCurrent(ticket)
++            phone.suppressMicrophone(suppressed); promoting = false; onChange?()
++        } catch {
++            if generation == ticket { promoting = false; started = false; onChange?() }
++            throw error
++        }
++    }
+     func suspendForTools(_ calls: [OmniToolCall]) async throws {
+         guard fromGlasses, let input, calls.contains(where:{call in
+             if call.name == "inspect_view" { return true }
+@@ -176,7 +224,7 @@
+
+     func play(_ data: Data) throws { if fromGlasses { try glasses.play(data) } else { try phone.play(data) } }
+     func interruptOutput() { if fromGlasses { glasses.interruptOutput() } else { phone.interruptOutput() } }
+     func stopDevicesKeepingSession() {
+-        generation = UUID(); receive = nil; failure = nil; started = false; toolPaused = false
++        generation = UUID(); receive = nil; failure = nil; started = false; toolPaused = false; promoting = false
+         finishChoice(.failure(CancellationError()))
+         phone.stopDevicesKeepingSession(); glasses.stopDevicesKeepingSession()
+         if let input, inputRetirement == nil {
+@@ -188,7 +236,7 @@
+
+         if let ticket = choiceGeneration { _ = releaseChoice(ticket:ticket) }
+         let phoneClosed = phone.stop(), glassesClosed = glasses.stop()
+         guard phoneClosed, glassesClosed, !choiceOwnsSession, choiceRetirement == nil, inputRetirement == nil else { return false }
+-        selected = .phone; uid = nil; suppressed = false; onChange?(); return true
++        selected = .phone; uid = nil; suppressed = false; glassesExpected = false; onChange?(); return true
+     }
+     private func requireCurrent(_ ticket: UUID) throws {
+         try Task.checkCancellation(); guard generation == ticket else { throw VoiceFailure.interrupted }
+--- previous/App/Platform/PhoneConversationAudio.swift
+
++++ current/App/Platform/PhoneConversationAudio.swift
+
+@@ -10,6 +10,9 @@
+
+     private var ownsSession = false
+     private var sessionEpoch = UUID()
+     private var outputUID: String?, microphoneUID: String?
++    private var pendingOutputUID: String?
++    var onOutputAvailable: (@MainActor ()->Void)?
++    var outputNeedsResolution: Bool { pendingOutputUID != nil }
+     private var failure: (@MainActor (VoiceFailure)->Void)?
+     private(set) var inputResumeAfter: Double = 0
+     var isPlaying: Bool { queuedPlaybackBytes > 0 }
+@@ -43,7 +46,7 @@
+
+             // A2DP output must keep the built-in microphone. voiceChat/HFP cannot
+             // substitute the glasses microphone for this independently chosen input.
+             try session.setCategory(.playAndRecord, mode: outputUID == nil ? .voiceChat : .default,
+-                                    options: outputUID == nil ? [.defaultToSpeaker] : [.allowBluetoothA2DP])
++                                    options: outputUID == nil ? [.defaultToSpeaker,.allowBluetoothA2DP] : [.allowBluetoothA2DP])
+             try session.setActive(true); ownsSession = true
+             guard let microphone = session.availableInputs?.first(where: { $0.portType == .builtInMic }) else { throw VoiceFailure.audioUnavailable }
+             microphoneUID = microphone.uid
+@@ -67,7 +70,10 @@
+
+                   let converter = AVAudioConverter(from: inputFormat, to: target) else { throw VoiceFailure.audioUnavailable }
+             let bridge = MicrophoneMailbox(deliver: { [weak self] data in
+                 guard let self, self.sessionEpoch == sessionTicket, self.ownsSession else { return }
+-                guard self.routeMatches, self.engine.isRunning else { self.fail(.interrupted); return }
++                guard self.engine.isRunning else { self.fail(.interrupted); return }
++                if !self.routeMatches, !self.observeAvailableOutput(inputFormat:inputFormat) {
++                    self.fail(.interrupted); return
++                }
+                 onPCM(data)
+             }, fail: { [weak self] error in
+                 guard let self, self.sessionEpoch == sessionTicket else { return }; self.fail(error)
+@@ -108,7 +114,11 @@
+
+                         // phone route and converter input format are unchanged.
+                         if isRouteChange {
+                             let format = self.engine.inputNode.outputFormat(forBus: 0)
+-                            if self.routeMatches, self.engine.isRunning, format == inputFormat { return }
++                            if self.routeMatches, self.engine.isRunning, format == inputFormat {
++                                if self.pendingOutputUID != nil { self.pendingOutputUID = nil; self.onOutputAvailable?() }
++                                return
++                            }
++                            if self.observeAvailableOutput(inputFormat:inputFormat) { return }
+                         }
+                         self.fail(.interrupted)
+                     }
+@@ -118,6 +128,20 @@
+
+             if sessionEpoch == sessionTicket { _ = stop() }
+             throw error
+         }
++    }
++    /// An OS-selected A2DP device appearing between answers is only a candidate.
++    /// Keep the chosen built-in mic; output remains blocked until the next
++    /// response resolves identity. A playing answer never moves halfway through.
++    private func observeAvailableOutput(inputFormat: AVAudioFormat) -> Bool {
++        guard ownsSession, outputUID == nil, queuedPlaybackBytes == 0, engine.isRunning,
++              engine.inputNode.outputFormat(forBus:0) == inputFormat, let microphoneUID else { return false }
++        let route = AVAudioSession.sharedInstance().currentRoute
++        guard route.inputs.count == 1, route.inputs[0].portType == .builtInMic, route.inputs[0].uid == microphoneUID,
++              route.outputs.count == 1, route.outputs[0].portType == .bluetoothA2DP,
++              !route.outputs[0].uid.isEmpty, route.outputs[0].uid.utf8.count <= 1024 else { return false }
++        let candidate = route.outputs[0].uid
++        if pendingOutputUID != candidate { pendingOutputUID = candidate; onOutputAvailable?() }
++        return true
+     }
+     private var routeMatches: Bool {
+         guard ownsSession, let microphoneUID else { return false }
+@@ -170,7 +194,7 @@
+
+     /// Used after conversation termination while TTS still uses the shared
+     /// session. Capture/player stop immediately; deactivation waits for TTS.
+     func stopDevicesKeepingSession() {
+-        sessionEpoch = UUID(); outputUID = nil; microphoneUID = nil; failure = nil; inputResumeAfter = 0
++        sessionEpoch = UUID(); outputUID = nil; microphoneUID = nil; pendingOutputUID = nil; failure = nil; inputResumeAfter = 0
+         observers.forEach { NotificationCenter.default.removeObserver($0) }; observers.removeAll()
+         mailbox?.close(); mailbox = nil
+         playbackEpoch = UUID(); queuedPlaybackBytes = 0
+--- previous/App/Services/LiveVoiceConversation.swift
+
++++ current/App/Services/LiveVoiceConversation.swift
+
+@@ -248,6 +248,10 @@
+
+                     case .speechStarted: searchSources = []; toolWork?.cancel(); toolWork = nil; featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession(); message = "말씀을 듣고 있어요."
+                     case .responseStarted:
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
++                        await captureWork?.value
++                        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
++                        try await audio.beginResponse()
++                        guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                         message = "답변 준비 중이에요."
+                     case .speechStopped: message = "답변 준비 중이에요."
+                     case .toolCalls(let responseID, let calls):
+@@ -595,7 +599,7 @@
+
+         walkingAudio.attach(owner: ticket, lease: lease, reserve: { [weak self] in
+             guard let self, self.generation == ticket, self.phase == .active,
+                   !self.navigationHeld, self.cleanup == nil, self.receiptPlayback == nil,
+-                  self.audio.inputReady, self.captureWork == nil,
++                  self.audio.allowsBorrowedOutput, self.captureWork == nil,
+                   self.writer == nil, self.outbound.first == nil,
+                   self.quietWindow.allowsCue(at: WalkingClock.seconds,
+                       turnInProgress: self.machine.turnInProgress, playing: self.audio.isPlaying) else { return false }
+--- previous/Verification/hermes-voice-harness/Stubs.swift
+
++++ current/Verification/hermes-voice-harness/Stubs.swift
+
+@@ -7,21 +7,24 @@
+
+ @MainActor enum VoiceProbe {
+     static var permissions = true, brokerCalls = 0, audioStops = 0
+     static var socketEnabled = false, phoneStarts = 0, phonePermissions = 0
++    static var phonePlayed: [(String?,Data)] = []
+     static var phoneOutputUID: String?
+     static var phoneTail: Double = 0
+     static var phonePCM: ((Data)->Void)?
+     static var offset: Double = 0
+     static var permission: (@MainActor () async -> Bool)?
+     static var broker: (@MainActor () async throws -> Void)?
+-    static func reset() { permissions = true; brokerCalls = 0; audioStops = 0; permission = nil; broker = nil; socketEnabled = false; phoneStarts = 0; phonePermissions = 0; phonePCM = nil; offset = 0; URLSession.sockets = []; AVAudioSession.sharedInstance().reset(); AVAudioSession.sharedInstance().currentRoute.outputs = [.init(uid:"speaker",portType:.builtInSpeaker)]; phoneOutputUID = nil; phoneTail = 0 }
++    static func reset() { permissions = true; brokerCalls = 0; audioStops = 0; permission = nil; broker = nil; socketEnabled = false; phoneStarts = 0; phonePermissions = 0; phonePCM = nil; offset = 0; URLSession.sockets = []; AVAudioSession.sharedInstance().reset(); AVAudioSession.sharedInstance().currentRoute.outputs = [.init(uid:"speaker",portType:.builtInSpeaker)]; phoneOutputUID = nil; phoneTail = 0; phonePlayed = [] }
+ }
+ @MainActor final class PhoneConversationAudio {
++    var onOutputAvailable: (@MainActor ()->Void)?
++    var outputNeedsResolution = false
+     var inputResumeAfter: Double { VoiceProbe.phoneTail }
+     var isPlaying: Bool { false }
+     var availablePlaybackBytes: Int { 1_000_000 }
+     func requestPermission() async -> Bool { VoiceProbe.phonePermissions += 1; if let work = VoiceProbe.permission { return await work() }; return VoiceProbe.permissions }
+     func start(outputUID: String? = nil,onPCM: @escaping @MainActor (Data) -> Void, onFailure: @escaping @MainActor (VoiceFailure) -> Void) async throws { VoiceProbe.phoneStarts += 1; VoiceProbe.phonePCM = onPCM; VoiceProbe.phoneOutputUID = outputUID }
+-    func play(_ data: Data) throws {}
++    func play(_ data: Data) throws { VoiceProbe.phonePlayed.append((VoiceProbe.phoneOutputUID,data)) }
+     func suppressMicrophone(_ value: Bool) {}
+     func interruptOutput() {}
+     func stop() -> Bool { VoiceProbe.audioStops += 1; VoiceProbe.phonePCM = nil; return true }
+--- previous/Verification/hermes-voice-harness/Tests.swift
+
++++ current/Verification/hermes-voice-harness/Tests.swift
+
+@@ -584,3 +584,74 @@
+
+         native.refuseDeactivation = false; await wait { rig.allReleased() }; XCTAssertFalse(native.active); XCTAssertFalse(voice.choosingOutput)
+     }
+ }
++
++extension MainVoiceAudioTests {
++    private func response(_ socket: HermesVoiceHarness.URLSessionWebSocketTask,_ id: String = "r1") throws {
++        try socket.emit("response.created",["response":["id":id]])
++        try socket.emit("response.audio.delta",["response_id":id,"delta":Data([2,0]).base64EncodedString()])
++        try socket.emit("response.done",["response":["id":id,"status":"completed","output":[]]])
++    }
++    func testActualVoiceNewBLEPromotesOnlyAtResponseWhileHeartbeatContinuesAndNoPhoneAudioEscapes() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        rig.link = .connecting;try response(socket);await wait{voice.choosingOutput}
++        XCTAssertFalse(voice.canChoosePhoneOutput);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertEqual(VoiceProbe.phoneStarts,1)
++        VoiceProbe.offset=21;await wait{socket.pings>0};XCTAssertEqual(voice.phase,.active)
++        a2dp();voice.refreshOutput();voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
++        await wait{VoiceProbe.phonePlayed.count==1};XCTAssertEqual(VoiceProbe.phonePlayed[0].0,"glasses")
++        XCTAssertEqual(VoiceProbe.phoneStarts,2);XCTAssertTrue(rig.captures.isEmpty);XCTAssertEqual(voice.audioRouteLabel,"폰 마이크 · 안경 출력")
++        await stop(voice,rig)
++    }
++    func testActualVoiceNewOSOutputCanPromoteWithoutBLEAtNextResponse() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        a2dp();try response(socket);await wait{voice.outputCandidate != nil}
++        XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)
++        await wait{VoiceProbe.phonePlayed.count==1};XCTAssertEqual(VoiceProbe.phonePlayed[0].0,"glasses");XCTAssertEqual(rig.link,.phone)
++        await stop(voice,rig)
++    }
++    func testActualVoiceUnconfirmedResponseOutputTimesOutWithoutPlaybackOrPhoneFallback() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        rig.link = .connecting;try response(socket);await wait{voice.choosingOutput}
++        try await Task.sleep(nanoseconds:15_100_000_000);await wait{voice.phase == .failed};await wait{rig.allReleased()}
++        XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertEqual(VoiceProbe.phoneStarts,1);XCTAssertTrue(socket.closed)
++        XCTAssertFalse(AVAudioSession.sharedInstance().active);XCTAssertFalse(voice.choosingOutput)
++    }
++    func testActualVoiceStopDuringResponseAttributionDiscardsQueuedReplyAndLateConfirmation() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        a2dp();try response(socket);await wait{voice.outputCandidate != nil};let candidate=try XCTUnwrap(voice.outputCandidate).id
++        voice.stop();voice.confirmOutput(candidate);await wait{rig.allReleased()};await ticks()
++        XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertEqual(VoiceProbe.phoneStarts,1);XCTAssertEqual(voice.phase,.idle);XCTAssertTrue(socket.closed)
++    }
++    func testActualVoiceConfirmedGlassesOutputStaysLatchedAcrossLaterResponseWithoutBLE() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        rig.link = .glasses(rig.id);a2dp();try response(socket);await wait{voice.outputCandidate != nil}
++        voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id);await wait{VoiceProbe.phonePlayed.count==1}
++        rig.link = .phone;try response(socket,"r2");await wait{VoiceProbe.phonePlayed.count==2}
++        XCTAssertFalse(voice.choosingOutput);XCTAssertTrue(VoiceProbe.phonePlayed.allSatisfy{$0.0=="glasses"});XCTAssertEqual(VoiceProbe.phoneStarts,2)
++        await stop(voice,rig)
++    }
++    func testActualVoiceResponseWaitsForInFlightSDKRestartWithoutBlockingHeartbeat() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice();let socket=try await opened(voice)
++        await wait{socket.audioPackets==1};VoiceProbe.offset=9;try await Task.sleep(nanoseconds:300_000_000)
++        let first=try XCTUnwrap(rig.captures.first);first.holdStop=true;VoiceProbe.offset=18;await wait{first.stopWaiter != nil}
++        try response(socket);VoiceProbe.offset=21;await wait{socket.pings>0}
++        XCTAssertTrue(AVAudioPlayerNode.created.last?.buffers.isEmpty == true);XCTAssertEqual(voice.phase,.active)
++        first.releaseStop();await wait{rig.captures.count==2 && AVAudioPlayerNode.created.last?.buffers.count==1}
++        XCTAssertEqual(voice.phase,.active);await stop(voice,rig)
++    }
++    func testActualVoiceNoNewOutputDoesNotRestartPhoneAtEveryResponse() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        try response(socket);await wait{VoiceProbe.phonePlayed.count==1};try response(socket,"r2");await wait{VoiceProbe.phonePlayed.count==2}
++        XCTAssertEqual(VoiceProbe.phoneStarts,1);XCTAssertTrue(VoiceProbe.phonePlayed.allSatisfy{$0.0==nil});XCTAssertFalse(voice.choosingOutput)
++        await stop(voice,rig)
++    }
++    func testActualVoiceBLEAppearingMidReplyWaitsForFollowingResponseBoundary() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let socket=try await opened(voice,glasses:false)
++        try socket.emit("response.created",["response":["id":"r1"]]);await wait{voice.message.contains("답변 준비")}
++        rig.link = .glasses(rig.id)
++        try socket.emit("response.audio.delta",["response_id":"r1","delta":Data([2,0]).base64EncodedString()])
++        try socket.emit("response.done",["response":["id":"r1","status":"completed","output":[]]])
++        await wait{VoiceProbe.phonePlayed.count==1};XCTAssertNil(VoiceProbe.phonePlayed[0].0);XCTAssertFalse(voice.choosingOutput)
++        try response(socket,"r2");await wait{voice.choosingOutput};XCTAssertEqual(VoiceProbe.phonePlayed.count,1)
++        await stop(voice,rig)
++    }
++}
+--- previous/Verification/phone-conversation-audio-harness/Tests.swift
+
++++ current/Verification/phone-conversation-audio-harness/Tests.swift
+
+@@ -19,7 +19,7 @@
+
+     }
+     func testPhoneSpeakerKeepsVoiceChatAndBuiltInMicrophone() async throws {
+         let (audio,native)=setup();try await start(audio,nil)
+-        XCTAssertEqual(native.modes,[.voiceChat]);XCTAssertEqual(native.selectedOptions,[.defaultToSpeaker]);XCTAssertEqual(native.overrides,[.speaker])
++        XCTAssertEqual(native.modes,[.voiceChat]);XCTAssertEqual(native.selectedOptions,[[.defaultToSpeaker,.allowBluetoothA2DP]]);XCTAssertEqual(native.overrides,[.speaker])
+         XCTAssertEqual(native.currentRoute.inputs[0].uid,"phone");XCTAssertEqual(native.currentRoute.outputs[0].portType,.builtInSpeaker)
+         XCTAssertTrue(engine.inputNode.hasTap);XCTAssertTrue(audio.stop());XCTAssertFalse(native.active)
+     }
+@@ -158,3 +158,93 @@
+
+         XCTAssertTrue(native.active);XCTAssertFalse(router.stop());native.refuseDeactivation=false;XCTAssertTrue(router.stop())
+     }
+ }
++
++extension PhoneAudioTests {
++    func testPhoneSpeakerNewA2DPBetweenAnswersKeepsMicButBlocksUnattributedPlayback() async throws {
++        let (audio,native)=setup();var frames:[Data]=[],notices=0,errors:[VoiceFailure]=[]
++        audio.onOutputAvailable={notices+=1};try await start(audio,nil,pcm:{frames.append($0)},fail:{errors.append($0)})
++        native.currentRoute.outputs=[.init(uid:"new-glasses",portType:.bluetoothA2DP)]
++        capture(Data([1,0]));await wait{frames==[Data([1,0])]};XCTAssertTrue(audio.outputNeedsResolution);XCTAssertEqual(notices,1)
++        XCTAssertTrue(engine.inputNode.hasTap);XCTAssertTrue(errors.isEmpty)
++        XCTAssertThrowsError(try audio.play(Data([2,0])));XCTAssertEqual(errors,[.interrupted]);XCTAssertTrue(player.buffers.isEmpty);XCTAssertTrue(audio.stop())
++    }
++    func testNativeNewOutputNotificationDefersUntilResponseAndDisappearanceBeforeBoundaryClearsCandidate() async throws {
++        let (audio,native)=setup();var errors:[VoiceFailure]=[];try await start(audio,nil,fail:{errors.append($0)})
++        native.currentRoute.outputs=[.init(uid:"new-glasses",portType:.bluetoothA2DP)]
++        NotificationCenter.default.post(name:AVAudioSession.routeChangeNotification,object:nil);await wait{audio.outputNeedsResolution}
++        XCTAssertTrue(engine.isRunning);XCTAssertTrue(errors.isEmpty)
++        native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        NotificationCenter.default.post(name:AVAudioSession.routeChangeNotification,object:nil);await wait{!audio.outputNeedsResolution}
++        try audio.play(Data([1,0]));XCTAssertEqual(player.buffers.count,1);XCTAssertTrue(audio.stop())
++    }
++    func testNewA2DPWhilePhoneReplyIsPlayingStopsInsteadOfMovingAnswerMidstream() async throws {
++        let (audio,native)=setup();var errors:[VoiceFailure]=[];try await start(audio,nil,fail:{errors.append($0)});try audio.play(Data([1,0]))
++        native.currentRoute.outputs=[.init(uid:"new-glasses",portType:.bluetoothA2DP)]
++        NotificationCenter.default.post(name:AVAudioSession.routeChangeNotification,object:nil);await wait{errors.count==1}
++        XCTAssertFalse(audio.outputNeedsResolution);XCTAssertFalse(player.isPlaying);XCTAssertFalse(engine.isRunning);XCTAssertTrue(audio.stop())
++    }
++    func testActualRouterPromotesAtResponseBoundaryAndRebuildsSamePhoneInput() async throws {
++        let (_,native)=setup();native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        var link=MainConversationInputLink.phone,frames:[Data]=[]
++        let router=ConversationAudioRouter(link:{link});try await router.prepare();try await router.start(onPCM:{frames.append($0)},onFailure:{_ in XCTFail("failure")})
++        let originalInput=native.currentRoute.inputs[0].uid,oldTap=engine.inputNode.callback
++        link = .connecting;let work=Task{try await router.beginResponse()};await wait{router.choosingOutput}
++        XCTAssertTrue(router.isPlaying);XCTAssertFalse(router.inputReady);XCTAssertFalse(router.canChoosePhoneOutput)
++        router.choosePhoneOutput();XCTAssertTrue(router.choosingOutput)
++        native.currentRoute.outputs=[.init(uid:"new-glasses",portType:.bluetoothA2DP)];router.refreshOutput();router.confirmOutput(try XCTUnwrap(router.candidate).id);try await work.value
++        XCTAssertFalse(router.fromGlasses);XCTAssertEqual(native.currentRoute.inputs[0].uid,originalInput);XCTAssertTrue(router.inputReady)
++        XCTAssertEqual(native.currentRoute.outputs[0].uid,"new-glasses");XCTAssertEqual(native.overrides,[.speaker,.none])
++        let buffer=AVAudioPCMBuffer(pcmFormat:engine.inputNode.outputFormat(forBus:0),frameCapacity:1)!;buffer.frameLength=1;buffer.fixturePCM=Data([9,0])
++        oldTap?(buffer,AVAudioTime());await ticks();XCTAssertTrue(frames.isEmpty)
++        capture(Data([1,0]));await wait{frames==[Data([1,0])]};try router.play(Data([2,0]));XCTAssertTrue(router.stop())
++    }
++    func testActualRouterPreviouslyConfirmedGlassesOutputNeverReturnsToPhoneWhenBLEDisappears() async throws {
++        let (_,native)=setup();let router=ConversationAudioRouter();try await confirmed(router);try await router.start(onPCM:{_ in},onFailure:{_ in})
++        let activations=native.activationAttempts;try await router.beginResponse();XCTAssertEqual(native.activationAttempts,activations)
++        native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)];try await router.beginResponse()
++        XCTAssertThrowsError(try router.play(Data([1,0])));XCTAssertEqual(native.overrides,[.none]);XCTAssertTrue(router.stop())
++    }
++    func testActualRouterOutputPromotionWaitsForNativeRetirementAndStopDoesNotReleaseItEarly() async throws {
++        let (_,native)=setup();native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        var link=MainConversationInputLink.phone;let router=ConversationAudioRouter(link:{link})
++        try await router.prepare();try await router.start(onPCM:{_ in},onFailure:{_ in});link = .connecting
++        native.refuseDeactivation=true;let work=Task{try await router.beginResponse()};await wait{native.deactivationAttempts>0}
++        XCTAssertFalse(router.choosingOutput);XCTAssertTrue(native.active);work.cancel();XCTAssertFalse(router.stop())
++        do{try await work.value;XCTFail("cancelled")}catch{}
++        XCTAssertTrue(native.active);native.refuseDeactivation=false;XCTAssertTrue(router.stop())
++    }
++    func testActualRouterPromotionRebuildFailureCannotSelectPhoneSpeaker() async throws {
++        let (_,native)=setup();native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        var link=MainConversationInputLink.phone;let router=ConversationAudioRouter(link:{link})
++        try await router.prepare();try await router.start(onPCM:{_ in},onFailure:{_ in});link = .connecting
++        let work=Task{try await router.beginResponse()};await wait{router.choosingOutput}
++        native.currentRoute.outputs=[.init(uid:"new-glasses",portType:.bluetoothA2DP)];router.refreshOutput()
++        AVAudioEngine.failStart=true;router.confirmOutput(try XCTUnwrap(router.candidate).id)
++        do{try await work.value;XCTFail("engine failed")}catch{}
++        XCTAssertEqual(native.overrides,[.speaker,.none]);XCTAssertFalse(native.active);XCTAssertFalse(router.inputReady);XCTAssertTrue(router.stop())
++    }
++}
++
++
++extension PhoneAudioTests {
++    func testActualRouterPendingOutputKeepsMicContinuityButForbidsBorrowedNavigationAudio() async throws {
++        let (_,native)=setup();native.currentRoute.outputs=[.init(uid:"speaker",portType:.builtInSpeaker)]
++        let router=ConversationAudioRouter();var frames:[Data]=[]
++        try await router.prepare();try await router.start(onPCM:{frames.append($0)},onFailure:{_ in XCTFail("unexpected")})
++        native.currentRoute.outputs=[.init(uid:"new-glasses",portType:.bluetoothA2DP)]
++        capture(Data([1,0]));await wait{frames.count==1}
++        XCTAssertTrue(router.inputReady);XCTAssertFalse(router.allowsBorrowedOutput);XCTAssertFalse(router.isPlaying)
++        XCTAssertEqual(router.routeLabel,"폰 마이크 · 출력 확인 대기");XCTAssertTrue(router.stop())
++    }
++}
++
++
++extension PhoneAudioTests {
++    func testActualRouterEachResponseRetiresPreviousQueueWithoutReactivatingSession() async throws {
++        let (_,native)=setup();let router=ConversationAudioRouter();try await confirmed(router)
++        try await router.start(onPCM:{_ in},onFailure:{_ in});try router.play(Data([1,0]));let p=player,activations=native.activationAttempts
++        try await router.beginResponse();XCTAssertFalse(router.isPlaying);XCTAssertEqual(native.activationAttempts,activations)
++        try router.play(Data([2,0,3,0]));p.complete(0);await ticks();XCTAssertEqual(router.availablePlaybackBytes,191996)
++        p.complete(1);await wait{!router.isPlaying};XCTAssertTrue(router.stop())
++    }
++}

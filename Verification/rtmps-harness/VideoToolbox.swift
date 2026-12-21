@@ -1,0 +1,1 @@
+public let kVTProfileLevel_H264_Baseline_AutoLevel="Baseline"

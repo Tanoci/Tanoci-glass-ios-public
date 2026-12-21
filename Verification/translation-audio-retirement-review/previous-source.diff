@@ -1,0 +1,24 @@
+--- previous/App/Platform/TranslationAudioSession.swift
+
++++ current/App/Platform/TranslationAudioSession.swift
+
+@@ -87,7 +87,17 @@
+
+             guard let self else { return }
+             self.stopCapture()
+             if self.ownsSession {
+-                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
++                // An iOS deactivation error is not physical retirement. The
++                // upper coordinator must retain its audio lease while we retry.
++                // This task/barrier also survives cancellation of a stop caller.
++                while true {
++                    do {
++                        try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
++                        break
++                    } catch {
++                        await Task { try? await Task.sleep(nanoseconds: 100_000_000) }.value
++                    }
++                }
+                 self.ownsSession = false
+             }
+             self.currentSpeaker = nil; self.microphoneUID = nil; self.glassesOutputUID = nil; self.phase = .idle

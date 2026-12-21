@@ -1,0 +1,789 @@
+{
+  "recordedAtUTC": "2026-10-09T21:00:24.799974+00:00",
+  "testsExecuted": 8,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact PhoneLocationState source on Windows with mock CoreLocation/UIKit. Only system service and permission fact reads exposed by mocks; no permission prompt, GPS or coordinate API. Apple SDK type checking, actual permission/service state and iPhone lifecycle remain unverified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneLocationState.swift",
+      "sha256": "cc6c860eeebddbb12920164dfaa0de0762caf0da1af8fcb8d613a186e9d95d2c"
+    },
+    {
+      "path": "Sources/TanosiCore/AppFeatures.swift",
+      "sha256": "39b5cf5242fe69f2b562247f72d4382958f5e044d10f06e9683937a7aa32308f"
+    },
+    {
+      "path": "Sources/TanosiCore/CalendarEventRequest.swift",
+      "sha256": "05d9e47d0dfa61466628cf9a4724c446c81f5388a89cc14933e011fed8d561fd"
+    },
+    {
+      "path": "Sources/TanosiCore/CameraController.swift",
+      "sha256": "4c86616f252a6cee0800fe7f4f63e1c2303927700a228c9799ee42e2fe68afeb"
+    },
+    {
+      "path": "Sources/TanosiCore/CaptureExportCoordinator.swift",
+      "sha256": "186bce2bb1bb339905d5232c15a4f5f2cd434b54750e756aee99126e5a2c58b7"
+    },
+    {
+      "path": "Sources/TanosiCore/CaptureScratchSpace.swift",
+      "sha256": "05417deac4e0bd006759536d58348bfa04daa87bdbd13938bc1a22268e56466f"
+    },
+    {
+      "path": "Sources/TanosiCore/CompleteMediaContainer.swift",
+      "sha256": "cbb5986097a85714f518c38e538fb7506fb441dc22c840021cdb74a5174bd145"
+    },
+    {
+      "path": "Sources/TanosiCore/ConnectionManager.swift",
+      "sha256": "1728354dcbe92c23b04ab5e4e5d3fc2ef49db1abf8828c7d9da32ad101592d6f"
+    },
+    {
+      "path": "Sources/TanosiCore/ConsentGate.swift",
+      "sha256": "07230a4310b54870fbc460a0019adfc4d2d0c50e62f5649b3ca3e7d1b5f2c3b1"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationInputWatchdog.swift",
+      "sha256": "6672b3143a2eb761043559c209605a22140f2d261dec9b76028203bcffb42f15"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationLiveness.swift",
+      "sha256": "087e2c7f12c55cf5ec36046449111626bd287a31e5ac5f5c3c5cf9be72fd60aa"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationMemory.swift",
+      "sha256": "2bbe6a7918f7aeae675317984f0474918eb78c2d70f6f7bc4c80b386f71f11c8"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationPlaceContext.swift",
+      "sha256": "0c71e6ddeb8e16cbc04ce6eeebb2aee6e9724a9ed35eea5d3cdb47d00ff1ded3"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationReadAccess.swift",
+      "sha256": "6a4cd17a0cd2b68958c2b68be50525e5262549be00e15185501ab8489e54312c"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationSession.swift",
+      "sha256": "8963323d3c81e06fc9d624b95bc3c9225508275bd8f91ff585246c2845351ed8"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationTextInput.swift",
+      "sha256": "f3b4810ebf9a26e57fd17561f2683a8e8d1c3b619d9369ccb00cc00c458620c3"
+    },
+    {
+      "path": "Sources/TanosiCore/ConversationToolRouter.swift",
+      "sha256": "03ccd6cc8bdc05f2b8ad6b5b381be90de5bf4cc85d5336271032213df13b1190"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusQueryRelevance.swift",
+      "sha256": "52603da9934cb390834776fd0457d5e150000ced64e0d89881f9b4cebea5a4ae"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusSearchClient.swift",
+      "sha256": "3bacef4d72feaa49cdc6f96f6bf8e53c704b6b462383563bbe729ff0e0a7f875"
+    },
+    {
+      "path": "Sources/TanosiCore/CorpusSearchContract.swift",
+      "sha256": "040cfcbc9136a677d7ad265d04121c9cae5c4ac5c3d6c5f0ac9090b18f30ad80"
+    },
+    {
+      "path": "Sources/TanosiCore/DeviceActionConfirmation.swift",
+      "sha256": "4cc787ea722f164063734e4bee676b049ecc7792db825156c89c618c793f2941"
+    },
+    {
+      "path": "Sources/TanosiCore/FeatureServices.swift",
+      "sha256": "329de04ebfd11cb9466f7f7d0219015d9480f81bab106f871d814f48e8a0d300"
+    },
+    {
+      "path": "Sources/TanosiCore/FirstUseGuide.swift",
+      "sha256": "ae66d7e080e2cbe6b1448b88483eb9a805e17d3d82c396a8e9ce8b4542629f21"
+    },
+    {
+      "path": "Sources/TanosiCore/GithubPublicQuery.swift",
+      "sha256": "6f8bba27c3a2faf221277bbb71b82576c3082f992b9a54d405c84c1e05ee2c8c"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesCapturePolicy.swift",
+      "sha256": "2521c57bba5bd855616ba6aa9a09116ea887698ddad0756ac464e3221361a523"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesFileLink.swift",
+      "sha256": "ad0f55f12d6191b486d6d8addc2f69d9a83e542b02a24c52f5ebe55faeb302c7"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesHotspotPolicy.swift",
+      "sha256": "3dafbb579739909d65a06a21b0c9c385dc8f5d402fdd2d42e562c5e36ea838ce"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesLiveLink.swift",
+      "sha256": "ec7ff1c002e14204b63ae7700deb954a086c7b10a5fa2da4508de41f141602f0"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesMediaIndex.swift",
+      "sha256": "020d639d54ffa9e38fba5810e47e693015cf3d84c1cae60126e3465aa32ea0bd"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesMediaSettings.swift",
+      "sha256": "c130f674c85df33af75e2754f369d920da917ffb4b44ef7612cb2092a1df81ef"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesPCMInbox.swift",
+      "sha256": "d5ddf678af451b84ff7da97149cf6a24e485bbc8d019408dc49774650ad0ddb3"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesRTSPSession.swift",
+      "sha256": "10a1faac68923a79f22af4e29d82d4240d49ce7332cc50b25501cddc28b4332e"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesRTSPWire.swift",
+      "sha256": "c5eb0b8ffdee070631b29355d60b5a55f609c50c50024cadef0896cecc25f78d"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesSDP.swift",
+      "sha256": "0346925c4d0e182807ed14f9a53385d90f8b2bd06e070245f0df4f7c403d4c8c"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesSpeechLoudness.swift",
+      "sha256": "da16093fbefb06f812a9d5eb330911e912ac0fdd5757e45045c525806543df23"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesStoredMediaPolicy.swift",
+      "sha256": "aa9fc0603d84932393b0145b6b324c967bf956fe5040a33a056b53e42c4fa5fe"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesTransferProgress.swift",
+      "sha256": "71cb66d1793f0cf4eab5883d6a6c627d1e23428f55fd987e28682c3ca2291cca"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesTranslationCapture.swift",
+      "sha256": "2c64e06538f4fef8a36465e9131fe2da030253e64f3510cfed18905f1d6a269f"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesVisualPhoto.swift",
+      "sha256": "9548946d66c7de2da76be7d16dd62549863f5d1eff8681202e827a9b2372abd4"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesVoiceWake.swift",
+      "sha256": "9900c37410201747a46fe8827dadcea80b376a15597730f751cb332cfb25381e"
+    },
+    {
+      "path": "Sources/TanosiCore/H264RTPAssembler.swift",
+      "sha256": "09e9db773b321cd412a8fceca9132d8270f9531194cd44f25d2fa8e29a24047e"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesConversationSession.swift",
+      "sha256": "1b530f91bba2542b259899241b5ce929a07cc354ecbabffbf130547ef9c96646"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesFeatureEvents.swift",
+      "sha256": "e99ee3c66df5051ae0e34a6678f885cf3ec2f13ef44b10f29bee79a4632b0606"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPersonalization.swift",
+      "sha256": "1deedae7d58c04baf01f8933aa7d259f9524181d7268c326f5bf5bc9ed66119e"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPreparedEvidence.swift",
+      "sha256": "06f1cbfb8e91e619aa98a47e37a3148bf356d8cdc7d9acb19af8faed916b8495"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesProtocol.swift",
+      "sha256": "8aadde3559b2594d7537faa4cfbf94233d71f57e747169ffaafe3939aa34e462"
+    },
+    {
+      "path": "Sources/TanosiCore/ImportedCapture.swift",
+      "sha256": "7dafe3b1ff0cab00533c4b12a1ce3aca1f9281426647f1ef85c514cf53dbd47a"
+    },
+    {
+      "path": "Sources/TanosiCore/ImportedCaptureStore.swift",
+      "sha256": "4d9069f31e53300da17f5345aef3d17f2b08a70f2fe3e793f946e197dd4d7717"
+    },
+    {
+      "path": "Sources/TanosiCore/JapanTravelIntent.swift",
+      "sha256": "07b28eb22369f34dbde6002a06c7cccd2af20da1263fa257b0643c039ad3d452"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoGenericPlaceLookup.swift",
+      "sha256": "00fda4d5a688762f789906d4aaa6961f771d053b4d6ac62ea384bc0f326e6bbe"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoLocalEvidence.swift",
+      "sha256": "37bd6c979c4ae92a08501701f705397882fa8cf8027b841e10888c0e9a655530"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoPlaces.swift",
+      "sha256": "4fd292642351bdf3151b5387d4264f707d1c7472c9a5e7ed5815d63af11ceb8b"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoRestaurantFoodEvidence.swift",
+      "sha256": "17dc5cffab3729b13428826258cd56682907968500b0796609b662dd286a7399"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoRestaurantLookup.swift",
+      "sha256": "7f35045874093820053677ea577a6034a7a4e828e95b04d1ef7880c59808891c"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoSearchRequest.swift",
+      "sha256": "bb9ca6705a31144c69e1c351242f15d593a299364db9fc789945f40959d590c3"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoStaticMap.swift",
+      "sha256": "e48394cc8178388210e85be8dfd78d62909a5ab8ea47e40b9054840cd3649ef1"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoWebEvidence.swift",
+      "sha256": "8d380e6fcdb9630dd3a793d18748027b7f3590bff7c3b16c4782a549e790b6ed"
+    },
+    {
+      "path": "Sources/TanosiCore/LibraryModels.swift",
+      "sha256": "056a40cca389da43ddf8b20a5047a701ac0a19d70d783e92888692f507d4ceec"
+    },
+    {
+      "path": "Sources/TanosiCore/LibraryMutation.swift",
+      "sha256": "f3b73028ee79680becbae47e77e1b63b87301b8a6d3f321cf672be07afea8917"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveBroadcastPreflight.swift",
+      "sha256": "04bc6acf32570b8701c32a9d75d4c57c2a008a9f7ae3d33d487fa5c5c312af08"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveFacePrivacy.swift",
+      "sha256": "8cae6d39c15a73b02ad8e8f8505a49c71f3c8706b4526bc86a18fa69521bd5e3"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveGlassesController.swift",
+      "sha256": "676ac11c1b1f4a485894a47729368842a32c90d80c27c998fbb8ad090f713e2d"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveHFPAudio.swift",
+      "sha256": "463da60233d6c7107d85fa46d7c230569d604b98fe64551683366d1f8d8edb75"
+    },
+    {
+      "path": "Sources/TanosiCore/LivePrivacyRaster.swift",
+      "sha256": "155b0fec07ab3fe1d44a6e8d4f5246957bce75c4091bac487308e878dfc061fd"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveStreamTarget.swift",
+      "sha256": "1d491c2a7384cbf347ca2062d32160aa71fe8325d015eac4b74703f12a51a493"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveTranslateProtocol.swift",
+      "sha256": "bfe65d4fa876479f73e46684c00b882ec7825d2ecc745256565cec795c469e4d"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveTranslationRun.swift",
+      "sha256": "fd598d97232a6f5e03b12b68a974ceffe6aeee294b8a270de26aa17c5b26aa93"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveTranslationSession.swift",
+      "sha256": "30f4e780ef0bb5bcdd11aa7db8c4432212a5559a61908479d291438cd8732ae6"
+    },
+    {
+      "path": "Sources/TanosiCore/LocalLibrary.swift",
+      "sha256": "16389542064f6f967d7c05118bcb59c82dd4750573897eba3fd8099d8e993757"
+    },
+    {
+      "path": "Sources/TanosiCore/MainAppScreenTools.swift",
+      "sha256": "b2a7acdd1a7aacad30e481fd4a48743ed8a77c35d06d812b136aa71de7cb9ede"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCalendarTools.swift",
+      "sha256": "c8783ad10a108e56d9470095aeb3da95ac79a694b19df1f030a82e6d57c3a345"
+    },
+    {
+      "path": "Sources/TanosiCore/MainClockTools.swift",
+      "sha256": "ce1c5fcbd686fe84fa62c967d7112e29bf8c1831a4d17405a2e060989653cd48"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCommunicationActions.swift",
+      "sha256": "fed9a16d8d481eeacd73cbd66293438cd58af4baf609763035a91c211e3fdde8"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCommunicationRouter.swift",
+      "sha256": "376938eff7664529aed6919a81db3a6631f0932c9bf03994069f91019d1ce48c"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCommunicationTools.swift",
+      "sha256": "35229a44b9de94bf12472ceb7285dd3fbd0d02b58acd5cbd5be4c388284fcc2e"
+    },
+    {
+      "path": "Sources/TanosiCore/MainContactTools.swift",
+      "sha256": "0745d1d9f35fa4f5ab0dd9f93c82995bdc95019ac0d5fe9df083b8374e469446"
+    },
+    {
+      "path": "Sources/TanosiCore/MainContextTools.swift",
+      "sha256": "d735da65b04878c7ac96e1de2cd2c26c6444b978b14155841356cccbbe210d95"
+    },
+    {
+      "path": "Sources/TanosiCore/MainConversationCapture.swift",
+      "sha256": "7b8453e3434816ba1e89e75e7664f2d03f441b63df0898454cb302f8dd2d6ff5"
+    },
+    {
+      "path": "Sources/TanosiCore/MainCurrentLocation.swift",
+      "sha256": "9707233223f905153e6d0da329f4b1002a2c46e0af16afbbba3a59d7cf013adc"
+    },
+    {
+      "path": "Sources/TanosiCore/MainDeviceClarificationTools.swift",
+      "sha256": "9ff1f561f241ba7b8701f38b073b31487f0c599c73e17c221fd5b0bfc2a3b50e"
+    },
+    {
+      "path": "Sources/TanosiCore/MainDeviceIntentPolicy.swift",
+      "sha256": "06fa5d2ca11140a26bb5c8ff749b5c039d0b88678e3363136ce0d55b7b68107f"
+    },
+    {
+      "path": "Sources/TanosiCore/MainDeviceReceipt.swift",
+      "sha256": "3f69e68702740eca0b8eda4a5fc3898c86d5e8a4fc9bab67927350028cc128a6"
+    },
+    {
+      "path": "Sources/TanosiCore/MainFeatureTools.swift",
+      "sha256": "2127191502732eb23b7bbcb4d4fa10f19f9e86ad3da983469a4639412699d853"
+    },
+    {
+      "path": "Sources/TanosiCore/MainGlassesTools.swift",
+      "sha256": "7220b6acb221661b4d77df5928d0ba1abb94b4987ef074f26d949617f72715d6"
+    },
+    {
+      "path": "Sources/TanosiCore/MainInspectViewTools.swift",
+      "sha256": "d62d550757a64492f96d697fb000f3dfbf7bbaabfa63a3c7da0a2e90b73797cb"
+    },
+    {
+      "path": "Sources/TanosiCore/MainLocationState.swift",
+      "sha256": "6b03b7e3ccf0bc28dc253215bbea383fcc6fd25e3399d9a6354227bef313ce1c"
+    },
+    {
+      "path": "Sources/TanosiCore/MainMarketSourceDirectory.swift",
+      "sha256": "5bc7ff65d91b3dc8ef022e5b359f5e3a0ef4f875b79a3af5a39d1b5ee509f331"
+    },
+    {
+      "path": "Sources/TanosiCore/MainMemoTools.swift",
+      "sha256": "d9a78a4bead8b4aa8a7fceb785a65963694fba1c8ffd5653c562dace81ed521b"
+    },
+    {
+      "path": "Sources/TanosiCore/MainNavigatePlaceTools.swift",
+      "sha256": "d89e7c512865599cd6b3d53d75b562d8f2025dd101f94a05494e662906a9d0e5"
+    },
+    {
+      "path": "Sources/TanosiCore/MainNavigationTools.swift",
+      "sha256": "1d2fd3a7403eeada10b1168d5f909db29174fea8cb9808a65ba547a33c49f1a1"
+    },
+    {
+      "path": "Sources/TanosiCore/MainNewsDigestPolicy.swift",
+      "sha256": "98566299b9c81305a2bf4aaaeb1f66f47cc40f317139e1159090c380d97270d9"
+    },
+    {
+      "path": "Sources/TanosiCore/MainParallelSearch.swift",
+      "sha256": "829f6c39710e99f2343a2f00068d41f081cc48911753a4e17a8b1542b963e827"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPersonalizationIntent.swift",
+      "sha256": "7c4f36ff0af401278488c4c66724c1aa1d84f49fe4d3b93cdc62f24fe7c3d1b2"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPersonalizationTools.swift",
+      "sha256": "06695b65248abe6332e22517b8b8f687295447699eb82c0f14a59cb402ddc543"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPublicGithubSearch.swift",
+      "sha256": "6356eff476c094414df9debff54a3f3130fbaace6d1e3e4958c7b048c75f556b"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPublicSearchTools.swift",
+      "sha256": "ce6057aa3c07771569d0084b3220b6ccfd8d7c6bbd74101c0cadbde3d9b9c80b"
+    },
+    {
+      "path": "Sources/TanosiCore/MainRegionalSearch.swift",
+      "sha256": "1afb525cecdd053ac1ad66f11f9949524f439d9e9d8cad82f357d268dca6048b"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchClaimEvidence.swift",
+      "sha256": "1a07e81ff9a6693bb76eca80f5e316354c2ccff1acf84b54b934d06a2f1af54d"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchContext.swift",
+      "sha256": "da7c93fc8dd29dea60e4dd40350fb0be221be84cccbdec6fab56829811af4558"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchCoordinator.swift",
+      "sha256": "15e57404d5a144b45369b6cec34ffca71f009306737eeb2839e916bfee5b53c9"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchEvidence.swift",
+      "sha256": "70374d3de435a746838ee96e9234e41f011beb7e079c5496caa3c93886d6bb54"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchFollowupMerge.swift",
+      "sha256": "650afd02493fdb274ac04d91147eaf8c1cece65525f48264454640a8e312e0d9"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchFollowupRun.swift",
+      "sha256": "5d0aeafc94531a934f29f7cae2eab86a63ffc7dadc03e565e357b0a9b0aef636"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchGoalPlan.swift",
+      "sha256": "3ff8f607f557b2b8959bd9956155c34d92eb3a7ce24c66a7a47dad45175e7698"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchObservation.swift",
+      "sha256": "d20400e77a5f1d51b77252258d536cda1cf4f09ad9974b59924a194d031aa70d"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchPageReader.swift",
+      "sha256": "3f68a135a24c8e5f03ea04e923a130b87ef85156f390db7463c1bc9559e366d5"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchPolicy.swift",
+      "sha256": "968c9b51c6ca558a8dea6e4a9492ab01e0a79872e2ffd7f2ae2f7d4bf46caecd"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchPricingGoal.swift",
+      "sha256": "108d4d729a507ee591eb1fa5538d637f261d641ac4e3efed149c3f95db39c4cd"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchProgressPolicy.swift",
+      "sha256": "cd13859ff6f29d00d45f8f4cb4549203df52707e209f9ca8abf031ed09d6c7c4"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchRequirement.swift",
+      "sha256": "c1255d040dbf5c51fb309bf66220e662ca3c11b33f28be96dc5ea0cd1e377880"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchSourceContext.swift",
+      "sha256": "5433d304a16403787b5abf3d07ca54f45c981c072cbf40fc97c5e017c5faf5b2"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchWorkflow.swift",
+      "sha256": "0f2750eaa53770605aa2a16e87cac347c5534f3ba41e044b92b27f4c3bc60cd9"
+    },
+    {
+      "path": "Sources/TanosiCore/MainStockTickerPolicy.swift",
+      "sha256": "7d976d2d2529995ec2ea29231b63b125f2b6a4c4a12be59b17c2cd3381a76bfc"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolEvidence.swift",
+      "sha256": "dd614ebf52ed0473d8ab572709ca33b3bd5ccb778488aec8d8aa9b8b64f45387"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolFailureMessage.swift",
+      "sha256": "9fbdfb0dbf4b262f5f7ff69a4276611cf8df783689d9938d946216435a17e623"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolOutputBudget.swift",
+      "sha256": "6403b2b045b47d25e12a6b1fa5b9633d08ae8069dc4d081009b7c6e576cc3494"
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolWriteConsent.swift",
+      "sha256": "704b4b3f5acd182d290a837823d80a4735058a4b14d521f12e3ea9bb7e74eebb"
+    },
+    {
+      "path": "Sources/TanosiCore/MainWeatherTools.swift",
+      "sha256": "e46c76c257fbde727fcd3ea069229e0350b9a87c7f7c4106d9cbe30fca63bcec"
+    },
+    {
+      "path": "Sources/TanosiCore/MeetingJournal.swift",
+      "sha256": "e0e6fde6169a30b8efa8f1c0c39474573932869f668e4cea07ff97b21f273fb7"
+    },
+    {
+      "path": "Sources/TanosiCore/MeetingProtocol.swift",
+      "sha256": "2a2dd5bdfb5991dc7f820d5272a6c91024ff9192c3296704be1ec3ab179d7544"
+    },
+    {
+      "path": "Sources/TanosiCore/MeetingRecordPolicy.swift",
+      "sha256": "f50f6f37e2b2a59306e156acb72ac94946262c000138db7461e0809bece32bf8"
+    },
+    {
+      "path": "Sources/TanosiCore/MicrophoneMailbox.swift",
+      "sha256": "fe440e7354d7f44c65dd424d35d65dab92c0b8d6ffdd397b7747c0ea783b52be"
+    },
+    {
+      "path": "Sources/TanosiCore/NamedWeatherPlace.swift",
+      "sha256": "e8df9721f43b589b9f333b42cb2542139b597e1aad1f31fc4024f2d0970b321f"
+    },
+    {
+      "path": "Sources/TanosiCore/NavigationLandmarks.swift",
+      "sha256": "f19fcd1e731c13522ab68b4d823d5ec8c0eaf8a2eb59ef22b059c6522f2ded0e"
+    },
+    {
+      "path": "Sources/TanosiCore/NavigationRoutePlanner.swift",
+      "sha256": "017da53d9a8488bfb950d5ca58588eabbd91b795dd84c27232567d439582b759"
+    },
+    {
+      "path": "Sources/TanosiCore/NavigationRoutes.swift",
+      "sha256": "834eaac97e9201003e50a2c49e07f5727b29b90aaff242e7baa684e6fc3fae50"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniProtocol.swift",
+      "sha256": "bf3433e24576bf703e1c911bd75d0f7c96e0aec739d547f7538ad8ca23222650"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniToolBatchRunner.swift",
+      "sha256": "53d69240bad7ecda02dea74f89dc726552736a704576c00b3e0899a1e289e3a2"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniToolExchange.swift",
+      "sha256": "abb5c264ab4b03fa520f51c4f804d00a4aea80abe4925091346d4414b2556870"
+    },
+    {
+      "path": "Sources/TanosiCore/PerplexityQueryPolicy.swift",
+      "sha256": "59192f67a932752bfb588a08717d5b5445851a4da937e59812a7c64d3247d890"
+    },
+    {
+      "path": "Sources/TanosiCore/PerplexitySearchClient.swift",
+      "sha256": "1b7a586ccf502009a3386a17d5a90709e9dc03c2e1b33c0a2cd1c87126572991"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalConstraints.swift",
+      "sha256": "5834a39e1eb25bb22df2b48cd871379fa442dc2cf2ebba62896c2a8584603943"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizationConsent.swift",
+      "sha256": "3443ce9e2bd6a7210c619d77a5eca93d411dbf6e57a97d1acbfe51db531bfef0"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceQuery.swift",
+      "sha256": "ed4479d9dcbc22034d0547b1f09749874f08980987888d2bb1127855b3ff5f86"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalizedPlaceRanking.swift",
+      "sha256": "5e81c20c07d07e21b50ec42a347b472824dec2c5f0c2b16bea2daa439890daaa"
+    },
+    {
+      "path": "Sources/TanosiCore/PersonalMemoStore.swift",
+      "sha256": "01823a87cf6117e40f944d0fb691d482080d6b4fe24d91931986e18beb59e8dd"
+    },
+    {
+      "path": "Sources/TanosiCore/PhoneContextDerivation.swift",
+      "sha256": "8cc1b34219fbc829dff71c8e2b2c671e4b26b31415bfb790b9edf9bf86ebbf87"
+    },
+    {
+      "path": "Sources/TanosiCore/PhoneContextStore.swift",
+      "sha256": "a05f8bb9f860875bd60a6da47d336bdef042867f0772396ec83b883cfa5260cf"
+    },
+    {
+      "path": "Sources/TanosiCore/PhotoAnalysis.swift",
+      "sha256": "086088d7811b6f6dd6097654102c8ff8c3365624f684839a3d8e7f0a16d46b79"
+    },
+    {
+      "path": "Sources/TanosiCore/PhotoExport.swift",
+      "sha256": "36c739da98bd51de0bc98a521b4757db07d6ca0037e91cad9f507b5a400bf005"
+    },
+    {
+      "path": "Sources/TanosiCore/PhotoSpeech.swift",
+      "sha256": "e8d515e64ad36fac71bde6c149bfa98b2c689581a8d7110be1962cd5eecf44a7"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceMenuEvidence.swift",
+      "sha256": "e1556052d5497d43c5ad65a96fc0cd17483544ff531f5dcc672510272bdd1b7c"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceProviderPlan.swift",
+      "sha256": "8d232b5718cc76b9e86da932272946ab6b8ff30dda6eb1d32e14120f41dad08f"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceRegionEvidence.swift",
+      "sha256": "f3434826c225b9d4511888807e79985cf56b94925564d08aef035c08e9155d6c"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceSearchEvidenceStore.swift",
+      "sha256": "ad2b53dbbd690b6ec2fe9c7d6af0c60a7761ff6b85cefa537f5633726e233ee1"
+    },
+    {
+      "path": "Sources/TanosiCore/PlaceSearchQuery.swift",
+      "sha256": "1b4dd0df1e69255cb72c57528c5d6cb6ba14c69c9c78ae5ba89b1365c5222e2b"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicResearchProtocol.swift",
+      "sha256": "26f83c52a61aeb8844a019b0ff737769c4c0891dc87cd97bdc71b8c03efe294e"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchCoverage.swift",
+      "sha256": "597eaf0fd2d7208b351652082799236043ff123df39d9b91bf9aac3be64db738"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchEvidence.swift",
+      "sha256": "3c800e395c98f3832b8c9159e1c2ef7780fb36c71ec110c3ffe7d7377376ffd5"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchPolicy.swift",
+      "sha256": "21d4e18e7680d4526e1d05eb73757e18292b88e24d577b6b7ffc07e425b133e1"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSourceHTTPResponse.swift",
+      "sha256": "627dc8db7388e54bf1ba7f3fb1267f0d2642eeedeaaae5ca962620e191a5d952"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSourceIdentifier.swift",
+      "sha256": "7bc18428f86e528bfd1ed64771226d25fee0d6ff9334652f3251dfd26f64ecad"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSourcePageRequest.swift",
+      "sha256": "09d83f59bbb81b4a2add7bffd1f363b7f08299b1f12dcc8547630c8dbc2bce70"
+    },
+    {
+      "path": "Sources/TanosiCore/RegisteredPlaceEvidence.swift",
+      "sha256": "a07f015a14d91f21281349ad0dcff5088cd4a7f406f8492be9c80b19d5e8247a"
+    },
+    {
+      "path": "Sources/TanosiCore/RestaurantCandidates.swift",
+      "sha256": "6adb65413a9b4fda96080eed08dfafa8d009248090565d8ee85fbc078cade7b3"
+    },
+    {
+      "path": "Sources/TanosiCore/RestaurantReviewReason.swift",
+      "sha256": "648989964e3d2d515118484a8904f7ccb90a5b7c60d33afa9c54723cf4da5f2b"
+    },
+    {
+      "path": "Sources/TanosiCore/ReviewedPublicSources.swift",
+      "sha256": "447f8556036df888ef9547222162675aa1b9c4cb55b2ffbc109794c6c415b8ce"
+    },
+    {
+      "path": "Sources/TanosiCore/RollingConversationState.swift",
+      "sha256": "e9a9be00c52ce5615cad94390bb88a5548554fe25e138e02ea2e65b35aaabd49"
+    },
+    {
+      "path": "Sources/TanosiCore/RollingVideoBuffer.swift",
+      "sha256": "145d274002340bf6ae8fcf025c1771585aa319a6e584b3441a70be326db743de"
+    },
+    {
+      "path": "Sources/TanosiCore/ServiceContract.swift",
+      "sha256": "6ed288c33163d57b02f082f37dacc912e50fb8caae4c8a95179f88c92ed63603"
+    },
+    {
+      "path": "Sources/TanosiCore/StrictToolStringObject.swift",
+      "sha256": "f5d945b4e49f7047a3e2ad23ac68c2a64a84f7b0b73fcb13293e208648a80e42"
+    },
+    {
+      "path": "Sources/TanosiCore/SupportDiagnostics.swift",
+      "sha256": "9cbc4317e588934d31047f176351799b2e848950fbe2d5756c736f79bdb3656f"
+    },
+    {
+      "path": "Sources/TanosiCore/SupportReportStore.swift",
+      "sha256": "a324273a7c7307a7097ab27e8fb84d16384cfa20d0682f2dd4763d364f4724c1"
+    },
+    {
+      "path": "Sources/TanosiCore/ToolExecutionLedger.swift",
+      "sha256": "d0e8e3970b47dd23ddd43a4800b0458a711e4cd683a44811a682de6305e05602"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationKoreanSpeechGate.swift",
+      "sha256": "65f8690f02f88f26224924bc2b419169dae7cbab8d95972a6e0753c4b2ad27e4"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationKoreanTarget.swift",
+      "sha256": "634c0f56f023e972eda8cadd7ccd5601b007bfea81411495e97c0b36fe511cb0"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationLanguageGate.swift",
+      "sha256": "a0ea753c19454a33901c1da1a42ddf97b6dee874deee633bc22077ec3bbf6483"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationOutputConfirmation.swift",
+      "sha256": "e03413e0aab2fac0137cec6b293396e87bd2dbcf03906c28bd9681e673978091"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationOutputQueue.swift",
+      "sha256": "92f5f7fc4e43deb87f7afdf846efc29b07988dd27f17df37f2fec6369169e922"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationPlaybackEchoGuard.swift",
+      "sha256": "d4b3ad497c55795fe08834e9118e388dbc083ccce5c16e95003b124a7a5c18c1"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationRecoveryPolicy.swift",
+      "sha256": "23d58577af533b1a0c8aa4793ea3cb09c1a1d1e0118f926aac1e185ea3153eca"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationRouter.swift",
+      "sha256": "3c2292fb9b3092bcd62a01c2731ba60ebee31ef6cb299012c4d0c1dd99bead0a"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationSourceAdmission.swift",
+      "sha256": "c4860dc5f6b22a6d77ac4624225636abbd01f04d67a1224ab2d09180ad5e9432"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationSourceWarnings.swift",
+      "sha256": "a1a0f327c3dbd0a0605005a393b48ffcb45f8c6f52b17d96e2dcc816b2d0b1ae"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationStartupNotices.swift",
+      "sha256": "b909f652b47802aeaaa3a45f44ee591bfc16b60fd220d6cbc415b94062770352"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationTranscript.swift",
+      "sha256": "c8e93e98065f4a4243e0c4384cfb8635ab508abbbae8ed00c33362ab9173aec6"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationWearerEpoch.swift",
+      "sha256": "11ea53a293006f4128f1320d8278ea09ab4e7cc0c2545ebe489db3e5d2c8f2a2"
+    },
+    {
+      "path": "Sources/TanosiCore/VendorAudioScratch.swift",
+      "sha256": "3caf7da0d897744f8a7133d05a3bc943e111b79bc45af7208190f15d6e353979"
+    },
+    {
+      "path": "Sources/TanosiCore/VisualAnalysisProtocol.swift",
+      "sha256": "d825072647e9242c935def5134c07fc9bf6885f9d4a368f2513100d0b5664ce7"
+    },
+    {
+      "path": "Sources/TanosiCore/VoiceMemoStore.swift",
+      "sha256": "2acb703bb81877554a897550436880e92b4a37c00b63820293dfdf78e4ed74a3"
+    },
+    {
+      "path": "Sources/TanosiCore/WalkingAudioGate.swift",
+      "sha256": "2180513d2c9b3a0b5e77990346646c857938214e8dabd1a66e398a0461a84221"
+    },
+    {
+      "path": "Sources/TanosiCore/WalkingDiagramProjection.swift",
+      "sha256": "a6a6893a9bc43f67a8ebb6c59be68e0f539fe6e50573e655c98a904b952d0ae9"
+    },
+    {
+      "path": "Sources/TanosiCore/WalkingGeometry.swift",
+      "sha256": "700e6258e1862f67294ef01dff105f1dbd6ce8957cec86e4b45ce8a705bbb8e6"
+    },
+    {
+      "path": "Sources/TanosiCore/WalkingGuidanceEngine.swift",
+      "sha256": "ebbf591f8ec0d2c573425054da9979d105ec2640487b0e5d76aca7e917e2bccf"
+    },
+    {
+      "path": "Sources/TanosiCore/WalkingGuidanceSession.swift",
+      "sha256": "2f454a5ee177d0bd44de99d732785b1e391199a2fdd445c51ace1070f22fa985"
+    },
+    {
+      "path": "Sources/TanosiCore/WalkingSpeechPolicy.swift",
+      "sha256": "8d4dcff8697d984718b82007c2b894ec4b5957d66d97013e49733459fed2e624"
+    },
+    {
+      "path": "Sources/TanosiCore/Weather.swift",
+      "sha256": "0ddf8facdd10bbb762789ae704bda685835e5eadeef14846bc3f280663f0e010"
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherConversationContext.swift",
+      "sha256": "99ebf0abd580f78b57c2e673eb77c702403659cc2bad5bc26aff3f12036d1009"
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherPrefetch.swift",
+      "sha256": "057d9605716848df8b433225d988f5a65f75517d22c6b42468ae9cfcf5b09587"
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherRequest.swift",
+      "sha256": "fffbb0c03e3074df399bff43c59c9807ded53b9066ce0af69ac55138b7d4cdee"
+    },
+    {
+      "path": "Sources/TanosiCore/WeatherSearchFallback.swift",
+      "sha256": "453fd9bf8f57c3932329c0522e98cc5cbf584488e1dc986a64255ca1549cc2f0"
+    },
+    {
+      "path": "Sources/TanosiCore/WebSocketHeartbeat.swift",
+      "sha256": "c2fda34ade028b1186cd7ecc28b77e056c16e765050e8a80ea60c2939d064b4a"
+    },
+    {
+      "path": "Verification/phone-location-state-harness/CoreLocation.swift",
+      "sha256": "6d2e7cf092299dee2bf6978a07c34003396ec0851c2a5d6c4f37deeefc67b1eb"
+    },
+    {
+      "path": "Verification/phone-location-state-harness/UIKit.swift",
+      "sha256": "b4e5b42dd0bb0c4cef9b9cd8044c053aea3fcd04882171f287f65c16b45157d6"
+    },
+    {
+      "path": "Verification/phone-location-state-harness/Tests.swift",
+      "sha256": "ba416e6c0b2dbaef91e3d8537fc0cfd2b44638709a2dcef98cf36a56305d23c0"
+    }
+  ]
+}

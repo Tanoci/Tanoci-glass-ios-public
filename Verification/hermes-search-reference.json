@@ -1,0 +1,117 @@
+{
+  "recordedAtUTC": "2026-10-07T18:57:31.667940+00:00",
+  "coreTests": 18,
+  "fullCoreTests": 2057,
+  "failures": 0,
+  "publicSearchAppMockTests": 12,
+  "newPublicSearchAppMockTests": 3,
+  "preparedSourcesUsedBySearch": true,
+  "primaryPublicSearchPreserved": true,
+  "anonymousCorpusFallbackPreserved": true,
+  "requiresCapturedConsentSession": true,
+  "contextDeadlineMS": 1500,
+  "workerReadConcurrentWithPublicSearch": true,
+  "requiresActualVerifiedWorkerReceipt": true,
+  "physicalOwnerRetainedAfterDeadline": true,
+  "nativeRuntimeVerified": false,
+  "liveServerVerified": false,
+  "liveServerRequests": 0,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "132cdce74328b4c3c53059d1b6142c5caaab9c095f2cd350e41fff8f1c795b23",
+        "c0284bc746d9102d58aadc249b3aea5521967ab6b5989aed7961287d8f6b9660",
+        "6d4a613ca780c150a37dc612f1d9cfe7e40fba3a930e1492c46382f80d072750",
+        "15943f7ced8f89cdf197893fe9ea846058b1f5da94a2a40e60aae6f14508e25b",
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/HermesConversationSession.swift",
+      "sha256": "1b530f91bba2542b259899241b5ce929a07cc354ecbabffbf130547ef9c96646"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPersonalization.swift",
+      "sha256": "1deedae7d58c04baf01f8933aa7d259f9524181d7268c326f5bf5bc9ed66119e"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPreparedEvidence.swift",
+      "sha256": "06f1cbfb8e91e619aa98a47e37a3148bf356d8cdc7d9acb19af8faed916b8495"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/HermesSearchTests.swift",
+      "sha256": "147c074fb99afd618e6e252c1cd37f19833e4633256f1cb826dbd6608bf184e5",
+      "previousCheckpointSHA256": [
+        "f4772515ea4548e7697f143168cfe757141f4b8aa1653e0a4c1247384453aa6d"
+      ]
+    },
+    {
+      "path": "Verification/hermes-search-review/previous-source.diff",
+      "sha256": "f5757b8a6ff4bbcb4394febc1bb5da9fbc4cbc67fc8e1d642a1488000e573e9d"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\HermesPreparedEvidence.kt",
+      "sha256": "6a14910dd5884e0b8761eb24bf9b2016129b777a9e17ab20f27d573803853c3c"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\hermes\\HermesProtocol.kt",
+      "sha256": "64f4a4cc5cef2c4bd1bffddacd37638b7340b0bb9c5385580ac26a11fcba6d07"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\hermes\\ReviewedPublicSources.kt",
+      "sha256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5"
+    }
+  ],
+  "review": [
+    "Ported Android HermesPreparedEvidence: exact reviewed URL, TTL and full license validation, narrow Node version/page, fixed KR announcement topic/date/publisher, and Quail and Millet artwork scope. Current/price queries excluded; unique first three sources retain notices and explicit non-live/non-semantic-verification flags.",
+    "Phone public search uses prepared evidence only in the existing corpus supplement. Primary Kakao/research/specialist work remains unchanged; unmatched cache delegates to the anonymous corpus. The shared conversation consent session is injected before voice construction; all other composition byte-preserved after reversing those two edits.",
+    "Actual read_profile runs concurrently, with at most 1.5 seconds including any wait for the personal controller. Only verified worker results under the original consent session become personalization_context; no token/install/authority fields are projected. Output passes existing complete search budget.",
+    "Owned deadline/cancellation finishes the logical context promptly and cancels only its operation. Uncooperative physical transport retains the controller owner until retirement. Session/auth revocation rejects the original search result; transient failure leaves the public receipt intact. Cancelling a waiting read cannot cancel unrelated settings/event work.",
+    "18 Core cases plus three exact PhoneMainPublicSearch integration mocks added. Full Core 2057/282 hashes, HTTP 13, voice/onboarding App 11, public search App 12 and four App frontend configurations current. No Apple SDK typecheck, UI, native runtime or live service claim."
+  ],
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherSearchFallbackFollowupReference": "weather-search-fallback-reference.json",
+  "weatherSearchFallbackFollowupReview": "Four existing source changes reviewed against previous archive; diff retained. Regional weather evidence fallback, scoped exact-message exception and Android 50-second tool budget connected. Core 2103 and search App 16 plus affected mocks current. Historical per-stage counts remain scoped to their original runs.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "sourceContextFollowupReference": "source-context-reference.json",
+  "sourceContextFollowupReview": "Historical scope/count retained, App source change reviewed in saved diff and current Core2318/searchApp26/frontend4. Not every historical harness rerun; prior changed source hash retained. Original Android reference hashes preserved.",
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

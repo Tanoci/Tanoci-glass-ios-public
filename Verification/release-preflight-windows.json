@@ -1,0 +1,77 @@
+{
+  "recordedAtUTC": "2026-10-09T20:57:54.057346+00:00",
+  "scope": "Configuration audit only; not a build or release approval",
+  "checks": [
+    {
+      "name": "bundle_identifier",
+      "passed": false,
+      "detail": "A registered Bundle ID is required; com.example.tanosi.dev is a simulator placeholder."
+    },
+    {
+      "name": "development_team",
+      "passed": false,
+      "detail": "Set the actual 10-character Apple Team ID in Config/Local.xcconfig."
+    },
+    {
+      "name": "version",
+      "passed": true,
+      "detail": "The native iOS version must be numeric; Android play36 remains the comparison baseline."
+    },
+    {
+      "name": "build_number",
+      "passed": true,
+      "detail": "Use an unused, increasing build number; local checks cannot inspect App Store Connect history."
+    },
+    {
+      "name": "ipad_orientations",
+      "passed": true,
+      "detail": "This iPad-enabled app declares all four iPad interface orientations; native adaptive layout still requires testing."
+    },
+    {
+      "name": "app_icon",
+      "passed": false,
+      "detail": "A real 1024x1024 PNG and selected AppIcon catalog are required. Xcode must also validate opacity/color format."
+    },
+    {
+      "name": "first_party_required_reasons",
+      "passed": true,
+      "detail": "Checks the app-owned required-reason entries only; SDK privacy and data collection need separate review."
+    },
+    {
+      "name": "vendor_binaries",
+      "passed": true,
+      "detail": "Missing framework binaries: none"
+    },
+    {
+      "name": "macos",
+      "passed": false,
+      "detail": "A Mac with full Xcode is needed to create an iOS archive."
+    },
+    {
+      "name": "xcode_26_or_later",
+      "passed": false,
+      "detail": "Xcode 26+ is required for the current App Store upload rules."
+    },
+    {
+      "name": "ios_sdk_26_or_later",
+      "passed": false,
+      "detail": "The project clock extension also requires the iOS 26+ SDK."
+    },
+    {
+      "name": "cocoapods_workspace",
+      "passed": false,
+      "detail": "Run bundle install and bundle exec pod install before using TanosiDevice."
+    },
+    {
+      "name": "afnetworking_privacy_manifest",
+      "passed": false,
+      "detail": "AFNetworking is on Apple's required SDK list; resolve its vendor privacy manifest before upload."
+    }
+  ],
+  "configurationPassed": false,
+  "warnings": [
+    "Vendor SDK privacy/signatures, encryption classification and service data practices are not certified by this script.",
+    "No iPhone/SDK behavior, rendered Android parity, server connection, provisioning or App Store acceptance is tested here.",
+    "AI broker is disabled/unmapped. An internal UI test build will not provide a working live AI conversation."
+  ]
+}

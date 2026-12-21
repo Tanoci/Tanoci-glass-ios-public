@@ -1,0 +1,110 @@
+{
+  "recordedAtUTC": "2026-10-07T12:19:54.826243+00:00",
+  "sourceEvidenceCoreTests": 22,
+  "outputBudgetCoreTests": 19,
+  "coreFailures": 0,
+  "reviewedRegistryURLs": 83,
+  "registryImportedDeterministically": true,
+  "reviewedRegistryAndroidSHA256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5",
+  "licensedSourceMergeSourceImplemented": true,
+  "completeOutputBudgetSourceImplemented": true,
+  "customerToolConnected": false,
+  "coordinatorImplemented": true,
+  "corpusAdmissionImplemented": true,
+  "nativeRuntimeVerified": false,
+  "actualTermsRevalidated": false,
+  "scope": "Exact new Windows Core tests for reviewed Android registry import, source normalization, attribution-preserving merge, typed execution/cache receipts, coverage annotation and complete serialized JSON output budgeting. This is not a fresh license audit, corpus admission, real search execution or the customer public_search connection. Coordinator source and local workflow routing are now separately verified in search-coordinator-reference.json; this earlier record does not certify that later stage.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/ReviewedPublicSources.swift",
+      "sha256": "447f8556036df888ef9547222162675aa1b9c4cb55b2ffbc109794c6c415b8ce"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchEvidence.swift",
+      "sha256": "70374d3de435a746838ee96e9234e41f011beb7e079c5496caa3c93886d6bb54",
+      "previousCheckpointSHA256": [
+        "be050254fa60df84c2e972c97635ffabcd884294f2d88081efc9ee97b62a167e",
+        "3d6aae667553ec0c0c7ef1515cdeed2741bc172a5ee30c60984aa6cb2909e2a0",
+        "adfed23e83e64df072417787076f6bb2767f30856d036026cb044c4a8277454c"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolOutputBudget.swift",
+      "sha256": "6403b2b045b47d25e12a6b1fa5b9633d08ae8069dc4d081009b7c6e576cc3494",
+      "previousCheckpointSHA256": [
+        "19197eec4113339df9a7f1656c7d0e220bdb661c87275c194fd4b0b03f7160c5"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchEvidenceTests.swift",
+      "sha256": "86a913ee89813d9714299179b44b7d1d699b601d77a45c99c496c7b4eca59897",
+      "previousCheckpointSHA256": [
+        "560ecaea6de8dbcadc311b9e30a895b864eaacbbc6493e2f733bfbfb7cc86962"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainToolOutputBudgetTests.swift",
+      "sha256": "401ce320cc22da84d05e9a4eb70f99c19744735fc2c3b7c77c0a78858a3c5028"
+    },
+    {
+      "path": "Scripts/import_reviewed_sources.py",
+      "sha256": "dcf0eb834669c5e8958b764f4c32b35f9a62943e96b1d79d2d0927e3503e9f3f"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/assistant/hermes/ReviewedPublicSources.kt",
+      "sha256": "26268fe6583e961535c41e02a96cc11cb429410719439cebcd9f02aba298d2c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchEvidence.kt",
+      "sha256": "9810ff88ff12a6716a71aa2fbd53efee976149c95c519c7aaddcd9785693cbc2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainToolOutputBudget.kt",
+      "sha256": "82da7d9f360f7879741eafbc9112ab108316520ab6cdc992dda4b7ef4380c6e7"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchReview.kt",
+      "sha256": "0142aec675dffe7a06787477e96f18203721cd5e6756c88c009f63a0d30189c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+      "sha256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/CorpusSearchClient.kt",
+      "sha256": "1794cc7faff57e3b28e44a27885866d98d8c7d19127cd5f52ffe5f618c9205f0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchEvidenceTest.kt",
+      "sha256": "6509f103873b53aef37b62f348b2462c1edd492050f676d8323586669352327b"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainToolOutputBudgetTest.kt",
+      "sha256": "ada2582f04164f017de3031805f3dd2bae04e8946912e415396fbf556dae444f"
+    }
+  ],
+  "differences": [
+    "Complete notices and attribution are preserved instead of legacy per-field slicing; later thin duplicates cannot erase earlier notices. Differing notices are retained together.",
+    "All bounded normalized source candidates reach the complete-output compactor, which owns source exclusions; excluded or invalid source metadata marks unstructured evidence as omitted.",
+    "Normalized results discard raw search_info and app legacy metadata tails so rejected terms URLs or dates cannot reappear.",
+    "Unknown execution/count remains null; source metadata and output return time cannot invent a fresh search.",
+    "Prior omitted-source counts remain effective even when the current result fits within 16000 UTF-16 units."
+  ],
+  "remaining": [
+    "Corpus row admission and lease/HTTP client source are implemented and separately verified in corpus-contract-reference.json and corpus-client-reference.json. Customer search composition and Apple/live endpoint execution remain pending.",
+    "Coordinator and local/regional, market, specialist and reviewed-page providers, main public_search tool, Omni history/repair wiring and weather fallback.",
+    "Apple native build/runtime, actual provider entitlement/network and iPhone/glasses acceptance."
+  ],
+  "corpusAdmissionVerification": "corpus-contract-reference.json",
+  "coordinatorVerification": "search-coordinator-reference.json",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchClaimsFollowupReference": "search-claims-reference.json",
+  "searchClaimsFollowupReview": "Historical scope/count retained, changed shared source reviewed in saved diff and current Core2308/searchApp24/voiceApp110/HTTP13. Not every historical harness rerun; prior changed source hashes retained. Android reference hashes preserved.",
+  "normalizationFollowupReference": "search-normalization-reference.json",
+  "normalizationFollowupReview": "Saved source diff reviewed with fullCore2412 and actualAppsearch35. Historical scope/counts retained; remaining harnesses not all rerun; prior hashes retained. App/frontend source unchanged; original Android references unchanged."
+}

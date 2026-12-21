@@ -1,0 +1,196 @@
+{
+  "recordedAtUTC": "2026-10-09T14:56:48.814377+00:00",
+  "fullCoreTests": 2292,
+  "newCoreTests": 37,
+  "coordinatorTests": 14,
+  "reviewTests": 12,
+  "observationTests": 8,
+  "admissionTests": 3,
+  "searchAppTests": 24,
+  "voiceAppTests": 110,
+  "httpTests": 13,
+  "failures": 0,
+  "parallelCoordinatorConnected": true,
+  "customerSearchProviderConnected": true,
+  "sharedConsentConnected": true,
+  "sharedDeadlineMS": 23000,
+  "physicalCancellationFixtureVerified": true,
+  "callerAdmissionPreserved": true,
+  "provenancePreserved": true,
+  "nativeRuntimeVerified": false,
+  "renderedUIVerified": false,
+  "liveHTTPVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "c0284bc746d9102d58aadc249b3aea5521967ab6b5989aed7961287d8f6b9660",
+        "6d4a613ca780c150a37dc612f1d9cfe7e40fba3a930e1492c46382f80d072750",
+        "15943f7ced8f89cdf197893fe9ea846058b1f5da94a2a40e60aae6f14508e25b",
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainParallelSearch.swift",
+      "sha256": "829f6c39710e99f2343a2f00068d41f081cc48911753a4e17a8b1542b963e827",
+      "previousCheckpointSHA256": [
+        "bf70220ad39a52f598e8124be60abaca841a13adc03894850b21949d99ad8d4e",
+        "74d76d355c596452b700015aebaa6c0ba19d535e551e8c4114161ff95f7477f1",
+        "4b88dee5c7c472e594dded2eeca5ce4649051729998aee5f5b6da6d9454ed965"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchCoordinator.swift",
+      "sha256": "15e57404d5a144b45369b6cec34ffca71f009306737eeb2839e916bfee5b53c9",
+      "previousCheckpointSHA256": [
+        "ef34076081798bb590b7def31c3bb9626b6559d13b3ad40884f22615d6b06f16"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchEvidence.swift",
+      "sha256": "70374d3de435a746838ee96e9234e41f011beb7e079c5496caa3c93886d6bb54",
+      "previousCheckpointSHA256": [
+        "3d6aae667553ec0c0c7ef1515cdeed2741bc172a5ee30c60984aa6cb2909e2a0",
+        "adfed23e83e64df072417787076f6bb2767f30856d036026cb044c4a8277454c"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchObservation.swift",
+      "sha256": "d20400e77a5f1d51b77252258d536cda1cf4f09ad9974b59924a194d031aa70d",
+      "previousCheckpointSHA256": [
+        "bb8312678c2a1c3b9c4fbf0fe012e73868ec1e06751a1a4e79caac2fc389cd06"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainToolOutputBudget.swift",
+      "sha256": "6403b2b045b47d25e12a6b1fa5b9633d08ae8069dc4d081009b7c6e576cc3494"
+    },
+    {
+      "path": "Sources/TanosiCore/PerplexitySearchClient.swift",
+      "sha256": "1b7a586ccf502009a3386a17d5a90709e9dc03c2e1b33c0a2cd1c87126572991"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchCoverage.swift",
+      "sha256": "597eaf0fd2d7208b351652082799236043ff123df39d9b91bf9aac3be64db738"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/HermesSearchTests.swift",
+      "sha256": "147c074fb99afd618e6e252c1cd37f19833e4633256f1cb826dbd6608bf184e5"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainParallelSearchTests.swift",
+      "sha256": "0b36d5b0e91ce81f6a3a22ffcfc89fdcdb26ac4957edb5a244ba7ad76def944a",
+      "previousCheckpointSHA256": [
+        "b615ccf224f24849b0fe0a6489dca16abbd25aaf9dc5c9236dbf4fa6c78d162b"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchObservationTests.swift",
+      "sha256": "d2c6a195120cf225d0f8f20ba249bade3e6f4ee1a84e36282f7c2f61056da526"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchReviewParityTests.swift",
+      "sha256": "e66e9c9cc4b6577953dc7ff97378f562b72a67ea3c422114fd7015e9959df05f"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PerplexitySearchTests.swift",
+      "sha256": "ec55570716400a135b251c88254d4fda7623b5395d1b869e4a2eb7323c6c1813"
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd",
+      "previousCheckpointSHA256": [
+        "c750757eca8378e53d4e49efa91b3362d46802e1e21257720df5a3d0c88a5f16",
+        "4d097f714189f98822646267853fc9d0bede79a13a8f0275e7154faa35eff9b1",
+        "0135a2000fd9cd751939a6396877ffb63108b299e249d3f34bebe62ee59156ca",
+        "02e9c123bf0b95535696497e8422f371a0661c32651f39dae57ade85f5560173",
+        "cc818720b25caa8af6c94fad155814ab0a6e894f2d6b9894d6bee5c707814e58",
+        "31f6ca7c14fff15f752c7fa334eb3e844121ddf1b55e6f3fd65338929672b99e"
+      ]
+    },
+    {
+      "path": "Verification/parallel-search-review/previous-source.diff",
+      "sha256": "b7df89b234487ed5b85d6fc6ecd838596105f91cca0f93b4cc9c24a9b56eb4fe"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "sha256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchReview.kt",
+      "sha256": "50f35942b22433931a001f5a6593dd98f2b82652596704d6ffa697ecd3a8a09a"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolOutputBudget.kt",
+      "sha256": "919b3d79e95169a9d82d644ff333303b2dcbd2da018419ff75b514acf32155df"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchEvidence.kt",
+      "sha256": "74063d88094d1cf989dfe2b109f14190fa14fbf39e44a09d19ce24f4fbbe2ef9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchClaimEvidence.kt",
+      "sha256": "9bdcba80ae328093f3637a09012c232474130b615b76c95486756b954b16f24f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\PerplexitySearchClient.kt",
+      "sha256": "87a050959f6b989be90cc8fb8a99b2d0180fea84d9d521e0751bcbc1da4a4ea7"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchPageReader.kt",
+      "sha256": "0efe96f476de8da590317e10c06b9f0a0450748e904ea47284b24cbc8cf27751"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchProgressPolicy.kt",
+      "sha256": "621521f62fe167cc6063255cf545aaf90c2b5f314943f4178f652784c884c686"
+    }
+  ],
+  "review": [
+    "Primary and optional searches share one owned 23-second run. Healthy primary limits merge wait, cancellation awaits retirement, unknown execution remains unknown. One coverage repair requires a trustworthy executed receipt; auth/consent/unknown failures cannot authorize paid retries. Native partial evidence survives later page timeout. Primary typed place IDs remain the only navigation authority.",
+    "PhoneMainPublicSearch and TanosiApp use the same persisted consent as the menu. Caller admission is passed into the client actor, so OFF/ON between actor hops cannot substitute a new grant. First prompt applies to the next search only, honoring Android disclosure; no pending-question replay.",
+    "Fresh coverage recomputes stale gaps, news-only market requests do not require price fields, authority and news-selection warnings do not authorize repeated repairs. Output keeps20 sources for plans/news with balanced news articles and clears dangling claim metadata when compacted.",
+    "Source observations preserve provider, fact date and retrieval time independently for the same URL, recompute stable content identity, cap at12 per source, preserve omission count and full licenses. Unvalidated incoming claim IDs are deliberately not linked. Full structured-claim comparison, source reuse, page-reader network adapter, market capability and progress audio are pending.",
+    "First new tests exposed Windows Swift6.0.2 compiler crash for covariant Self in default argument; explicit class reference fixed it. A20ms concurrency fixture also timed out under build load; non-timeout cases now have1s while the dedicated timeout case retains20ms. Product timeout unchanged. Final exact Core2292, App24/110, HTTP13 and frontend4 passed.",
+    "Original21 Android reference drift failures are preserved. Native SwiftUI render, Apple SDK typecheck/link, hardware capture/A2DP and live service success are unverified. This is a development checkpoint, not final parity.",
+    "Final test-only formatting uses explicit local awaited count and separate catch clauses for tree-sitter compatibility; Swift compiler already accepted the original. Core2292 repeated at final source hashes. Static integration checks now recognize shared consent argument and customer connection rather than historical disconnected state."
+  ],
+  "finalVerifiedAtUTC": "2026-10-09T15:02:39.389109+00:00",
+  "searchClaimsFollowupReference": "search-claims-reference.json",
+  "searchClaimsFollowupReview": "Historical scope/count retained, changed shared source reviewed in saved diff and current Core2308/searchApp24/voiceApp110/HTTP13. Not every historical harness rerun; prior changed source hashes retained. Android reference hashes preserved.",
+  "sourceContextFollowupReference": "source-context-reference.json",
+  "sourceContextFollowupReview": "Historical scope/count retained, App source change reviewed in saved diff and current Core2318/searchApp26/frontend4. Not every historical harness rerun; prior changed source hash retained. Original Android reference hashes preserved.",
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "normalizationFollowupReference": "search-normalization-reference.json",
+  "normalizationFollowupReview": "Saved source diff reviewed with fullCore2412 and actualAppsearch35. Historical scope/counts retained; remaining harnesses not all rerun; prior hashes retained. App/frontend source unchanged; original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

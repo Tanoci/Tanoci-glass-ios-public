@@ -1,0 +1,55 @@
+{
+  "recordedAtUTC": "2026-10-07T13:41:12.323410+00:00",
+  "coreTests": 28,
+  "coreFailures": 0,
+  "kakaoHTTPFixtureTests": 19,
+  "literalMenuExtractionImplemented": true,
+  "branchAdmissionRecomputesMenus": true,
+  "titleMentionRemainsAttributed": true,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveReviewVerified": false,
+  "scope": "Android-referenced literal menu spans from already matched review title/snippet, bounded to two reviews/two highlights. Preserve authored representative/popular/signature labels and exact source; known title dishes are mentions only. Candidate admission recomputes menus from accepted branch reviews. 28 Core tests plus exact broker web-client to branch/menu fixture (14 Kakao HTTP cases total). Does not independently verify external truth, present/official menus or availability, supply a Naver provider, or connect customer recommendation UI.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PlaceMenuEvidence.swift",
+      "sha256": "e1556052d5497d43c5ad65a96fc0cd17483544ff531f5dcc672510272bdd1b7c"
+    },
+    {
+      "path": "Sources/TanosiCore/RestaurantCandidates.swift",
+      "sha256": "6adb65413a9b4fda96080eed08dfafa8d009248090565d8ee85fbc078cade7b3"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PlaceMenuEvidenceTests.swift",
+      "sha256": "68e708b06b382c6aede946208803b035dc072ed15413b3dbc32330356f52cfd3"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/PlaceMenuEvidencePolicy.kt",
+      "sha256": "735d1875f5d1018104502151a5358e6c96050353cbdbceb024ba9d8b6b3e5899"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/stt/TranscriptOutputGuard.kt",
+      "sha256": "f408d77ff73d22c1ffba812c78cb6735f6a0601a377d59b41ea0387a52fda629"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/PlaceMenuEvidencePolicyTest.kt",
+      "sha256": "9bdc29b2bf5c7bd29bbfb706b04a763abd3e22e6e450ae3337b235b40db61186"
+    }
+  ],
+  "differences": [
+    "Use typed PlaceMenuReview strings rather than permissive JSONObject fields, so malformed field types must be rejected at the upstream parser. Unknown fields cannot enter this extractor.",
+    "Menu metadata supplied to RestaurantCandidate.admit is replaced, not merely URL-filtered: only extracted literal spans from that branch's accepted reviews survive.",
+    "Regex full-match helpers use absolute string boundaries and UTF-16 match ranges to preserve Kotlin indexing behavior. No dish spelling/category substitution or extra title-food vocabulary was added."
+  ],
+  "remaining": [
+    "Food-reason excerpt enrichment, actual preference scoring, Naver query/response/HTTP and full restaurant orchestration.",
+    "Conversation scope/history, source cards/narration and public_search/navigate_place customer connections.",
+    "Native Apple, live provider, rendered comparison and physical acceptance.",
+    "Food reason extraction/grouped Kakao web-blog enrichment now has separate verification in restaurant-food-evidence-reference.json; older scope descriptions remain historical. Customer composition remains pending."
+  ],
+  "foodEvidenceFollowupReference": "restaurant-food-evidence-reference.json",
+  "restaurantLookupFollowupReference": "restaurant-lookup-reference.json",
+  "genericPlaceFollowupReference": "generic-place-lookup-reference.json"
+}

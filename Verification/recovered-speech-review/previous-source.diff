@@ -1,0 +1,246 @@
+--- previous/App/Services/LiveVoiceConversation.swift
+
++++ current/App/Services/LiveVoiceConversation.swift
+
+@@ -54,6 +54,9 @@
+
+     private var outbound = VoiceSendQueue()
+     private var generation = UUID()
+     private var transport = UUID()
++    private var awaitingRecoveredSpeech = false
++    private var transportHasSentAudio = false
++    private var transportAudioInFlight = false
+     private var liveness = ConversationLiveness()
+     private var inputWatch: ConversationInputWatchdog?
+     private var supervisor: Task<Void, Never>?
+@@ -196,6 +199,8 @@
+
+                 case .data(let bytes): data = bytes
+                 @unknown default: throw VoiceFailure.invalidProtocol
+                 }
++                guard try await admitRecoveredEvent(data,ticket:ticket,transportID:transportID) else { continue }
++                guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                 let actions: [OmniAction]
+                 machine.communicationPending = communicationPending()
+                 machine.searchPriorUserTurns = searchConversation?.guardPriorUserTurns ?? []
+@@ -267,6 +272,29 @@
+
+             if generation == ticket, transport == transportID { terminate(failure: error as? VoiceFailure ?? .network) }
+         }
+     }
++    /// Reconnected prompt/history cannot create a new turn by itself. Android
++    /// waits for fresh VAD only after this exact transport has actually sent PCM.
++    /// A server VAD may beat the completion of a real in-flight send by 100 ms;
++    /// queued/captured audio and session/tool control messages are not proof.
++    private func admitRecoveredEvent(_ data: Data,ticket: UUID,transportID: UUID) async throws -> Bool {
++        guard awaitingRecoveredSpeech else { return true }
++        guard data.count <= 262_144,
++              let event = (try? JSONSerialization.jsonObject(with:data)) as? [String:Any],
++              let type = event["type"] as? String else { throw VoiceFailure.invalidProtocol }
++        if ["session.created","session.updated","error"].contains(type) { return true }
++        guard type == "input_audio_buffer.speech_started", phase == .active, machine.ready else { return false }
++        if !transportHasSentAudio, transportAudioInFlight {
++            let deadline = ProcessInfo.processInfo.systemUptime + 0.1
++            while generation == ticket, transport == transportID, !transportHasSentAudio, transportAudioInFlight,
++                  ProcessInfo.processInfo.systemUptime < deadline {
++                try await Task.sleep(nanoseconds:1_000_000)
++            }
++        }
++        try Task.checkCancellation()
++        guard generation == ticket, transport == transportID, phase == .active, transportHasSentAudio else { return false }
++        awaitingRecoveredSpeech = false
++        return true
++    }
+     private func enqueue(_ text: String, ticket: UUID, captureID: UUID? = nil) throws {
+         guard generation == ticket, isRunning, checkPersonalizationConsent(), let socket else { return }
+         try outbound.append(text, captureID: captureID)
+@@ -281,8 +309,14 @@
+
+                 while self.generation == ticket, self.transport == transportID, let next = self.outbound.first {
+                     guard self.checkPersonalizationConsent() else { return }
+                     let captureID = self.outbound.firstCaptureID
+-                    try await socket.send(.string(next))
++                    if captureID != nil { self.transportAudioInFlight = true }
++                    do { try await socket.send(.string(next)) }
++                    catch {
++                        if self.generation == ticket, self.transport == transportID { self.transportAudioInFlight = false }
++                        throw error
++                    }
+                     guard self.generation == ticket, self.transport == transportID, !Task.isCancelled, self.checkPersonalizationConsent() else { return }
++                    if captureID != nil { self.transportAudioInFlight = false; self.transportHasSentAudio = true }
+                     self.outbound.removeFirst()
+                     if let captureID, self.inputWatch?.sentFrame(captureID: captureID) == true,
+                        self.inputWatch?.retrying == true, !self.machine.turnInProgress,
+@@ -492,6 +526,7 @@
+
+         phase = .reconnecting; message = "AI 음성 연결을 다시 확인하고 있어요."
+         audio.suppressMicrophone(true)
+         transport = UUID(); let nextTransport = transport
++        awaitingRecoveredSpeech = true; transportHasSentAudio = false; transportAudioInFlight = false
+         reader?.cancel(); reader = nil; writer?.cancel(); writer = nil
+         supervisor?.cancel(); supervisor = nil; heartbeat?.close(); heartbeat = nil
+         deadline?.cancel(); deadline = nil; connectionDeadline = nil; startup?.cancel()
+@@ -571,6 +606,7 @@
+
+         featureTools?.cancelPending()
+         walkingAudio.detach(owner: generation)
+         generation = UUID(); transport = UUID(); liveness.close()
++        awaitingRecoveredSpeech = false; transportHasSentAudio = false; transportAudioInFlight = false
+         inputWatch?.close(); inputWatch = nil
+         captureWork?.cancel(); captureWork = nil; captureRecheckAfter = 0; glassesInputAfter = 0
+         supervisor?.cancel(); supervisor = nil; heartbeat?.close(); heartbeat = nil
+--- previous/Verification/hermes-voice-harness/Stubs.swift
+
++++ current/Verification/hermes-voice-harness/Stubs.swift
+
+@@ -93,6 +93,9 @@
+
+     var sent: [String] = [], received: [Message] = []
+     var waiter: CheckedContinuation<Message,Error>?
+     var closed = false
++    var holdAudioSend = false, holdControlSend = false, permitLateSendAfterClose = false
++    var sendWaiter: CheckedContinuation<Void,Error>?
++    var sendStarts: [String] = []
+     func resume() {}
+     func receive() async throws -> Message {
+         if closed { throw CancellationError() }
+@@ -100,11 +103,23 @@
+
+         return try await withCheckedThrowingContinuation { waiter = $0 }
+     }
+     func send(_ value: Message) async throws {
+-        guard !closed else { throw CancellationError() }; if case .string(let text) = value { sent.append(text) }
++        guard !closed else { throw CancellationError() }
++        if case .string(let text) = value {
++            sendStarts.append(text)
++            let pcm = text.contains("input_audio_buffer.append")
++            if (pcm && holdAudioSend) || (!pcm && holdControlSend) { try await withCheckedThrowingContinuation { sendWaiter = $0 } }
++            guard !closed || permitLateSendAfterClose else { throw CancellationError() }
++            sent.append(text)
++        }
+     }
+     func sendPing(pongReceiveHandler: (Error?)->Void) { pings += 1; pongReceiveHandler(nil) }
+     func cancel(with code: CloseCode,reason: Data?) {
+         closed = true; received = []; let reply = waiter; waiter = nil; reply?.resume(throwing:CancellationError())
++        if !permitLateSendAfterClose { completeSend(error:CancellationError()) }
++    }
++    func completeSend(error: Error? = nil) {
++        let reply = sendWaiter; sendWaiter = nil
++        if let error { reply?.resume(throwing:error) } else { reply?.resume() }
+     }
+     func emit(_ type: String,_ fields: [String:Any] = [:]) throws {
+         guard !closed else { return }; var object = fields; object["type"] = type
+--- previous/Verification/hermes-voice-harness/Tests.swift
+
++++ current/Verification/hermes-voice-harness/Tests.swift
+
+@@ -655,3 +655,108 @@
+
+         await stop(voice,rig)
+     }
+ }
++
++extension MainVoiceAudioTests {
++    private func recovered(_ voice: LiveVoiceConversation,_ old: HermesVoiceHarness.URLSessionWebSocketTask,
++                           configure: (HermesVoiceHarness.URLSessionWebSocketTask)->Void = {_ in}) async throws -> HermesVoiceHarness.URLSessionWebSocketTask {
++        let count=HermesVoiceHarness.URLSession.sockets.count;VoiceProbe.offset += 1
++        try old.emit("error",["error":["code":"response_idle_timeout"]]);await wait{HermesVoiceHarness.URLSession.sockets.count==count+1}
++        let next=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last);configure(next)
++        try next.emit("session.created");try next.emit("session.updated");await wait{voice.phase == .active};return next
++    }
++    private func speech(_ socket: HermesVoiceHarness.URLSessionWebSocketTask,_ id: String = "fresh") throws {
++        try socket.emit("input_audio_buffer.speech_started",["item_id":id])
++    }
++    private func idleProtocol(_ voice: LiveVoiceConversation) throws {
++        let machine=try XCTUnwrap(Mirror(reflecting:voice).children.first{$0.label=="machine"}?.value as? OmniProtocol)
++        XCTAssertFalse(machine.turnInProgress);XCTAssertNil(machine.confirmedUserInput)
++    }
++    private func drained(_ socket: HermesVoiceHarness.URLSessionWebSocketTask) async { await wait{socket.received.isEmpty && socket.waiter != nil} }
++    func testRecoveredTransportIgnoresUnsolicitedReplyTextAudioAndToolBatchBeforeFreshSpeech() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try MainAudioTools(),voice=rig.voice(tools:tools)
++        let old=try await opened(voice,glasses:false);VoiceProbe.phonePCM?(Data([0,0]));await wait{old.audioPackets==1}
++        let next=try await recovered(voice,old)
++        try speech(next,"stale");try next.emit("conversation.item.input_audio_transcription.completed",["item_id":"stale","transcript":"눈앞 간판을 읽어 줘"])
++        try response(next,"ghost")
++        try next.emit("response.text.done",["response_id":"ghost","text":"old reply"])
++        try next.emit("response.function_call_arguments.done",["response_id":"ghost","call_id":"old-call","name":"inspect_view","arguments":"{}"])
++        try next.emit("response.done",["response":["id":"ghost","status":"completed","output":[]]])
++        await drained(next);XCTAssertTrue(voice.lines.isEmpty);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertEqual(tools.executions,0)
++        XCTAssertFalse(next.sent.contains{$0.contains("response.create")});try idleProtocol(voice);XCTAssertEqual(voice.phase,.active);await stop(voice,rig)
++    }
++    func testRecoveredTransportNeedsNewVADAfterDroppedOnsetEvenWhenPCMIsSentLater() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false),next=try await recovered(voice,old)
++        try speech(next,"too-early");await drained(next);VoiceProbe.phonePCM?(Data([0,0]));await wait{next.audioPackets==1}
++        try next.emit("conversation.item.input_audio_transcription.completed",["item_id":"too-early","transcript":"hello"])
++        try response(next,"ignored");await drained(next);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);try idleProtocol(voice)
++        try speech(next);try next.emit("input_audio_buffer.speech_stopped",["item_id":"fresh"]);try response(next,"accepted")
++        await wait{VoiceProbe.phonePlayed.count==1};await stop(voice,rig)
++    }
++    func testRecoveredSuccessfulAudioAloneCannotAuthorizeToolButNewSpeechCan() async throws {
++        setup();let rig=MainAudioRig(glasses:false),tools=try MainAudioTools(),voice=rig.voice(tools:tools)
++        let old=try await opened(voice,glasses:false),next=try await recovered(voice,old)
++        VoiceProbe.phonePCM?(Data([0,0]));await wait{next.audioPackets==1};try response(next,"unsolicited");await drained(next)
++        XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);try idleProtocol(voice);try tool(next)
++        await wait{tools.executions==1};XCTAssertFalse(voice.lines.isEmpty);await stop(voice,rig)
++    }
++    func testRecoveredVADMayWaitForActualPCMInFlightWithinHundredMilliseconds() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        let next=try await recovered(voice,old,configure:{$0.holdAudioSend=true})
++        VoiceProbe.phonePCM?(Data([0,0]));await wait{next.sendWaiter != nil};try speech(next)
++        try await Task.sleep(nanoseconds:20_000_000);next.holdAudioSend=false;next.completeSend()
++        await wait{voice.message == "말씀을 듣고 있어요."};XCTAssertEqual(next.audioPackets,1)
++        try next.emit("input_audio_buffer.speech_stopped",["item_id":"fresh"]);try response(next)
++        await wait{VoiceProbe.phonePlayed.count==1};await stop(voice,rig)
++    }
++    func testRecoveredVADIsNotRetroactivelyAcceptedAfterInFlightGraceExpires() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        let next=try await recovered(voice,old,configure:{$0.holdAudioSend=true})
++        VoiceProbe.phonePCM?(Data([0,0]));await wait{next.sendWaiter != nil};try speech(next,"expired")
++        await drained(next);XCTAssertEqual(next.audioPackets,0);next.holdAudioSend=false;next.completeSend();await wait{next.audioPackets==1}
++        try response(next,"ignored");await drained(next);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);try idleProtocol(voice)
++        try speech(next,"later");try response(next,"accepted");await wait{VoiceProbe.phonePlayed.count==1};await stop(voice,rig)
++    }
++    func testLateSuccessfulSendOnRetiredSocketCannotProveAudioOnNewTransport() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        old.holdAudioSend=true;old.permitLateSendAfterClose=true;VoiceProbe.phonePCM?(Data([0,0]));await wait{old.sendWaiter != nil}
++        let next=try await recovered(voice,old);old.completeSend();await wait{old.audioPackets==1}
++        try speech(next);try response(next);await drained(next);XCTAssertEqual(next.audioPackets,0);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty)
++        try idleProtocol(voice);await stop(voice,rig)
++    }
++    func testControlSendAndQueuedLocalPCMDoNotCountAsRecoveredTransportProof() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        let next=try await recovered(voice,old,configure:{$0.holdControlSend=true})
++        await wait{next.sendWaiter != nil};VoiceProbe.phonePCM?(Data([0,0]));try speech(next,"control-race")
++        await drained(next);XCTAssertEqual(next.audioPackets,0);try idleProtocol(voice)
++        next.holdControlSend=false;next.completeSend();await wait{next.audioPackets==1}
++        try response(next,"ignored");await drained(next);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty)
++        try speech(next);try response(next,"accepted");await wait{VoiceProbe.phonePlayed.count==1};await stop(voice,rig)
++    }
++    func testCapturedFramesWhileReconnectingAndDuplicateReadyMessagesCannotOpenGate() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        let next=try await recovered(voice,old,configure:{_ in VoiceProbe.phonePCM?(Data([0,0]))})
++        try next.emit("session.created");try next.emit("session.updated");try speech(next);try response(next)
++        await drained(next);XCTAssertEqual(next.audioPackets,0);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertEqual(VoiceProbe.phoneStarts,1)
++        try idleProtocol(voice);await stop(voice,rig)
++    }
++    func testStopDuringRecoveredInFlightVADWaitCannotAdmitLateReply() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        let next=try await recovered(voice,old,configure:{$0.holdAudioSend=true})
++        VoiceProbe.phonePCM?(Data([0,0]));await wait{next.sendWaiter != nil};try speech(next);try await Task.sleep(nanoseconds:10_000_000)
++        voice.stop();next.completeSend();await wait{rig.allReleased()};await ticks()
++        XCTAssertEqual(voice.phase,.idle);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty);XCTAssertTrue(next.closed);XCTAssertTrue(voice.lines.isEmpty)
++    }
++    func testRecoveredProviderFailureIsNotSuppressedWhileAwaitingFreshSpeech() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false),next=try await recovered(voice,old)
++        try next.emit("error",["error":["code":"server_failure"]]);await wait{voice.phase == .failed};await wait{rig.allReleased()}
++        XCTAssertTrue(next.closed);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty)
++    }
++    func testEachIdleRecoveryRequiresNewTransportAudioAndNewSpeechAgain() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false),second=try await recovered(voice,old)
++        VoiceProbe.phonePCM?(Data([0,0]));await wait{second.audioPackets==1};try speech(second);try response(second,"first")
++        await wait{VoiceProbe.phonePlayed.count==1};VoiceProbe.offset += 61;let third=try await recovered(voice,second)
++        try speech(third,"old");try response(third,"stale");await drained(third);XCTAssertEqual(VoiceProbe.phonePlayed.count,1)
++        VoiceProbe.phonePCM?(Data([0,0]));await wait{third.audioPackets==1};try speech(third,"new");try response(third,"second")
++        await wait{VoiceProbe.phonePlayed.count==2};XCTAssertEqual(VoiceProbe.phoneStarts,1);await stop(voice,rig)
++    }
++}

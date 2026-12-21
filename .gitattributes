@@ -1,0 +1,4 @@
+App/RootView.swift whitespace=cr-at-eol
+App/TanosiApp.swift whitespace=cr-at-eol
+App/Features/Records/RecordsFeatureView.swift whitespace=cr-at-eol
+Tests/TanosiCoreTests/PersonalMemoTests.swift whitespace=cr-at-eol

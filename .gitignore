@@ -1,0 +1,21 @@
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+Config/Local.xcconfig
+.serena/
+.env*
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.key
+.DS_Store
+firebase-debug.log
+Pods/
+.bundle/
+vendor/bundle/
+
+# Vendor SDK binaries are not redistributed; obtain them from the manufacturer.
+Vendor/Frameworks/

@@ -1,0 +1,49 @@
+{
+  "recordedAtUTC": "2026-10-09T20:58:11.692275+00:00",
+  "testsExecuted": 17,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact App bootstrap controller and reader plus Core derivation/store.17 cases cover operation ordering, optional permissions, count-only refresh, partial sources, count-after-commit failure, uncertain write receipt, duplicate operations, cancellation during read/commit, retained physical ownership after timeout, foreground loss and deletion. UIKit, EventKit, Contacts, Combine and permission/production crypto dependencies are explicit mocks. Live factory test uses a NON-cryptographic identity store adapter. No native prompts, AES-GCM, Keychain, app UI or conversation integration verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneContextBootstrapController.swift",
+      "sha256": "99d05bdc65257c073c46f01fd01a3b37ed3d49b4449cf74dc933c401c22018c0"
+    },
+    {
+      "path": "App/Services/PhoneContextDataReader.swift",
+      "sha256": "643c5f7cf717fc24207ed0ffd028451a1dc429a2910c53adb0ec161333f7ee99"
+    },
+    {
+      "path": "Sources/TanosiCore/PhoneContextDerivation.swift",
+      "sha256": "8cc1b34219fbc829dff71c8e2b2c671e4b26b31415bfb790b9edf9bf86ebbf87"
+    },
+    {
+      "path": "Sources/TanosiCore/PhoneContextStore.swift",
+      "sha256": "a05f8bb9f860875bd60a6da47d336bdef042867f0772396ec83b883cfa5260cf"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-harness/UIKit.swift",
+      "sha256": "bb6536bc6991854fc42967d0bd6813b3f00672fed44028de346f2d3cd77e24be"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-harness/Contacts.swift",
+      "sha256": "0c5a6df5f4c772e336b0bfbd94538ddcd370044dbc2dd85e2c8bb3d17847b4b4"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-harness/EventKit.swift",
+      "sha256": "93bea1dbdb7694bfbd72159a9bb5219ef066c687d0117f595f58838468ffd3b7"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-harness/Combine.swift",
+      "sha256": "1410662c57cd730d61c5fe3e0a3e421970c2d2dccc7b57b979ee80fd3bde4828"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-harness/Tests.swift",
+      "sha256": "771af2f7f8b410a6dde0bd17e2b424d17848984fc4ed08e9d5f36d32d38aa117"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-harness/PlatformDependencies.swift",
+      "sha256": "7be2a432450ee1f11f8fd0627ee6434c9a099ac91861c54de8b0742e02db38c2"
+    }
+  ]
+}

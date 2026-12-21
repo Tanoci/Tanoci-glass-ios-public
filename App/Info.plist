@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).capture-export</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).weather-prefetch</string>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleDisplayName</key>
+	<string>타노시</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.475553299629-55o7fc71mdsqvft0j9oeldqpp9d1eeou</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>INIntentsSupported</key>
+	<array>
+		<string>Intent</string>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tel</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>말씀하신 알람 시각이나 타이머 길이를 휴대폰에서 확인하면 iOS에 예약하고 시간이 되면 알립니다.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>10.0.0.0/8</key>
+			<dict>
+				<key>FirebaseAppDelegateProxyEnabled</key>
+				<false/>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>172.16.0.0/12</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>192.168.0.0/16</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>타노시 안경을 찾고 연결하여 배터리와 기기 상태를 확인합니다.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>오늘 일정 보기에서 기기 캘린더를 읽어 표시합니다. AI 대화에서 오늘 일정을 요청하고 휴대폰에서 확인하면 최대 10개 일정의 제목·시간을 Alibaba 싱가포르로 보내 답변에 사용합니다. 일정 등록을 요청하고 내용을 확인하면 새 일정을 캘린더에 저장합니다.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>카메라 화면에서 장면을 확인하고 촬영한 사진을 타노시 앱에 저장합니다.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>요청한 이름의 연락처를 찾아 전화·문자 대상과 앨범 영상 공유 수신자를 확인합니다. 휴대폰에서 확인하면 이름·번호 종류를 AI에 전달하며, 여러 후보를 고를 때 번호 끝 4자리도 전달합니다. 전체 번호는 기기에서 최종 확인한 전화·문자 요청과 공유 시트의 수신자 제안에 사용합니다.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>안경에서 가져오기를 누르면 안경의 Wi-Fi에 연결해 사진·영상·녹음 파일을 받습니다.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>앱에서 시작한 음성 대화 중 화면을 잠근 뒤 주변 장소나 현재 날씨를 요청하면 위치를 한 번 확인합니다. 주변 검색에는 위치를 타노시 서버를 통해 카카오로, 현재 날씨에는 MET Norway로 보내며 AI에는 좌표 대신 지역 이름과 검색 결과를 전달합니다. 날씨용 위치는 약 1km 단위로 반올림해 기기에 저장하고 6시간 동안 재사용하며, 이후 조회 시 삭제합니다. 대화가 종료되면 새 위치를 조회하지 않습니다. 시작한 보행 안내는 중지할 때까지 위치를 확인합니다.</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>NearbySearchPrecision</key>
+		<string>가까운 장소를 더 정확하게 찾기 위해 일시적으로 정확한 위치를 허용해 주세요. 주변 장소 검색에 별도로 동의하면 검색 위치를 타노시 서버를 통해 카카오로 보냅니다.</string>
+	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>음성 메모 제목을 비워 두면 지역명과 날짜·시간으로 제목을 만들기 위해 Apple의 지명 변환 서비스로 현재 지역을 확인합니다. 이때 기록에는 지역명만 저장하고 좌표는 보관하지 않습니다. 현재 위치를 물으면 Apple의 지명 변환 서비스로 지역을 확인하고 AI에는 좌표 대신 지역 이름만 전달합니다. 현재 날씨 조회와 주기적인 사전 조회에는 허용된 위치를 MET Norway에 보내며 AI에는 좌표 대신 날씨 요약을 전달합니다. 날씨용 위치는 약 1km 단위로 반올림해 기기에 저장하고 6시간 동안 재사용하며, 이후 조회 시 삭제합니다. 사전 조회는 이미 확보한 위치만 사용하고 새 위치 측정을 시작하지 않습니다. 현재 위치로 경로를 찾고, 시작한 보행 안내는 화면을 잠가도 중지할 때까지 위치를 확인합니다. 별도 동의한 경우 경로 요청의 출발·목적지 좌표를 타노시 서버를 통해 카카오에 보냅니다. 갤러리 지도 앨범을 열면 현재 위치를 지도에 표시합니다. 사진 촬영 시 허용된 위치를 사진별 좌표로 기기에 저장해 지도에 표시하며, 이 좌표는 타노시 서버로 보내지 않습니다.</string>
+	<key>NSMicrophoneUsageDescription</key>
+    <string>대화·회의 기록은 휴대폰 마이크 음성을 Alibaba 싱가포르 AI 서비스로 보내 답변과 기록을 만듭니다. 안경 호출어 등록·대기에서는 음성을 기기에서만 처리하고 발음 특징만 저장합니다. 시작한 음성 대화는 화면을 잠가도 계속되며 앱이나 알림에서 종료할 수 있습니다. 시작한 음성 메모도 잠금 중 휴대폰에 계속 녹음합니다. 종료를 누르면 마이크 사용을 멈춥니다.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>폰 갤러리 저장을 누르면 선택한 사진이나 안경에서 가져온 사진·영상 사본을 iPhone 사진 앱에 추가합니다. 사진 보관함 전체를 읽지 않습니다.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>안경에서 가져온 사진·영상을 TANOCI 앨범에 정리하고, 저장 결과 확인 시 앱에서 저장한 원본과 대조하려면 전체 사진 접근을 허용해 주세요. 다른 사진의 내용은 읽지 않습니다. 제한된 접근에서도 사진 앱에 사본을 저장할 수 있습니다.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>음성 메모 녹음을 텍스트로 변환합니다. 기기 내 한국어 인식을 우선 사용하며, 지원하지 않는 기기에서는 Apple 음성인식 서비스로 음성을 보낼 수 있습니다. 허용하지 않아도 녹음 파일은 저장됩니다. 통역 중에는 주변에서 들린 한국어가 상대방 번역에 섞이지 않게, 휴대폰 마이크 소리를 한국어로 한 번 더 인식해 거릅니다. 이 거름용 인식은 기기 안에서만 처리합니다. 통역 자체를 위한 마이크 음성은 이와 별도로 통역 AI 서비스로 보내집니다. 허용하지 않아도 통역은 됩니다.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>OverseasGoogleMapsIOSKey</key>
+	<string>$(GOOGLE_MAP_IOS_KEY)</string>
+	<key>TanosiIOSBrokerApproved</key>
+	<string>$(TANOSI_IOS_BROKER_APPROVED)</string>
+	<key>TanosiIOSBrokerVersion</key>
+	<string>$(TANOSI_IOS_BROKER_VERSION)</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>TanosiMCPBaseURL</key>
+	<string>https://tanoci-mcp-475553299629.asia-northeast3.run.app</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>audio</string>
+		<string>processing</string>
+		<string>bluetooth-central</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>WalkOnKakaoJavaScriptKey</key>
+	<string>$(WALKON_KAKAO_JS_KEY)</string>
+</dict>
+</plist>

@@ -1,0 +1,68 @@
+[0/1] Planning build
+Building for debugging...
+[0/5] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-controller-check\.build\x86_64-unknown-windows-msvc\debug\GemmaControllerTests.build\sources
+[1/5] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-controller-check\.build\x86_64-unknown-windows-msvc\debug\GemmaControllerHarness.build\sources
+[2/5] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-controller-check\.build\x86_64-unknown-windows-msvc\debug\Combine.build\sources
+[3/5] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-controller-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[5/7] Compiling Combine Combine.swift
+[6/7] Emitting module Combine
+[8/14] Emitting module GemmaControllerHarness
+[9/14] Compiling GemmaControllerHarness FileVerifier.swift
+[10/14] Compiling GemmaControllerHarness GemmaModelCatalog.swift
+[11/14] Compiling GemmaControllerHarness GemmaModelController.swift
+[12/17] Compiling GemmaControllerHarness GemmaModelHTTPTransport.swift
+[13/17] Compiling GemmaControllerHarness GemmaModelManaging.swift
+[14/17] Compiling GemmaControllerHarness GemmaModelStore.swift
+[16/20] Compiling GemmaControllerTests Tests.swift
+[17/20] Emitting module GemmaControllerTests
+Build complete! (6.87s)
+Test Suite 'All tests' started at 2026-10-09 20:40:04.617
+Test Suite 'debug.xctest' started at 2026-10-09 20:40:04.620
+Test Suite 'GemmaControllerTests' started at 2026-10-09 20:40:04.620
+Test Case 'GemmaControllerTests.testAlreadyLoadedModelWarmsWithoutReinitialization' started at 2026-10-09 20:40:04.620
+Test Case 'GemmaControllerTests.testAlreadyLoadedModelWarmsWithoutReinitialization' passed (0.264 seconds)
+Test Case 'GemmaControllerTests.testBenchmarkPublishesBothMeasuredDurations' started at 2026-10-09 20:40:04.884
+Test Case 'GemmaControllerTests.testBenchmarkPublishesBothMeasuredDurations' passed (0.019 seconds)
+Test Case 'GemmaControllerTests.testCancelDeleteWaitsForRealStoreRetirement' started at 2026-10-09 20:40:04.903
+Test Case 'GemmaControllerTests.testCancelDeleteWaitsForRealStoreRetirement' passed (0.031 seconds)
+Test Case 'GemmaControllerTests.testCompletedDownloadSealsPauseAndLateProgressBeforeMetadataRefresh' started at 2026-10-09 20:40:04.934
+Test Case 'GemmaControllerTests.testCompletedDownloadSealsPauseAndLateProgressBeforeMetadataRefresh' passed (0.032 seconds)
+Test Case 'GemmaControllerTests.testDefaultNeverDownloadsOrLoads' started at 2026-10-09 20:40:04.965
+Test Case 'GemmaControllerTests.testDefaultNeverDownloadsOrLoads' passed (0.002 seconds)
+Test Case 'GemmaControllerTests.testDeleteCannotRemoveFileFromBusyRuntime' started at 2026-10-09 20:40:04.968
+Test Case 'GemmaControllerTests.testDeleteCannotRemoveFileFromBusyRuntime' passed (0.014 seconds)
+Test Case 'GemmaControllerTests.testDeleteUnloadsBeforeRemovingSelectedFile' started at 2026-10-09 20:40:04.982
+Test Case 'GemmaControllerTests.testDeleteUnloadsBeforeRemovingSelectedFile' passed (0.016 seconds)
+Test Case 'GemmaControllerTests.testDisablingWarmStartCancelsPendingAutomaticLoad' started at 2026-10-09 20:40:04.998
+Test Case 'GemmaControllerTests.testDisablingWarmStartCancelsPendingAutomaticLoad' passed (0.763 seconds)
+Test Case 'GemmaControllerTests.testDownloadCannotChangeSelectionOrOverlapWhileHeld' started at 2026-10-09 20:40:05.760
+Test Case 'GemmaControllerTests.testDownloadCannotChangeSelectionOrOverlapWhileHeld' passed (0.032 seconds)
+Test Case 'GemmaControllerTests.testEnablingWarmStartWithoutInstalledFileNeverDownloads' started at 2026-10-09 20:40:05.792
+Test Case 'GemmaControllerTests.testEnablingWarmStartWithoutInstalledFileNeverDownloads' passed (0.046 seconds)
+Test Case 'GemmaControllerTests.testImportPassesChosenURLAndPublishesInstalledStatus' started at 2026-10-09 20:40:05.839
+Test Case 'GemmaControllerTests.testImportPassesChosenURLAndPublishesInstalledStatus' passed (0.015 seconds)
+Test Case 'GemmaControllerTests.testLoadWarmsBeforePersistingAutomaticReadiness' started at 2026-10-09 20:40:05.854
+Test Case 'GemmaControllerTests.testLoadWarmsBeforePersistingAutomaticReadiness' passed (0.016 seconds)
+Test Case 'GemmaControllerTests.testPauseRetainsOwnershipAndKeepsPartial' started at 2026-10-09 20:40:05.869
+Test Case 'GemmaControllerTests.testPauseRetainsOwnershipAndKeepsPartial' passed (0.047 seconds)
+Test Case 'GemmaControllerTests.testPausedPartialCanBeDiscardedWithoutUnloadingRuntime' started at 2026-10-09 20:40:05.916
+Test Case 'GemmaControllerTests.testPausedPartialCanBeDiscardedWithoutUnloadingRuntime' passed (0.016 seconds)
+Test Case 'GemmaControllerTests.testPersistedWarmStartLoadsOnlyInstalledModelAfterDelay' started at 2026-10-09 20:40:05.932
+Test Case 'GemmaControllerTests.testPersistedWarmStartLoadsOnlyInstalledModelAfterDelay' passed (0.866 seconds)
+Test Case 'GemmaControllerTests.testSelectedModelPersistsAndDownloadTargetsIt' started at 2026-10-09 20:40:06.798
+Test Case 'GemmaControllerTests.testSelectedModelPersistsAndDownloadTargetsIt' passed (0.015 seconds)
+Test Case 'GemmaControllerTests.testUninstalledLoadCannotCreateRuntime' started at 2026-10-09 20:40:06.813
+Test Case 'GemmaControllerTests.testUninstalledLoadCannotCreateRuntime' passed (0.016 seconds)
+Test Case 'GemmaControllerTests.testUnloadKeepsInstalledFile' started at 2026-10-09 20:40:06.829
+Test Case 'GemmaControllerTests.testUnloadKeepsInstalledFile' passed (0.015 seconds)
+Test Case 'GemmaControllerTests.testWarmFailureDoesNotEnableAutomaticStart' started at 2026-10-09 20:40:06.844
+Test Case 'GemmaControllerTests.testWarmFailureDoesNotEnableAutomaticStart' passed (0.016 seconds)
+Test Suite 'GemmaControllerTests' passed at 2026-10-09 20:40:06.860
+	 Executed 19 tests, with 0 failures (0 unexpected) in 2.24 (2.24) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:40:06.860
+	 Executed 19 tests, with 0 failures (0 unexpected) in 2.24 (2.24) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:40:06.860
+	 Executed 19 tests, with 0 failures (0 unexpected) in 2.24 (2.24) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

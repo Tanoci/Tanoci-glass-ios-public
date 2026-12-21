@@ -1,0 +1,567 @@
+[0/1] Planning build
+Building for debugging...
+[0/15] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/15] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\LiteRTLM.build\sources
+[2/15] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\GemmaRuntimeTests.build\sources
+[3/15] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\GemmaRuntimeHarness.build\sources
+[4/15] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[6/39] Emitting module LiteRTLM
+[7/39] Compiling LiteRTLM LiteRTLM.swift
+[9/39] Emitting module TanosiCore
+[10/39] Compiling TanosiCore CalendarEventRequest.swift
+[11/39] Compiling TanosiCore ConversationReadAccess.swift
+[12/39] Compiling TanosiCore ConversationTextInput.swift
+[13/39] Compiling TanosiCore DeviceActionConfirmation.swift
+[14/39] Compiling TanosiCore GlassesSpeechLoudness.swift
+[15/39] Compiling TanosiCore GlassesVoiceWake.swift
+[16/39] Compiling TanosiCore LiveTranslationSession.swift
+[17/39] Compiling TanosiCore MainConversationCapture.swift
+[18/39] Compiling TanosiCore MainMarketSourceDirectory.swift
+[19/39] Compiling TanosiCore MainMemoTools.swift
+[20/39] Compiling TanosiCore MainNewsDigestPolicy.swift
+[21/39] Compiling TanosiCore MainParallelSearch.swift
+[22/39] Compiling TanosiCore MainSearchClaimEvidence.swift
+[23/39] Compiling TanosiCore MainSearchCoordinator.swift
+[24/39] Compiling TanosiCore MainSearchEvidence.swift
+[25/39] Compiling TanosiCore MainSearchFollowupMerge.swift
+[26/39] Compiling TanosiCore MainSearchFollowupRun.swift
+[27/39] Compiling TanosiCore MainSearchGoalPlan.swift
+[28/39] Compiling TanosiCore MainSearchObservation.swift
+[29/39] Compiling TanosiCore MainSearchPageReader.swift
+[30/39] Compiling TanosiCore MainSearchPolicy.swift
+[31/65] Compiling TanosiCore CorpusSearchContract.swift
+[32/65] Compiling TanosiCore KakaoWebEvidence.swift
+[33/65] Compiling TanosiCore MainAppScreenTools.swift
+[34/65] Compiling TanosiCore MainCalendarTools.swift
+[35/65] Compiling TanosiCore MainClockTools.swift
+[36/65] Compiling TanosiCore MainCommunicationActions.swift
+[37/71] Compiling TanosiCore MainContactTools.swift
+[38/71] Compiling TanosiCore MainGlassesTools.swift
+[39/71] Compiling TanosiCore MainRegionalSearch.swift
+[40/71] Compiling TanosiCore MainSearchContext.swift
+[41/71] Compiling TanosiCore MainSearchWorkflow.swift
+[42/71] Compiling TanosiCore WeatherSearchFallback.swift
+[43/71] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/71] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/71] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/71] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/71] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/71] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/71] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/71] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/71] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/71] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/71] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/71] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/71] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/71] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/71] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[58/71] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[59/71] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[60/71] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[61/71] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[62/71] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[63/102] Compiling TanosiCore MainPersonalizationTools.swift
+[64/102] Compiling TanosiCore MainPublicGithubSearch.swift
+[65/102] Compiling TanosiCore MainPublicSearchTools.swift
+[66/102] Compiling TanosiCore MainToolFailureMessage.swift
+[67/102] Compiling TanosiCore MainWeatherTools.swift
+[68/102] Compiling TanosiCore MeetingJournal.swift
+[69/102] Compiling TanosiCore MeetingProtocol.swift
+[70/102] Compiling TanosiCore OmniToolBatchRunner.swift
+[71/102] Compiling TanosiCore OmniToolExchange.swift
+[72/102] Compiling TanosiCore PublicResearchProtocol.swift
+[73/102] Compiling TanosiCore PublicSearchEvidence.swift
+[74/102] Compiling TanosiCore ServiceContract.swift
+[75/102] Compiling TanosiCore VisualAnalysisProtocol.swift
+[76/102] Compiling TanosiCore Weather.swift
+[77/102] Compiling TanosiCore WeatherConversationContext.swift
+[78/102] Compiling TanosiCore ConversationMemory.swift
+[79/102] Compiling TanosiCore ConversationToolRouter.swift
+[80/102] Compiling TanosiCore CorpusSearchClient.swift
+[81/102] Compiling TanosiCore HermesConversationSession.swift
+[82/102] Compiling TanosiCore HermesProtocol.swift
+[83/102] Compiling TanosiCore LiveTranslateProtocol.swift
+[84/102] Compiling TanosiCore LiveTranslationRun.swift
+[85/102] Compiling TanosiCore MainCommunicationRouter.swift
+[86/102] Compiling TanosiCore MainContextTools.swift
+[87/102] Compiling TanosiCore MainCurrentLocation.swift
+[88/102] Compiling TanosiCore MainDeviceClarificationTools.swift
+[89/102] Compiling TanosiCore MainFeatureTools.swift
+[90/102] Compiling TanosiCore MainInspectViewTools.swift
+[91/102] Compiling TanosiCore MainLocationState.swift
+[92/102] Compiling TanosiCore MainNavigatePlaceTools.swift
+[93/102] Compiling TanosiCore MainNavigationTools.swift
+[94/103] Wrapping AST for TanosiCore for debugging
+[96/106] Compiling GemmaRuntimeHarness FileVerifier.swift
+[97/106] Compiling GemmaRuntimeHarness GemmaModelCatalog.swift
+[98/106] Emitting module GemmaRuntimeHarness
+[99/108] Compiling GemmaRuntimeHarness GemmaModelManaging.swift
+[100/108] Compiling GemmaRuntimeHarness GemmaPhotoRuntime.swift
+[102/110] Compiling GemmaRuntimeTests Tests.swift
+[103/110] Emitting module GemmaRuntimeTests
+[104/106] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\GemmaRuntimeCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC62testAbsentModelUsesExplicitRecognizedTextWithoutStartingEngineyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC62testAbsentModelUsesExplicitRecognizedTextWithoutStartingEngineyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC45testBenchmarkUsesTwoTurnsInOneNewConversationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC45testBenchmarkUsesTwoTurnsInOneNewConversationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC53testBlankAndOversizedMemoInputsDoNotEnterNativeEngineyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC53testBlankAndOversizedMemoInputsDoNotEnterNativeEngineyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC43testBlankModelOutputCannotBeSavedAsAnalysisyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC43testBlankModelOutputCannotBeSavedAsAnalysisyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC39testBothLoadFailuresNeverMarkModelReadyyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC39testBothLoadFailuresNeverMarkModelReadyyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC57testCancelRetainsBusyUntilNativeGenerationActuallyReturnsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC57testCancelRetainsBusyUntilNativeGenerationActuallyReturnsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testCancellationDuringEngineInitCannotPublishReadyOrRetryCPUyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testCancellationDuringEngineInitCannotPublishReadyOrRetryCPUyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC64testCancelledBenchmarkRetainsEngineUntilReturnAndSkipsSecondTurnyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC64testCancelledBenchmarkRetainsEngineUntilReturnAndSkipsSecondTurnyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC66testCancelledMemoRetainsEngineUntilRealReturnAndThrowsCancellationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC66testCancelledMemoRetainsEngineUntilRealReturnAndThrowsCancellationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC69testEachImageUsesFreshConversationAndOriginalQuestionWithoutOCRPromptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC69testEachImageUsesFreshConversationAndOriginalQuestionWithoutOCRPromptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testFirstModelStillLoadingDoesNotRemoveOCRFallbackyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testFirstModelStillLoadingDoesNotRemoveOCRFallbackyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testGPUFailureRetriesCPUWithSeparateCPUImageAndAudioBackendsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testGPUFailureRetriesCPUWithSeparateCPUImageAndAudioBackendsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC38testImageUsesE4BBeforeAlreadyLoadedE2ByyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC38testImageUsesE4BBeforeAlreadyLoadedE2ByyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC54testInitReturnWithoutInitializedEngineCannotClaimReadyyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC54testInitReturnWithoutInitializedEngineCannotClaimReadyyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC53testInvalidImageAndQuestionNeverEnterNativeGenerationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC53testInvalidImageAndQuestionNeverEnterNativeGenerationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC37testLoadedE2BCanAnswerWhenE4BIsAbsentyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC37testLoadedE2BCanAnswerWhenE4BIsAbsentyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC53testLoadedGenerationFailureCannotFallBackToOCRSuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC53testLoadedGenerationFailureCannotFallBackToOCRSuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC63testMemoDisclosureGuardMatchesAndroidForNativeAndExcerptAnswersyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC63testMemoDisclosureGuardMatchesAndroidForNativeAndExcerptAnswersyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC054testMemoDuringActivePhotoUsesFallbackWithoutCancellingH0yyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC054testMemoDuringActivePhotoUsesFallbackWithoutCancellingH0yyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testMemoInvalidOutputsCannotReplaceOriginalExcerptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testMemoInvalidOutputsCannotReplaceOriginalExcerptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC54testMemoNativeErrorFallsBackInsteadOfBlockingAudioSaveyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC54testMemoNativeErrorFallsBackInsteadOfBlockingAudioSaveyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC32testMemoUsesE2BWhenOnlyItIsReadyyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC32testMemoUsesE2BWhenOnlyItIsReadyyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testMemoUsesE4BAndFreshTextOnlyConversationWithAndroidPromptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testMemoUsesE4BAndFreshTextOnlyConversationWithAndroidPromptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC44testMemoWithoutLoadedModelUsesAndroidExcerptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC44testMemoWithoutLoadedModelUsesAndroidExcerptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC46testOversizeOutputCannotEscapePhotoRecordLimityyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC46testOversizeOutputCannotEscapePhotoRecordLimityyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC57testRollingStateBusyPhotoSkipsWithoutCancellingForegroundyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC57testRollingStateBusyPhotoSkipsWithoutCancellingForegroundyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC61testRollingStateCancellationRetainsNativeOwnerUntilRetirementyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC61testRollingStateCancellationRetainsNativeOwnerUntilRetirementyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC64testRollingStateEmptyOrOversizedPromptCannotStartNativeInferenceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC64testRollingStateEmptyOrOversizedPromptCannotStartNativeInferenceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testRollingStateFailureOrInvalidNativeOutputReturnsNoSummaryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC60testRollingStateFailureOrInvalidNativeOutputReturnsNoSummaryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testRollingStateRequiresReadyE2BWithoutE4BFallbackyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testRollingStateRequiresReadyE2BWithoutE4BFallbackyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC033testRollingStateUpdaterUsesActualB32AndPreservesStoreWhenUnavailableyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC033testRollingStateUpdaterUsesActualB32AndPreservesStoreWhenUnavailableyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC56testRollingStateUsesE2BAndDisposableTextOnlyConversationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC56testRollingStateUsesE2BAndDisposableTextOnlyConversationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testUnexpectedToolCallCannotBeTreatedAsPhotoAnsweryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC50testUnexpectedToolCallCannotBeTreatedAsPhotoAnsweryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC54testUnloadReturnsSubsequentAnalysisToExplicitOCRBranchyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC54testUnloadReturnsSubsequentAnalysisToExplicitOCRBranchyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC37testVerifierFailureNeverCreatesEngineyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC37testVerifierFailureNeverCreatesEngineyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC48testWarmUpFailureCannotBeReportedAsTimingSuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC48testWarmUpFailureCannotBeReportedAsTimingSuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC56testWarmUpUsesSelectedModelAndDisposableTextConversationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC56testWarmUpUsesSelectedModelAndDisposableTextConversationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC56testWarmUpWithoutSelectedLoadedEngineCannotReturnSuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAAC56testWarmUpWithoutSelectedLoadedEngineCannotReturnSuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\GemmaRuntimeTests.swift.o: locally defined symbol imported: $s17GemmaRuntimeTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s39GemmaRuntimeCheckPackageDiscoveredTests05__alleF0Say6XCTest0H4CaseCm04testI5Class_SaySS_yAEKctG0gF0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM12EngineConfigV9modelPath7backend13visionBackend05audioI08cacheDirACSS_AA0I0OAJSgAKSSSgtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM6EngineC12engineConfigAcA0cE0V_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageVyACSScfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM18ConversationConfigV13systemMessage20automaticToolCallingAcA0F0VSg_SbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageV8toStringSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM12ConversationC11sendMessageyAA0E0VAFYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM12ConversationC11sendMessageyAA0E0VAFYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM12ConversationC6cancelyyKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s10TanosiCore15VoiceMemoPolicyO15fallbackSummaryyS2SFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s10TanosiCore12LocalLibraryC17maximumPhotoBytesSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\LocalLibrary.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s10TanosiCore27OnDevicePhotoQuestionPolicyO6answer8question14recognizedTextAA0E6AnswerVSS_SStFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoAnalysis.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s10TanosiCore11PhotoAnswerV4text19offersTodayCalendar6methodACSS_SbAC6MethodOtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoAnalysis.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7ContentON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageV8contentsACSayAA7ContentOG_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM6EngineCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s10TanosiCore22OnDevicePhotoAnalyzingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoAnalysis.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o: locally defined symbol imported: $s10TanosiCore20VoiceMemoSummarizingMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM9GemmaMockO5resetyyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0a5PhotoB0C9cacheRoot10verifyFileAC20FoundationEssentials3URLVSg_yAA0A13ModelArtifactV_AHtYbKctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15VoiceMemoPolicyO15fallbackSummaryyS2SFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\VoiceMemoStore.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM9GemmaMockO6accessyxxAA0cD5StateCXElFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A13ModelArtifactV5modelyAcA0aD4KindOFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM18ConversationConfigVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7ContentON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageV8toStringSSvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore11PhotoAnswerVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoAnalysis.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM9GemmaMockO16finishGenerationyyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM14GemmaMockStateC10generatingSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A12ModelFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A12ModelFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore11PhotoAnswerV6MethodON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoAnalysis.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore11PhotoAnswerV6MethodOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PhotoAnalysis.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM9GemmaMockO10finishInityyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM14GemmaMockStateC12initializingSbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A9ModelKindON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM12EngineConfigVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29RollingConversationStateStoreC4read5write10evaluation3nowAC20FoundationEssentials4DataVSgyScMYcc_yAKScMYccSbAH4DateVyScMYcctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RollingConversationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore31RollingConversationStateUpdaterC5store8generate5sleepAcA0cdE5StoreC_SSSgSSYaYbKcys6UInt64VYaYbKctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RollingConversationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore31RollingConversationStateUpdaterC9updateNow4user6answerSSSgSS_SStYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RollingConversationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore31RollingConversationStateUpdaterC9updateNow4user6answerSSSgSS_SStYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RollingConversationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore29RollingConversationStateStoreC4loadSSSgyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\RollingConversationState.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7ContentOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A9ModelKindOSHAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A12ModelFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0a5PhotoB0CMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaPhotoRuntime.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s19GemmaRuntimeHarness0A12ModelFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeHarness.build\\GemmaModelCatalog.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7MessageVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7ContentOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM18ConversationConfigVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM12EngineConfigVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\GemmaRuntimeTests.build\\Tests.swift.o: locally defined symbol imported: $s8LiteRTLM7BackendOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\gemma-runtime-check\\.build\\x86_64-unknown-windows-msvc\\debug\\LiteRTLM.build\\LiteRTLM.swift.o) [LNK4217]
+[105/106] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-runtime-check\.build\x86_64-unknown-windows-msvc\debug\GemmaRuntimeCheckPackageTests.xctest
+Build complete! (65.60s)
+Test Suite 'Selected tests' started at 2026-10-09 20:41:17.252
+Test Suite 'GemmaRuntimeTests' started at 2026-10-09 20:41:17.254
+Test Case 'GemmaRuntimeTests.testAbsentModelUsesExplicitRecognizedTextWithoutStartingEngine' started at 2026-10-09 20:41:17.254
+Test Case 'GemmaRuntimeTests.testAbsentModelUsesExplicitRecognizedTextWithoutStartingEngine' passed (0.004 seconds)
+Test Case 'GemmaRuntimeTests.testBenchmarkUsesTwoTurnsInOneNewConversation' started at 2026-10-09 20:41:17.258
+Test Case 'GemmaRuntimeTests.testBenchmarkUsesTwoTurnsInOneNewConversation' passed (0.002 seconds)
+Test Case 'GemmaRuntimeTests.testBlankAndOversizedMemoInputsDoNotEnterNativeEngine' started at 2026-10-09 20:41:17.260
+Test Case 'GemmaRuntimeTests.testBlankAndOversizedMemoInputsDoNotEnterNativeEngine' passed (0.023 seconds)
+Test Case 'GemmaRuntimeTests.testBlankModelOutputCannotBeSavedAsAnalysis' started at 2026-10-09 20:41:17.283
+Test Case 'GemmaRuntimeTests.testBlankModelOutputCannotBeSavedAsAnalysis' passed (0.002 seconds)
+Test Case 'GemmaRuntimeTests.testBothLoadFailuresNeverMarkModelReady' started at 2026-10-09 20:41:17.284
+Test Case 'GemmaRuntimeTests.testBothLoadFailuresNeverMarkModelReady' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testCancelRetainsBusyUntilNativeGenerationActuallyReturns' started at 2026-10-09 20:41:17.285
+Test Case 'GemmaRuntimeTests.testCancelRetainsBusyUntilNativeGenerationActuallyReturns' passed (0.225 seconds)
+Test Case 'GemmaRuntimeTests.testCancellationDuringEngineInitCannotPublishReadyOrRetryCPU' started at 2026-10-09 20:41:17.511
+Test Case 'GemmaRuntimeTests.testCancellationDuringEngineInitCannotPublishReadyOrRetryCPU' passed (0.02 seconds)
+Test Case 'GemmaRuntimeTests.testCancelledBenchmarkRetainsEngineUntilReturnAndSkipsSecondTurn' started at 2026-10-09 20:41:17.531
+Test Case 'GemmaRuntimeTests.testCancelledBenchmarkRetainsEngineUntilReturnAndSkipsSecondTurn' passed (0.016 seconds)
+Test Case 'GemmaRuntimeTests.testCancelledMemoRetainsEngineUntilRealReturnAndThrowsCancellation' started at 2026-10-09 20:41:17.547
+Test Case 'GemmaRuntimeTests.testCancelledMemoRetainsEngineUntilRealReturnAndThrowsCancellation' passed (0.016 seconds)
+Test Case 'GemmaRuntimeTests.testEachImageUsesFreshConversationAndOriginalQuestionWithoutOCRPrompt' started at 2026-10-09 20:41:17.563
+Test Case 'GemmaRuntimeTests.testEachImageUsesFreshConversationAndOriginalQuestionWithoutOCRPrompt' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testFirstModelStillLoadingDoesNotRemoveOCRFallback' started at 2026-10-09 20:41:17.564
+Test Case 'GemmaRuntimeTests.testFirstModelStillLoadingDoesNotRemoveOCRFallback' passed (0.014 seconds)
+Test Case 'GemmaRuntimeTests.testGPUFailureRetriesCPUWithSeparateCPUImageAndAudioBackends' started at 2026-10-09 20:41:17.578
+Test Case 'GemmaRuntimeTests.testGPUFailureRetriesCPUWithSeparateCPUImageAndAudioBackends' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testImageUsesE4BBeforeAlreadyLoadedE2B' started at 2026-10-09 20:41:17.579
+Test Case 'GemmaRuntimeTests.testImageUsesE4BBeforeAlreadyLoadedE2B' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testInitReturnWithoutInitializedEngineCannotClaimReady' started at 2026-10-09 20:41:17.580
+Test Case 'GemmaRuntimeTests.testInitReturnWithoutInitializedEngineCannotClaimReady' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testInvalidImageAndQuestionNeverEnterNativeGeneration' started at 2026-10-09 20:41:17.581
+Test Case 'GemmaRuntimeTests.testInvalidImageAndQuestionNeverEnterNativeGeneration' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testLoadedE2BCanAnswerWhenE4BIsAbsent' started at 2026-10-09 20:41:17.581
+Test Case 'GemmaRuntimeTests.testLoadedE2BCanAnswerWhenE4BIsAbsent' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testLoadedGenerationFailureCannotFallBackToOCRSuccess' started at 2026-10-09 20:41:17.582
+Test Case 'GemmaRuntimeTests.testLoadedGenerationFailureCannotFallBackToOCRSuccess' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testMemoDisclosureGuardMatchesAndroidForNativeAndExcerptAnswers' started at 2026-10-09 20:41:17.583
+Test Case 'GemmaRuntimeTests.testMemoDisclosureGuardMatchesAndroidForNativeAndExcerptAnswers' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testMemoDuringActivePhotoUsesFallbackWithoutCancellingPhoto' started at 2026-10-09 20:41:17.584
+Test Case 'GemmaRuntimeTests.testMemoDuringActivePhotoUsesFallbackWithoutCancellingPhoto' passed (0.01 seconds)
+Test Case 'GemmaRuntimeTests.testMemoInvalidOutputsCannotReplaceOriginalExcerpt' started at 2026-10-09 20:41:17.593
+Test Case 'GemmaRuntimeTests.testMemoInvalidOutputsCannotReplaceOriginalExcerpt' passed (0.003 seconds)
+Test Case 'GemmaRuntimeTests.testMemoNativeErrorFallsBackInsteadOfBlockingAudioSave' started at 2026-10-09 20:41:17.597
+Test Case 'GemmaRuntimeTests.testMemoNativeErrorFallsBackInsteadOfBlockingAudioSave' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testMemoUsesE2BWhenOnlyItIsReady' started at 2026-10-09 20:41:17.598
+Test Case 'GemmaRuntimeTests.testMemoUsesE2BWhenOnlyItIsReady' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testMemoUsesE4BAndFreshTextOnlyConversationWithAndroidPrompt' started at 2026-10-09 20:41:17.598
+Test Case 'GemmaRuntimeTests.testMemoUsesE4BAndFreshTextOnlyConversationWithAndroidPrompt' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testMemoWithoutLoadedModelUsesAndroidExcerpt' started at 2026-10-09 20:41:17.599
+Test Case 'GemmaRuntimeTests.testMemoWithoutLoadedModelUsesAndroidExcerpt' passed (0.0 seconds)
+Test Case 'GemmaRuntimeTests.testOversizeOutputCannotEscapePhotoRecordLimit' started at 2026-10-09 20:41:17.600
+Test Case 'GemmaRuntimeTests.testOversizeOutputCannotEscapePhotoRecordLimit' passed (0.003 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateBusyPhotoSkipsWithoutCancellingForeground' started at 2026-10-09 20:41:17.603
+Test Case 'GemmaRuntimeTests.testRollingStateBusyPhotoSkipsWithoutCancellingForeground' passed (0.006 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateCancellationRetainsNativeOwnerUntilRetirement' started at 2026-10-09 20:41:17.609
+Test Case 'GemmaRuntimeTests.testRollingStateCancellationRetainsNativeOwnerUntilRetirement' passed (0.016 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateEmptyOrOversizedPromptCannotStartNativeInference' started at 2026-10-09 20:41:17.624
+Test Case 'GemmaRuntimeTests.testRollingStateEmptyOrOversizedPromptCannotStartNativeInference' passed (0.002 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateFailureOrInvalidNativeOutputReturnsNoSummary' started at 2026-10-09 20:41:17.626
+Test Case 'GemmaRuntimeTests.testRollingStateFailureOrInvalidNativeOutputReturnsNoSummary' passed (0.004 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateRequiresReadyE2BWithoutE4BFallback' started at 2026-10-09 20:41:17.630
+Test Case 'GemmaRuntimeTests.testRollingStateRequiresReadyE2BWithoutE4BFallback' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateUpdaterUsesActualRuntimeAndPreservesStoreWhenUnavailable' started at 2026-10-09 20:41:17.631
+Test Case 'GemmaRuntimeTests.testRollingStateUpdaterUsesActualRuntimeAndPreservesStoreWhenUnavailable' passed (0.002 seconds)
+Test Case 'GemmaRuntimeTests.testRollingStateUsesE2BAndDisposableTextOnlyConversation' started at 2026-10-09 20:41:17.633
+Test Case 'GemmaRuntimeTests.testRollingStateUsesE2BAndDisposableTextOnlyConversation' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testUnexpectedToolCallCannotBeTreatedAsPhotoAnswer' started at 2026-10-09 20:41:17.634
+Test Case 'GemmaRuntimeTests.testUnexpectedToolCallCannotBeTreatedAsPhotoAnswer' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testUnloadReturnsSubsequentAnalysisToExplicitOCRBranch' started at 2026-10-09 20:41:17.634
+Test Case 'GemmaRuntimeTests.testUnloadReturnsSubsequentAnalysisToExplicitOCRBranch' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testVerifierFailureNeverCreatesEngine' started at 2026-10-09 20:41:17.635
+Test Case 'GemmaRuntimeTests.testVerifierFailureNeverCreatesEngine' passed (0.0 seconds)
+Test Case 'GemmaRuntimeTests.testWarmUpFailureCannotBeReportedAsTimingSuccess' started at 2026-10-09 20:41:17.636
+Test Case 'GemmaRuntimeTests.testWarmUpFailureCannotBeReportedAsTimingSuccess' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testWarmUpUsesSelectedModelAndDisposableTextConversation' started at 2026-10-09 20:41:17.636
+Test Case 'GemmaRuntimeTests.testWarmUpUsesSelectedModelAndDisposableTextConversation' passed (0.001 seconds)
+Test Case 'GemmaRuntimeTests.testWarmUpWithoutSelectedLoadedEngineCannotReturnSuccess' started at 2026-10-09 20:41:17.637
+Test Case 'GemmaRuntimeTests.testWarmUpWithoutSelectedLoadedEngineCannotReturnSuccess' passed (0.001 seconds)
+Test Suite 'GemmaRuntimeTests' passed at 2026-10-09 20:41:17.638
+	 Executed 38 tests, with 0 failures (0 unexpected) in 0.383 (0.383) seconds
+Test Suite 'Selected tests' passed at 2026-10-09 20:41:17.638
+	 Executed 38 tests, with 0 failures (0 unexpected) in 0.383 (0.383) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

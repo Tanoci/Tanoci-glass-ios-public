@@ -1,0 +1,118 @@
+{
+  "recordedAtUTC": "2026-10-07T12:09:49.032365+00:00",
+  "routingContextCoreTests": 47,
+  "coverageCoreTests": 26,
+  "coreFailures": 0,
+  "routingContextSourceImplemented": true,
+  "coverageReviewSourceImplemented": true,
+  "customerToolConnected": false,
+  "conversationHistoryConnected": false,
+  "playbackRepairConnected": false,
+  "licensedSourceMergeImplemented": true,
+  "coordinatorImplemented": true,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact new Core sources exercised on Windows: Android routing, market classification/public company subject, four confirmed local user turns, public follow-up context and requirements, general query cleaning and typed evidence coverage. This is not factual verification, provider execution, customer public_search composition, licensed evidence merge or native acceptance. Later source/notice merge and output budgeting are separately verified in search-evidence-reference.json; these 73 policy tests do not certify that later stage. Coordinator source and local workflow routing are now separately verified in search-coordinator-reference.json; this earlier record does not certify that later stage.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/MainSearchPolicy.swift",
+      "sha256": "968c9b51c6ca558a8dea6e4a9492ab01e0a79872e2ffd7f2ae2f7d4bf46caecd"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchContext.swift",
+      "sha256": "da7c93fc8dd29dea60e4dd40350fb0be221be84cccbdec6fab56829811af4558"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchRequirement.swift",
+      "sha256": "c1255d040dbf5c51fb309bf66220e662ca3c11b33f28be96dc5ea0cd1e377880"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSearchCoverage.swift",
+      "sha256": "597eaf0fd2d7208b351652082799236043ff123df39d9b91bf9aac3be64db738",
+      "previousCheckpointSHA256": [
+        "0c326231787a039c4248d6d700c825cbe71e7221d70ab20f06792678a7baa5b7"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchRoutingTests.swift",
+      "sha256": "194ca0145afd1e1df9ab7b29d26213eb631f97dcc255e396229f9b2c09d78140"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PublicSearchCoverageTests.swift",
+      "sha256": "3daee536df5fe09de9655a29fb97f939d61d3ab84c607002b4dec6024f1b24f6"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchPolicy.kt",
+      "sha256": "dc022c1396d9720c6f647970d4ddde993d07459e439a5ed52bdb15038e7a9612"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchContext.kt",
+      "sha256": "dcd15ff32582b6cda6e4e93033b11b3df9ce4fc01d01f181576418be25007867"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchTurnContext.kt",
+      "sha256": "eadd5c5b11fe034f0cfdd9adde4be42e3c16697506c65401b98d31b06599426e"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchRequirement.kt",
+      "sha256": "2fd30a6218cfacfb380565da8a61800b7efe5f0719f1c3ad18da93476499bb12"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainMarketNewsSearch.kt",
+      "sha256": "f40ffa36efa0b8880c782ecde544a16dbd616a2cf6311412eed45327a5fc4f0f"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchReview.kt",
+      "sha256": "0142aec675dffe7a06787477e96f18203721cd5e6756c88c009f63a0d30189c5"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/SearchQueryCleaner.kt",
+      "sha256": "0d1e4f277f653c03b701337e1edb5cb1f0277cbbd8e713dad8aae9870a65a7e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainSearchCoordinator.kt",
+      "sha256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchPolicyTest.kt",
+      "sha256": "26b87f0d96b2ce38d05b5b3d4a83d899b300956defbc8b97bcb38d38d039cdb2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchContextTest.kt",
+      "sha256": "0edf2dc72a8eeb147cebb7efdcf5ada6d52abafc5bef9a3e122e6216043954fd"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchTurnContextTest.kt",
+      "sha256": "f63d57c83318aadfc20cb05d799e7644501452ed8d2b53d42c9ab63ba7af7356"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainMarketNewsSearchTest.kt",
+      "sha256": "5971d24fb746a99e67829029782061276702e106e99ce73ef6d1b098daada8a2"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainFootballSearchReviewTest.kt",
+      "sha256": "43d63ef3908f6c534c14dc5a471cc28853ba6a0e2d5fa7c772637e521fee417d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/MainSearchTargetReviewTest.kt",
+      "sha256": "6a81c9c26beacf066d2f5a1d4d72986d7938545d0b3e7b7c421d365af3d1c731"
+    }
+  ],
+  "differences": [
+    "UTF-16 text bounds preserve full Unicode scalars instead of retaining a split surrogate.",
+    "Football review checks complete civil dates before seasons, rejects impossible dates, and injects clock/time zone for tests; YYYY-MM-DD is not interpreted as a YYYY/YY season."
+  ],
+  "remaining": [
+    "Connect confirmed user turn tracking and search repair to the actual Omni protocol and audio lifecycle.",
+    "Coordinator, regional/local search, market/specialist providers, licensed corpus admission/relevance/transport and reviewed page enrichment. Registry import, attribution-preserving merge and whole-output budget are separately implemented in search-evidence-reference.json.",
+    "Main public_search customer tool, weather public-search fallback, live broker entitlement and native Apple/provider execution."
+  ],
+  "licensedSourceMergeVerification": "search-evidence-reference.json",
+  "coordinatorVerification": "search-coordinator-reference.json",
+  "queryFormatterFollowupReference": "place-query-reference.json",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged."
+}

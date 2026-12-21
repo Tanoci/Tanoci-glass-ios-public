@@ -1,0 +1,63 @@
+{
+  "recordedAtUTC": "2026-10-07T19:00:31.463358+00:00",
+  "roles": {
+    "headlineMedium": {
+      "swiftMetric": "headingSize",
+      "size": 26
+    },
+    "titleLarge": {
+      "swiftMetric": "brandSize",
+      "size": 21
+    },
+    "bodyLarge": {
+      "swiftMetric": "bodySize",
+      "size": 16
+    },
+    "bodyMedium": {
+      "swiftMetric": "detailSize",
+      "size": 14
+    },
+    "labelLarge": {
+      "swiftMetric": "labelSize",
+      "size": 15
+    },
+    "labelMedium": {
+      "swiftMetric": "captionSize",
+      "size": 12
+    }
+  },
+  "textAndStatePreserved": true,
+  "dynamicTypePerRole": true,
+  "deviceFlowExtraGapRemoved": true,
+  "pageDotPadding": 4,
+  "nativeRuntimeVerified": false,
+  "UIRendered": false,
+  "pixelParityVerified": false,
+  "lineHeightParityVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/Onboarding/FirstUseGuideView.swift",
+      "sha256": "a588c0cf4720b29983d96fb3d1cc26be0ff8acfe32798773afd94d96de74640e",
+      "previousCheckpointSHA256": [
+        "3879767a792c45becb3e7a639b2e779253fa382f3361cee6838028069af71865"
+      ]
+    },
+    {
+      "path": "Verification/guide-typography-previous.diff",
+      "sha256": "c538785308edfcdeda13653eaa3b1f213fd0c78c130db6f9de127d79a8e28368"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\onboarding\\FirstUseGuide.kt",
+      "sha256": "c70778837b9d23202e216ab5f60b2a307b440b45d4cdcfed004341536b801d2f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Type.kt",
+      "sha256": "d326c07c2d70662c191232b36ff1973f5522dfe54c467a2465bf48a759fda307"
+    }
+  ],
+  "review": "First-use guide headline 28 to 26, brand 22 to 21, main body 14 to 16, large label 14 medium to 15 semibold, explicit detail/translation 14 and small labels 12. Button labels use Android large-label typography. Device flow uses no extra HStack gap and title-large chevrons; page dots use 4-point padding. Existing strings, gating, actions, colors, card geometry and icons unchanged. Four Swift frontend configurations pass; no runtime/render/line-height/pixel-match claim. Apple font metrics and Dynamic Type wrapping still require actual screenshot comparison.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite."
+}

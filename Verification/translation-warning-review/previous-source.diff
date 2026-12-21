@@ -1,0 +1,673 @@
+--- search-progress/App/Features/Translation/TranslationFeatureView.swift
+
++++ translation-warning/App/Features/Translation/TranslationFeatureView.swift
+
+@@ -4,9 +4,13 @@
+
+ @MainActor struct TranslationFeatureView: View {
+     @ObservedObject var workspace: FeatureWorkspace
+     @ObservedObject var translation: LiveTranslationModel
++    @State private var languageMenuOpen = false
+     var body: some View {
+         Group { if workspace.translationSessionOpen { conversation } else { setup } }
+             .onChange(of: workspace.preferences.speakTranslation) { _, value in translation.setAudible(value) }
++            .onChange(of: workspace.preferences.partnerLanguage) { _, _ in languageMenuOpen = false }
++            .onChange(of: workspace.translationSessionOpen) { _, _ in languageMenuOpen = false }
++            .onDisappear { languageMenuOpen = false }
+     }
+     private var setup: some View {
+         VStack(spacing: 0) {
+@@ -16,24 +20,32 @@
+
+                         .foregroundStyle(TanosiTheme.primary).background(TanosiTheme.primarySoft, in: Circle())
+                     Text("통역 준비").font(.system(size: 26, weight: .bold)).padding(.top, 18)
+                     FeatureCaption("상대방이 사용할 언어를 고르세요.").padding(.top, 8).padding(.bottom, 28)
+-                    VStack(alignment: .leading, spacing: 14) {
+-                        Text("상대방 언어").font(.system(size: 17, weight: .bold))
+-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+-                            ForEach(PartnerLanguage.allCases, id: \.self) { language in
+-                                FeatureChoice(title: language.label, selected: workspace.preferences.partnerLanguage == language) {
+-                                    workspace.preferences.partnerLanguage = language
+-                                }
+-                            }
++                    VStack(alignment: .leading, spacing: 0) {
++                        Text("상대방 언어").font(.system(size: 17, weight: .bold)).padding(.bottom, 14)
++                        Button { languageMenuOpen.toggle() } label: {
++                            HStack {
++                                Text(workspace.preferences.partnerLanguage.label)
++                                    .font(.system(size: 14, weight: .bold)).foregroundStyle(TanosiTheme.text)
++                                Spacer()
++                                Image(systemName: "chevron.down").foregroundStyle(TanosiTheme.primary)
++                            }.padding(.horizontal, 24).frame(maxWidth: .infinity, minHeight: 56)
++                                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(TanosiTheme.outline, lineWidth: 1))
++                                .contentShape(RoundedRectangle(cornerRadius: 14))
++                        }.buttonStyle(.plain)
++                            .accessibilityLabel("상대방 언어 선택")
++                            .accessibilityValue("현재 선택: \(workspace.preferences.partnerLanguage.label)")
++                            .anchorPreference(key: TranslationLanguageMenuAnchor.self, value: .bounds) { $0 }
++                            .padding(.bottom, 10)
++                        setupNotice("미얀마어는 현재 통역 엔진의 지원 언어에 없어 선택할 수 없습니다.").padding(.bottom, 8)
++                        if workspace.preferences.partnerLanguage == .taiwaneseMandarin {
++                            setupNotice("중국어 공통 음성 사용 · 대만 억양·번체 고정은 지원하지 않습니다.").padding(.bottom, 8)
+                         }
+-                        if workspace.preferences.partnerLanguage == .taiwaneseMandarin {
+-                            FeatureCaption("중국어 공통 음성 사용 · 대만 억양·번체 고정은 지원하지 않습니다.")
+-                        }
+-                        FeatureCaption("인터넷 연결 필요 · 음성은 Alibaba로 전송됩니다.")
++                        setupNotice("인터넷 연결 필요 · 음성은 Alibaba로 전송됩니다.").padding(.bottom, 20)
+                         Toggle(isOn: $workspace.preferences.speakTranslation) {
+                             Text("번역을 소리로 읽기").font(.system(size: 16, weight: .semibold))
+-                            FeatureCaption("내 말 → 폰 · 상대방 말 → 안경")
+-                        }.padding(.top, 6)
+-                    }.padding(20).background(TanosiTheme.surface, in: RoundedRectangle(cornerRadius: 24))
++                            setupNotice("내 말 → 폰 · 상대방 말 → 안경")
++                        }
++                    }.padding(20).background { TanosiRaisedSurface() }
+                 }.padding(.bottom, 16)
+             }
+             HStack {
+@@ -47,6 +59,55 @@
+
+                     .background(TanosiTheme.primary, in: RoundedRectangle(cornerRadius: 22)).foregroundStyle(TanosiTheme.onPrimary)
+             }.buttonStyle(.plain).padding(.top, 12)
+         }.padding(.horizontal, 24).padding(.vertical, 22)
++            .accessibilityHidden(languageMenuOpen)
++            .overlayPreferenceValue(TranslationLanguageMenuAnchor.self) { anchor in
++                if languageMenuOpen, let anchor {
++                    GeometryReader { geometry in
++                        let button = geometry[anchor]
++                        let width = min(320, max(0, geometry.size.width - 16))
++                        let height = min(320, max(0, geometry.size.height - 16))
++                        let x = min(max(8, button.minX), max(8, geometry.size.width - width - 8))
++                        let y = min(max(8, button.maxY), max(8, geometry.size.height - height - 8))
++                        ZStack(alignment: .topLeading) {
++                            Color.clear.contentShape(Rectangle()).onTapGesture { languageMenuOpen = false }
++                                .accessibilityHidden(true)
++                            languageMenu.frame(width: width, height: height)
++                                .background(TanosiTheme.surfaceVariant, in: RoundedRectangle(cornerRadius: 8))
++                                .shadow(color: TanosiTheme.shadowDark.opacity(0.7), radius: 8, y: 4)
++                                .offset(x: x, y: y)
++                        }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
++                    }.accessibilityAction(.escape) { languageMenuOpen = false }
++                }
++            }
++    }
++    private func setupNotice(_ text: String) -> some View {
++        Text(text).font(.system(size: 12)).foregroundStyle(TanosiTheme.muted)
++            .fixedSize(horizontal: false, vertical: true)
++    }
++    private var languageMenu: some View {
++        ScrollViewReader { reader in
++            ScrollView {
++                VStack(alignment: .leading, spacing: 0) {
++                    ForEach(PartnerLanguage.allCases, id: \.self) { language in
++                        let selected = workspace.preferences.partnerLanguage == language
++                        Button {
++                            languageMenuOpen = false
++                            workspace.preferences.partnerLanguage = language
++                        } label: {
++                            Text(language.label).font(.system(size: 14, weight: selected ? .bold : .regular))
++                                .foregroundStyle(selected ? TanosiTheme.primary : TanosiTheme.text)
++                                .padding(.horizontal, 12).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
++                                .contentShape(Rectangle())
++                        }.buttonStyle(.plain).id(language)
++                            .accessibilityAddTraits(selected ? .isSelected : [])
++                    }
++                    Button("미얀마어 · 현재 음성 통역 미지원") {}
++                        .font(.system(size: 14)).foregroundStyle(TanosiTheme.muted)
++                        .padding(.horizontal, 12).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
++                        .disabled(true)
++                }.padding(.vertical, 8)
++            }.onAppear { reader.scrollTo(workspace.preferences.partnerLanguage, anchor: .center) }
++        }
+     }
+     private var conversation: some View {
+         VStack(spacing: 0) {
+@@ -134,6 +195,11 @@
+
+     }
+ }
+ 
++private struct TranslationLanguageMenuAnchor: PreferenceKey {
++    static var defaultValue: Anchor<CGRect>? { nil }
++    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) { value = nextValue() ?? value }
++}
++
+ private struct TranslationDisplayLine: Identifiable, Equatable { let id: String; let text: String; let owner: Bool }
+ private struct TranslationTailPreference: PreferenceKey {
+     static var defaultValue: CGFloat = 0
+--- search-progress/App/Services/LiveTranslationModel.swift
+
++++ translation-warning/App/Services/LiveTranslationModel.swift
+
+@@ -99,11 +99,7 @@
+
+         }
+         next.onWarning = { [weak self] warning in
+             guard let self, generation == ticket else { return }
+-            switch warning {
+-            case .unresolvedSource: message = "말소리를 확인하는 중이에요."
+-            case .suppressedNonKorean: message = "한국어가 아닌 응답을 건너뛰었어요."
+-            case .wearerRestartFailed: message = "내 말 번역을 연결하지 못했어요. 상대방 통역은 계속됩니다."
+-            }
++            message = TranslationWarningPresentation.applying(warning, to: message)
+         }
+         next.begin(glassesOutputUID: uid, audible: audible)
+     }
+--- search-progress/Sources/TanosiCore/LiveTranslationSession.swift
+
++++ translation-warning/Sources/TanosiCore/LiveTranslationSession.swift
+
+@@ -77,7 +77,10 @@
+
+         router = TranslationRouter(initiallyWearerEnabled: initiallyWearerEnabled,
+             speaker: { try audio.makeSpeaker(route: $0) }, clock: clock, outputTailNanoseconds: outputTailNanoseconds)
+         router.onChange = { [weak self] in self?.onChange?() }
+-        router.onWarning = { [weak self] in self?.onWarning?($0) }
++        router.onWarning = { [weak self] warning in
++            guard let self, phase != .stopping, phase != .closed, failure == nil else { return }
++            onWarning?(warning)
++        }
+         router.onFailure = { [weak self] in self?.fail($0, origin: .output) }
+     }
+     /// Caller provides a resolved glasses A2DP identity, never a BLE UUID or an
+--- search-progress/Sources/TanosiCore/TranslationRouter.swift
+
++++ translation-warning/Sources/TanosiCore/TranslationRouter.swift
+
+@@ -1,6 +1,9 @@
+
+ import Foundation
+ 
+-public enum TranslationRoutingWarning: Equatable, Sendable { case unresolvedSource, suppressedNonKorean, wearerRestartFailed }
++public enum TranslationRoutingWarning: Equatable, Sendable {
++    case source(TranslationSourceWarningCode)
++    case suppressedNonKorean, wearerRestartFailed
++}
+ public struct RoutedTranslationTurn: Equatable, Sendable, Identifiable {
+     public let id: String
+     public let fromWearer: Bool
+@@ -28,6 +31,7 @@
+
+     private var partnerLanguage = TranslationLanguageGate(wearer: false)
+     private var koreanSpeech = TranslationKoreanSpeechGate(waitForFinalTranscript: false)
+     private var echo = TranslationPlaybackEchoGuard()
++    private var sourceWarnings = TranslationSourceWarnings()
+     private let speaker: @MainActor (TranslationOutputRoute) throws -> any TranslationPhysicalSpeaker
+     private let clock: @MainActor () -> Int64
+     private let outputTail: UInt64
+@@ -60,9 +64,12 @@
+
+     }
+     @discardableResult public func setWearerEnabled(_ value: Bool) -> Bool {
+         guard !closed, failure == nil, wearerEpoch.change(value) else { return false }
++        let token = wearerEpoch.token
+         output.cancelLane(.phone)
+         wearerAdmission.close(); wearerAdmission = TranslationSourceAdmission(wearer: true)
+         wearerLanguage = TranslationLanguageGate(wearer: true)
++        if let code = sourceWarnings.retired(wearer: true) { onWarning?(.source(code)) }
++        guard wearerEpoch.token == token, !closed, failure == nil else { return true }
+         consume(partnerAdmission.updatePolicy(requireFinalSource: !value), wearer: false)
+         onChange?(); return true
+     }
+@@ -98,6 +105,7 @@
+
+     public func seal() {
+         closed = true
+         wearerAdmission.close(); partnerAdmission.close(); koreanSpeech.close(); echo.clear()
++        sourceWarnings = .init()
+         output.cancelLane(.phone); output.cancelLane(.glasses)
+     }
+     public func close() async {
+@@ -108,12 +116,18 @@
+
+         wearerText.clear(); partnerText.clear(); order = []; onChange?()
+     }
+     private func consume(_ actions: [TranslationAdmissionAction], wearer: Bool) {
++        let token = wearer ? wearerEpoch.token : partnerToken
+         for action in actions {
+-            guard !closed, failure == nil else { return }
++            // Warning/UI callbacks may synchronously retire and reopen a lane.
++            // Remaining actions from the retired admission must not resolve it.
++            guard current(wearer: wearer, token: token) else { return }
+             switch action {
+             case .deliver(let event): deliver(event, wearer: wearer)
+             case .waiting: break
+-            case .unresolvedAudio: onWarning?(.unresolvedSource)
++            case .unresolvedAudio(let reason):
++                if let code = sourceWarnings.unresolved(wearer: wearer, code: reason) { onWarning?(.source(code)) }
++            case .resolvedAudio:
++                if let code = sourceWarnings.resolved(wearer: wearer) { onWarning?(.source(code)) }
+             }
+         }
+     }
+--- search-progress/Sources/TanosiCore/TranslationSourceAdmission.swift
+
++++ translation-warning/Sources/TanosiCore/TranslationSourceAdmission.swift
+
+@@ -42,7 +42,8 @@
+
+     case deliver(TranslationEvent)
+     /// Internal metadata only. The two-second wait is not a discard deadline.
+     case waiting(responseID: String)
+-    case unresolvedAudio
++    case unresolvedAudio(TranslationSourceWarningCode)
++    case resolvedAudio
+ }
+ 
+ private struct AdmissionIndex<Value: Sendable>: Sendable {
+@@ -117,13 +118,13 @@
+
+         }
+         if case .responseDone(_, let status) = event {
+             if status != .completed || (active[response]?.firstAudio == nil && active[response]?.allowed != true) {
+-                actions += reject(response, warn: false); actions += refresh(); return actions
++                actions += reject(response, warning: nil); actions += refresh(); return actions
+             }
+         }
+         if active[response] == nil {
+             guard active.count < 8 else {
+-                actions += reject(response, warn: false)
+-                if case .audio(_, _, let pcm) = event, !pcm.isEmpty { actions.append(.unresolvedAudio) }
++                actions += reject(response, warning: nil)
++                if case .audio(_, _, let pcm) = event, !pcm.isEmpty { actions.append(.unresolvedAudio(.audioCapacity)) }
+                 return actions
+             }
+             active[response] = Pending(started: now)
+@@ -137,7 +138,7 @@
+
+         }
+         active[response] = pending
+         guard bytes <= 1_440_000 - bufferedBytes, pending.events.count < 1_024, units <= 64_000 - pending.textUnits else {
+-            actions += reject(response, warn: true); actions += refresh(); return actions
++            actions += reject(response, warning: .audioCapacity); actions += refresh(); return actions
+         }
+         pending.events.append(event); pending.bytes += bytes; pending.textUnits += units; bufferedBytes += bytes
+         active[response] = pending
+@@ -152,11 +153,11 @@
+
+             guard !value.audioReleased else { continue }
+             if let first = value.firstAudio {
+                 let waited = now >= first ? now - first : 0
+-                if waited >= 12_000 { actions += reject(id, warn: true) }
++                if waited >= 12_000 { actions += reject(id, warning: .identityUnresolved) }
+                 else if waited >= 2_000, !value.waitReported {
+                     active[id]?.waitReported = true; actions.append(.waiting(responseID: id))
+                 }
+-            } else if now >= value.started, now - value.started >= 30_000 { actions += reject(id, warn: false) }
++            } else if now >= value.started, now - value.started >= 30_000 { actions += reject(id, warning: nil) }
+         }
+         actions += refresh(); return actions
+     }
+@@ -166,7 +167,7 @@
+
+     }
+     public mutating func finishPending() -> [TranslationAdmissionAction] {
+         guard !closed else { return [] }; var actions: [TranslationAdmissionAction] = []
+-        for (id, value) in active.sorted(by: { $0.key < $1.key }) where !value.allowed && verdict(id) != .accepted { actions += reject(id, warn: false) }
++        for (id, value) in active.sorted(by: { $0.key < $1.key }) where !value.allowed && verdict(id) != .accepted { actions += reject(id, warning: nil) }
+         actions += refresh(); return actions
+     }
+     public mutating func close() {
+@@ -179,36 +180,40 @@
+
+     private func verdict(_ id: String) -> TranslationSourceVerdict? { source(id).flatMap { sourceVerdicts[$0] } }
+     private func isFinal(_ id: String) -> Bool { source(id).flatMap { finalSources[$0] } == true }
+     private func finalUncertain(_ id: String) -> Bool { isFinal(id) && verdict(id) == .pending }
+-    private mutating func reject(_ id: String, warn: Bool) -> [TranslationAdmissionAction] {
++    private mutating func reject(_ id: String, warning: TranslationSourceWarningCode?) -> [TranslationAdmissionAction] {
+         let pending = active.removeValue(forKey: id); bufferedBytes -= pending?.bytes ?? 0
+         let wasReleased = pending?.audioReleased == true || terminal[id] == true
+         terminal.set(id, false)
+         var actions: [TranslationAdmissionAction] = wasReleased ? [.deliver(.responseDone(responseID: id, status: .cancelled))] : []
+-        if warn, pending?.firstAudio != nil { actions.append(.unresolvedAudio) }
++        if let warning, pending?.firstAudio != nil { actions.append(.unresolvedAudio(warning)) }
+         return actions
+     }
+     private mutating func refresh() -> [TranslationAdmissionAction] {
+         var actions: [TranslationAdmissionAction] = []
+         for (id, allowed) in terminal.entries where allowed {
+-            if verdict(id) == .rejected || finalUncertain(id) || (requireFinalSource && !isFinal(id)) { actions += reject(id, warn: false) }
++            if verdict(id) == .rejected || finalUncertain(id) || (requireFinalSource && !isFinal(id)) { actions += reject(id, warning: nil) }
+         }
+         var earlierPending = false
+         let ordered = active.sorted { $0.value.audioOrder == $1.value.audioOrder ? $0.key < $1.key : $0.value.audioOrder < $1.value.audioOrder }
+         for (id, _) in ordered {
+             guard var p = active[id] else { continue }
+-            if verdict(id) == .rejected { actions += reject(id, warn: false) }
+-            else if finalUncertain(id) { actions += reject(id, warn: wearer) }
+-            else if requireFinalSource && !isFinal(id) && p.audioReleased { actions += reject(id, warn: false) }
++            if verdict(id) == .rejected { actions += reject(id, warning: nil) }
++            else if finalUncertain(id) { actions += reject(id, warning: wearer ? .languageUncertain : nil) }
++            else if requireFinalSource && !isFinal(id) && p.audioReleased { actions += reject(id, warning: nil) }
+             else if requireFinalSource && !isFinal(id) { if p.firstAudio != nil { earlierPending = true } }
+             else if (verdict(id) == .accepted || p.allowed) && (!earlierPending || p.firstAudio == nil || p.audioReleased) {
+                 p.allowed = true; let events = p.events
++                let releasesAudio = !p.audioReleased && events.contains {
++                    if case .audio(_, _, let pcm) = $0 { return !pcm.isEmpty }; return false
++                }
+                 bufferedBytes -= p.bytes; p.bytes = 0; p.textUnits = 0; p.events = []
+                 for event in events {
+-                    if case .audio = event { p.audioReleased = true }
++                    if case .audio(_, _, let pcm) = event, !pcm.isEmpty { p.audioReleased = true }
+                     actions.append(.deliver(event))
+                 }
+                 if events.contains(where: { if case .responseDone = $0 { return true }; return false }) { active.removeValue(forKey: id); terminal.set(id, true) }
+                 else { active[id] = p }
++                if releasesAudio { actions.append(.resolvedAudio) }
+             } else if p.firstAudio != nil && !p.audioReleased { earlierPending = true }
+         }
+         return actions
+--- search-progress/Sources/TanosiCore/TranslationSourceWarnings.swift
+
++++ translation-warning/Sources/TanosiCore/TranslationSourceWarnings.swift
+
+@@ -0,0 +1,58 @@
+
++import Foundation
++
++/// Content-free Android NativeSourceWarningCode values. Recovery means PCM
++/// crossed source admission; it does not claim physical playback completion.
++public enum TranslationSourceWarningCode: String, Equatable, Sendable {
++    case identityUnresolved = "source_identity_unresolved"
++    case languageUncertain = "source_language_uncertain"
++    case audioCapacity = "source_audio_capacity"
++    case identityRecovered = "source_identity_recovered"
++    case identityRetired = "source_identity_retired"
++
++    public var message: String? {
++        switch self {
++        case .identityUnresolved: return "통역 응답의 확인 정보가 도착하지 않아 일부 음성을 재생하지 못했어요."
++        case .languageUncertain: return "통역할 언어를 안전하게 확인하지 못해 일부 음성을 재생하지 않았어요."
++        case .audioCapacity: return "통역 음성 확인 대기 한도를 넘어 일부 음성을 재생하지 않았어요."
++        case .identityRecovered, .identityRetired: return nil
++        }
++    }
++}
++
++/// Owned synchronously by the MainActor router. A lane recovering or retiring
++/// cannot clear the other lane's warning. Replacement preserves insertion order.
++public struct TranslationSourceWarnings: Sendable {
++    private var lanes: [(wearer: Bool, code: TranslationSourceWarningCode)] = []
++    public init() {}
++    public mutating func unresolved(wearer: Bool, code: TranslationSourceWarningCode) -> TranslationSourceWarningCode? {
++        guard code.message != nil else { return nil }
++        if let index = lanes.firstIndex(where: { $0.wearer == wearer }) { lanes[index].code = code }
++        else { lanes.append((wearer, code)) }
++        return code
++    }
++    public mutating func resolved(wearer: Bool) -> TranslationSourceWarningCode? {
++        remove(wearer: wearer, terminal: .identityRecovered)
++    }
++    public mutating func retired(wearer: Bool) -> TranslationSourceWarningCode? {
++        remove(wearer: wearer, terminal: .identityRetired)
++    }
++    private mutating func remove(wearer: Bool, terminal: TranslationSourceWarningCode) -> TranslationSourceWarningCode? {
++        guard let index = lanes.firstIndex(where: { $0.wearer == wearer }) else { return nil }
++        lanes.remove(at: index)
++        return lanes.first?.code ?? terminal
++    }
++}
++
++public enum TranslationWarningPresentation {
++    /// Recovery must preserve a newer connection, playback or restart warning.
++    public static func applying(_ warning: TranslationRoutingWarning, to message: String?) -> String? {
++        switch warning {
++        case .source(let code):
++            if let text = code.message { return text }
++            let sourceMessages = [TranslationSourceWarningCode.identityUnresolved, .languageUncertain, .audioCapacity].compactMap(\.message)
++            return message.map { sourceMessages.contains($0) } == true ? nil : message
++        case .suppressedNonKorean: return "한국어가 아닌 음성이 감지돼 해당 통역 재생을 중단했어요."
++        case .wearerRestartFailed: return "내 말 번역을 연결하지 못했어요. 상대방 통역은 계속됩니다. 다시 켜 주세요."
++        }
++    }
++}
+--- search-progress/Tests/TanosiCoreTests/LiveTranslationSessionTests.swift
+
++++ translation-warning/Tests/TanosiCoreTests/LiveTranslationSessionTests.swift
+
+@@ -450,4 +450,115 @@
+
+         XCTAssertEqual(r.session.phase, .closed); XCTAssertNil(r.session.failure)
+         XCTAssertTrue(r.sockets.allSatisfy(\.cancelled)); XCTAssertEqual(r.audio.stops, 1)
+     }
++    func testSourceWarningRecoversOnlyWhenSameLaneAdmitsPCM() async throws {
++        let r = try Rig(); try await r.start()
++        r.wearer.emit(.audio(responseID: "lost", itemID: "oLost", pcm24k: Data([1, 0])))
++        r.now = 12_000; r.session.router.advance()
++        XCTAssertEqual(r.warnings, [.source(.identityUnresolved)])
++        r.turn(false)
++        XCTAssertEqual(r.warnings, [.source(.identityUnresolved)])
++        r.wearer.emit(.source(itemID: "sGood", text: "안녕하세요", final: true, language: "ko", speakerID: nil))
++        XCTAssertEqual(r.warnings.count, 1)
++        r.turn(true, id: "good")
++        XCTAssertEqual(r.warnings, [.source(.identityUnresolved), .source(.identityRecovered)])
++        XCTAssertEqual(r.session.phase, .active)
++        await r.session.stop(drain: false)
++    }
++    func testTwoLaneWarningsKeepRemainingReasonAfterOneRecovers() async throws {
++        let r = try Rig(); try await r.start()
++        r.wearer.emit(.audio(responseID: "lost", itemID: "oLost", pcm24k: Data([1, 0])))
++        r.now = 12_000; r.session.router.advance()
++        r.partner.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        XCTAssertEqual(r.warnings, [.source(.identityUnresolved), .source(.audioCapacity)])
++        r.turn(true, id: "wearerGood")
++        XCTAssertEqual(r.warnings.last, .source(.audioCapacity))
++        r.turn(false, id: "partnerGood")
++        XCTAssertEqual(r.warnings.last, .source(.identityRecovered))
++        await r.session.stop(drain: false)
++    }
++    func testWearerOffRetiresItsWarningWithoutClearingPartnerWarning() async throws {
++        let r = try Rig(); try await r.start()
++        for socket in [r.partner, r.wearer] {
++            socket.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        }
++        r.session.setWearerEnabled(false)
++        XCTAssertEqual(r.warnings, [.source(.audioCapacity), .source(.audioCapacity), .source(.audioCapacity)])
++        r.turn(false, id: "newPartner")
++        XCTAssertEqual(r.warnings.last, .source(.identityRecovered))
++        XCTAssertEqual(r.audio.starts, 1); XCTAssertEqual(r.glasses.starts, 1)
++        await r.session.stop(drain: false)
++    }
++    func testWearerOffReportsRetiredAndOldSocketCannotClearFreshWarning() async throws {
++        let r = try Rig(); try await r.start(); let old = r.wearer
++        old.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        r.session.setWearerEnabled(false)
++        XCTAssertEqual(r.warnings.last, .source(.identityRetired))
++        r.session.setWearerEnabled(true)
++        await eventually { !r.session.wearerConnecting && r.sockets.count == 3 }
++        r.wearer.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        let count = r.warnings.count
++        old.emit(.source(itemID: "s", text: "안녕하세요", final: true, language: "ko", speakerID: nil))
++        old.emit(.sourceLinked(sourceID: "s", outputID: "o"))
++        old.emit(.audio(responseID: "r", itemID: "o", pcm24k: Data([1, 0])))
++        XCTAssertEqual(r.warnings.count, count); XCTAssertEqual(r.warnings.last, .source(.audioCapacity))
++        r.turn(true, id: "fresh")
++        XCTAssertEqual(r.warnings.last, .source(.identityRecovered))
++        await r.session.stop(drain: false)
++    }
++    func testReentrantLaneSwitchDuringSourceDeliveryDiscardsOldRecovery() async throws {
++        let r = try Rig(); try await r.start()
++        let router = r.session.router; let old = router.wearerEpoch.token
++        router.receive(wearer: true, token: old, event: .sourceLinked(sourceID: "s", outputID: "o"))
++        router.receive(wearer: true, token: old, event: .audio(responseID: "r", itemID: "o", pcm24k: Data([1, 0])))
++        var switched = false
++        r.session.onChange = {
++            guard !switched else { return }; switched = true
++            _ = router.setWearerEnabled(false); _ = router.setWearerEnabled(true)
++            router.receive(wearer: true, token: router.wearerEpoch.token,
++                event: .audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        }
++        router.receive(wearer: true, token: old, event: .source(itemID: "s", text: "안녕하세요", final: true, language: "ko", speakerID: nil))
++        XCTAssertTrue(switched); XCTAssertEqual(r.warnings, [.source(.audioCapacity)])
++        XCTAssertTrue(r.audio.speakers.isEmpty)
++        r.session.onChange = nil; await r.session.stop(drain: false)
++    }
++    func testStoppedSessionDropsLateWarningsAndRecovery() async throws {
++        let r = try Rig(); try await r.start()
++        r.partner.emit(.audio(responseID: "lost", itemID: "oLost", pcm24k: Data([1, 0])))
++        await r.session.stop(drain: false)
++        r.now = 12_000; r.session.router.advance()
++        r.turn(false, id: "late")
++        r.wearer.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        XCTAssertTrue(r.warnings.isEmpty)
++    }
++    func testGracefulDrainDoesNotPublishNewSourceWarningsOrRecovery() async throws {
++        let r = try Rig(); try await r.start()
++        r.partner.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        XCTAssertEqual(r.warnings, [.source(.audioCapacity)])
++        let barrier = Barrier(); r.partner.finishBarrier = barrier
++        let stopping = Task { await r.session.stop(drain: true) }
++        await eventually { r.partner.finishes == 1 }
++        r.turn(false, id: "drained")
++        r.partner.emit(.audio(responseID: "tooLarge", itemID: "oTooLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        XCTAssertEqual(r.warnings, [.source(.audioCapacity)])
++        barrier.release(); await stopping.value
++        XCTAssertEqual(r.session.phase, .closed); XCTAssertNil(r.session.failure)
++    }
++    func testReentrantRetirementReenableKeepsNewestPartnerAdmissionPolicy() async throws {
++        let r = try Rig(); try await r.start(); let router = r.session.router
++        r.wearer.emit(.audio(responseID: "large", itemID: "oLarge", pcm24k: Data(repeating: 0, count: 1_440_002)))
++        r.session.onWarning = { warning in
++            r.warnings.append(warning)
++            if warning == .source(.identityRetired) { _ = router.setWearerEnabled(true) }
++        }
++        _ = router.setWearerEnabled(false)
++        XCTAssertTrue(router.wearerEpoch.enabled)
++        r.partner.emit(.source(itemID: "s", text: "你好", final: false, language: nil, speakerID: nil))
++        r.partner.emit(.sourceLinked(sourceID: "s", outputID: "o"))
++        r.partner.emit(.audio(responseID: "r", itemID: "o", pcm24k: Data([2, 0])))
++        r.partner.emit(.translated(responseID: "r", itemID: "o", text: "안녕하세요", final: true, audioTranscript: true, speakerID: nil))
++        r.partner.emit(.responseDone(responseID: "r", status: .completed))
++        await eventually { r.audio.speakers.contains { $0.0 == .glasses && $0.1.frames.count == 1 } }
++        r.session.onWarning = nil; await r.session.stop(drain: false)
++    }
+ }
+--- search-progress/Tests/TanosiCoreTests/TranslationSourceAdmissionTests.swift
+
++++ translation-warning/Tests/TanosiCoreTests/TranslationSourceAdmissionTests.swift
+
+@@ -17,7 +17,7 @@
+
+         mutating func done(_ response: String = "r", status: TranslationResponseStatus = .completed) { send(.responseDone(responseID: response, status: status)) }
+         mutating func text(_ value: String, response: String = "r") { send(.translated(responseID: response, itemID: "o-" + response, text: value, final: true, audioTranscript: true, speakerID: nil)) }
+         var audioIDs: [String] { actions.compactMap { if case .deliver(.audio(let id, _, _)) = $0 { return id }; return nil } }
+-        var warnings: Int { actions.filter { $0 == .unresolvedAudio }.count }
++        var warnings: Int { actions.filter { if case .unresolvedAudio = $0 { return true }; return false }.count }
+         var waits: Int { actions.filter { if case .waiting = $0 { return true }; return false }.count }
+         var completions: [TranslationEvent] { actions.compactMap { if case .deliver(let event) = $0, case .responseDone = event { return event }; return nil } }
+         var captions: [String] { actions.compactMap { if case .deliver(.translated(_, _, let text, _, _, _)) = $0 { return text }; return nil } }
+--- search-progress/Tests/TanosiCoreTests/TranslationSourceWarningsTests.swift
+
++++ translation-warning/Tests/TanosiCoreTests/TranslationSourceWarningsTests.swift
+
+@@ -0,0 +1,108 @@
+
++import XCTest
++@testable import TanosiCore
++
++final class TranslationSourceWarningsTests: XCTestCase {
++    func testOtherLaneSuccessCannotClearWarning() {
++        var state = TranslationSourceWarnings()
++        XCTAssertEqual(state.unresolved(wearer: true, code: .identityUnresolved), .identityUnresolved)
++        XCTAssertNil(state.resolved(wearer: false))
++        XCTAssertEqual(state.resolved(wearer: true), .identityRecovered)
++        XCTAssertNil(state.resolved(wearer: true))
++    }
++    func testBothLanesRecoverWithRemainingExactReason() {
++        var state = TranslationSourceWarnings()
++        _ = state.unresolved(wearer: false, code: .audioCapacity)
++        _ = state.unresolved(wearer: true, code: .languageUncertain)
++        XCTAssertEqual(state.resolved(wearer: false), .languageUncertain)
++        XCTAssertEqual(state.resolved(wearer: true), .identityRecovered)
++    }
++    func testRetirementIsDistinctAndCannotClearOtherLane() {
++        var state = TranslationSourceWarnings()
++        _ = state.unresolved(wearer: false, code: .identityUnresolved)
++        _ = state.unresolved(wearer: true, code: .audioCapacity)
++        XCTAssertEqual(state.retired(wearer: true), .identityUnresolved)
++        XCTAssertNil(state.retired(wearer: true))
++        XCTAssertEqual(state.retired(wearer: false), .identityRetired)
++    }
++    func testReplacementReasonAndFreshWarningAfterRecovery() {
++        var state = TranslationSourceWarnings()
++        _ = state.unresolved(wearer: true, code: .identityUnresolved)
++        _ = state.unresolved(wearer: false, code: .languageUncertain)
++        _ = state.unresolved(wearer: true, code: .audioCapacity)
++        XCTAssertEqual(state.resolved(wearer: false), .audioCapacity)
++        XCTAssertEqual(state.retired(wearer: true), .identityRetired)
++        XCTAssertEqual(state.unresolved(wearer: true, code: .languageUncertain), .languageUncertain)
++        XCTAssertEqual(state.resolved(wearer: true), .identityRecovered)
++    }
++    func testTerminalCodesCannotCreateUnresolvedWarnings() {
++        var state = TranslationSourceWarnings()
++        XCTAssertNil(state.unresolved(wearer: true, code: .identityRecovered))
++        XCTAssertNil(state.unresolved(wearer: false, code: .identityRetired))
++        XCTAssertNil(state.resolved(wearer: true)); XCTAssertNil(state.retired(wearer: false))
++    }
++    func testPresentationClearsOnlyAdmissionMessages() {
++        for cause in [TranslationSourceWarningCode.identityUnresolved, .languageUncertain, .audioCapacity] {
++            let text = TranslationWarningPresentation.applying(.source(cause), to: "old")
++            XCTAssertEqual(text, cause.message)
++            for terminal in [TranslationSourceWarningCode.identityRecovered, .identityRetired] {
++                XCTAssertNil(TranslationWarningPresentation.applying(.source(terminal), to: text))
++            }
++        }
++    }
++    func testPresentationRecoveryPreservesLaterRestartPlaybackAndFailure() {
++        for warning in [TranslationRoutingWarning.wearerRestartFailed, .suppressedNonKorean] {
++            let text = TranslationWarningPresentation.applying(warning, to: nil)
++            XCTAssertNotNil(text)
++            XCTAssertEqual(TranslationWarningPresentation.applying(.source(.identityRecovered), to: text), text)
++            XCTAssertEqual(TranslationWarningPresentation.applying(.source(.identityRetired), to: text), text)
++        }
++        XCTAssertEqual(TranslationWarningPresentation.applying(.source(.identityRecovered), to: "연결 실패"), "연결 실패")
++        XCTAssertNil(TranslationWarningPresentation.applying(.source(.identityRecovered), to: nil))
++    }
++    func testAdmissionTimeoutAndCapacityCarryDifferentReasons() {
++        var admission = TranslationSourceAdmission(wearer: true)
++        _ = admission.route(.audio(responseID: "late", itemID: "o", pcm24k: Data([0, 0])), nowMilliseconds: 0)
++        XCTAssertTrue(admission.advance(nowMilliseconds: 12_000).contains(.unresolvedAudio(.identityUnresolved)))
++        XCTAssertTrue(admission.route(.audio(responseID: "large", itemID: "o2", pcm24k: Data(repeating: 0, count: 1_440_002)), nowMilliseconds: 12_001).contains(.unresolvedAudio(.audioCapacity)))
++    }
++    func testAdmissionUncertainFinalCarriesLanguageReason() {
++        var admission = TranslationSourceAdmission(wearer: true)
++        _ = admission.route(.sourceLinked(sourceID: "s", outputID: "o"), nowMilliseconds: 0)
++        _ = admission.route(.audio(responseID: "r", itemID: "o", pcm24k: Data([0, 0])), nowMilliseconds: 0)
++        let actions = admission.route(.source(itemID: "s", text: "1234", final: true, language: nil, speakerID: nil), nowMilliseconds: 1)
++        XCTAssertTrue(actions.contains(.unresolvedAudio(.languageUncertain)))
++        XCTAssertFalse(actions.contains(.resolvedAudio))
++    }
++    func testEmptyPCMAndTranscriptCannotSignalRecoveryAndDoNotDisableTimeout() {
++        var admission = TranslationSourceAdmission(wearer: true)
++        _ = admission.route(.sourceLinked(sourceID: "s", outputID: "o"), nowMilliseconds: 0)
++        let source = admission.route(.source(itemID: "s", text: "안녕하세요", final: true, language: "ko", speakerID: nil), nowMilliseconds: 0)
++        XCTAssertFalse(source.contains(.resolvedAudio))
++        let empty = admission.route(.audio(responseID: "r", itemID: "o", pcm24k: Data()), nowMilliseconds: 1)
++        XCTAssertFalse(empty.contains(.resolvedAudio))
++        XCTAssertEqual(admission.pendingCount, 1)
++        _ = admission.advance(nowMilliseconds: 30_001)
++        XCTAssertEqual(admission.pendingCount, 0)
++    }
++    func testRecoveryOnlyAtFirstNonemptyPCMForAnAdmittedResponse() {
++        var admission = TranslationSourceAdmission(wearer: true)
++        _ = admission.route(.sourceLinked(sourceID: "s", outputID: "o"), nowMilliseconds: 0)
++        _ = admission.route(.source(itemID: "s", text: "안녕하세요", final: true, language: "ko", speakerID: nil), nowMilliseconds: 0)
++        _ = admission.route(.audio(responseID: "r", itemID: "o", pcm24k: Data()), nowMilliseconds: 1)
++        let audio = TranslationEvent.audio(responseID: "r", itemID: "o", pcm24k: Data([1, 0]))
++        let first = admission.route(audio, nowMilliseconds: 2)
++        XCTAssertEqual(first, [.deliver(audio), .resolvedAudio])
++        XCTAssertEqual(admission.route(audio, nowMilliseconds: 3), [.deliver(audio)])
++    }
++    func testPendingLimitAndMetadataExpiryOnlyWarnForActualAudio() {
++        var admission = TranslationSourceAdmission(wearer: false)
++        for n in 0..<8 {
++            _ = admission.route(.translated(responseID: "r\(n)", itemID: "o\(n)", text: "caption", final: true, audioTranscript: true, speakerID: nil), nowMilliseconds: 0)
++        }
++        let limit = admission.route(.audio(responseID: "ninth", itemID: "o9", pcm24k: Data([0, 0])), nowMilliseconds: 1)
++        XCTAssertEqual(limit, [.unresolvedAudio(.audioCapacity)])
++        let expiry = admission.advance(nowMilliseconds: 30_000)
++        XCTAssertFalse(expiry.contains { if case .unresolvedAudio = $0 { return true }; return false })
++        XCTAssertFalse(expiry.contains(.resolvedAudio))
++    }
++}

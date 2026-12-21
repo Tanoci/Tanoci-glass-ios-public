@@ -1,0 +1,82 @@
+{
+  "recordedAtUTC": "2026-10-07T13:34:41.262669+00:00",
+  "coreTests": 20,
+  "coreFailures": 0,
+  "kakaoHTTPFixtureTests": 19,
+  "regionAddressMatchingImplemented": true,
+  "reviewBranchMatchingImplemented": true,
+  "restaurantCandidateParserImplemented": true,
+  "restaurantClientImplemented": true,
+  "nearestBeforeRankingImplemented": true,
+  "sharedRepresentationOrderImplemented": true,
+  "naverProviderParserImplemented": false,
+  "menuExtractionImplemented": true,
+  "personalizedRankerImplemented": true,
+  "conversationScopeCompositionImplemented": false,
+  "customerToolConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveKakaoVerified": false,
+  "scope": "Literal Korean regional/address and review-title/branch matching; bounded Kakao restaurant pool and exact client request; stable nearest-before-ranking, same-ID primary review preference, same-name branch isolation, source and representation consistency. 20 new Core tests and an added exact broker restaurant round trip (13 Kakao HTTP fixtures total). Injected ranker tests only exercise ordering/admission; actual Android SilentConstraint preference scoring, menu extraction, Naver response/provider, conversation plan and customer UI are not implemented by this stage. Follow-up: literal menu extraction and admission recomputation are now separately implemented/verified in place-menu-evidence-reference.json; the original 20 tests remain candidate/regional coverage. Follow-up: actual observed-food scoring and typed bundle ranking now implemented/tested in personalized-place-ranking-reference.json; original-query gates and customer/personal-graph composition remain pending.",
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/PlaceRegionEvidence.swift",
+      "sha256": "f3434826c225b9d4511888807e79985cf56b94925564d08aef035c08e9155d6c"
+    },
+    {
+      "path": "Sources/TanosiCore/RestaurantCandidates.swift",
+      "sha256": "6adb65413a9b4fda96080eed08dfafa8d009248090565d8ee85fbc078cade7b3"
+    },
+    {
+      "path": "Sources/TanosiCore/KakaoLocalEvidence.swift",
+      "sha256": "37bd6c979c4ae92a08501701f705397882fa8cf8027b841e10888c0e9a655530"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/RestaurantCandidatesTests.swift",
+      "sha256": "1aa44da588557c53e251715693dd8ecda3dcf75243928bbd49efa8e952ee9381"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/KoreanPublicRegionPolicy.kt",
+      "sha256": "db96a165b4f64aeb55ba47433f03e4957dc8bdc56647f94f7be3ab26037274de"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/NaverPlaceEvidencePolicy.kt",
+      "sha256": "32d51f26d39deef196ae49c60375b9598e90621c08042089d3ea8a0448d91869"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/RestaurantCandidatePoolPolicy.kt",
+      "sha256": "6f3f0c16aacb4ef3ea476a0b1b614bec9430455b18bb55a9efa718a7cabf5524"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/WebSearchClient.kt",
+      "sha256": "56eb25680b7e50b502bccb827459c709b0e2c4e0cbc34061d7ec178f70431090"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/RestaurantCandidatePoolPolicyTest.kt",
+      "sha256": "5f3da51e4e3d1f11349db8f5b95bd8991351f1d900481bf28d49e60ebed036ba"
+    },
+    {
+      "path": "E:/project/workspace/app/src/test/java/com/keione/smartglasses/ai/remote/ExplicitKoreanRegionScopeTest.kt",
+      "sha256": "37bd639eccaefc1258e02bbe33129f00977140c13268c140c3c7f4e3074bdd6d"
+    }
+  ],
+  "differences": [
+    "Kakao named-region admission now requires all requested components in one address field, matching the Android Naver qualified-region invariant. Android Kakao currently joins address and roadAddress; the port deliberately rejects a city in one field plus a different city's matching dong in the other. Explicit regression verifies this case.",
+    "Typed candidate bundles replace reparsing aligned prose/JSON strings. All card names, rows, evidence and sources derive from the same selected immutable records.",
+    "Preference integration is a permutation-only rank closure: invalid, duplicate, removed or invented IDs fall back to the admitted order. This is not the missing preference algorithm and is not connected to personalization.",
+    "Naver row admission verifies public document IDs/URLs, clean bounded fields, exact branch title and area evidence; it does not assert independent factual truth or implement the Naver wire parser."
+  ],
+  "remaining": [
+    "Conversation place scope/history and routing gates, full Naver plan/response/HTTP provider, and food-reason excerpt enrichment. Menu literal extraction has separate follow-up verification.",
+    "Android personalized SilentConstraint ranker and full candidate orchestration, public_search/navigate_place customer tool/UI integration.",
+    "Native Apple, live broker/Kakao, rendered parity and physical acceptance.",
+    "Food reason extraction/grouped Kakao web-blog enrichment now has separate verification in restaurant-food-evidence-reference.json; older scope descriptions remain historical. Customer composition remains pending.",
+    "Observed-food scoring and bundle ranking now have 29 Core follow-up tests. Original-query gate, preferred-query specialization, explicit-food filter and customer/personal-graph composition remain pending. See personalized-place-ranking-reference.json."
+  ],
+  "menuExtractionFollowupReference": "place-menu-evidence-reference.json",
+  "foodEvidenceFollowupReference": "restaurant-food-evidence-reference.json",
+  "personalizedRankingFollowupReference": "personalized-place-ranking-reference.json",
+  "restaurantLookupFollowupReference": "restaurant-lookup-reference.json",
+  "genericPlaceFollowupReference": "generic-place-lookup-reference.json"
+}

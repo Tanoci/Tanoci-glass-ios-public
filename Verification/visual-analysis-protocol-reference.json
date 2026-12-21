@@ -1,0 +1,75 @@
+{
+  "recordedAtUTC": "2026-10-07T15:57:44.159684+00:00",
+  "coreTests": 15,
+  "coreFailures": 0,
+  "visualProtocolSourceImplemented": true,
+  "isolatedNetworkAdapterSourceImplemented": true,
+  "customerInspectViewConnected": true,
+  "nativeRuntimeVerified": false,
+  "liveVisualAnalysisVerified": false,
+  "glassesCaptureConnected": true,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/VisualAnalysisProtocol.swift",
+      "sha256": "d825072647e9242c935def5134c07fc9bf6885f9d4a368f2513100d0b5664ce7"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/VisualAnalysisTests.swift",
+      "sha256": "7d1df54774ba3076ba8d471740735e7f129de5c2bb84a080db1f193be9961845"
+    },
+    {
+      "path": "App/Services/PhoneVisualAnalysis.swift",
+      "sha256": "97ce9390e5dfa86656c6f86b1de02a69d0e8680b094dfca04b9604b451f98383"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniVisualAnalysis.kt",
+      "sha256": "4f39d46e9385c9a5d33e2d20c5b0591ecc15e7ad1805754bfcc079d35af871a7"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniVisualImage.kt",
+      "sha256": "14b13308a1876d9e4b59b842df926f99f228360edff6069dbd0a4602f8b534c0"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniVisualCapture.kt",
+      "sha256": "317fc28258163488e39abb7030b21ad1bef3d94455a128344fad1cd0ae005565"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainVoiceVisualAction.kt",
+      "sha256": "1add648b8d57f55e548e1505e3ae8a625ff1ba4b3b34c4d5cef33471f1f0c47f"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:/project/workspace/app/src/main/java/com/keione/smartglasses/ai/remote/ChinaOmniRealtimeClient.kt",
+      "sha256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94"
+    }
+  ],
+  "scope": "Original 15 visual protocol tests rerun in the current 1923 Core suite; maySend is now async for live MainActor owner/foreground/privacy checks. Actual customer capture/tool connection is detailed in inspect-view-reference.json. Native networking and Apple image processing remain unverified.",
+  "unchangedAdapterReview": "Compared every existing App/Core/test Swift file byte-for-byte with the verified 1877-test navigation ZIP: no prior Swift source changed. Only three isolated visual files were added. Existing adapter harness records retain their original executions and hashes; they were not rerun for these unused new types. No existing type extensions or customer registration added.",
+  "behavior": [
+    "A single 4..150000-byte SOI JPEG and a 2..1000 UTF-16 question are required before network access. The upcoming image decoder must validate and normalize actual SDK image data; the Core SOI check alone is not image decoding or proof of freshness.",
+    "Isolated text-only session with native search disabled, no tool declarations, null VAD and transcription. Five 3200-byte synthetic-silence frames precede exactly one image append, then audio commit and response.create, matching Android audio-before-image ordering.",
+    "One matching response ID, bounded 8000 UTF-16 evidence including item separators, immutable final text parts, no audio or function-call output, completed/nonblank result only. Provider text stays untrusted visual evidence.",
+    "Duplicate setup does not resend the image. Connection closes on success, malformed input, provider failure, event budget, expiry or cancellation. Core tests use scripted connections; App supplies a 25-second broker/socket deadline and revocable send check.",
+    "No live microphone or previous gallery image is used by this protocol. The SDK capture, image normalization, tool original-intent guard and actual App wiring remain to implement."
+  ],
+  "remaining": [
+    "Four Android tools remain unconnected: set_clock, read_personalization, remember_interest, prepare_personalized_sources.",
+    "public_search lacks page-body reading, overseas Google/Naver, market-specific lookup, stored personalization and recent-place fact reuse.",
+    "Weather web fallback and periodic prefetch, general conversation persistent memory and complete personal context graph/UI remain incomplete.",
+    "Native Apple build, Android/iOS screenshot comparison, ImageIO/JPEG, actual provider/BLE/firmware/audio and iPhone acceptance are unverified. Broker version/access configuration remains unresolved. Main conversation still uses phone audio; Android glasses-audio parity remains."
+  ],
+  "inspectViewFollowupReference": "inspect-view-reference.json",
+  "inspectViewFollowupReview": "Updated source hashes after current full Core/driver/dependent adapter runs and four syntax configurations. RootView changes were limited to two explicit-photo disclosures; existing AppModel methods and App lifecycle remained byte-equivalent after line-ending normalization. This is not a native or UI execution claim.",
+  "foundationStageScope": "Fifteen new Core tests and all 1892 Core tests; App 104 sources parsed in four configurations. PhoneVisualAnalysis is syntax-reviewed only, not native typechecked, mock-transport-tested or live-tested. No SDK photo capture or inspect_view registration yet.",
+  "foundationStageRemaining": [
+    "Implement SDK AI-photo ownership, callback correlation and cancellation/late-result handling without interfering with normal stored photos, FILE/LIVE/audio/settings owners.",
+    "Implement bounded actual-image decoding/downsampling/re-encoding, ephemeral lifetime, and explicit visual intent/confirmed utterance tool admission.",
+    "Connect inspect_view to the actual capture/analysis adapter; add transport/driver integration tests and liveness budget.",
+    "Run Apple SDK build, actual fresh photo + provider analysis, background/foreground/audio/UI and physical glasses acceptance."
+  ]
+}

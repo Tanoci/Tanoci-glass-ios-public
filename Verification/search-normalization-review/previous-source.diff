@@ -1,0 +1,228 @@
+--- translation-warning/Sources/TanosiCore/MainParallelSearch.swift
+
++++ search-normalization/Sources/TanosiCore/MainParallelSearch.swift
+
+@@ -17,7 +17,7 @@
+
+     private var remaining:Int {max(0,configuration.budgetMS-elapsed)}
+     private func failed(_ code:String,_ provider:String)->[String:Any] {["ok":false,"error":code,"provider":provider]}
+     private func providerName(_ kind:Kind)->String {switch kind {case .primary:market ? "market_search" : "app_search";case .parallel,.initialParallel:"perplexity";case .corpus:"tanoci_corpus";case .specialist:"github_public";case .native:"qwen_native_search"}}
+-    private func usable(_ value:[String:Any]?)->Bool {guard let value else{return false};return SearchJSON.boolean(value["ok"])==true && !(value["evidence"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && !MainSearchEvidence.sources(value).isEmpty}
++    private func usable(_ value:[String:Any]?)->Bool {guard let value else{return false};return SearchJSON.boolean(value["ok"])==true && SearchJSON.boolean(value["evidence_omitted"]) != true && SearchJSON.boolean(value["source_metadata_only"]) != true && !(value["evidence"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && !MainSearchEvidence.sources(value).isEmpty}
+     private func gaps(_ value:[String:Any],query:String?=nil)->[String] {MainSearchEvidence.missingForRepair(query:query ?? self.query,result:value,now:configuration.now())}
+     private func progress(_ stage:MainSearchCoordinator.Stage,_ value:[String:Any]?=nil,missing:Int=0) {
+         configuration.onProgress(.init(stage:stage,goal:MainSearchGoalPlan.plan(query,now:configuration.now())?.goal ?? "public_fact_lookup",missingFieldCount:missing,hasEvidence:usable(value),requestID:requestID))
+@@ -187,6 +187,12 @@
+
+         guard !selected.isEmpty else{return MainSearchEvidence.annotate(query:query,result:primary,now:configuration.now())}
+         let items=selected.map {receipts[$0]!},sources=MainSearchEvidence.mergeSources(items.flatMap {MainSearchEvidence.sources($0)}),providers=MainSearchGoalPlan.unique(items.compactMap {$0["provider"] as? String})
+         var result=primary;result["ok"]=true;result["provider"]=providers.count==1 ? providers[0] : providers.contains("kakao") && providers.contains(where:{$0.hasPrefix("perplexity")}) ? "kakao_and_perplexity" : "multiple_public_sources"
++        // Rebuild source/claim state from selected complete bundles. A failed
++        // primary's omission flags must not erase a healthy replacement, and its
++        // claims must not acquire the replacement provider's identity.
++        for key in ["evidence_omitted","source_metadata_only","source_normalization_omitted","original_source_count","omitted_source_count","structured_claims","claim_comparison_hints","omitted_or_rejected_claim_count","claim_context_metadata_omitted"] {
++            result.removeValue(forKey:key)
++        }
+         result["sources"]=(sources.filter {$0.license != nil}+sources.filter {$0.license==nil}).map(\.json);result["source_count"]=sources.count
+         let plan=MainSearchGoalPlan.plan(query,now:configuration.now())
+         result["evidence"]=items.map {item in
+--- translation-warning/Sources/TanosiCore/MainSearchEvidence.swift
+
++++ search-normalization/Sources/TanosiCore/MainSearchEvidence.swift
+
+@@ -55,8 +55,9 @@
+
+         return ordered
+     }
+ 
+-    /// Collects all bounded source candidates; the complete-output compactor owns
+-    /// the 12-source cap so a thirteenth source cannot silently lose attribution.
++    /// Collects bounded candidates for internal merges. Keep all candidates here
++    /// so a merge cannot silently drop attribution before the output compactor.
++    /// Provider normalization below applies Android's 12/20 retained-source cap.
+     public static func sources(_ result: [String: Any], allowLegacyMetadata: Bool = false) -> [MainSearchSource] {
+         collect(result, allowLegacyMetadata: allowLegacyMetadata).sources
+     }
+@@ -109,7 +110,9 @@
+
+            let range = evidence.range(of: "[검색 메타데이터: 본문 전체 검증 아님]\n") {
+             result["evidence"] = String(evidence[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+         }
+-        result["sources"] = found.sources.map(\.json); result["source_count"] = found.sources.count; result["provider"] = provider
++        let limit = result["news_digest"] is [String: Any] ? 20 : 12
++        let retained = Array(found.sources.prefix(limit))
++        result["sources"] = retained.map(\.json); result["source_count"] = retained.count; result["provider"] = provider
+         let time = ISO8601DateFormatter().string(from: now); result["returned_at"] = time
+         result["retrieved_at"] = SearchJSON.instant(result["retrieved_at"]) as Any? ?? (SearchJSON.boolean(result["cache_hit"]) != true && SearchJSON.boolean(result["search_executed"]) == true ? time as Any : NSNull())
+         result["evidence_scope"] = "Search excerpts or provider synthesis; source count alone does not verify truth."
+@@ -119,6 +122,18 @@
+
+         if links.contains(where:{PublicSearchText.publicURL($0)==nil}) {
+             result["ok"]=false;result["evidence"]="";result["evidence_omitted"]=true
+             result["source_metadata_only"]=true;result["error"]="unsafe_url_evidence_omitted"
++        }
++        if found.sources.count > retained.count {
++            // The prose is not attributed per source. Dropping one link cannot
++            // leave its possible claims available to coverage or repair stages.
++            let declared = max(0, SearchJSON.integer(result["omitted_source_count"]) ?? 0)
++            let sum = Int64(found.sources.count).addingReportingOverflow(declared)
++            let original = max(sum.overflow ? Int64.max : sum.partialValue,
++                SearchJSON.integer(result["original_source_count"]) ?? Int64(found.sources.count))
++            result["ok"] = false; result["evidence"] = ""; result["evidence_omitted"] = true
++            result["source_metadata_only"] = true; result["error"] = "search_evidence_omitted"
++            result["original_source_count"] = original
++            result["omitted_source_count"] = original - Int64(retained.count)
+         }
+         result["semantic_verification"]=false
+         result["guidance"] = guidance
+--- translation-warning/Tests/TanosiCoreTests/MainParallelSearchTests.swift
+
++++ search-normalization/Tests/TanosiCoreTests/MainParallelSearchTests.swift
+
+@@ -19,6 +19,32 @@
+
+     func testBothProvidersStartBeforeEitherFinishes() async throws {
+         let p=Probe(),c=try MainSearchCoordinator(localSearch:{_ in await p.mark("primary");try await p.both();return Self.good()},research:{_ in XCTFail("unneeded fallback");return Self.fail()},budgetMS:2000,parallelSearch:{_ in await p.mark("parallel");try await p.both();return Self.good("perplexity_fast",url:"https://example.com/b")})
+         let r=try await value(c);XCTAssertEqual(r["provider"] as? String,"kakao_and_perplexity");XCTAssertEqual(SearchJSON.integer(r["search_count"]),2);XCTAssertEqual((r["sources"] as? [Any])?.count,2);XCTAssertEqual(SearchJSON.boolean(r["native_search_requested"]),false)
++    }
++    func testOverLimitPrimaryCannotPoisonCompleteOptionalEvidence() async throws {
++        let primary=Self.good(text:"OMITTED_PRIMARY_FACT",extra:["sources":(0..<13).map {["url":"https://example.com/\($0)"]}])
++        let c=try MainSearchCoordinator(localSearch:{_ in primary},research:{_ in XCTFail("complete optional evidence must suffice");return Self.fail()},budgetMS:2000,
++            parallelSearch:{_ in Self.good("perplexity_fast",url:"https://example.com/retained")})
++        let r=try await value(c)
++        XCTAssertEqual(SearchJSON.boolean(r["ok"]),true)
++        XCTAssertTrue((r["evidence"] as? String ?? "").contains("대한민국 수도 서울"))
++        XCTAssertFalse((r["evidence"] as? String ?? "").contains("OMITTED_PRIMARY_FACT"))
++        XCTAssertNil(r["evidence_omitted"]);XCTAssertNil(r["original_source_count"])
++        XCTAssertEqual(MainSearchEvidence.sources(r).map(\.url),["https://example.com/retained"])
++        XCTAssertEqual(SearchJSON.integer(r["search_count"]),2)
++        let receipts=try XCTUnwrap(r["retrieval_receipts"] as? [[String:Any]])
++        XCTAssertEqual(receipts.count,2);XCTAssertEqual(SearchJSON.boolean(receipts[0]["ok"]),false)
++        XCTAssertEqual(SearchJSON.integer(receipts[0]["source_count"]),12)
++    }
++    func testExplicitMetadataOnlyPrimaryDoesNotBecomeMergedEvidenceOrClaims() async throws {
++        let primary=Self.good(text:"METADATA_ONLY_FACT",url:"https://example.com/retained",extra:["source_metadata_only":true,
++            "structured_claims":[["source_url":"https://example.com/retained","value_type":"string","value":"discarded assertion"]]])
++        let c=try MainSearchCoordinator(localSearch:{_ in primary},research:{_ in XCTFail("complete optional evidence must suffice");return Self.fail()},budgetMS:2000,
++            parallelSearch:{_ in Self.good("perplexity_fast",url:"https://example.com/retained")})
++        let r=try await value(c)
++        XCTAssertEqual(SearchJSON.boolean(r["ok"]),true)
++        XCTAssertFalse((r["evidence"] as? String ?? "").contains("METADATA_ONLY_FACT"))
++        XCTAssertTrue((r["structured_claims"] as? [Any])?.isEmpty==true)
++        XCTAssertNil(r["source_metadata_only"]);XCTAssertEqual(SearchJSON.integer(r["search_count"]),2)
+     }
+     func testHealthyPrimaryMergeGraceCancelsAndRetiresSlowOptionalProvider() async throws {
+         let p=Probe(),c=try MainSearchCoordinator(localSearch:{_ in Self.good()},research:{_ in XCTFail("unneeded fallback");return Self.fail()},budgetMS:1000,parallelSearch:{_ in
+--- translation-warning/Tests/TanosiCoreTests/MainSearchEvidenceTests.swift
+
++++ search-normalization/Tests/TanosiCoreTests/MainSearchEvidenceTests.swift
+
+@@ -106,7 +106,10 @@
+
+     func testCandidateCapMarksOmissionRatherThanLeavingUnattributedProse() throws {
+         let rows = (1...41).map { ["url": "https://example.org/\($0)"] }
+         let value = try normalized(["ok": true, "evidence": "Source 41 facts", "sources": rows])
+-        XCTAssertEqual(MainSearchEvidence.sources(value).count, 40)
++        XCTAssertEqual(MainSearchEvidence.sources(value).count, 12)
++        XCTAssertEqual(value["original_source_count"] as? Int64, 40)
++        XCTAssertEqual(value["omitted_source_count"] as? Int64, 28)
++        XCTAssertEqual(value["evidence"] as? String, "")
+         XCTAssertEqual(SearchJSON.boolean(value["evidence_omitted"]), true)
+     }
+     func testLicensedSourcePrioritizedButThirteenthSourceDropsAllProse() throws {
+--- translation-warning/Tests/TanosiCoreTests/MainSearchNormalizationLimitTests.swift
+
++++ search-normalization/Tests/TanosiCoreTests/MainSearchNormalizationLimitTests.swift
+
+@@ -0,0 +1,90 @@
+
++import XCTest
++@testable import TanosiCore
++
++final class MainSearchNormalizationLimitTests: XCTestCase {
++    private func rows(_ count: Int, start: Int = 0) -> [[String: Any]] {
++        (start..<(start + count)).map { ["url": "https://example.org/source/\($0)", "title": "Source \($0)"] }
++    }
++    private func normalized(_ input: [String: Any]) throws -> [String: Any] {
++        try MainSearchEvidence.normalize(XCTUnwrap(SearchJSON.encode(input)), provider: "app_search", now: Date(timeIntervalSince1970: 1_791_371_400))
++    }
++    func testTwelveNormalSourcesRetainEvidenceAndUnknownExecution() throws {
++        let result = try normalized(["ok": true, "evidence": "complete evidence", "sources": rows(12), "search_executed": NSNull()])
++        XCTAssertEqual(result["source_count"] as? Int, 12); XCTAssertEqual(result["evidence"] as? String, "complete evidence")
++        XCTAssertEqual(SearchJSON.boolean(result["ok"]), true)
++        XCTAssertTrue(result["search_executed"] is NSNull); XCTAssertNil(result["omitted_source_count"])
++    }
++    func testThirteenthSourceDropsEvidenceBeforeBudgetAndClearsClaims() throws {
++        let result = try normalized(["ok": true, "evidence": "facts using source thirteen", "sources": rows(13),
++            "search_executed": true, "search_count": 1,
++            "structured_claims": [["source_url": "https://example.org/source/0", "value_type": "string", "value": "assertion"]]])
++        XCTAssertEqual(SearchJSON.boolean(result["ok"]), false)
++        XCTAssertEqual(result["error"] as? String, "search_evidence_omitted")
++        XCTAssertEqual(result["evidence"] as? String, ""); XCTAssertEqual(result["source_count"] as? Int, 12)
++        XCTAssertEqual(result["original_source_count"] as? Int64, 13); XCTAssertEqual(result["omitted_source_count"] as? Int64, 1)
++        XCTAssertTrue((result["structured_claims"] as? [Any])?.isEmpty == true)
++        XCTAssertTrue((result["claim_comparison_hints"] as? [Any])?.isEmpty == true)
++        XCTAssertEqual(SearchJSON.boolean(result["source_metadata_only"]), true)
++        XCTAssertEqual(SearchJSON.boolean(result["search_executed"]), true); XCTAssertEqual(SearchJSON.integer(result["search_count"]), 1)
++    }
++    func testTwentyNewsSourcesRetainEvidence() throws {
++        let result = try normalized(["ok": true, "evidence": "news evidence", "sources": rows(20), "news_digest": [String: Any]()])
++        XCTAssertEqual(result["source_count"] as? Int, 20); XCTAssertEqual(result["evidence"] as? String, "news evidence")
++        XCTAssertEqual(SearchJSON.boolean(result["ok"]), true)
++    }
++    func testTwentyFirstNewsSourceDropsWholeProse() throws {
++        let result = try normalized(["ok": true, "evidence": "twenty one news facts", "sources": rows(21), "news_digest": [String: Any]()])
++        XCTAssertEqual(result["source_count"] as? Int, 20); XCTAssertEqual(result["evidence"] as? String, "")
++        XCTAssertEqual(SearchJSON.boolean(result["ok"]), false)
++        XCTAssertEqual(result["original_source_count"] as? Int64, 21); XCTAssertEqual(result["omitted_source_count"] as? Int64, 1)
++    }
++    func testNonobjectNewsMarkerAndAnswerPlanDoNotRaiseProviderLimit() throws {
++        for marker: Any in [true, "news", ["news"], NSNull()] {
++            let result = try normalized(["ok": true, "evidence": "facts", "sources": rows(13), "news_digest": marker, "answer_plan": ["profile": "news_digest"]])
++            XCTAssertEqual(result["source_count"] as? Int, 12); XCTAssertEqual(result["evidence"] as? String, "")
++        }
++    }
++    func testDuplicatesMergeBeforeLimitAndPreserveFullLicenseNotice() throws {
++        var repeated = rows(12)
++        repeated.append(["url": "https://example.org/source/0", "license": "MIT", "license_notice": "Full license notice", "attribution": "Original author"])
++        let result = try normalized(["ok": true, "evidence": "complete evidence", "sources": repeated])
++        XCTAssertEqual(result["source_count"] as? Int, 12); XCTAssertEqual(SearchJSON.boolean(result["ok"]), true)
++        let source = try XCTUnwrap(MainSearchEvidence.sources(result).first)
++        XCTAssertEqual(source.licenseNotice, "Full license notice"); XCTAssertEqual(source.attribution, "Original author")
++    }
++    func testAllThreeBoundedCandidateArraysCountBeforeRetention() throws {
++        let legacy = try XCTUnwrap(SearchJSON.encode(["sources": rows(40, start: 80)]))
++        let result = try normalized(["ok": true, "sources": rows(40), "search_info": ["search_results": rows(40, start: 40)],
++            "evidence": "facts\n[검색 메타데이터: 본문 전체 검증 아님]\n" + legacy])
++        XCTAssertEqual(result["original_source_count"] as? Int64, 120); XCTAssertEqual(result["omitted_source_count"] as? Int64, 108)
++        XCTAssertEqual(result["source_count"] as? Int, 12); XCTAssertNil(result["search_info"])
++        XCTAssertEqual(result["evidence"] as? String, "")
++    }
++    func testRenormalizationAndRepeatedBudgetCannotRestoreOmittedEvidence() throws {
++        let first = try normalized(["ok": true, "evidence": "lost evidence", "sources": rows(13)])
++        let second = try normalized(first)
++        let fitted = MainToolOutputBudget.fitSearch(try XCTUnwrap(SearchJSON.encode(second)))
++        let third = try XCTUnwrap(SearchJSON.parse(MainToolOutputBudget.fitSearch(fitted)))
++        for result in [first, second, third] {
++            XCTAssertEqual(SearchJSON.integer(result["original_source_count"]), 13)
++            XCTAssertEqual(SearchJSON.integer(result["omitted_source_count"]), 1)
++            XCTAssertEqual(result["evidence"] as? String, "")
++            XCTAssertEqual(SearchJSON.boolean(result["ok"]), false)
++        }
++    }
++    func testDeclaredPriorOmissionSaturatesWithoutLosingCount() throws {
++        let result = try normalized(["ok": true, "evidence": "facts", "sources": rows(13), "omitted_source_count": Int64.max])
++        XCTAssertEqual(result["original_source_count"] as? Int64, Int64.max)
++        XCTAssertEqual(result["omitted_source_count"] as? Int64, Int64.max - 12)
++        let fitted = try XCTUnwrap(SearchJSON.parse(MainToolOutputBudget.fitSearch(try XCTUnwrap(SearchJSON.encode(result)))))
++        XCTAssertEqual(SearchJSON.integer(fitted["original_source_count"]), Int64.max)
++        XCTAssertEqual(fitted["evidence"] as? String, "")
++    }
++    func testDiscardedProviderBundleCannotReappearInMergedEvidence() throws {
++        let large = try normalized(["ok": true, "evidence": "OMITTED_PROVIDER_FACT", "sources": rows(13)])
++        let good = try normalized(["ok": true, "evidence": "retained evidence", "sources": rows(1, start: 30)])
++        let result = try XCTUnwrap(SearchJSON.parse(MainSearchEvidence.merge(query: "공개 자료 검색", primary: large, secondary: good)))
++        XCTAssertFalse((result["evidence"] as? String ?? "").contains("OMITTED_PROVIDER_FACT"))
++        XCTAssertEqual(MainSearchEvidence.sources(result).map(\.url), ["https://example.org/source/30"])
++    }
++}

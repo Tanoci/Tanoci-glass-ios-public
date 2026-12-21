@@ -1,0 +1,18 @@
+[0/1] Planning build
+Building for debugging...
+[0/3] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\bg-bridge-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.26s)
+Test Suite 'All tests' started at 2026-10-09 21:14:29.938
+Test Suite 'debug.xctest' started at 2026-10-09 21:14:29.940
+Test Suite 'BackgroundNotificationBridgeTests' started at 2026-10-09 21:14:29.940
+Test Case 'BackgroundNotificationBridgeTests.testActualCategoryFactoryAndDelegateKeepWalkingAndVoiceOwnersSeparate' started at 2026-10-09 21:14:29.941
+Test Case 'BackgroundNotificationBridgeTests.testActualCategoryFactoryAndDelegateKeepWalkingAndVoiceOwnersSeparate' passed (0.276 seconds)
+Test Suite 'BackgroundNotificationBridgeTests' passed at 2026-10-09 21:14:30.217
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.276 (0.276) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 21:14:30.217
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.276 (0.276) seconds
+Test Suite 'All tests' passed at 2026-10-09 21:14:30.217
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.276 (0.276) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

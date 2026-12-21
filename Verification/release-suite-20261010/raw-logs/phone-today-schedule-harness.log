@@ -1,0 +1,483 @@
+[0/1] Planning build
+Building for debugging...
+[0/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/13] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Emitting module TanosiCore
+[4/33] Compiling TanosiCore CalendarEventRequest.swift
+[5/33] Compiling TanosiCore ConversationReadAccess.swift
+[6/33] Compiling TanosiCore ConversationTextInput.swift
+[7/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[8/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[9/33] Compiling TanosiCore GlassesVoiceWake.swift
+[10/33] Compiling TanosiCore LiveTranslationSession.swift
+[11/33] Compiling TanosiCore MainConversationCapture.swift
+[12/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[13/33] Compiling TanosiCore MainMemoTools.swift
+[14/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[15/33] Compiling TanosiCore MainParallelSearch.swift
+[16/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[17/33] Compiling TanosiCore MainSearchCoordinator.swift
+[18/33] Compiling TanosiCore MainSearchEvidence.swift
+[19/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[20/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[21/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[22/33] Compiling TanosiCore MainSearchObservation.swift
+[23/33] Compiling TanosiCore MainSearchPageReader.swift
+[24/33] Compiling TanosiCore MainSearchPolicy.swift
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/94] Compiling TanosiCore ConversationMemory.swift
+[58/94] Compiling TanosiCore ConversationToolRouter.swift
+[59/94] Compiling TanosiCore CorpusSearchClient.swift
+[60/94] Compiling TanosiCore HermesConversationSession.swift
+[61/94] Compiling TanosiCore HermesProtocol.swift
+[62/94] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/94] Compiling TanosiCore LiveTranslationRun.swift
+[64/94] Compiling TanosiCore MainCommunicationRouter.swift
+[65/94] Compiling TanosiCore MainContextTools.swift
+[66/94] Compiling TanosiCore MainCurrentLocation.swift
+[67/94] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/94] Compiling TanosiCore MainFeatureTools.swift
+[69/94] Compiling TanosiCore MainInspectViewTools.swift
+[70/94] Compiling TanosiCore MainLocationState.swift
+[71/94] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/94] Compiling TanosiCore MainNavigationTools.swift
+[73/94] Compiling TanosiCore MainPersonalizationTools.swift
+[74/94] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/94] Compiling TanosiCore MainPublicSearchTools.swift
+[76/94] Compiling TanosiCore MainToolFailureMessage.swift
+[77/94] Compiling TanosiCore MainWeatherTools.swift
+[78/94] Compiling TanosiCore MeetingJournal.swift
+[79/94] Compiling TanosiCore MeetingProtocol.swift
+[80/94] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/94] Compiling TanosiCore OmniToolExchange.swift
+[82/94] Compiling TanosiCore PublicResearchProtocol.swift
+[83/94] Compiling TanosiCore PublicSearchEvidence.swift
+[84/94] Compiling TanosiCore VisualAnalysisProtocol.swift
+[85/94] Compiling TanosiCore WeatherConversationContext.swift
+[86/95] Wrapping AST for TanosiCore for debugging
+[88/97] Compiling PhoneTodayScheduleHarness PhoneTodaySchedule.swift
+[89/97] Emitting module PhoneTodayScheduleHarness
+[91/99] Emitting module PhoneTodayScheduleTests
+[92/99] Compiling PhoneTodayScheduleTests Tests.swift
+[93/95] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\.build\x86_64-unknown-windows-msvc\debug\PhoneTodayScheduleCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC47testBackgroundBeforeOrAfterPermissionCannotReadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC47testBackgroundBeforeOrAfterPermissionCannotReadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC39testCancelledPermissionWaitNeverQueriesyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC39testCancelledPermissionWaitNeverQueriesyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC41testDeniedAndRestrictedNeverPromptOrQueryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC41testDeniedAndRestrictedNeverPromptOrQueryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC47testEventSaveCancelledTaskDoesNotMutateCalendaryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC47testEventSaveCancelledTaskDoesNotMutateCalendaryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC026testEventSaveCommitsOneNewF19WithConfirmedFieldsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC026testEventSaveCommitsOneNewF19WithConfirmedFieldsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC48testEventSaveExceptionReturnsUnknownWithoutRetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC48testEventSaveExceptionReturnsUnknownWithoutRetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC64testEventSaveFallbackFindsWritableCalendarWhenDefaultUnavailableyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC64testEventSaveFallbackFindsWritableCalendarWhenDefaultUnavailableyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC57testEventSaveMissingIdentifierCannotClaimConfirmedSuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC57testEventSaveMissingIdentifierCannotClaimConfirmedSuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC57testEventSaveMissingOrReadOnlyDefaultCalendarDoesNotWriteyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC57testEventSaveMissingOrReadOnlyDefaultCalendarDoesNotWriteyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC63testEventSavePermissionRevokedWhileSelectingCalendarCannotWriteyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC63testEventSavePermissionRevokedWhileSelectingCalendarCannotWriteyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC45testEventSaveRechecksPermissionBeforeMutationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC45testEventSaveRechecksPermissionBeforeMutationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC45testEventSaveRequiresForegroundBeforeMutationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC45testEventSaveRequiresForegroundBeforeMutationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC51testGrantedBooleanWithoutActualFullAccessIsRejectedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC51testGrantedBooleanWithoutActualFullAccessIsRejectedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC50testGrantedReadUsesLocalDayAndDropsCancelledEventsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC50testGrantedReadUsesLocalDayAndDropsCancelledEventsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC47testMissingEventDatesAreFailureNotEmptyCalendaryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC47testMissingEventDatesAreFailureNotEmptyCalendaryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC52testPermissionRequestExceptionIsUnavailableNotDeniedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC52testPermissionRequestExceptionIsUnavailableNotDeniedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC57testPermissionRevokedDuringQueryDropsPreviouslyReadEventsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC57testPermissionRevokedDuringQueryDropsPreviouslyReadEventsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC53testRevokedPermissionBetweenPrepareAndReadCannotQueryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC53testRevokedPermissionBetweenPrepareAndReadCannotQueryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC56testUndeterminedAndWriteOnlyRequestFullAccessBeforeQueryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAAC56testUndeterminedAndWriteOnlyRequestFullAccessBeforeQueryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\PhoneTodayScheduleTests.swift.o: locally defined symbol imported: $s23PhoneTodayScheduleTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s45PhoneTodayScheduleCheckPackageDiscoveredTests05__allfG0Say6XCTest0I4CaseCm04testJ5Class_SaySS_yAEKctG0hG0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC19authorizationStatus3forAA015EKAuthorizationF0OAA12EKEntityTypeO_tFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit21EKAuthorizationStatusO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC25requestFullAccessToEventsSbyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC25requestFullAccessToEventsSbyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s10TanosiCore20TodayScheduleFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s10TanosiCore20TodayScheduleFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC18predicateForEvents9withStart3end9calendarsAA0A9PredicateV20FoundationEssentials4DateV_ALSayAA10EKCalendarCGSgtF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC6events8matchingSayAA0C0CGAA0A9PredicateV_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s10TanosiCore18TodayScheduleEventVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s10TanosiCore21TodayScheduleSnapshotV6events3now8calendarACSayAA0cD5EventVG_20FoundationEssentials4DateVAJ8CalendarVtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit13EKEventStatusO21__derived_enum_equalsySbAC_ACtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s10TanosiCore18TodayScheduleEventV5title5start3end6allDayACSS_20FoundationEssentials4DateVAJSbtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC27defaultCalendarForNewEventsAA10EKCalendarCSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC9calendars3forSayAA10EKCalendarCGAA12EKEntityTypeO_tF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit7EKEventC10eventStoreAcA0cE0C_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC4save_4span6commityAA0C0C_AA6EKSpanOSbtKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit7EKEventCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit10EKCalendarCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC5resetyyFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC4rowsSayAA0C0CGvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit7EKEventC_5start3end6allDay8canceledACSSSg_20FoundationEssentials4DateVSgALS2btcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0CACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0C13prepareAccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0C13prepareAccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0C04readB010TanosiCore0bC8SnapshotVyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0C04readB010TanosiCore0bC8SnapshotVyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC8requestsSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC7queriesSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC14requestedRange20FoundationEssentials4DateV_AGtSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit21EKAuthorizationStatusON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC6accessAA21EKAuthorizationStatusOvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC9onRequestSbyYaKScMYccSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20TodayScheduleFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC7onQueryyyScMYccSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20CalendarEventRequestVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CalendarEventRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20CalendarEventRequestV9arguments8timeZoneACSgSS_20FoundationEssentials04TimeH0VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CalendarEventRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0C9saveEventy10TanosiCore08CalendarF11SaveOutcomeOAE0iF7RequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s25PhoneTodayScheduleHarness0abC0C9saveEventy10TanosiCore08CalendarF11SaveOutcomeOAE0iF7RequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleHarness.build\\PhoneTodaySchedule.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24CalendarEventSaveOutcomeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CalendarEventRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore24CalendarEventSaveOutcomeOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\CalendarEventRequest.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC5savesSivau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC9committedSbSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC5savedAA0C0CSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit10EKCalendarC8writable2idACSb_SStcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC6targetAA10EKCalendarCSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC6onSaveyAA0C0CKScMYccSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC9calendarsSayAA10EKCalendarCGvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit12EKEventStoreC11onCalendarsyyScMYccSgvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12VoiceFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\OmniProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit21EKAuthorizationStatusOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s8EventKit10EKCalendarCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\EventKit.build\\EventKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PhoneTodayScheduleTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18TodayScheduleEventVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\phone-today-schedule-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainCalendarTools.swift.o) [LNK4217]
+[94/95] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\phone-today-schedule-check\.build\x86_64-unknown-windows-msvc\debug\PhoneTodayScheduleCheckPackageTests.xctest
+Build complete! (68.54s)
+Test Suite 'All tests' started at 2026-10-09 21:01:39.098
+Test Suite 'debug.xctest' started at 2026-10-09 21:01:39.101
+Test Suite 'PhoneTodayScheduleTests' started at 2026-10-09 21:01:39.101
+Test Case 'PhoneTodayScheduleTests.testBackgroundBeforeOrAfterPermissionCannotRead' started at 2026-10-09 21:01:39.101
+Test Case 'PhoneTodayScheduleTests.testBackgroundBeforeOrAfterPermissionCannotRead' passed (0.003 seconds)
+Test Case 'PhoneTodayScheduleTests.testCancelledPermissionWaitNeverQueries' started at 2026-10-09 21:01:39.103
+Test Case 'PhoneTodayScheduleTests.testCancelledPermissionWaitNeverQueries' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testDeniedAndRestrictedNeverPromptOrQuery' started at 2026-10-09 21:01:39.103
+Test Case 'PhoneTodayScheduleTests.testDeniedAndRestrictedNeverPromptOrQuery' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveCancelledTaskDoesNotMutateCalendar' started at 2026-10-09 21:01:39.104
+Test Case 'PhoneTodayScheduleTests.testEventSaveCancelledTaskDoesNotMutateCalendar' passed (0.004 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveCommitsOneNewEventWithConfirmedFields' started at 2026-10-09 21:01:39.107
+Test Case 'PhoneTodayScheduleTests.testEventSaveCommitsOneNewEventWithConfirmedFields' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveExceptionReturnsUnknownWithoutRetry' started at 2026-10-09 21:01:39.108
+Test Case 'PhoneTodayScheduleTests.testEventSaveExceptionReturnsUnknownWithoutRetry' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveFallbackFindsWritableCalendarWhenDefaultUnavailable' started at 2026-10-09 21:01:39.108
+Test Case 'PhoneTodayScheduleTests.testEventSaveFallbackFindsWritableCalendarWhenDefaultUnavailable' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveMissingIdentifierCannotClaimConfirmedSuccess' started at 2026-10-09 21:01:39.108
+Test Case 'PhoneTodayScheduleTests.testEventSaveMissingIdentifierCannotClaimConfirmedSuccess' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveMissingOrReadOnlyDefaultCalendarDoesNotWrite' started at 2026-10-09 21:01:39.109
+Test Case 'PhoneTodayScheduleTests.testEventSaveMissingOrReadOnlyDefaultCalendarDoesNotWrite' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSavePermissionRevokedWhileSelectingCalendarCannotWrite' started at 2026-10-09 21:01:39.109
+Test Case 'PhoneTodayScheduleTests.testEventSavePermissionRevokedWhileSelectingCalendarCannotWrite' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveRechecksPermissionBeforeMutation' started at 2026-10-09 21:01:39.110
+Test Case 'PhoneTodayScheduleTests.testEventSaveRechecksPermissionBeforeMutation' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testEventSaveRequiresForegroundBeforeMutation' started at 2026-10-09 21:01:39.110
+Test Case 'PhoneTodayScheduleTests.testEventSaveRequiresForegroundBeforeMutation' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testGrantedBooleanWithoutActualFullAccessIsRejected' started at 2026-10-09 21:01:39.110
+Test Case 'PhoneTodayScheduleTests.testGrantedBooleanWithoutActualFullAccessIsRejected' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testGrantedReadUsesLocalDayAndDropsCancelledEvents' started at 2026-10-09 21:01:39.110
+Test Case 'PhoneTodayScheduleTests.testGrantedReadUsesLocalDayAndDropsCancelledEvents' passed (0.001 seconds)
+Test Case 'PhoneTodayScheduleTests.testMissingEventDatesAreFailureNotEmptyCalendar' started at 2026-10-09 21:01:39.111
+Test Case 'PhoneTodayScheduleTests.testMissingEventDatesAreFailureNotEmptyCalendar' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testPermissionRequestExceptionIsUnavailableNotDenied' started at 2026-10-09 21:01:39.111
+Test Case 'PhoneTodayScheduleTests.testPermissionRequestExceptionIsUnavailableNotDenied' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testPermissionRevokedDuringQueryDropsPreviouslyReadEvents' started at 2026-10-09 21:01:39.111
+Test Case 'PhoneTodayScheduleTests.testPermissionRevokedDuringQueryDropsPreviouslyReadEvents' passed (0.0 seconds)
+Test Case 'PhoneTodayScheduleTests.testRevokedPermissionBetweenPrepareAndReadCannotQuery' started at 2026-10-09 21:01:39.111
+Test Case 'PhoneTodayScheduleTests.testRevokedPermissionBetweenPrepareAndReadCannotQuery' passed (0.241 seconds)
+Test Case 'PhoneTodayScheduleTests.testUndeterminedAndWriteOnlyRequestFullAccessBeforeQuery' started at 2026-10-09 21:01:39.353
+Test Case 'PhoneTodayScheduleTests.testUndeterminedAndWriteOnlyRequestFullAccessBeforeQuery' passed (0.0 seconds)
+Test Suite 'PhoneTodayScheduleTests' passed at 2026-10-09 21:01:39.353
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.252 (0.252) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 21:01:39.353
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.252 (0.252) seconds
+Test Suite 'All tests' passed at 2026-10-09 21:01:39.353
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.252 (0.252) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

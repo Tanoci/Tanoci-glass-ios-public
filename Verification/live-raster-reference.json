@@ -1,0 +1,45 @@
+{
+  "recordedAtUTC": "2026-10-07T05:48:07.153499+00:00",
+  "corePixelTests": 13,
+  "coreExecutionPlatform": "Windows Swift 6.0.2",
+  "appleRuntimeVerified": false,
+  "applePixelOrientationVerified": false,
+  "backgroundRuntimeVerified": false,
+  "coreGraphicsUsesExplicitBitmapStorage": true,
+  "visionRequestsUseCPUOnly": true,
+  "sourceFiles": [
+    {
+      "path": "Sources/TanosiCore/LivePrivacyRaster.swift",
+      "sha256": "155b0fec07ab3fe1d44a6e8d4f5246957bce75c4091bac487308e878dfc061fd"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/LivePrivacyRasterTests.swift",
+      "sha256": "cb8b95d62724b744627fb8f62aabc4d9fc1abbaa4fd451d83adee0bbbf4d7dbd"
+    },
+    {
+      "path": "App/Platform/LiveCPUBitmap.swift",
+      "sha256": "e24dbc24e89a36992c6eef27d6092326afcd23b301b80203b17d88ca1fae6c9d"
+    },
+    {
+      "path": "App/Platform/LivePrivacyProcessor.swift",
+      "sha256": "f58b2444cd5a9e0eee3c9c3f8556de915ba48f328c297a2d07c22175cd51eec3"
+    },
+    {
+      "path": "App/Platform/LiveRTMPSPublisher.swift",
+      "sha256": "b2c4774278e1843a1d7482d6b088c84a143194bfd4c822619935554cb5bd063b"
+    }
+  ],
+  "references": [
+    "https://developer.apple.com/documentation/vision/vnrequest/usescpuonly",
+    "https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-10b3i",
+    "https://developer.apple.com/documentation/corevideo/cvpixelbufferlockbaseaddress(_:_:)"
+  ],
+  "limitations": [
+    "Three box passes approximate Gaussian; Android shader visual equality unverified",
+    "Explicit CPU bitmap pipeline is not proof of iOS background execution or 30fps performance",
+    "Vision/CGImage/CoreVideo imports and native pixels require Apple SDK build/runtime validation"
+  ],
+  "benchmarkEvidence": "Verification/live-raster-benchmark.json",
+  "publisherRevisionNote": "Publisher now preserves sanitized error classes; 28 publisher mock tests pass. Raster kernel and native bitmap sources unchanged.",
+  "privacyRevisionNote": "Processor now invalidates queued output and requests fresh detection on RTMPS recovery while retaining the continuous tracker identity. Native Vision/bitmap runtime remains unverified."
+}

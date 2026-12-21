@@ -1,0 +1,92 @@
+{
+  "recordedAtUTC": "2026-10-09T15:17:51.543233+00:00",
+  "coreTests": 10,
+  "fullCoreTests": 2318,
+  "searchAppTests": 26,
+  "additionalAppTests": 2,
+  "failures": 0,
+  "sessionScopedDomainsConnected": true,
+  "contextTTLMS": 600000,
+  "historicalReadDoesNotRefreshTTL": true,
+  "currentReceiptPreserved": true,
+  "sourceReferenceNotFetchAuthority": true,
+  "pageReaderConnected": false,
+  "historicalPageMergeCustomerConnected": false,
+  "nativeRuntimeVerified": false,
+  "liveHTTPVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "6d4a613ca780c150a37dc612f1d9cfe7e40fba3a930e1492c46382f80d072750",
+        "15943f7ced8f89cdf197893fe9ea846058b1f5da94a2a40e60aae6f14508e25b",
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchFollowupMerge.swift",
+      "sha256": "650afd02493fdb274ac04d91147eaf8c1cece65525f48264454640a8e312e0d9"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchSourceContext.swift",
+      "sha256": "5433d304a16403787b5abf3d07ca54f45c981c072cbf40fc97c5e017c5faf5b2"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchSourceContextTests.swift",
+      "sha256": "92f3de3667a4c42e1b47ffd76d3768ce913a5f89f7dce079befcda88631ec971"
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd",
+      "previousCheckpointSHA256": [
+        "4d097f714189f98822646267853fc9d0bede79a13a8f0275e7154faa35eff9b1",
+        "0135a2000fd9cd751939a6396877ffb63108b299e249d3f34bebe62ee59156ca",
+        "02e9c123bf0b95535696497e8422f371a0661c32651f39dae57ade85f5560173",
+        "cc818720b25caa8af6c94fad155814ab0a6e894f2d6b9894d6bee5c707814e58",
+        "31f6ca7c14fff15f752c7fa334eb3e844121ddf1b55e6f3fd65338929672b99e"
+      ]
+    },
+    {
+      "path": "Verification/source-context-review/previous-source.diff",
+      "sha256": "bdc748166408b2e4b665e7e5f4bc80faf76540cf3f5be0f086b7d69daf6d3313"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchSourceContext.kt",
+      "sha256": "1ebd8b88edac0891b1c1edcd2d0466615300108a8d78ae9d8c63da59b70fe6cc"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchFollowupMerge.kt",
+      "sha256": "d7ce1156ad9e86598ca4547f2784f9e1dac32189fcbcc73c9d36af51aa2adfcc"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchPageReader.kt",
+      "sha256": "0efe96f476de8da590317e10c06b9f0a0450748e904ea47284b24cbc8cf27751"
+    }
+  ],
+  "review": [
+    "Only public source references and derived public identity/time/topic are kept in memory for one conversation. Up to five safe URLs/domains, inclusive ten-minute TTL. Clock rollback, expiry, private input, failed lookup, new conversation and explicit stop clear or refuse context. Historical rereads cannot advance original timestamp.",
+    "PhoneMainPublicSearch captures matching previous domains per request and passes them to the current public provider, together with pricing domains when appropriate. It does not upload prior conversation text or use previous URLs as proof of current search. Cancelled or stale results cannot refill cleared context. Two exact App tests verify same-session domain hints and reset/new-session isolation.",
+    "Historical followup merge policy requires a real page-read receipt and separates historical_evidence/sources from current evidence, claims and search counts. Failed current search remains failed. The actual page-reader transport and historical-page await/merge path are NOT connected yet. Source URL lexical admission alone does not authorize a fetch or prove public DNS.",
+    "Exact Core2318 and searchApp26 rerun; frontend four configurations rerun at current App hashes. Existing voice110/HTTP13 source rows remain unchanged and those unaffected harnesses were not rerun in this step. Android source snapshots and original21 drift failures retained. Native/render/live/hardware parity pending."
+  ],
+  "marketSourceFollowupReference": "market-source-reference.json",
+  "marketSourceFollowupReview": "Historical scope/count retained; shared-source changes reviewed in saved diff and current Core2328/searchApp27/frontend4. Other historical App/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "sourcePageFollowupReference": "source-page-reference.json",
+  "sourcePageFollowupReview": "Historical scope/count retained; source changes reviewed in saved diff and current Core2361/searchApp33/pageTransport19/frontend4. Other historical App/audio/HTTP harnesses not rerun; prior hashes retained. Original Android references unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

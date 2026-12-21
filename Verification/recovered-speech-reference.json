@@ -1,0 +1,96 @@
+{
+  "recordedAtUTC": "2026-10-07T21:51:07.212123+00:00",
+  "fullCoreTests": 2164,
+  "coreSourceHashes": 292,
+  "coreChanged": false,
+  "failures": 0,
+  "voiceAppMockTests": 67,
+  "additionalVoiceMockTests": 11,
+  "recoveredTransportRequiresSuccessfulPCM": true,
+  "recoveredTransportRequiresNewVAD": true,
+  "admissionBeforeProtocolAndConsumers": true,
+  "onlyActualPCMInFlightWaited": true,
+  "inFlightGraceMS": 100,
+  "expiredOnsetNotReplayed": true,
+  "oldTransportSendCannotProveNewPCM": true,
+  "queuedControlAndCapturedPCMNotProof": true,
+  "stopAndRepeatedRecoveryResetProof": true,
+  "readyAndProviderFailureStillHandled": true,
+  "initialConversationUnchanged": true,
+  "syntheticCredentialsOnly": true,
+  "inMemorySocketOnly": true,
+  "liveNetworkRequests": 0,
+  "nativeRuntimeVerified": false,
+  "liveWSSVerified": false,
+  "realBLEVerified": false,
+  "realA2DPAcousticsVerified": false,
+  "UIRendered": false,
+  "packagedVoiceEnabled": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "912e225bc19a61eb706ae97d749a908fc8097f55e41c58d5b66f0c825fdfc023",
+        "8ddf5f9029d6a7ca66bdab0cee1332e922c15a6efbbb2d57987c4a7da231a9e3",
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Stubs.swift",
+      "sha256": "5092fc657525674a97c39b49628f18acc382f16887793684864b9d00f6405bb3",
+      "previousCheckpointSHA256": [
+        "9757c5a4092c59ab0b0ddd40c5ef08a21c690b969db0bbf18a2dbd5404212660",
+        "8cf11f542590ec6e73ff1313c1ef972ef235d591e65c3e99ccfc5d2515db44b7"
+      ]
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "bd2858bc0bf2334075e2b621b17be0d2b9a1f52bc30b9084ac2a39b1b56750c9",
+        "bc1bb7c79733b0d0f66db10dd18ef1eaf2b81b4a5cde4b7905a9695c62e52901",
+        "549dccf77b6f6e5935d50386c6b58c2e9e6dd9a91454a3b93d404fdf25168feb",
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    },
+    {
+      "path": "Verification/recovered-speech-review/previous-source.diff",
+      "sha256": "7dd87c66564968d0b0004c59551ab09af3cdee006af23dbb069cfce7fb83061f"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    }
+  ],
+  "review": [
+    "Android MainOmniSession admits only Ready/Failure until fresh SpeechStarted plus successful PCM on the current transport. A genuinely in-flight PCM send gets up to100ms grace. Captured/queued/control packets and late success on retired transport cannot authorize a new turn.",
+    "The iOS gate runs before OmniProtocol and weather/search/history/tool consumers. It passes session handshake/provider errors, discards stale reply audio/text/ASR/tool packets, and opens only on fresh VAD after current-transport successful send. An ignored onset cannot be retroactively admitted when audio sends later.",
+    "Writer completion is fenced by conversation generation and transport identity. Recovery resets proof without restarting capture; terminate clears the gate. Actual in-flight PCM is distinguished from control and local queue. The 100ms wait uses monotonic uptime and cancellation, independently of the synthetic liveness clock.",
+    "Eleven new exact App event-loop mock tests cover negative and positive admission, actual wait success/expiry, old successful completion, control and queued/captured exclusions, cancellation, provider errors and repeated recovery. Core2164/292 unchanged, App67 tests and four frontend parses pass. These do not establish Apple build, actual accepted broker/WSS, BLE/A2DP or UI parity."
+  ],
+  "mainStartupNoticeFollowupReference": "main-startup-notice-reference.json",
+  "mainStartupNoticeFollowupReview": "Current source hashes reviewed against saved previous ZIP diff. Main notice playback, bounded chunks, actual completion/native retirement/tail before input, preview/recovery skip and28s connection boundary covered by App79/phone31/parser4. Historical counts/flags retain original scope; Apple runtime not claimed.",
+  "buttonSessionFollowupReference": "button-session-reference.json",
+  "buttonSessionFollowupReview": "Historical scope/count retained. Updated shared source hashes are covered by reviewed previous-source.diff and current89 main-loop/14 uploader tests; native and physical SDK acceptance remain unverified.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

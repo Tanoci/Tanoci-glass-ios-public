@@ -1,0 +1,47 @@
+{
+  "recordedAtUTC": "2026-10-09T20:27:19.576155+00:00",
+  "targetVersion": "1.0.0-test.20261009.live101.play36",
+  "versionCode": 2026100247,
+  "aabSHA256": "250ad3581ab59bf33457f3d0f6ddc531f409fe3f3042a7b870413aa62e433cc2",
+  "pinnedAppInputs": 1519,
+  "coreTests": 2534,
+  "additionalCoreTests": 7,
+  "voiceAppTests": 134,
+  "additionalVoiceAppTests": 1,
+  "failures": 0,
+  "sourceUIReviewOnly": true,
+  "iOSBuildVerified": false,
+  "UIRendered": false,
+  "physicalAudioVerified": false,
+  "allAndroidDifferencesResolved": false,
+  "sourceFiles": [
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821"
+    },
+    {
+      "path": "Sources/TanosiCore/OmniProtocol.swift",
+      "sha256": "bf3433e24576bf703e1c911bd75d0f7c96e0aec739d547f7538ad8ca23222650"
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/OmniSpeechEndpointTests.swift",
+      "sha256": "d07f1173c557559d30b50f8d4883f8163be7834586752c9e794826ad7a48f96c"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c"
+    }
+  ],
+  "review": [
+    "AAB size/hash and1519 public app input hashes equal saved Play36 release inventory; frozen exact source ZIP in workspace. No Android build/test/Play-upload rerun.",
+    "Conversation menu order/active disable, empty-chat text,90-percent bubble width,label11,keyboard action40/54,walking status/map/stop added. Existing route owner retained; no new location subscription. Map remains the existing iOS static map, NOT native rendered equivalence.",
+    "Settings info card surface, collapsed registration/server-personalization controls, guide before app-info card, dynamic native app version and config-only caveat. Debug tools require explicit developer flag. Remaining missing settings controls listed in Docs/PLAY36-ALIGNMENT.md.",
+    "Explicit speaking gate remains set across response.created and unknown/stale endpoints. Matching endpoint releases progress audio. Separate endpoint identity survives stricter existing iOS tool-context invalidation; that privacy behavior was not changed to Android ignore-stale behavior.",
+    "Seven Core regressions plus actual App integration verify no progress asset load during continued speech/unknown endpoint, then playback after matching stop. Full2534 Core and134 actual-source App mocks rerun. First integration run observed the wrong text-only AVAudioPlayerNode fixture instead of the voice-mode PhoneConversationAudio probe, causing two failed waits; log preserved, observer corrected and full suite rerun. Apple frameworks/rendering/audio/hardware/backend still unverified.",
+    "Historical source review digests below may advance only for these3 changed files; prior execution digests/counts retained. No assertion that other historical platform harnesses were rerun. Original Android reference hashes remain unchanged."
+  ]
+}

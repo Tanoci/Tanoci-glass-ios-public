@@ -1,0 +1,33 @@
+  public void startTranslation(com.moyoung.glasses.conn.callback.CRPCommandCallback);
+    Code:
+       0: aload_0
+       1: getfield      #80                 // Field b:Lcom/moyoung/l/d;
+       4: getstatic     #445                // Field com/moyoung/glasses/conn/protos/AudioCtrl$AudioAction.AudioDnsStreamStart:Lcom/moyoung/glasses/conn/protos/AudioCtrl$AudioAction;
+       7: invokestatic  #448                // Method com/moyoung/e/d.a:(Lcom/moyoung/glasses/conn/protos/AudioCtrl$AudioAction;)[B
+      10: getstatic     #333                // Field com/moyoung/m/a$a.a:Lcom/moyoung/m/a$a;
+      13: aload_1
+      14: invokevirtual #310                // Method com/moyoung/l/d.a:([BLcom/moyoung/m/a$a;Lcom/moyoung/glasses/conn/callback/CRPCommandCallback;)V
+      17: return
+
+
+  public void pauseTranslation();
+    Code:
+       0: aload_0
+       1: invokestatic  #438                // Method com/moyoung/j/d.a:()Lcom/moyoung/j/d;
+       4: invokevirtual #450                // Method com/moyoung/j/d.c:()V
+       7: getstatic     #453                // Field com/moyoung/glasses/conn/protos/AudioCtrl$AudioAction.AudioDnsStreamPause:Lcom/moyoung/glasses/conn/protos/AudioCtrl$AudioAction;
+      10: invokestatic  #448                // Method com/moyoung/e/d.a:(Lcom/moyoung/glasses/conn/protos/AudioCtrl$AudioAction;)[B
+      13: invokespecial #113                // Method a:([B)V
+      16: return
+
+
+  public void stopTranslation();
+    Code:
+       0: aload_0
+       1: invokestatic  #438                // Method com/moyoung/j/d.a:()Lcom/moyoung/j/d;
+       4: invokevirtual #450                // Method com/moyoung/j/d.c:()V
+       7: getstatic     #457                // Field com/moyoung/glasses/conn/protos/AudioCtrl$AudioAction.AudioDnsStreamStop:Lcom/moyoung/glasses/conn/protos/AudioCtrl$AudioAction;
+      10: invokestatic  #448                // Method com/moyoung/e/d.a:(Lcom/moyoung/glasses/conn/protos/AudioCtrl$AudioAction;)[B
+      13: invokespecial #113                // Method a:([B)V
+      16: return
+

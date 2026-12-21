@@ -1,0 +1,91 @@
+{
+  "recordedAtUTC": "2026-10-07T20:55:57.624082+00:00",
+  "coreTests": 23,
+  "fullCoreTests": 2164,
+  "failures": 0,
+  "outputAppMockTests": 13,
+  "existingCoreSourcesUnchanged": true,
+  "inputPendingPolls": 30,
+  "inputPendingPollMS": 200,
+  "failedConnectionDoesNotSelectPhone": true,
+  "exactTargetFenced": true,
+  "mediaLeaseUntilStopAndStartRetire": true,
+  "toolSuspensionAndFreshResumeImplemented": true,
+  "suppressionDropsRatherThanReplays": true,
+  "startPCMByteLimit": 32000,
+  "realDNSCaptureCorePipelineTested": true,
+  "appSDKFactorySourceImplemented": true,
+  "exactA2DPOutputUIDRequired": true,
+  "outputQueueByteLimit": 192000,
+  "outputHasNoPhoneMicrophone": true,
+  "outputRouteLossSealsQueue": true,
+  "outputDeactivationFailureRetainsOwnership": true,
+  "customerMainVoiceConnected": false,
+  "mainOutputChoiceUIConnected": false,
+  "hardwareButtonConnected": false,
+  "nativeRuntimeVerified": false,
+  "realA2DPAcousticsVerified": false,
+  "vendorDecoderDrainVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/AppModel.swift",
+      "sha256": "6f5191669e7baba23a8c413eb338200d07725edcb2df4b592f3898696f3dcef6",
+      "previousCheckpointSHA256": [
+        "b0ddd8b9aa98186780a0686993665d2df0bd80756f9b223235dc13d96fc1309d"
+      ]
+    },
+    {
+      "path": "App/Platform/ConversationGlassesOutput.swift",
+      "sha256": "29fe580ee7c01c78a0f69a9b3876f4236901ad50a30dc6234ddb3415f5a843cd",
+      "previousCheckpointSHA256": [
+        "2847117acfc53362093c2888bd41ce6bc394bff7085d1866371d47231df4bdc2"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/MainConversationCapture.swift",
+      "sha256": "7b8453e3434816ba1e89e75e7664f2d03f441b63df0898454cb302f8dd2d6ff5"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainConversationCaptureTests.swift",
+      "sha256": "e763facb070f2801ce3d736d67f7679a3fc54e48daecccbbef5ab3f2453e6a7d"
+    },
+    {
+      "path": "Verification/main-audio-ports-review/previous-source.diff",
+      "sha256": "c1cec5ff0d0df47ecab96e19c967509a495f6cabf9c9b541ca9e711085aa8a08"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniAudioRoute.kt",
+      "sha256": "738631073379d4b0c452d96c3ae1307ed29bb7f48e46d7cf1d4ab526f8c294c3"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08EConnection.kt",
+      "sha256": "078acdce18d6d66c92f0ebf190f89fce648d7ea70f86e9c6d849b875e7fd1c3e"
+    }
+  ],
+  "review": [
+    "Android pending BLE connection waits30x200ms and does not fall back to phone after the attempt fails. New input selector preserves that policy and checks cancellation before accepting a result.",
+    "MainConversationGlassesInput acquires a separate glassesMedia lease, reuses the reviewed GlassesTranslationCapture DNS channel, waits for first PCM and bounded startup buffering, and drops suppression/retired frames. Tool suspension awaits transport stop plus pending start unwind, releases only that media lease, then explicit resume targets the same connected UUID with a fresh capture.",
+    "23 Core tests include the actual GlassesTranslationCapture policy and a mock SDK port: baseline stop/quiet, DNSstart/state/PCM, suspend stop/quiet, tool acquisition and retired callback exclusion. The AppModel factory uses the actual VendorGlassesDriver. Native SDK and its private decoder are not executed or proven drained.",
+    "ConversationGlassesOutput uses AVAudioSession playback only and a caller-confirmed exact single A2DP UID, with no microphone permission/tap or automatic phone speaker selection. PCM16/24k conversion and192000byte queue, completion generations, route-loss NotificationCenter, cleanup and borrowed cue lifetime are covered by13 exact-source App mocks.",
+    "LiveVoiceConversation and RootView are unchanged in this checkpoint. These input/output ports and SDK factory are implemented but customer main voice still uses the phone path. Output selection UI, end-to-end WSS/capture/tool pause/resume, phone-input independent glasses output, button utterances and background parity remain to connect. No claim of customer glasses conversation completion.",
+    "Full Core2164/292 hashes and App parser4 pass. New Core declarations did not change any previously recorded existing Core source bytes; stale-harness audit selected zero reruns. New output adapter compiled with the complete current Core. Initial test fixture missing MainActor annotations on nested helpers was corrected before final successful Core run. Apple compile, physical BLE/A2DP route-loss timing/acoustics and main UI remain unverified."
+  ],
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim."
+}

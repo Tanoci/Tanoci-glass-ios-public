@@ -1,0 +1,207 @@
+{
+  "recordedAtUTC": "2026-10-07T21:15:50.512225+00:00",
+  "fullCoreTests": 2164,
+  "coreChanged": false,
+  "coreSourceHashes": 292,
+  "failures": 0,
+  "voiceAppMockTests": 40,
+  "addedAudioIntegrationMockTests": 21,
+  "glassesOutputMockTests": 13,
+  "vendorDriverMockTests": 32,
+  "customerMainVoiceSourceConnected": true,
+  "outputChoiceUISourceConnected": true,
+  "actualSDKFactoryConnected": true,
+  "phonePermissionSkippedForGlasses": true,
+  "exactA2DPUserAttribution": true,
+  "noAutomaticPhoneFallback": true,
+  "firstSDKPCMForwarded": true,
+  "inputResponseEchoGate": true,
+  "physicalPlaybackTailMS": 200,
+  "asyncCaptureRestartKeepsHeartbeat": true,
+  "onePhoneWatchdogRetryTested": true,
+  "idleReconnectPreservesCapture": true,
+  "toolSuspendBeforeMediaAcquisition": true,
+  "resumeOnlyAfterAnswerAndDeviceAvailable": true,
+  "storedMediaAvailabilityProjectionChecked": true,
+  "stopWaitsForNativeRetirement": true,
+  "borrowedCueRetainsSession": true,
+  "cancelledChoiceCannotRetireNewSession": true,
+  "testOnlyInMemorySocket": true,
+  "syntheticCredentialsOnly": true,
+  "liveNetworkRequests": 0,
+  "independentPhoneInputGlassesOutputConnected": false,
+  "hardwareButtonConnected": false,
+  "mainVoiceBackgroundParity": false,
+  "packagedVoiceEnabled": false,
+  "nativeRuntimeVerified": false,
+  "liveWSSVerified": false,
+  "UIRendered": false,
+  "realA2DPAcousticsVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/AppModel.swift",
+      "sha256": "6f5191669e7baba23a8c413eb338200d07725edcb2df4b592f3898696f3dcef6",
+      "previousCheckpointSHA256": [
+        "b0ddd8b9aa98186780a0686993665d2df0bd80756f9b223235dc13d96fc1309d"
+      ]
+    },
+    {
+      "path": "App/Platform/ConversationAudioRouter.swift",
+      "sha256": "7f84717c567cbb160cc6871fe74f2083f7abb8f6169692892cc63086f1ba9239",
+      "previousCheckpointSHA256": [
+        "34a16b6192302735ec6793564e8ac4534b2b8c5a0044af483cf546f44b57034a"
+      ]
+    },
+    {
+      "path": "App/Platform/ConversationGlassesOutput.swift",
+      "sha256": "29fe580ee7c01c78a0f69a9b3876f4236901ad50a30dc6234ddb3415f5a843cd",
+      "previousCheckpointSHA256": [
+        "2847117acfc53362093c2888bd41ce6bc394bff7085d1866371d47231df4bdc2"
+      ]
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "429f16b8dc068c87050ba1a6d6be327700b9e1e00c77d8687fa981f40496a714",
+        "1f9e017143426606a53d7d1c0455ef76f9bd8b73d88be3e0b4cf9330dc326afd",
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "912e225bc19a61eb706ae97d749a908fc8097f55e41c58d5b66f0c825fdfc023",
+        "8ddf5f9029d6a7ca66bdab0cee1332e922c15a6efbbb2d57987c4a7da231a9e3",
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "App/VendorGlassesDriver.swift",
+      "sha256": "63bcd8d7f2150a864d84c69d4a9934a017452e97fae73eed26ef353baf59df64",
+      "previousCheckpointSHA256": [
+        "6425d1d923b34c5b6c6b2e7df45ae510faab5927ccaa6f1f016262e9251fe4c5"
+      ]
+    },
+    {
+      "path": "Verification/glasses-output-harness/Tests.swift",
+      "sha256": "ca8554c953bc70dc02fcbfdb0d549fa955dda31c2aa55c49de4a0e349e950f98",
+      "previousCheckpointSHA256": [
+        "6849ee040dbf11c2ae80fcf47326c80f70b7339509c0a7e98f949c1a31b4a627"
+      ]
+    },
+    {
+      "path": "Verification/hermes-voice-harness/AVFoundation.swift",
+      "sha256": "b801b35d75cb24fc8f681ac0c45f439ea4fea8c29a88b16fd0f41a92b327b411"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Stubs.swift",
+      "sha256": "5092fc657525674a97c39b49628f18acc382f16887793684864b9d00f6405bb3",
+      "previousCheckpointSHA256": [
+        "9757c5a4092c59ab0b0ddd40c5ef08a21c690b969db0bbf18a2dbd5404212660",
+        "8cf11f542590ec6e73ff1313c1ef972ef235d591e65c3e99ccfc5d2515db44b7"
+      ]
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "bd2858bc0bf2334075e2b621b17be0d2b9a1f52bc30b9084ac2a39b1b56750c9",
+        "bc1bb7c79733b0d0f66db10dd18ef1eaf2b81b4a5cde4b7905a9695c62e52901",
+        "549dccf77b6f6e5935d50386c6b58c2e9e6dd9a91454a3b93d404fdf25168feb",
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    },
+    {
+      "path": "Verification/main-audio-integration-review/previous-source.diff",
+      "sha256": "502de73b07d6b45ce6cf8937857ece767e462ba2fa9e1afd641e7308840028c2"
+    },
+    {
+      "path": "Verification/stored-media-driver-harness/Tests.swift",
+      "sha256": "5a81d95f901445ab719b234fb9a78079f3b0e5aebd9778e16d5350cf966fa3a4",
+      "previousCheckpointSHA256": [
+        "52b7d4129b6332924323602eb828a5969f0e490e6c727274ca5bcce29761f976"
+      ]
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniAudioRoute.kt",
+      "sha256": "738631073379d4b0c452d96c3ae1307ed29bb7f48e46d7cf1d4ab526f8c294c3"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\M08EConnection.kt",
+      "sha256": "078acdce18d6d66c92f0ebf190f89fce648d7ea70f86e9c6d849b875e7fd1c3e"
+    }
+  ],
+  "review": [
+    "LiveVoiceConversation now owns ConversationAudioRouter. AppModel supplies current BLE link, actual VendorGlassesDriver-backed DNS input factory and a read-only resume availability projection matching existing capture admission. TanosiApp passes these dependencies into the customer conversation. Existing protocol/tool/consent/memory behavior remains covered by the original nineteen exact-App cases.",
+    "Preparing a glasses session asks no phone microphone permission, freezes the target, and exposes the existing OS route picker plus one-use exact A2DP candidate confirmation in RootView. Names and BLE UUID are not treated as audio route identity. The temporary choice activation must fully deactivate before broker/capture startup; scoped activation generation prevents a cancelled old continuation from deactivating a new choice.",
+    "Socket session.updated now awaits real SDK input readiness and forwards its first buffered PCM. Stop/generation fences reject late start, permission, capture and socket results. Mock socket uses synthetic credentials and local-module doubles, so these tests execute actual receive/send/state code without external WSS or broker contact.",
+    "Glasses frames are discarded during response/tool/receipt/playback and through a 200ms tail set by the actual output adapter playback-completion callback. No assertion is made that the SDK supplies acoustic echo cancellation. Phone microphone input remains built-in while normal output mode drives the phone speaker.",
+    "inspect_view and mutating control_glasses await only their own SDK input stop/lease barrier before tool execution. Quiet resume waits for the completed spoken answer, output drain/tail, no cue and actual driver availability. Stored video/photo/LIVE/FILE owners and blocked SDK generations are not commandeered. UI says input is waiting while glasses work still owns the device.",
+    "The input watchdog restarts capture asynchronously so heartbeat supervision continues during SDK stop/start. Its retry identity and eight-second retry observation are preserved; idle socket recovery retains the same active capture. Borrowed navigation cue retirement retains AVAudioSession and microphone/speaker lease until the cue releases.",
+    "New twenty-one router/live-loop tests plus nineteen original cases pass (40). Output adapter13 pass with explicit physical completion/tail assertions. Exact full SDK driver32 pass with resume availability assertions for owner/retirement paths. Core is byte-for-byte unchanged against the prior 2164/292-hash execution; four App frontend parse configurations pass. No Apple import resolution/typechecking/link or real hardware acoustic/UI validation is represented.",
+    "Independent phone microphone plus glasses output, hardware-button utterance upload and main conversation background parity remain unimplemented. Packaged broker approval remains disabled and no accepted live iOS broker/WSS path exists. This is an in-progress source integration, not an installable/tested final iPhone release."
+  ],
+  "independentOutputFollowupReference": "main-independent-output-reference.json",
+  "independentOutputFollowupReview": "Current App source hashes reviewed against previous packaged ZIP diff. Initial phone capture plus independently attributed A2DP output is connected, with async exact-route settlement, native retirement and echo gating. Actual App48 and exact phone adapter21 mocks plus parser4 pass. Historical stage counts/flags retain their prior scope; later response-boundary promotion remains pending and native/live execution is unverified.",
+  "responseOutputFollowupReference": "main-response-output-reference.json",
+  "responseOutputFollowupReview": "Current hashes reviewed against saved previous ZIP diff. New response-boundary output promotion, latched glasses target, async attribution barrier/15s deadline, kept phone input/native ownership and previous-response queue retirement are covered by App56/phone30 mocks and parser4. Historical counts/flags retain original stage scope. No Apple/hardware/real socket/UI success claim.",
+  "recoveredSpeechFollowupReference": "recovered-speech-reference.json",
+  "recoveredSpeechFollowupReview": "Current hashes reviewed against saved previous ZIP diff; fresh recovered-transport PCM/VAD admission, actual100ms in-flight race and stale completion isolation covered by App67/parse4. Historical counts/flags retain original stage scope; native success not claimed.",
+  "mainStartupNoticeFollowupReference": "main-startup-notice-reference.json",
+  "mainStartupNoticeFollowupReview": "Current source hashes reviewed against saved previous ZIP diff. Main notice playback, bounded chunks, actual completion/native retirement/tail before input, preview/recovery skip and28s connection boundary covered by App79/phone31/parser4. Historical counts/flags retain original scope; Apple runtime not claimed.",
+  "buttonSessionFollowupReference": "button-session-reference.json",
+  "buttonSessionFollowupReview": "Historical scope/count retained. Updated shared source hashes are covered by reviewed previous-source.diff and current89 main-loop/14 uploader tests; native and physical SDK acceptance remain unverified.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

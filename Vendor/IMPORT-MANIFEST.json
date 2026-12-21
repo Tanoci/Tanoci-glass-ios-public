@@ -1,0 +1,514 @@
+{
+  "sourceArchiveSHA256": "38b0e489a059655220e593a749d237dfa5e9e9bc2b0ee6bf1447170e066c0971",
+  "version": "1.1.5",
+  "frameworks": [
+    "CRPSmartGlasses",
+    "JL_OTALib",
+    "JL_HashPair",
+    "JLLogHelper",
+    "SpeexKit",
+    "MZEncryptSDK",
+    "openssl"
+  ],
+  "preservedFiles": [
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/CRPSmartGlasses",
+      "sha256": "3d88284b05b59e54d2eb4f99428c442d472a0de57c3e4233efae70942ba9e871"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Info.plist",
+      "sha256": "94053bc02785bd0822fc00fcf9362acd2ef4ac384811e3dd5a5f273948974532"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/PrivateHeaders/lzodefs.h",
+      "sha256": "7cdc24f7d8762f0908b30f4959442798427af8c01c6d925f5594114a45a2a89e"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/PrivateHeaders/lzoconf.h",
+      "sha256": "63bf0574a0df2fa703060282cc5cfa60d86e73d11b1a5f2faf261ffe6809f99d"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/PrivateHeaders/SSZipArchive.h",
+      "sha256": "6a5ed39fb8df277c57a11a7142f343cfa57facb875a214dd1753d010411bf201"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/PrivateHeaders/minilzo.h",
+      "sha256": "7a534954bf04e611cd79905ede932c41a2907af461ba532a0f2d2c08463070ee"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/PrivateHeaders/SSZipCommon.h",
+      "sha256": "365f6a2b29931b532704339222f002e44121c06d08db67c01daf4f7fbf0b3cba"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Headers/CRPSmartGlasses-Swift.h",
+      "sha256": "ca0b5cd19274215cad9e3f0536dfe3f405e1887ea79b28b3d5c59c4df9c2dcd0"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/module.modulemap",
+      "sha256": "e66d053e128efc3bc6825aa7cb8899e5b5480b006661a21d2344b3749c8a8d5b"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/CRPSmartGlasses.swiftmodule/arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/CRPSmartGlasses.swiftmodule/arm64-apple-ios.swiftdoc",
+      "sha256": "1777581b5971b7a624eb6cec0a5548d81ad6be4c4571de80e0d1276e73e13d71"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/CRPSmartGlasses.swiftmodule/arm64-apple-ios.swiftmodule",
+      "sha256": "ee64c9227f0dd97400f4b42f726ad433a75a561e30ae04be0ed4cbdf607e85a4"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/CRPSmartGlasses.swiftmodule/arm64-apple-ios.abi.json",
+      "sha256": "aec521ca3b1621fc0b479244fe24b24d529b24245e6b4f26b9534475dd33f5d7"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/CRPSmartGlasses.swiftmodule/arm64-apple-ios.private.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12"
+    },
+    {
+      "path": "Vendor/Frameworks/CRPSmartGlasses.framework/Modules/CRPSmartGlasses.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo",
+      "sha256": "3f62bf430edbe1595d84d1228c620ab3996ddf6df63953c06d8bb9e7eb76356b"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/JL_OTALib",
+      "sha256": "477b622efa33d3a69b8ac95862412b917228f8fbf13b3126986933b1ebe8bacb"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/Info.plist",
+      "sha256": "205ea260957b450803a739fcdda33599f76ee51278c33778366cec84ba8d1dbf"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/Headers/jl_ufw.h",
+      "sha256": "97773d0a655c1f20472312921ba1a5081a5a6639e9ebe7dde222aeda318ccae1"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/Headers/JL_OTAManager.h",
+      "sha256": "4aa8b2f38a7266396793771c5f95ebb7dd00ce4da2d1580ceb5d21561b59d864"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/Headers/JL_OTALib.h",
+      "sha256": "7fe79df0122155abbfb4393f5553d083fc987ce641ee8c74483efa4db177a034"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/Headers/JLOTAFile.h",
+      "sha256": "973e076b667ad97cc81eab075b5e7be33323c755be221aea68224af07188b3fa"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_OTALib.framework/Modules/module.modulemap",
+      "sha256": "090bf843ec72cca84a489a4063c814f7c42ff56bf55b5e882d0e4c1802ae92b0"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/Info.plist",
+      "sha256": "0207b7c1317474ccab73fe05e20a95c314be5dbd2319e5c1f87a2f0e88c74e75"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/JL_HashPair",
+      "sha256": "1a0afe30c66534dcca0fbe89a7bacadcaca6a90c1ff86041d617471feffc9ddf"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/Headers/JL_ble_pair.h",
+      "sha256": "8204c9bd8384fd6e139a086cebae5e8b2c1a90c893b2f825ecf7846b25242aa4"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/Headers/JLHashHandler.h",
+      "sha256": "17527f7a306a6b4eb663da001dbedfefba453e94acbd325f9e06efd186da5afe"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/Headers/JL_HashPair.h",
+      "sha256": "e4ec3c4f7f4c77d703ec96fb88c6a88a19c8261bfc1871c88c602c8191bffce8"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/Headers/BtHash.h",
+      "sha256": "dd64113552c9b3cff53fba13699006ac64bcc0d0ad92688047a60795679fe52b"
+    },
+    {
+      "path": "Vendor/Frameworks/JL_HashPair.framework/Modules/module.modulemap",
+      "sha256": "37e5a235c7c6e342f0685bc965e2c6e62340e3c65bad6d0ea61fc1f54fbb8bd5"
+    },
+    {
+      "path": "Vendor/Frameworks/JLLogHelper.framework/JLLogHelper",
+      "sha256": "6b434108e6299f5ec51c32b8dd0a6ceeab51da5c15c47cf0be43b0a2f7d67e8c"
+    },
+    {
+      "path": "Vendor/Frameworks/JLLogHelper.framework/Info.plist",
+      "sha256": "0e599028d00e0429b98e3e07b9f6ccc127cb3ee5950d350c749a4025be5f4ce4"
+    },
+    {
+      "path": "Vendor/Frameworks/JLLogHelper.framework/Headers/JLLogHelper.h",
+      "sha256": "9c3e56bb0061a5aa02c0e19e581e4ebac5d53f6d67632fbf1dc9fa9cf89d7889"
+    },
+    {
+      "path": "Vendor/Frameworks/JLLogHelper.framework/Headers/JLLogManager.h",
+      "sha256": "dd9b1574d5c2dd12c30c51ddc8b7309ac71274424663bcf9187014344a543618"
+    },
+    {
+      "path": "Vendor/Frameworks/JLLogHelper.framework/Modules/module.modulemap",
+      "sha256": "562c295d2ba82a88845303297adcab7be9a5133d3e244f14511c8d4a006eca53"
+    },
+    {
+      "path": "Vendor/Frameworks/SpeexKit.framework/SpeexKit",
+      "sha256": "267ce38ef14475c0b9151c0058dea9123eba6b881bd66b22130a766882db7779"
+    },
+    {
+      "path": "Vendor/Frameworks/SpeexKit.framework/Info.plist",
+      "sha256": "7b2890ce7887fbed10db76c96918ef16922b8bbc668cd0c96c072606d3bca75a"
+    },
+    {
+      "path": "Vendor/Frameworks/SpeexKit.framework/Headers/SpeexKit.h",
+      "sha256": "69a4bfd3947078c519edf07f04a4bb583dcb643301e74a8ee070cbb545d3f276"
+    },
+    {
+      "path": "Vendor/Frameworks/SpeexKit.framework/Headers/OpusUnit.h",
+      "sha256": "5ccca49111e169fd2d6551a12f4543e9a9aa14b198edac3a5434e2924e8c2ead"
+    },
+    {
+      "path": "Vendor/Frameworks/SpeexKit.framework/Modules/module.modulemap",
+      "sha256": "61c770dc1d147d63ed4b5efb42ccd823aed85754fd8ab24ce457a2c8dab80f4a"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/MZEncryptSDK",
+      "sha256": "d80cdde900c833df27109df15512d79668dd2da07e074c82f6378818c4ae4cac"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/ReadMe.txt",
+      "sha256": "7e44a0ddbbb731fcf70f9a9b4e54715ed052485e09d90e55c2def681da4cc2bd"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/Info.plist",
+      "sha256": "da2f067043c800c6d0c8e6da1ed4d4a18a7fe8064f0c269920f5ee9548555374"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/Headers/MZPayAuthError.h",
+      "sha256": "6710d5fd4367eed4425237ae3b8ccddc251aac60b60702a19d9f6b31b6631b1d"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/Headers/MZPayAuth.h",
+      "sha256": "445dce12ba3a319ecb542becf9c8310e917155b7fa77870a6669c79ab9d18f65"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/Headers/MZEncryptSDK.h",
+      "sha256": "40bd81ac7e3f25070c7a66c988f43fba7830cb7b17444c457ce6f7201b6e74b7"
+    },
+    {
+      "path": "Vendor/Frameworks/MZEncryptSDK.framework/Modules/module.modulemap",
+      "sha256": "394bf593bf6ba2761de8e6f630331026c52e4a7fe584a010ab030865e64056be"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/openssl",
+      "sha256": "6f3b5c1fed7953d9bccefe0bb29c6d3d955a4bcea3fea5696550c7665f3b1669"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Info.plist",
+      "sha256": "38623671b03594702ff04aae88a131a4c071bd5f23cbd52d414d6f800c39cfdd"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/pem2.h",
+      "sha256": "d569e9f7c8eb72054ea52956d0b2d77059fdb8f61e5a47b7b2be912e9fbda9fc"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/pem.h",
+      "sha256": "354edcea1b5b92ae8d6aa405908c73f3ea0841e5dd5367bed35ee3c971050496"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ssl3.h",
+      "sha256": "c308262241dedee802511b35abb3aa1085952f5323c54d1988b5914a43092e39"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ossl_typ.h",
+      "sha256": "028b6b2ca9ac09332daa306a18c888f8a31f0c39f133bef301701ce1ea85c79d"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/dtls1.h",
+      "sha256": "f0c17bdeba91c21783bb2e2b882a047f1ce5c37a30b56d816fba694838a9857e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/err.h",
+      "sha256": "0e6730e5ef88d3e4986f36119531c7e236721ec496ddabdbb155be28832a4cad"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/bn.h",
+      "sha256": "2f27471f225075ac0021d6da0be14fdc0e7d108aa9d7630a754ee391b01223be"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/blowfish.h",
+      "sha256": "b7b98fd01b32491aff0e1164b4e7c0d3c1796dec9760faf57e62dd7a2c00abae"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/cms.h",
+      "sha256": "d90e4dfd69fa81006ec91391bf7795a94d5148062f5409dcd51f83bf646afb52"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/engine.h",
+      "sha256": "932e07c02a1925a74369f2561d1dbbd4e3ebef381130ab2769fb965f22e995ba"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/conf_api.h",
+      "sha256": "8821ee7471953447cc2804cd8dfcc7cc444cdb92a26fe8ea94c858ee5a4ccdcd"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/x509.h",
+      "sha256": "243adf0f4695a01f8920f2116f476fbc8abd46b91bac9dfc856bc4b24f519182"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/asn1_mac.h",
+      "sha256": "149760269cfd04e0ab08aa0b767b1eb8e25451bc7bdca668e1ec5505479932c8"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ui.h",
+      "sha256": "eda379b586416dfc237ba042a64abffea301c88a598f40056e26aef725617c51"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/kssl.h",
+      "sha256": "8b416ebd7180eec58d7247a7783d1b007bb183159e4367303ddc68899d78a269"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/sha.h",
+      "sha256": "f056aa8fa1dc2c0cfef9ed64dfdf899e241f6362be7091e3b582a3dc30636b69"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/symhacks.h",
+      "sha256": "8ba45bb386971ac88d005cd8d3301d93dc4314136fb926d576e0bcdcc6c608e9"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/asn1.h",
+      "sha256": "88126872eb9ffeda6176094c3ef54de8a50caced1c48f93d12bccc162c1aeed2"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/opensslconf.h",
+      "sha256": "53a4a264c3ca719aec795fba05586e537b869e3c093eab217cfe4870be304b02"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/bio.h",
+      "sha256": "b143aaef38e54229a439b18452c24170c367fa191c20fc480cb12e6331cbbd28"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/rc2.h",
+      "sha256": "37e4b7ba550f3e4f85f614065c65cca5dbf891b8163c4ec7d537043f678382c0"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/dh.h",
+      "sha256": "e03ffb402cbadbaa5ae8c4b183eb1500ed83f753937f5b7a22eae16c857836e5"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ui_compat.h",
+      "sha256": "cb3e15d00199ae4fd627c165b382fb1819279d8bb17b47a965d3d2822bc42e98"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/x509v3.h",
+      "sha256": "4b46e75281014e80c711b787638210cf15b49e26e7c3b264140b9b977b3ed219"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ssl23.h",
+      "sha256": "10f75bb2be37057003382f7e47c0118c8094ee2cb2ee990928f6a122eeb494ab"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/conf.h",
+      "sha256": "40eb479ce00bf6cbd01a1beb69faa39ff04ec18c487dfec04b814b8174db552a"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/md5.h",
+      "sha256": "91df381595850e728b082a8275031a16617974b18c2583f50e89e83df881b97d"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/x509_vfy.h",
+      "sha256": "82499638c61644234e576934291c6ab12818a18382ddd5edf2e211491ff0f1b5"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/txt_db.h",
+      "sha256": "c16248b917cdb619bc4f4e6d80663674abd3d58e723f3bd22f5a1a5ad81bb29e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/safestack.h",
+      "sha256": "84377a9c55fd07a9715a9647340b4db7e03e3187284a8190b3a748bc8990117e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ecdsa.h",
+      "sha256": "e0ce8b089de16df155c7bc62cf656a3ee736e2d05c44221771c2d8ea8584d71e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/objects.h",
+      "sha256": "24ebbb3d8981dde0a0b4ed04e091aa751826826176e45956af309d6b6c8a8e0e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/pkcs12.h",
+      "sha256": "965f44e87731e0ab5c2c5903d3e47672fd13a8487b02eaaa75d49375be7a8e79"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/crypto.h",
+      "sha256": "3d485196352c1bd81550b37754546a0749606ce0673e00578067b519bcf7f0f5"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/opensslv.h",
+      "sha256": "e35e3fa5d86cb7c6dc7c5cd079c6c18255fe467e5d294169f6d218d03b56e894"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/pkcs7.h",
+      "sha256": "859b0d536f0e3002925c47cfe923c78b5ff146e98637931de423f37db00ae4b3"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/obj_mac.h",
+      "sha256": "e6fd2704d5b916d14ed9c245d9ed3f5edc407ea3cdd9e4b32509d4b119546719"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/buffer.h",
+      "sha256": "4883669d6d62c7bbb6a7cd830e24115892083e2b6ee32a1f6d4b4d6251c03f0e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ssl.h",
+      "sha256": "01353bdca3256aea172f546ab5d219de46b086420886a0d680aec9bf2cfbcfd2"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/srp.h",
+      "sha256": "4d3f7f2f8d33db7de3bf8305206025e967ee87d1cedcfdf6e016d91ee8b6276f"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/camellia.h",
+      "sha256": "90a87a04d47745a9be3bd6d8c14a660bf88838ce12292a6e3a20c73b75f21d0c"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/evp.h",
+      "sha256": "27bbab7ee08204c42c994ff9a44e3a1b0f7d5e1356be22949f2b92dc2a60cba5"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/e_os2.h",
+      "sha256": "28fdd6e9b2c16e8b5011206f3c0ee7b879ae9dfd8ee8053cb2b781491c6f734a"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/md4.h",
+      "sha256": "40d1acfca4cffd42fbc5b0507e1d16009bdbccd5bde0d670de2ed629c85554f9"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/hmac.h",
+      "sha256": "490ba94544cdeb1966ebf9924e1f935b7ba8de0bfda662a6d3845b0b2b9ac2ae"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/aes.h",
+      "sha256": "6ec0ec06504b49f669f395a28c922077c6f0ceb8ec381458380450eafe70d29a"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/comp.h",
+      "sha256": "d68069cdbd5c626f5cfa5a07f958384139f9171e44f6c2169f7b65d2b390c39a"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/cast.h",
+      "sha256": "382e60da70f130eb43ee86972e03a4e02137a78553a0442a795fc908f2f9842c"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/rc4.h",
+      "sha256": "efdf25e016759e998845d8d1295e75eabce70205ce42e2787407a07e58767f7f"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/stack.h",
+      "sha256": "5b7428aecd836573ae808f753b5abac3f87f332af70b995ef2da2f0dd20204f9"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/des.h",
+      "sha256": "ea6762ab3c275f01c9dd995b9e918c83a4442ef1990ea4caca12f9fecd295a78"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ocsp.h",
+      "sha256": "70a4f42a9f42b66d3c498403870d2b63343c31ec5047fdd97b64d225b36a549e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ec.h",
+      "sha256": "eb1d5d545c3039ee8110584d750dc0268e7f89d767dbf157215a7b132608bc4f"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ecdh.h",
+      "sha256": "6d033e890cf2f2c7bcb38f88c642e2bddaf46235442144c8a603d781ba7419de"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/rand.h",
+      "sha256": "3c27c5d51d1d440307329bf15575f041380d4e5b758e107b84420a7de6e1a16c"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ts.h",
+      "sha256": "3def8b094bd16510c8534057519075982e62d3e9c1b3c3ba0749a9d123fb4e0a"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/pqueue.h",
+      "sha256": "4dc61f64aee274bd8678bcc2b93867d1139704098fc68e415ce3e088f62e41bd"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/dso.h",
+      "sha256": "056e121abc8c69bba176c60ddd43f20c97ed3ddae81acc4bb3dd02c0d735b051"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/seed.h",
+      "sha256": "0845773d9b8329da9fd42bcee81f36338bf5124a97ae569a3daff99a22bd062f"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/modes.h",
+      "sha256": "21e93498517d3be686e6b5ce1c3aa9a0aae6a57eb5d7077118f125f9fb867276"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ssl2.h",
+      "sha256": "24545defcf34747785260dbd8c4e60ee411a74b56239c7c4fe6924bba7c2aa05"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/rsa.h",
+      "sha256": "aaf63399f048abc06bcb56e2725ff0debe344590c80200d5588dd57ba47f5889"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/krb5_asn.h",
+      "sha256": "eb5250aaa62ab43c90865860a82561b715f8a2e94de73dd8d84fe9d93a5d3b72"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/des_old.h",
+      "sha256": "3853f9d3521136a378c62c940952bcfcd00622ef3fd958fc457480d4944dfb03"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ripemd.h",
+      "sha256": "171bd33e41e054b1271c72405ade4d8460a67452d6c6dae3bd3f7b0616fccfac"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/whrlpool.h",
+      "sha256": "e98174020f530c8c9fb9c88cfcd737c3b297b55d1b484c3bc07dbfd97adc21f3"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/tls1.h",
+      "sha256": "d1568d8a306477a52797048385c1c2d3b36b4aa6cff21bc680c9bea40745bb0f"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/mdc2.h",
+      "sha256": "abccfbbda4d56465aa152e585699058e6d98354bb2cc90f64af3fd123ddc2c2e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/dsa.h",
+      "sha256": "e2f630aa13e4a52a58405f90bf92360242ed30a36ff1e93ae48588cf4bfae0de"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/srtp.h",
+      "sha256": "9112094de44d74c34c7a516eedb2fd2f52e237b28b7b2a67cca1a604af284aa1"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/asn1t.h",
+      "sha256": "159ac3e637b5f0fa5a11c5d0bee17a6b35b6a3152f7a52c0e62d6094a715bf7e"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/cmac.h",
+      "sha256": "badc66b1f92686c2d369a4d2b2942ea23d38bc91aa1a5faac3e184cbf4932c9c"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/ebcdic.h",
+      "sha256": "44d0e8e3053d20d3ef60702497fac6fbc733250cd5f6b0c19775ac0865a85484"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/idea.h",
+      "sha256": "90660d4c3975078c94d9673510cf4724c62df5d5ae13eb0f2727e2c712b086dd"
+    },
+    {
+      "path": "Vendor/Frameworks/openssl.framework/Headers/lhash.h",
+      "sha256": "39b7ae38df906e38c5f18b03cedaedafe8311de6be712765f9746cdad99a10c6"
+    }
+  ],
+  "omittedNestedFrameworksAndSignatures": [
+    "JL_OTALib.framework/Frameworks/JLLogHelper.framework/JLLogHelper",
+    "JL_OTALib.framework/Frameworks/JLLogHelper.framework/Info.plist",
+    "JL_HashPair.framework/Frameworks/JLLogHelper.framework/JLLogHelper",
+    "JL_HashPair.framework/Frameworks/JLLogHelper.framework/Info.plist"
+  ],
+  "scope": "Local development import from user-provided SDK, no device execution or redistribution-rights assertion."
+}

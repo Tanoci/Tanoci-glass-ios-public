@@ -1,0 +1,23 @@
+--- previous/App/AppModel.swift
+
++++ current/App/AppModel.swift
+
+@@ -111,6 +111,17 @@
+
+         return try await vendorDriver.storedControl(target: target, action: action, settings: settings)
+     }
+     func makeTranslationCapture() -> GlassesTranslationCapture { GlassesTranslationCapture(port: vendorDriver) }
++    func makeConversationGlassesInput() -> MainConversationGlassesInput {
++        MainConversationGlassesInput(activities:mediaActivities,currentTarget:{ [weak self] in
++            guard let self, !demoEnabled, live.phase == .connected else { return nil }
++            return live.selected?.id
++        },makeCapture:{ [vendorDriver] in GlassesTranslationCapture(port:vendorDriver) })
++    }
++    var conversationInputLink: MainConversationInputLink {
++        guard !demoEnabled else { return .phone }
++        if live.phase == .connected, let id = live.selected?.id { return .glasses(id) }
++        return live.phase == .connecting ? .connecting : .phone
++    }
+     func makeMediaConnection() -> GlassesMediaConnection { GlassesMediaConnection(port: vendorDriver, activities: mediaActivities) }
+     func makeProtectedLiveSource(mode: BroadcastPrivacy,
+         receive: @escaping @MainActor (GlassesProtectedLiveSource.Event) -> Void) -> GlassesProtectedLiveSource {

@@ -1,0 +1,44 @@
+[0/1] Planning build
+Building for debugging...
+[0/4] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\background-notification-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.23s)
+Test Suite 'All tests' started at 2026-10-09 20:33:28.229
+Test Suite 'debug.xctest' started at 2026-10-09 20:33:28.232
+Test Suite 'BackgroundNotificationTests' started at 2026-10-09 20:33:28.232
+Test Case 'BackgroundNotificationTests.testCurrentStopClearsOwnerBeforeCallbackAndDuplicateIsHarmless' started at 2026-10-09 20:33:28.232
+Test Case 'BackgroundNotificationTests.testCurrentStopClearsOwnerBeforeCallbackAndDuplicateIsHarmless' passed (0.254 seconds)
+Test Case 'BackgroundNotificationTests.testDefaultActionOpensOnlyCurrentOwnerAndUnknownActionDoesNothing' started at 2026-10-09 20:33:28.486
+Test Case 'BackgroundNotificationTests.testDefaultActionOpensOnlyCurrentOwnerAndUnknownActionDoesNothing' passed (0.016 seconds)
+Test Case 'BackgroundNotificationTests.testDeniedPermissionKeepsStopOwnerWithoutPosting' started at 2026-10-09 20:33:28.501
+Test Case 'BackgroundNotificationTests.testDeniedPermissionKeepsStopOwnerWithoutPosting' passed (0.015 seconds)
+Test Case 'BackgroundNotificationTests.testForegroundBindAuthorizesButOnlyBackgroundPostsOnce' started at 2026-10-09 20:33:28.517
+Test Case 'BackgroundNotificationTests.testForegroundBindAuthorizesButOnlyBackgroundPostsOnce' passed (0.031 seconds)
+Test Case 'BackgroundNotificationTests.testLateFailedPostDoesNotWarnOrClearNewOwnersNotification' started at 2026-10-09 20:33:28.548
+Test Case 'BackgroundNotificationTests.testLateFailedPostDoesNotWarnOrClearNewOwnersNotification' passed (0.031 seconds)
+Test Case 'BackgroundNotificationTests.testLatePostAfterForegroundIsRemoved' started at 2026-10-09 20:33:28.579
+Test Case 'BackgroundNotificationTests.testLatePostAfterForegroundIsRemoved' passed (0.015 seconds)
+Test Case 'BackgroundNotificationTests.testNoOwnerCannotRequestPermissionOrPost' started at 2026-10-09 20:33:28.594
+Test Case 'BackgroundNotificationTests.testNoOwnerCannotRequestPermissionOrPost' passed (0.0 seconds)
+Test Case 'BackgroundNotificationTests.testOldNotificationCannotStopNewOwner' started at 2026-10-09 20:33:28.595
+Test Case 'BackgroundNotificationTests.testOldNotificationCannotStopNewOwner' passed (0.031 seconds)
+Test Case 'BackgroundNotificationTests.testPostFailureReportsOnlyCurrentOwnerAndDoesNotLoop' started at 2026-10-09 20:33:28.625
+Test Case 'BackgroundNotificationTests.testPostFailureReportsOnlyCurrentOwnerAndDoesNotLoop' passed (0.016 seconds)
+Test Case 'BackgroundNotificationTests.testRapidForegroundBackgroundUsesNewIDAndOldCompletionCannotRemoveIt' started at 2026-10-09 20:33:28.641
+Test Case 'BackgroundNotificationTests.testRapidForegroundBackgroundUsesNewIDAndOldCompletionCannotRemoveIt' passed (0.032 seconds)
+Test Case 'BackgroundNotificationTests.testRetiredAuthorizationCannotPostOrWarnForReplacement' started at 2026-10-09 20:33:28.674
+Test Case 'BackgroundNotificationTests.testRetiredAuthorizationCannotPostOrWarnForReplacement' passed (0.016 seconds)
+Test Case 'BackgroundNotificationTests.testStartupCleanupPreservesCurrentIDAndOtherNotificationNamespaces' started at 2026-10-09 20:33:28.689
+Test Case 'BackgroundNotificationTests.testStartupCleanupPreservesCurrentIDAndOtherNotificationNamespaces' passed (0.016 seconds)
+Test Case 'BackgroundNotificationTests.testStopWhilePostingRemovesLateDeliveredAlert' started at 2026-10-09 20:33:28.706
+Test Case 'BackgroundNotificationTests.testStopWhilePostingRemovesLateDeliveredAlert' passed (0.016 seconds)
+Test Case 'BackgroundNotificationTests.testUnrelatedNotificationIsNotConsumed' started at 2026-10-09 20:33:28.722
+Test Case 'BackgroundNotificationTests.testUnrelatedNotificationIsNotConsumed' passed (0.0 seconds)
+Test Suite 'BackgroundNotificationTests' passed at 2026-10-09 20:33:28.722
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.49 (0.49) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:33:28.722
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.49 (0.49) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:33:28.722
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.49 (0.49) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

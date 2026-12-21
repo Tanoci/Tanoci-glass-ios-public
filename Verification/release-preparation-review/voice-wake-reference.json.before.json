@@ -1,0 +1,105 @@
+{
+  "recordedAtUTC": "2026-10-09T17:22:03.834233+00:00",
+  "fullCoreTests": 2438,
+  "additionalCoreTests": 16,
+  "driverTests": 41,
+  "additionalDriverTests": 9,
+  "failures": 0,
+  "timeoutMS": 8000,
+  "retryDelayMS": 500,
+  "verifyAttempts": 3,
+  "probeBeforeWrite": true,
+  "persistIntentBeforeAttempt": true,
+  "perDevicePreference": true,
+  "lateCallbackQuarantine": true,
+  "nativeBuildVerified": false,
+  "physicalFirmwareVerified": false,
+  "buttonCaptureConnected": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/AppModel.swift",
+      "sha256": "6f5191669e7baba23a8c413eb338200d07725edcb2df4b592f3898696f3dcef6"
+    },
+    {
+      "path": "App/Features/Settings/GlassesVoiceWakeCard.swift",
+      "sha256": "dc5e0d009b88126ac4ed9c65bd916439adf0db102689687066a7c06b5461f977"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/VendorGlassesDriver.swift",
+      "sha256": "63bcd8d7f2150a864d84c69d4a9934a017452e97fae73eed26ef353baf59df64"
+    },
+    {
+      "path": "Sources/TanosiCore/GlassesVoiceWake.swift",
+      "sha256": "9900c37410201747a46fe8827dadcea80b376a15597730f751cb332cfb25381e"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "previousCheckpointSHA256": [
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/GlassesVoiceWakeTests.swift",
+      "sha256": "730a18b86b5981e1ba4bc16ef485de2f591c85c2ecb6ca094158c49d2db4c130"
+    },
+    {
+      "path": "Verification/stored-media-driver-harness/CRPSmartGlasses.swift",
+      "sha256": "8bb1a7b3dd4ffd6c4d930c49225863579f87350e6ce2a2f33edeabc51b73c247"
+    },
+    {
+      "path": "Verification/stored-media-driver-harness/Tests.swift",
+      "sha256": "5a81d95f901445ab719b234fb9a78079f3b0e5aebd9778e16d5350cf966fa3a4"
+    },
+    {
+      "path": "Verification/voice-wake-review/previous-source.diff",
+      "sha256": "71edaca988215f192cc49de874bb26ebd7b1df1976ae8f58032b88a78e37cb2d"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\device\\glasses\\GlassesVoiceWakeSettings.kt",
+      "sha256": "ee9149d8db52fd6fd56ad06d0fc1f1b287171231d9ce5876356a46ea88f031e9"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\GlassesVoiceWakeCard.kt",
+      "sha256": "b726ad9f9b913360f818b06188e03d8aa97838dffe3c6f75c009f25d679ebfb6"
+    },
+    {
+      "path": "outputs\\TanosiIOS\\Vendor\\Frameworks\\CRPSmartGlasses.framework\\Modules\\CRPSmartGlasses.swiftmodule\\arm64-apple-ios.swiftinterface",
+      "sha256": "ccf6ff5eac29eb460c8d3ae9769d10f0224d0a1e6bb5e48ac5aaa29d34826e12"
+    }
+  ],
+  "review": [
+    "Android desired/actual/busy/error flow with default-off per-device intent. Restore once per connected target, save intent before attempting a change, never interpret lack of reply as OFF or capability support. Probe first; only a differing observed state authorizes one write; verify up to3 reads every500ms within8s. Reentrant UI reset and stale generations cannot write or publish.",
+    "Actual AppModel stores separate iOS peripheral UUID preferences and binds the driver connection epoch. Public SDK methods and TypeOn=0/TypeOff=1 are grounded in the shipped public swiftinterface. Recent successful readback is required before write; unknown values cannot authorize it. Unanswered SDK callback slot quarantined on physical link; actual disconnect/reconnect changes the link and retired callback remains ignored.",
+    "This is the firmware setting only. It never starts microphone capture or filters button/dialogue events. The SDK completed-button/decoder-drained integration remains unresolved; UI status describes firmware state without claiming end-to-end app wake success.",
+    "FullCore2438, actualVendorDriver41 with explicit mock CoreBluetooth/CRPSmartGlasses, frontend4 parse pass. Other existing audio suites unchanged App-source hashes and not all rerun; historical source/hash scopes retained. Apple SDK typecheck/link, real firmware/readback/wake and whole Android parity remain unverified."
+  ],
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained."
+}

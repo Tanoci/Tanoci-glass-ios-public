@@ -1,0 +1,29 @@
+{
+  "recordedAtUTC": "2026-10-09T20:52:25.685920+00:00",
+  "testsExecuted": 20,
+  "failures": 0,
+  "nativeRuntimeVerified": false,
+  "scope": "Exact PhoneLocationSettings source on Windows with explicit CoreLocation, UIKit and Combine mocks. Tests cover read-only permission states, user-initiated WhenInUse and temporary precision requests, denial, nil-error refusal, duplicate taps, inactive permission alert, cancellation, background, physical manager identity, timeout and stale callback rejection. No GPS or network APIs exposed by fixture. Apple permission UI, actual SDK type checking, SwiftUI rendering and device execution remain unverified.",
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneLocationSettings.swift",
+      "sha256": "cadf29de6243d87125a3eb5fd2a95c7ecb3451a82033d5b35b5f4cbd9863a490"
+    },
+    {
+      "path": "Verification/location-settings-harness/UIKit.swift",
+      "sha256": "b4e5b42dd0bb0c4cef9b9cd8044c053aea3fcd04882171f287f65c16b45157d6"
+    },
+    {
+      "path": "Verification/location-settings-harness/Combine.swift",
+      "sha256": "1410662c57cd730d61c5fe3e0a3e421970c2d2dccc7b57b979ee80fd3bde4828"
+    },
+    {
+      "path": "Verification/location-settings-harness/CoreLocation.swift",
+      "sha256": "17f7094de7a88ae5b37b8106cea753a2f311237c01709f1e31587508f19f55ee"
+    },
+    {
+      "path": "Verification/location-settings-harness/Tests.swift",
+      "sha256": "1f32d8bb63eca888608349e49bd3a943b837704353d3518bd6842db652d0e0a5"
+    }
+  ]
+}

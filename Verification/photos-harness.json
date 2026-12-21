@@ -1,0 +1,48 @@
+{
+  "recordedAtUTC": "2026-10-09T21:04:30.733333+00:00",
+  "testsExecuted": 29,
+  "failures": 0,
+  "scope": "Exact App PhonePhotoLibrary and CapturePhotosReceiptLookup compiled/executed on Windows with mock Photos, UIKit, UTType and NON-CRYPTOGRAPHIC digest adapter. Tests permission/album transactions, cancellation, receipt classification and streamed original matching. Does not verify SHA-256, Apple API typecheck, OS permissions, native Photos commits/resource bytes, named albums or device runtime.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/PhonePhotoLibrary.swift",
+      "sha256": "ad0948d1ae48efafa4c047c03a29a922de95fd03a081c6b0309d7d713439bb80"
+    },
+    {
+      "path": "App/Platform/CapturePhotosReceiptLookup.swift",
+      "sha256": "9b84ac2ecd8802b049f97bcb7a8b097c2c1f5efde18f5391ba45a9ed4aad2b20"
+    },
+    {
+      "path": "Sources/TanosiCore/PhotoExport.swift",
+      "sha256": "36c739da98bd51de0bc98a521b4757db07d6ca0037e91cad9f507b5a400bf005"
+    },
+    {
+      "path": "Sources/TanosiCore/ImportedCapture.swift",
+      "sha256": "7dafe3b1ff0cab00533c4b12a1ce3aca1f9281426647f1ef85c514cf53dbd47a"
+    },
+    {
+      "path": "Sources/TanosiCore/CaptureExportCoordinator.swift",
+      "sha256": "186bce2bb1bb339905d5232c15a4f5f2cd434b54750e756aee99126e5a2c58b7"
+    },
+    {
+      "path": "Verification/photos-harness/Photos.swift",
+      "sha256": "07a91418d50ec9418dcc45489394e939e987918904a300bea5fa7b08bf42b93c"
+    },
+    {
+      "path": "Verification/photos-harness/UIKit.swift",
+      "sha256": "0de2602b4a4c20e8d64a502552df4bedef5bdc0c2d3584f280f5d204ed3c7b5c"
+    },
+    {
+      "path": "Verification/photos-harness/UniformTypeIdentifiers.swift",
+      "sha256": "433c6072c2bd1bc6d832c964e3616be8a016ea7426a93e6e0165c8933cc8b204"
+    },
+    {
+      "path": "Verification/photos-harness/CryptoKit.swift",
+      "sha256": "91246fefaceb5f4e92612b04764e51a23fe72f3142b81d563206ea2421d07662"
+    },
+    {
+      "path": "Verification/photos-harness/Tests.swift",
+      "sha256": "90b4a42af11046f7724ca33fcab2b6a7cdd33d9eb662240bc7520a7678c4d962"
+    }
+  ]
+}

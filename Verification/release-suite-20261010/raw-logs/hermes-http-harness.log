@@ -1,0 +1,449 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Emitting module TanosiCore
+[4/33] Compiling TanosiCore CalendarEventRequest.swift
+[5/33] Compiling TanosiCore ConversationReadAccess.swift
+[6/33] Compiling TanosiCore ConversationTextInput.swift
+[7/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[8/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[9/33] Compiling TanosiCore GlassesVoiceWake.swift
+[10/33] Compiling TanosiCore LiveTranslationSession.swift
+[11/33] Compiling TanosiCore MainConversationCapture.swift
+[12/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[13/33] Compiling TanosiCore MainMemoTools.swift
+[14/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[15/33] Compiling TanosiCore MainParallelSearch.swift
+[16/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[17/33] Compiling TanosiCore MainSearchCoordinator.swift
+[18/33] Compiling TanosiCore MainSearchEvidence.swift
+[19/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[20/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[21/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[22/33] Compiling TanosiCore MainSearchObservation.swift
+[23/33] Compiling TanosiCore MainSearchPageReader.swift
+[24/33] Compiling TanosiCore MainSearchPolicy.swift
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/96] Compiling TanosiCore ConversationMemory.swift
+[58/96] Compiling TanosiCore ConversationToolRouter.swift
+[59/96] Compiling TanosiCore CorpusSearchClient.swift
+[60/96] Compiling TanosiCore HermesConversationSession.swift
+[61/96] Compiling TanosiCore HermesProtocol.swift
+[62/96] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/96] Compiling TanosiCore LiveTranslationRun.swift
+[64/96] Compiling TanosiCore MainCommunicationRouter.swift
+[65/96] Compiling TanosiCore MainContextTools.swift
+[66/96] Compiling TanosiCore MainCurrentLocation.swift
+[67/96] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/96] Compiling TanosiCore MainFeatureTools.swift
+[69/96] Compiling TanosiCore MainInspectViewTools.swift
+[70/96] Compiling TanosiCore MainLocationState.swift
+[71/96] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/96] Compiling TanosiCore MainNavigationTools.swift
+[73/96] Compiling TanosiCore MainPersonalizationTools.swift
+[74/96] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/96] Compiling TanosiCore MainPublicSearchTools.swift
+[76/96] Compiling TanosiCore MainToolFailureMessage.swift
+[77/96] Compiling TanosiCore MainWeatherTools.swift
+[78/96] Compiling TanosiCore MeetingJournal.swift
+[79/96] Compiling TanosiCore MeetingProtocol.swift
+[80/96] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/96] Compiling TanosiCore OmniToolExchange.swift
+[82/96] Compiling TanosiCore PublicResearchProtocol.swift
+[83/96] Compiling TanosiCore PublicSearchEvidence.swift
+[84/96] Compiling TanosiCore ServiceContract.swift
+[85/96] Compiling TanosiCore VisualAnalysisProtocol.swift
+[86/96] Compiling TanosiCore Weather.swift
+[87/96] Compiling TanosiCore WeatherConversationContext.swift
+[88/97] Wrapping AST for TanosiCore for debugging
+[90/99] Emitting module HermesHTTPHarness
+[91/99] Compiling HermesHTTPHarness PhoneHermesTransport.swift
+[93/101] Compiling HermesHTTPTests Tests.swift
+[94/101] Emitting module HermesHTTPTests
+[95/97] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\.build\x86_64-unknown-windows-msvc\debug\HermesHTTPCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC49testAbsoluteDeadlineTerminatesBlockedPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC49testAbsoluteDeadlineTerminatesBlockedPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC51testCancellationBeforeAttachPreventsPhysicalRequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC51testCancellationBeforeAttachPreventsPhysicalRequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC45testCancellationTerminatesBlockedPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC45testCancellationTerminatesBlockedPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC70testControllerWorkerOutagesRetainConsentButInvalidHTTPPayloadRevokesItyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC70testControllerWorkerOutagesRetainConsentButInvalidHTTPPayloadRevokesItyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC49testDeclaredAndStreamedByteLimitsForBothEndpointsyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC49testDeclaredAndStreamedByteLimitsForBothEndpointsyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC56testEnrollmentRequestFixedURLHeadersEmptyBodyAndNoBeareryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC56testEnrollmentRequestFixedURLHeadersEmptyBodyAndNoBeareryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC66testExactControllerEnrollmentConsentAndRestartVerificationOverHTTPyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC66testExactControllerEnrollmentConsentAndRestartVerificationOverHTTPyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC48testFailureStatusesDiscardServerBodyWithoutRetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC48testFailureStatusesDiscardServerBodyWithoutRetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC38testNetworkErrorsDoNotExposeRawMessageyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC38testNetworkErrorsDoNotExposeRawMessageyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC52testRedirectDelegateNeverForwardsCredentialToNewHostyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC52testRedirectDelegateNeverForwardsCredentialToNewHostyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC49testStatusRequestOnlyHasEmptyBodyAndPrivateBeareryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC49testStatusRequestOnlyHasEmptyBodyAndPrivateBeareryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC65testUnauthorizedControllerNeverReenrollsAndKeepsPendingRevocationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC65testUnauthorizedControllerNeverReenrollsAndKeepsPendingRevocationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC46testWrongMIMEURLOrMissingResponseCannotSucceedyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAAC46testWrongMIMEURLOrMissingResponseCannotSucceedyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\HermesHTTPTests.swift.o: locally defined symbol imported: $s15HermesHTTPTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s37HermesHTTPCheckPackageDiscoveredTests05__alldE0Say6XCTest0G4CaseCm04testH5Class_SaySS_yAEKctG0fE0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore18HermesHTTPResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore17HermesHTTPRequestV3url20FoundationEssentials3URLVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore17HermesHTTPRequestV20maximumResponseBytesSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore22HermesTransportFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore18HermesHTTPResponseV6status4bodyACSi_20FoundationEssentials4DataVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore22HermesTransportFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore18HermesHTTPResponseVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o: locally defined symbol imported: $s10TanosiCore15HermesTransportMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17HermesHTTPRequestVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17HermesHTTPRequestV8EndpointON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18HermesHTTPResponseV6status4bodyACSi_20FoundationEssentials4DataVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17HermesHTTPRequestV8EndpointOSYAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC5store9transport3nowAcA0C17CredentialStoring_p_AA0C9Transport_ps5Int64VyScMYcctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC4pairSbyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC4pairSbyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC7refreshSbyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC7refreshSbyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness05PhoneA9TransportV13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness05PhoneA9TransportV4posty10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness05PhoneA9TransportV4posty10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore14HermesProtocolO7baseURLSSvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness0A9HTTPQueryC13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness0A9HTTPQueryC10urlSession_4task26willPerformHTTPRedirection10newRequest17completionHandlery20FoundationNetworking10URLSessionC_AI0P4TaskCAI15HTTPURLResponseCAI10URLRequestVyAQSgctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22HermesTransportFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22HermesTransportFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore18HermesHTTPResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness0A9HTTPQueryC6finishyys6ResultOy10TanosiCore0A12HTTPResponseVs5Error_pGF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness0A9HTTPQueryC3runy10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness0A9HTTPQueryC3runy10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness05PhoneA9TransportVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC16consentAndEnableSbyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC16consentAndEnableSbyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s17HermesHTTPHarness05PhoneA9TransportV10TanosiCore0aD0AAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPHarness.build\\PhoneHermesTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC5stateAA0cD5StateVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC8snapshotAA0C15ConsentSnapshotVSgyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesConsentSnapshotVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesProtocol.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC7execute_8snapshot9requestIDS2S_AA0C15ConsentSnapshotVSStYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC7execute_8snapshot9requestIDS2S_AA0C15ConsentSnapshotVSStYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC23isConsentSessionCurrentySbAA0cF8SnapshotVF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC10setEnabled_18learnSearchDomainsS2b_SbtYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesPersonalizationC10setEnabled_18learnSearchDomainsS2b_SbtYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore17HermesHTTPRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22HermesTransportFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23HermesCredentialStoringMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore15HermesTransportMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesPersonalization.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\HermesHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21HermesConsentSnapshotVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\hermes-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\HermesProtocol.swift.o) [LNK4217]
+[96/97] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\hermes-http-check\.build\x86_64-unknown-windows-msvc\debug\HermesHTTPCheckPackageTests.xctest
+Build complete! (69.98s)
+Test Suite 'All tests' started at 2026-10-09 20:45:26.753
+Test Suite 'debug.xctest' started at 2026-10-09 20:45:26.756
+Test Suite 'HermesHTTPTests' started at 2026-10-09 20:45:26.756
+Test Case 'HermesHTTPTests.testAbsoluteDeadlineTerminatesBlockedPhysicalLoad' started at 2026-10-09 20:45:26.756
+Test Case 'HermesHTTPTests.testAbsoluteDeadlineTerminatesBlockedPhysicalLoad' passed (3.018 seconds)
+Test Case 'HermesHTTPTests.testCancellationBeforeAttachPreventsPhysicalRequest' started at 2026-10-09 20:45:29.774
+Test Case 'HermesHTTPTests.testCancellationBeforeAttachPreventsPhysicalRequest' passed (0.001 seconds)
+Test Case 'HermesHTTPTests.testCancellationTerminatesBlockedPhysicalLoad' started at 2026-10-09 20:45:29.774
+Test Case 'HermesHTTPTests.testCancellationTerminatesBlockedPhysicalLoad' passed (0.014 seconds)
+Test Case 'HermesHTTPTests.testControllerWorkerOutagesRetainConsentButInvalidHTTPPayloadRevokesIt' started at 2026-10-09 20:45:29.788
+Test Case 'HermesHTTPTests.testControllerWorkerOutagesRetainConsentButInvalidHTTPPayloadRevokesIt' passed (0.006 seconds)
+Test Case 'HermesHTTPTests.testDeclaredAndStreamedByteLimitsForBothEndpoints' started at 2026-10-09 20:45:29.794
+Test Case 'HermesHTTPTests.testDeclaredAndStreamedByteLimitsForBothEndpoints' passed (0.004 seconds)
+Test Case 'HermesHTTPTests.testEnrollmentRequestFixedURLHeadersEmptyBodyAndNoBearer' started at 2026-10-09 20:45:29.798
+Test Case 'HermesHTTPTests.testEnrollmentRequestFixedURLHeadersEmptyBodyAndNoBearer' passed (0.001 seconds)
+Test Case 'HermesHTTPTests.testExactControllerEnrollmentConsentAndRestartVerificationOverHTTP' started at 2026-10-09 20:45:29.799
+Test Case 'HermesHTTPTests.testExactControllerEnrollmentConsentAndRestartVerificationOverHTTP' passed (0.004 seconds)
+Test Case 'HermesHTTPTests.testFailureStatusesDiscardServerBodyWithoutRetry' started at 2026-10-09 20:45:29.803
+Test Case 'HermesHTTPTests.testFailureStatusesDiscardServerBodyWithoutRetry' passed (0.003 seconds)
+Test Case 'HermesHTTPTests.testNetworkErrorsDoNotExposeRawMessage' started at 2026-10-09 20:45:29.806
+Test Case 'HermesHTTPTests.testNetworkErrorsDoNotExposeRawMessage' passed (0.001 seconds)
+Test Case 'HermesHTTPTests.testRedirectDelegateNeverForwardsCredentialToNewHost' started at 2026-10-09 20:45:29.807
+Test Case 'HermesHTTPTests.testRedirectDelegateNeverForwardsCredentialToNewHost' passed (0.001 seconds)
+Test Case 'HermesHTTPTests.testStatusRequestOnlyHasEmptyBodyAndPrivateBearer' started at 2026-10-09 20:45:29.808
+Test Case 'HermesHTTPTests.testStatusRequestOnlyHasEmptyBodyAndPrivateBearer' passed (0.002 seconds)
+Test Case 'HermesHTTPTests.testUnauthorizedControllerNeverReenrollsAndKeepsPendingRevocation' started at 2026-10-09 20:45:29.809
+Test Case 'HermesHTTPTests.testUnauthorizedControllerNeverReenrollsAndKeepsPendingRevocation' passed (0.003 seconds)
+Test Case 'HermesHTTPTests.testWrongMIMEURLOrMissingResponseCannotSucceed' started at 2026-10-09 20:45:29.812
+Test Case 'HermesHTTPTests.testWrongMIMEURLOrMissingResponseCannotSucceed' passed (0.003 seconds)
+Test Suite 'HermesHTTPTests' passed at 2026-10-09 20:45:29.815
+	 Executed 13 tests, with 0 failures (0 unexpected) in 3.059 (3.059) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:45:29.815
+	 Executed 13 tests, with 0 failures (0 unexpected) in 3.059 (3.059) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:45:29.815
+	 Executed 13 tests, with 0 failures (0 unexpected) in 3.059 (3.059) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

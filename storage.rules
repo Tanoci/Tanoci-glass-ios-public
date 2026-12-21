@@ -1,0 +1,51 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // An account being deleted (a lock written by deleteAccountData) can no longer read or
+    // write, so no upload lands after its files were listed for deletion.
+    function owner(userId) {
+      return request.auth != null && request.auth.uid == userId
+        && !firestore.exists(/databases/(default)/documents/accountDeletionLocks/$(userId));
+    }
+
+    // Keep old app uploads working during rollout; encrypted uploads use octet-stream metadata.
+    function encryptedUpload() {
+      return request.resource.contentType == 'application/octet-stream'
+        && request.resource.metadata.encryption == 'AES-256-GCM'
+        && request.resource.metadata.version == '1';
+    }
+
+    match /users/{userId}/photos/{fileName} {
+      allow read, delete: if owner(userId);
+      allow create, update: if owner(userId)
+        && fileName.matches('^[a-f0-9-]+[.]jpg$')
+        && request.resource.size <= 21 * 1024 * 1024
+        && (encryptedUpload() || request.resource.contentType == 'image/jpeg');
+    }
+
+    match /users/{userId}/recordPhotos/{fileName} {
+      allow read, delete: if owner(userId);
+      allow create, update: if owner(userId)
+        && fileName.matches('^[a-f0-9-]+[.]jpg$')
+        && request.resource.size <= 21 * 1024 * 1024
+        && (encryptedUpload() || request.resource.contentType == 'image/jpeg');
+    }
+
+    // Glasses gallery originals (photos and videos), always encrypted.
+    match /users/{userId}/captures/{fileName} {
+      allow read, delete: if owner(userId);
+      allow create, update: if owner(userId)
+        && fileName.matches('^[a-f0-9-]+[.](jpg|png|webp|mp4|m4v|mov|3gp|opus|allwinner)$')
+        && request.resource.size <= 2200 * 1024 * 1024
+        && encryptedUpload();
+    }
+
+    match /users/{userId}/voiceMemos/{fileName} {
+      allow read, delete: if owner(userId);
+      allow create, update: if owner(userId)
+        && fileName.matches('^[a-f0-9-]+[.]m4a$')
+        && request.resource.size <= 129 * 1024 * 1024
+        && (encryptedUpload() || request.resource.contentType == 'audio/mp4');
+    }
+  }
+}

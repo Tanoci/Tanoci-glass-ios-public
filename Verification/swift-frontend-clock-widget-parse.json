@@ -1,0 +1,33 @@
+{
+  "recordedAtUTC": "2026-10-09T20:44:53.874377+00:00",
+  "compiler": "Swift 6.0.2",
+  "operation": "swiftc -frontend -parse ONLY; no import resolution, typechecking or framework linking",
+  "runs": [
+    {
+      "target": "arm64-apple-ios26.0",
+      "defines": [],
+      "exitCode": 0,
+      "diagnostics": ""
+    },
+    {
+      "target": "arm64-apple-ios26.0-simulator",
+      "defines": [],
+      "exitCode": 0,
+      "diagnostics": ""
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "ClockWidget/TanosiClockWidget.swift",
+      "sha256": "2480fd7f5299591165f475bc8f9573cf8f493b626403d317f93bbea3f2f02f7d"
+    },
+    {
+      "path": "ClockShared/TanosiAlarmMetadata.swift",
+      "sha256": "5368afbe8ca8944634439e5f84d9e2be00d22ce8bb8e3256cd744b332d479f47"
+    },
+    {
+      "path": "ClockShared/TanosiClockIntents.swift",
+      "sha256": "331bc3fe41f587bb16bcf6f537a9ad3dc759bc09f92ff2099749ecb01a166381"
+    }
+  ]
+}

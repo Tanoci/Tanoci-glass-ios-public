@@ -1,0 +1,10 @@
+{
+  "dateKST": "2026-10-07",
+  "file": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+  "previousSHA256": "18bf7b13cb00dcc4389328ea7845efe33f4671877813f0429a4ea8a922d5243e",
+  "currentSHA256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d",
+  "sourceChangedOutsideThisTask": true,
+  "originalSourceWrittenByThisTask": false,
+  "review": "Re-read current session ownership and customer UI section. Old full file was not snapshotted; exact textual diff unavailable. Current header/menu/timeline/button references retained. Search attribution, walking map, background audio and idle recovery remain parity gaps, not declared implemented.",
+  "scope": "Reference review only, not rendered parity verification."
+}

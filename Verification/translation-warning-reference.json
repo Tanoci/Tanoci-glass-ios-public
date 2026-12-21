@@ -1,0 +1,129 @@
+{
+  "recordedAtUTC": "2026-10-09T16:34:03.759565+00:00",
+  "additionalCoreTests": 20,
+  "fullCoreTests": 2400,
+  "translationAudioAdapterTests": 10,
+  "failures": 0,
+  "languageLabels": [
+    "영어",
+    "일본어",
+    "중국어",
+    "스페인어",
+    "독일어",
+    "프랑스어",
+    "이탈리아어",
+    "포르투갈어",
+    "러시아어",
+    "폴란드어",
+    "베트남어",
+    "대만 표준중국어"
+  ],
+  "warningMessages": [
+    "통역 응답의 확인 정보가 도착하지 않아 일부 음성을 재생하지 못했어요.",
+    "통역할 언어를 안전하게 확인하지 못해 일부 음성을 재생하지 않았어요.",
+    "통역 음성 확인 대기 한도를 넘어 일부 음성을 재생하지 않았어요."
+  ],
+  "laneWarningsConnected": true,
+  "nonemptyAdmittedPCMRequired": true,
+  "retirementDistinctFromRecovery": true,
+  "reentrantRetirementFenced": true,
+  "drainingWarningsSuppressed": true,
+  "sourceWarningOnlyClear": true,
+  "languageDropdownSourceAligned": true,
+  "nativeBuildVerified": false,
+  "uiRendered": false,
+  "physicalAudioVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Features/Translation/TranslationFeatureView.swift",
+      "sha256": "f3fe921a8c499e9e3207d3ad10c6bf501128788aa3f3af0955cf3d7ed23543df"
+    },
+    {
+      "path": "App/Services/LiveTranslationModel.swift",
+      "sha256": "3bfe358534d49a386683a802562ab033cce11b6f9829f2c3ea11b32d0cd6d991",
+      "previousCheckpointSHA256": [
+        "d280cc56f1fdd3adae801d3a2d7abfa432d7fd60c6a3009843d37f71a21a2fca"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/AppFeatures.swift",
+      "sha256": "39b5cf5242fe69f2b562247f72d4382958f5e044d10f06e9683937a7aa32308f"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveTranslationSession.swift",
+      "sha256": "30f4e780ef0bb5bcdd11aa7db8c4432212a5559a61908479d291438cd8732ae6"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationRouter.swift",
+      "sha256": "3c2292fb9b3092bcd62a01c2731ba60ebee31ef6cb299012c4d0c1dd99bead0a"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationSourceAdmission.swift",
+      "sha256": "c4860dc5f6b22a6d77ac4624225636abbd01f04d67a1224ab2d09180ad5e9432"
+    },
+    {
+      "path": "Sources/TanosiCore/TranslationSourceWarnings.swift",
+      "sha256": "a1a0f327c3dbd0a0605005a393b48ffcb45f8c6f52b17d96e2dcc816b2d0b1ae"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/LiveTranslationSessionTests.swift",
+      "sha256": "cc39794c729b769a7f372769a3feb2968cc880701cfc29758262d3d55d6f3031"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/TranslationSourceAdmissionTests.swift",
+      "sha256": "08ca8bd74cf34db79b2288044e16701e3c0442641c63e0f877c829fd64658578"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/TranslationSourceWarningsTests.swift",
+      "sha256": "d5d450a4a1ef1357cc49d03d33c860a4009bd561aed40088c0a965919a01b410"
+    },
+    {
+      "path": "Verification/translation-warning-review/previous-source.diff",
+      "sha256": "8a9ca36fa62cac4c550188aaeb9be1cfd64c91724884001d336ca29b6c350439"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeSourceAdmission.kt",
+      "sha256": "dc9fa44f6e4d186a47e3e61c1c85b344a1c8270f9d84caaa48789cc7684b3815"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeWearerEpoch.kt",
+      "sha256": "97c229711e86d9634a4be3e2cbd94b501a906465cdb7f50c1f56137a149cbf35"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeTranslationRuntime.kt",
+      "sha256": "07b88ee6abdaa2ba51833a75ef0e6bda1bb5efc5e6f556586c95274748a93290"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeLiveTranslation.kt",
+      "sha256": "ea7862fa5a011d7cc76e84e2e290d568cba01b35b2a3fe7285ef3cab119566ba"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\TranslationLanguage.kt",
+      "sha256": "3df2ed453e3f15c5d9fe9610f6dfe7be241d4e339a38e29af6e7d49b4235f9c8"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeInterpretationLanguageSupport.kt",
+      "sha256": "a7fc5a5250a5e8ba943fd336ef3e4316f6b5a3fd1c956780a1a81eb7683fe5bb"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\ui\\TranslationSetupScreen.kt",
+      "sha256": "d158a6ba1043f02d00086653bf4fd51a826b6504bd4e0d1de0d1a908d276d90e"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Color.kt",
+      "sha256": "0a7fbe741fcce86b560aa14f5804ca484fcce64ce4a5e72838ec8a963974469f"
+    }
+  ],
+  "review": [
+    "Three fixed Android source-warning causes retained separately for wearer and partner. First nonempty source-correlated PCM signals recovery; captions, empty PCM, unrelated lane success and rejected callbacks do not. Retirement is not successful playback.",
+    "Current owner rechecked for each action after synchronous UI callbacks; reentrant OFF/ON cannot deliver old buffered PCM or clear a fresh warning. Reentrant retirement also cannot reapply old partner final-source policy. Session suppresses warnings once graceful drain starts or after failure/close.",
+    "UI uses tested Core message projection with original Android messages. Recovery and retirement only clear a source-admission message, preserving later restart/playback/connection errors. The full native LiveTranslationModel was parsed, not Apple typechecked/executed.",
+    "Language setup changes from grid to anchored dropdown (56-high trigger,320 max viewport,48-high rows), same twelve ordered persisted labels, disabled Burmese row and notice, original variant disclosure and raised card. Outside/escape/selection/navigation dismiss in source. No screenshot or VoiceOver runtime claim.",
+    "20 new Core cases (12 policy/admission/presentation and8 actual dual-session cases), full2400 passed. Actual App TranslationAudioSession10 mock cases rerun with changedCore. Frontend4 parsed; remaining historical suites not all rerun. Saved prior source hashes/diff retain scope. Original21 Android reference drift failures remain."
+  ],
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

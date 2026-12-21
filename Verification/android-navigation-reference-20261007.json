@@ -1,0 +1,181 @@
+{
+  "checkedAtUTC": "2026-10-06T23:39:59.024777+00:00",
+  "sourceRoot": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses",
+  "sourceFiles": [
+    {
+      "path": "navigation/NavigationModels.kt",
+      "sha256": "18959c76661f09a792739b07977f46ad5028c13dbd7da52a7411bebc938aa76b",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/KakaoRouteClient.kt",
+      "sha256": "ce97cf92eba1815c4648f9fad53a2428573f27ad1e2bdf4ce1bb0fd681de4511",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/KakaoRouteCodec.kt",
+      "sha256": "9cdac3ccdf3e14a292686f4e472850ce6441a53426a79e77ed072329e67a2769",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/NavigationController.kt",
+      "sha256": "459e1c2a10e89f72242353330b7a6b9623638fd81e0a97c1e9520f14cfe3807a",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/NavigationLocationAccess.kt",
+      "sha256": "8b1d58bddef6f51b116ffa7f2502197c52f50d1dd3b66516de9897d0e1825a75",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/KakaoNavigationLinks.kt",
+      "sha256": "696f01ee9c6f3b3d6aab823ce2d762eb73f47f755f31b0f161c9cbdc638f085e",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingRouteGeometryPolicy.kt",
+      "sha256": "20751b1a4458722daa4501f882bf75b0c0a2414cc882f5d742104a0afec323f8",
+      "readScope": "full"
+    },
+    {
+      "path": "assistant/NavigationLocationAcquisition.kt",
+      "sha256": "8030789eb2df482afaa9052c8578d6138d28ce4a67cb75483d45d43678aa1f8e",
+      "readScope": "full"
+    },
+    {
+      "path": "assistant/NearbySearchLocationPolicy.kt",
+      "sha256": "0bef783c47239e48a8d8dc979252822769f4410109c7ed6c9ab81aeb08d39a70",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/NavigationScreen.kt",
+      "sha256": "8bc48e15ba79de7a2f2e73f96a5ca77a905235006cb65c134be6c73c7916c802",
+      "readScope": "customer strings and control flow search; complete route result card block"
+    },
+    {
+      "path": "navigation/WalkingGuidanceEngine.kt",
+      "sha256": "68ee04fae131658da0afb4a6c3dd65cd0671291afc344695647d2b5dae7727ed",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingSpeechSafetyPolicy.kt",
+      "sha256": "b4fa1318584d9dc3bddcbe01fe2112361a949ec3e69d8f006d3ae237e45eab7a",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingSessionState.kt",
+      "sha256": "bbea57bdba24c965678a0bf1d1abdb059ae612bf69ce97fe3772ac9afd1df982",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingGuidancePanel.kt",
+      "sha256": "1c2db40724621feec4ad8ba4a2c8d01acd15955d129bd9c87e5bf178af0d197e",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingGuidanceRuntime.kt",
+      "sha256": "82d0e10c8121e8be794901235d88d77c8973976d2169b4578754adca049f355c",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/KakaoWalkingMap.kt",
+      "sha256": "29b8bed966dbee2a42c647882328b957ce6e6029a55b0f3d7d2c17926463678d",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingGuidanceSpeaker.kt",
+      "sha256": "f475e47675cbe8894885bf4dce57f0acaa6a1c610fa68c5ff19e04f19177f0c3",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingConversationAudio.kt",
+      "sha256": "6a07a035ba4270c47f0085f020768849416ad074e84236e491c7160e50bb0c81",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingGuidanceService.kt",
+      "sha256": "911189adc483472c95f0d017834828d12f607a165aeedf3fa1034dfce87e2f9d",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/KakaoStaticMapPolicy.kt",
+      "sha256": "912c4e69adf1de4532ec367cf142875eeccd2697da2af5b36a6e7d36ea5836f3",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/KakaoStaticMapClient.kt",
+      "sha256": "cd5feada4ea160db60666c298927821988f83c582623ab0bdf07e26b8f38fd98",
+      "readScope": "full"
+    },
+    {
+      "path": "ai/remote/WebSearchSettings.kt",
+      "sha256": "ac62f1b8460b29a772217bfcdc8541c6c6d8f6906d5d06680913d6d88a6eabe3",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/NavigationLandmarks.kt",
+      "sha256": "75fd05ba8d978b0c81f5d63328a71ed275cf259c4a360271605552c9dc7a4903",
+      "readScope": "full"
+    },
+    {
+      "path": "navigation/WalkingLandmarkEnrichment.kt",
+      "sha256": "755d309c3fb36913bbedc5fea8cb6c43583d04f2fa257c664588173ee0ac683f",
+      "readScope": "full"
+    },
+    {
+      "path": "ai/remote/MainOmniSession.kt",
+      "sha256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472",
+      "readScope": "constructor limits, reserve/releaseNavigationAudio, offer PCM energy, watchInput, VAD/response branches, recoverIdleConnection and armDeadline reviewed; not entire file in this pass"
+    },
+    {
+      "path": "ai/remote/MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d",
+      "readScope": "externalAudioBusy and navigation gate attach/detach binding reviewed"
+    },
+    {
+      "path": "ai/remote/ChinaOmniRealtimeClient.kt",
+      "sha256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94",
+      "readScope": "error decoding/classification and transport fail lifecycle reviewed"
+    }
+  ],
+  "scope": "Route preview and explicit foreground location source; not live walking guidance, Apple build or rendered parity.",
+  "routePreviewSourceConnected": true,
+  "locationAdapterSourceConnected": true,
+  "separateLocationRelayConsent": true,
+  "coreTests": 19,
+  "liveLocationCollected": false,
+  "liveRouteRequests": 0,
+  "appleRuntimeVerified": false,
+  "walkingGuidanceConnected": true,
+  "walkingEngineSourceImplemented": true,
+  "walkingDiagramSourceConnected": true,
+  "walkingEngineAndProjectionTests": 23,
+  "walkingRuntimeVerified": false,
+  "walkingReviewAtUTC": "2026-10-07T00:04:47.171001+00:00",
+  "walkingForegroundSessionSourceConnected": true,
+  "walkingSessionMockTests": 27,
+  "walkingBackgroundParity": false,
+  "walkingBackgroundSourceConnected": true,
+  "walkingNotificationControlsSourceConnected": true,
+  "walkingBackgroundRuntimeVerified": false,
+  "kakaoMapSourceConnected": true,
+  "kakaoMapPolicyAndControllerTests": 18,
+  "kakaoMapRuntimeVerified": false,
+  "mapReviewAtUTC": "2026-10-07T00:11:44.614609+00:00",
+  "walkingLandmarkSourceConnected": true,
+  "walkingLandmarkPolicyAndEnrichmentTests": 19,
+  "walkingLandmarkSessionTests": 3,
+  "walkingLandmarkRuntimeVerified": false,
+  "landmarkReviewAtUTC": "2026-10-07T00:17:53.206268+00:00",
+  "walkingConversationAudioSourceConnected": true,
+  "walkingAudioGateAndQuietWindowTests": 12,
+  "walkingAudioVADTests": 3,
+  "microphoneMailboxTests": 6,
+  "walkingConversationAudioRuntimeVerified": false,
+  "audioReviewAtUTC": "2026-10-07T00:25:54.914402+00:00",
+  "mainConversationLivenessSourceConnected": true,
+  "mainConversationLivenessPolicyTests": 12,
+  "mainConversationRecoveryProtocolTests": 3,
+  "mainConversationIdleRecoveryRuntimeVerified": false,
+  "livenessReviewAtUTC": "2026-10-07T00:31:15.217718+00:00"
+}

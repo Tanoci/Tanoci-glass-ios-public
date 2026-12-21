@@ -1,0 +1,144 @@
+--- previous/App/Features/FeatureWorkspace.swift
+
++++ current/App/Features/FeatureWorkspace.swift
+
+@@ -7,6 +7,8 @@
+
+ @MainActor final class FeatureWorkspace: ObservableObject {
+     let personalization: PhoneHermesPersonalization
+     let conversationMemory: ConversationMemory
++    let conversationStateStore: RollingConversationStateStore
++    let conversationStateUpdater: RollingConversationStateUpdater
+     @Published private(set) var navigation = AppNavigation()
+     @Published var preferences: FeaturePreferences {
+         didSet {
+@@ -127,7 +129,14 @@
+
+         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+         let libraryRepository = repository ?? LocalLibrary(directory: support.appendingPathComponent("Tanosi/Library", isDirectory: true), digest: CaptureFileDigest.photoSHA256, fileDigest: { try CaptureFileDigest.sha256($0) })
+         self.repository = libraryRepository
+-        self.conversationMemory = ConversationMemory(repository:libraryRepository)
++        let stateKey = "tanoci.conversation-state.v1"
++        let stateStore = RollingConversationStateStore(read: { defaults.data(forKey: stateKey) }, write: {
++            if let data = $0 { defaults.set(data, forKey: stateKey) } else { defaults.removeObject(forKey: stateKey) }
++        })
++        self.conversationStateStore = stateStore
++        let stateUpdater = RollingConversationStateUpdater(store: stateStore, generate: { try await imageModels.summarizeConversationState(prompt: $0) })
++        self.conversationStateUpdater = stateUpdater
++        self.conversationMemory = ConversationMemory(repository:libraryRepository, stateUpdater:stateUpdater)
+         self.photoAnalysis = PhotoAnalysisSession(repository: libraryRepository, recognizer: textRecognizer ?? processor, activities: owner, model: imageModels)
+         self.photoSpeech = PhotoSpeechSession(port: PhotoResultSpeech(), activities: owner)
+         self.meetings = MeetingRecorderModel(activities: owner, repository: libraryRepository)
+@@ -166,6 +175,7 @@
+
+     }
+ 
+     func open(_ feature: AppFeature) {
++        conversationStateUpdater.cancelPending()
+         if feature != .navigation { cancelRoute(stopGuidance: false) }
+         if feature != .navigation, taskFeature == .navigation { cancelPendingWork() }
+         if feature != .camera { camera.stop(); stopPhotoAnalysis() }
+@@ -174,6 +184,7 @@
+
+         if feature != .records { selectedRecord = nil }
+     }
+     func back() {
++        conversationStateUpdater.cancelPending()
+         if navigation.current == .navigation { cancelRoute(stopGuidance: false) }
+         if taskFeature == .navigation { cancelPendingWork() }
+         if navigation.current == .camera { camera.stop(); stopPhotoAnalysis() }
+@@ -403,6 +414,7 @@
+
+         if taskFeature == .navigation { cancelPendingWork() }
+     }
+     func suspend() {
++        conversationStateUpdater.cancelPending()
+         stopPhotoAnalysis()
+         cancelRoute(stopGuidance: false)
+         walkingNotifications.setBackground(true)
+@@ -422,6 +434,7 @@
+
+     private func begin(_ message: String, resource: SharedResource? = nil, feature: AppFeature = .camera,
+                        work: @escaping @MainActor (UUID) async throws -> Void) {
+         guard !isBusy else { return }
++        conversationStateUpdater.cancelPending()
+         let lease: ActivityLease?
+         do { lease = try resource.map { try activities.acquire(.camera, resources: [$0]) } }
+         catch { notice = "이전 작업을 마무리하고 있어요. 잠시 후 다시 시도해 주세요."; return }
+--- previous/App/Platform/GemmaPhotoRuntime.swift
+
++++ current/App/Platform/GemmaPhotoRuntime.swift
+
+@@ -50,6 +50,27 @@
+
+     }
+     func benchmark(_ kind: GemmaModelKind) async throws -> [Double] {
+         try await measure(kind, prompts: Array(repeating: "다음 요청에 한국어 한 단어로만 답하세요: 준비됐나요?", count: 2))
++    }
++    /// Android rolling state uses E2B only, with no queue, tools or network
++    /// fallback. Native cancellation is scoped to this disposable conversation.
++    func summarizeConversationState(prompt: String) async throws -> String? {
++        try Task.checkCancellation()
++        guard !busy, let engine = engines[.e2b], !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
++              prompt.utf16.count <= 10_000 else { return nil }
++        busy = true; defer { busy = false }
++        do {
++            let conversation = try await engine.createConversation(with: ConversationConfig(
++                systemMessage: Message(Self.systemInstruction), automaticToolCalling: false))
++            let response = try await withTaskCancellationHandler {
++                try Task.checkCancellation()
++                return try await conversation.sendMessage(Message(prompt))
++            } onCancel: { try? conversation.cancel() }
++            try Task.checkCancellation()
++            let text = response.toString.trimmingCharacters(in: .whitespacesAndNewlines)
++            guard response.toolCalls.isEmpty, !text.isEmpty, text.utf16.count <= 32_768 else { return nil }
++            return text
++        } catch is CancellationError { throw CancellationError() }
++        catch { try Task.checkCancellation(); return nil }
+     }
+     func summarizeVoiceMemo(transcript: String) async throws -> String {
+         try Task.checkCancellation()
+--- previous/Sources/TanosiCore/ConversationMemory.swift
+
++++ current/Sources/TanosiCore/ConversationMemory.swift
+
+@@ -44,6 +44,7 @@
+
+ /// drained pair is accepted; preview, communication and Google Places stay out.
+ @MainActor public final class ConversationMemory {
+     private let repository: any LibraryRepository, now: () -> Date
++    private let stateUpdater: RollingConversationStateUpdater?
+     private var generation = UUID(), turnID: String?, preview = true, excluded = false
+     private var candidate: CompletedConversationTurn?, acceptedID: String?
+     private var history: [ConversationMemoryMessage] = [], queue: [LibraryRecord] = []
+@@ -51,9 +52,9 @@
+
+     public var onSaved: (@MainActor () -> Void)?, onFailure: (@MainActor () -> Void)?
+     public var pendingWrites: Int { queue.count + (writer == nil ? 0 : 1) }
+     public var reference: String { ConversationMemorySnapshot.reference(ConversationMemorySnapshot.format(history)) }
+-    public init(repository: any LibraryRepository, now: @escaping () -> Date = Date.init) { self.repository = repository; self.now = now }
++    public init(repository: any LibraryRepository, now: @escaping () -> Date = Date.init, stateUpdater: RollingConversationStateUpdater? = nil) { self.repository = repository; self.now = now; self.stateUpdater = stateUpdater }
+     public func begin(preview: Bool) async throws -> ConversationMemorySnapshot {
+-        stop(); self.preview = preview; let ticket = generation
++        stateUpdater?.cancelPending(); stop(); self.preview = preview; let ticket = generation
+         guard !preview else { return .empty }
+         // A rapid stop/start must see the pair already accepted by the previous
+         // socket, even if its app-owned file write is still retiring.
+@@ -77,6 +78,7 @@
+
+         guard !preview else { return }
+         if actions.contains(.speechStarted) {
+             if !playbackBusy { acceptCandidate() }
++            stateUpdater?.cancelPending()
+             candidate = nil; acceptedID = nil; excluded = communicationPending; turnID = machine.currentTurnItemID
+         }
+         guard machine.currentTurnItemID == turnID, turnID != nil else { candidate = nil; return }
+@@ -101,6 +103,7 @@
+
+               !value.answer.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,
+               !ConversationMemorySnapshot.containsControl(value.input.transcript), !ConversationMemorySnapshot.containsControl(value.answer) else { return }
+         acceptedID = value.responseID
++        stateUpdater?.onTurnCompleted(user: value.input.transcript, answer: value.answer)
+         history.append(contentsOf:[.init(user:true,text:value.input.transcript),.init(user:false,text:value.answer)])
+         history = Array(history.suffix(20))
+         let prefix = MeetingMemoryContext.prefix(value.input.transcript,units:32)

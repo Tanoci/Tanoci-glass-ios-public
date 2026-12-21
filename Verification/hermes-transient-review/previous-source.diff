@@ -1,0 +1,167 @@
+--- previous/App/Services/PhoneHermesTransport.swift
+
++++ current/App/Services/PhoneHermesTransport.swift
+
+@@ -19,7 +19,6 @@
+
+     }
+ }
+ 
+-private enum HermesHTTPFailure: Error { case transport, invalidResponse, timeout }
+ final class HermesHTTPQuery: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+     private let lock = NSLock(), configuration: @Sendable () -> URLSessionConfiguration
+     private var finished = false, receivedResponse = false, status = 0
+@@ -42,27 +41,27 @@
+
+             urlRequest.setValue("no-store", forHTTPHeaderField: "Cache-Control")
+             if let bearer = request.bearer { urlRequest.setValue("Bearer " + bearer, forHTTPHeaderField: "Authorization") }
+             let task = session.dataTask(with: urlRequest); self.task = task; task.resume(); lock.unlock()
+-            DispatchQueue.global().asyncAfter(deadline: .now() + 3) { [weak self] in self?.finish(.failure(HermesHTTPFailure.timeout)) }
++            DispatchQueue.global().asyncAfter(deadline: .now() + 3) { [weak self] in self?.finish(.failure(HermesTransportFailure.timeout)) }
+         }
+     }
+     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+         lock.lock(); let active = !finished, expected = expectedURL, limit = maximumBytes; lock.unlock()
+         guard active, let http = response as? HTTPURLResponse, http.url == expected else {
+-            completionHandler(.cancel); finish(.failure(HermesHTTPFailure.invalidResponse)); return
++            completionHandler(.cancel); finish(.failure(HermesTransportFailure.invalidResponse)); return
+         }
+         if !(200...299).contains(http.statusCode) {
+             // Do not read or expose unsuccessful server bodies.
+             finish(.success(.init(status: http.statusCode))); completionHandler(.cancel); return
+         }
+         guard response.expectedContentLength <= limit, response.mimeType?.lowercased() == "application/json" else {
+-            completionHandler(.cancel); finish(.failure(HermesHTTPFailure.invalidResponse)); return
++            completionHandler(.cancel); finish(.failure(HermesTransportFailure.invalidResponse)); return
+         }
+         lock.lock(); receivedResponse = !finished; status = http.statusCode; let accept = !finished; lock.unlock()
+         completionHandler(accept ? .allow : .cancel)
+     }
+     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+         lock.lock(); guard !finished else { lock.unlock(); return }
+-        guard receivedResponse, data.count <= maximumBytes - buffer.count else { lock.unlock(); finish(.failure(HermesHTTPFailure.invalidResponse)); return }
++        guard receivedResponse, data.count <= maximumBytes - buffer.count else { lock.unlock(); finish(.failure(HermesTransportFailure.invalidResponse)); return }
+         buffer.append(data); lock.unlock()
+     }
+     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+@@ -70,10 +69,10 @@
+
+     }
+     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+         if let error {
+-            finish(.failure((error as? URLError)?.code == .cancelled ? CancellationError() : HermesHTTPFailure.transport))
++            finish(.failure((error as? URLError)?.code == .cancelled ? CancellationError() : HermesTransportFailure.transport))
+         } else {
+             lock.lock(); let valid = receivedResponse, bytes = buffer, code = status; lock.unlock()
+-            finish(valid ? .success(.init(status: code, body: bytes)) : .failure(HermesHTTPFailure.invalidResponse))
++            finish(valid ? .success(.init(status: code, body: bytes)) : .failure(HermesTransportFailure.invalidResponse))
+         }
+     }
+     func finish(_ result: Result<HermesHTTPResponse, Error>) {
+--- previous/Sources/TanosiCore/HermesPersonalization.swift
+
++++ current/Sources/TanosiCore/HermesPersonalization.swift
+
+@@ -22,6 +22,9 @@
+
+     public var description: String { "HermesHTTPResponse(status=\(status), body=[withheld])" }
+     public var debugDescription: String { description }
+ }
++/// Sanitized transport categories. Invalid responses must never be treated as
++/// a temporary outage when deciding whether an existing consent stays usable.
++public enum HermesTransportFailure: Error, Equatable, Sendable { case transport, invalidResponse, timeout }
+ public protocol HermesTransport: Sendable {
+     /// Request-local, no redirects/cookies/cache; cancel physical I/O when the
+     /// task is cancelled. Responses are bounded to maximumResponseBytes.
+@@ -215,7 +218,15 @@
+
+         _ = try await perform(failure:"개인화 자료를 확인하지 못했어요.") {
+             guard self.isCurrent(snapshot), let before = self.record else { return false }
+             let body: [String: Any] = ["action":action,"request_id":requestID,"context":before.context.json,"runtime":HermesProtocol.runtime]
+-            let receipt = try HermesProtocol.parseTool(await self.request(.tools,token:before.token,fields:body),action:action,nowMS:self.now(),expectedWorkID:requestID)
++            let raw: Data
++            do { raw = try await self.request(.tools,token:before.token,fields:body) }
++            catch let error as HTTPFailure where ![401,403,409].contains(error.status) {
++                self.message = "개인화 자료를 확인하지 못했어요."; self.publish(); return false
++            }
++            catch let error as HermesTransportFailure where error == .transport || error == .timeout {
++                self.message = "개인화 자료를 확인하지 못했어요."; self.publish(); return false
++            }
++            let receipt = try HermesProtocol.parseTool(raw,action:action,nowMS:self.now(),expectedWorkID:requestID)
+             try self.accept(before,receipt.profile)
+             guard self.isConsentSessionCurrent(snapshot) else { throw Failure.stale }
+             self.runtimeMode = receipt.runtime?.mode; self.publish()
+--- previous/Tests/TanosiCoreTests/HermesConversationTests.swift
+
++++ current/Tests/TanosiCoreTests/HermesConversationTests.swift
+
+@@ -36,6 +36,19 @@
+
+         XCTAssertEqual(Array(remote.requests.suffix(3)).map(\.endpoint),[.status,.profile,.tools]); XCTAssertTrue(session.personalized)
+         XCTAssertTrue(tools.configuration.instructions.contains("result_verified")); XCTAssertFalse(tools.configuration.instructions.contains(remote.token))
+         XCTAssertFalse(tools.configuration.instructions.contains(remote.installation)); XCTAssertTrue(session.consentIsCurrent)
++    }
++    func testTransientInitialWorkerFailureKeepsConsentButAddsNoFalseRuntimeEvidence() async throws {
++        let (service,_,remote) = try await active(); var invalidations = 0
++        remote.override = { _ in throw HermesTransportFailure.timeout }
++        let session = HermesConversationSession(service:service,available:{true}); session.onInvalidated = { invalidations += 1 }
++        let tools = try await prepared(session)
++        XCTAssertTrue(session.personalized); XCTAssertTrue(session.consentIsCurrent); XCTAssertEqual(invalidations,0)
++        XCTAssertFalse(tools.configuration.instructions.contains("실제 Hermes 작업 참고"))
++        let failed = try await tools.execute(calls:[call()],input:input())
++        XCTAssertTrue(failed[0].json.contains("personalization_unavailable")); XCTAssertEqual(invalidations,0)
++        remote.override = nil
++        let recovered = try await tools.execute(calls:[call(id:"call-2")],input:input(id:"u-2"))
++        XCTAssertTrue(recovered[0].json.contains("result_verified")); XCTAssertTrue(session.personalized)
+     }
+     func testReadinessTimeoutReturnsWithoutReleasingPhysicalControllerOwner() async throws {
+         let (_,store,remote) = try await active(); var held: CheckedContinuation<Void,Never>?
+--- previous/Tests/TanosiCoreTests/HermesPersonalizationTests.swift
+
++++ current/Tests/TanosiCoreTests/HermesPersonalizationTests.swift
+
+@@ -217,6 +217,43 @@
+
+         let rejected = try await service.execute("read_profile",snapshot:service.snapshot()!,requestID:"worker-2")
+         XCTAssertTrue(rejected.contains("personalization_unavailable")); XCTAssertNil(service.snapshot()); XCTAssertNil(service.state.runtimeMode)
+     }
++    func testWorkerTransientFailuresPreserveConsentAndNeverReturnOldSuccess() async throws {
++        let (service,_,remote) = try await active(), lease = service.snapshot()!
++        _ = try await service.execute("read_profile",snapshot:lease)
++        for failure in [HermesTransportFailure.transport,.timeout] {
++            remote.override = { _ in throw failure }
++            let result = try await service.execute("read_profile",snapshot:service.snapshot()!)
++            XCTAssertTrue(result.contains("personalization_unavailable")); XCTAssertFalse(result.contains("result_verified"))
++            XCTAssertTrue(service.isConsentSessionCurrent(lease)); XCTAssertFalse(service.state.verificationRequired)
++        }
++        for status in [302,400,404,408,429,500,503] {
++            remote.override = { _ in .init(status:status) }
++            let result = try await service.execute("prepare_sources",snapshot:service.snapshot()!)
++            XCTAssertTrue(result.contains("personalization_unavailable")); XCTAssertTrue(service.isConsentSessionCurrent(lease))
++        }
++        remote.override = nil
++        let recovered = try await service.execute("read_profile",snapshot:service.snapshot()!)
++        XCTAssertTrue(recovered.contains("result_verified")); XCTAssertEqual(remote.requests.filter { $0.endpoint == .enroll }.count,1)
++    }
++    func testWorkerAuthorizationConflictAndInvalidResponseInvalidateConsent() async throws {
++        for status in [401,403,409] {
++            let (service,_,remote) = try await active(), lease = service.snapshot()!
++            remote.override = { _ in .init(status:status) }
++            let result = try await service.execute("read_profile",snapshot:lease)
++            XCTAssertTrue(result.contains("personalization_unavailable")); XCTAssertNil(service.snapshot()); XCTAssertTrue(service.state.verificationRequired)
++        }
++        let (service,_,remote) = try await active(), lease = service.snapshot()!
++        remote.override = { _ in throw HermesTransportFailure.invalidResponse }
++        let result = try await service.execute("read_profile",snapshot:lease)
++        XCTAssertTrue(result.contains("personalization_unavailable")); XCTAssertNil(service.snapshot())
++    }
++    func testTransientFailureExceptionIsRestrictedToWorkerReads() async throws {
++        let (service,_,remote) = try await active()
++        remote.override = { _ in throw HermesTransportFailure.transport }
++        let saved = try await service.setConfirmedInterests(["tech"])
++        XCTAssertFalse(saved); XCTAssertNil(service.snapshot()); XCTAssertTrue(service.state.verificationRequired)
++        XCTAssertEqual(service.state.confirmedInterests,[])
++    }
+     func testOffDuringToolDiscardsLateReceiptAndWaitsForPhysicalRetirement() async throws {
+         let (service,_,remote) = try await active(); var held: CheckedContinuation<Void,Never>?
+         remote.override = { request in

@@ -1,0 +1,182 @@
+{
+  "recordedAtUTC": "2026-10-09T20:49:55.634571+00:00",
+  "changedFiles": [
+    {
+      "path": "Scripts/generate_project.py",
+      "beforeSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a",
+      "afterSHA256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "beforeSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "afterSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+    }
+  ],
+  "updatedCurrentReviewRecords": [
+    {
+      "record": "background-voice-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "button-upload-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "clock-reference.json",
+      "changes": [
+        {
+          "path": "Scripts/generate_project.py",
+          "previousSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a",
+          "reviewedSHA256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3"
+        }
+      ]
+    },
+    {
+      "record": "gemma-runtime-reference.json",
+      "changes": [
+        {
+          "path": "Scripts/generate_project.py",
+          "previousSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a",
+          "reviewedSHA256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3"
+        }
+      ]
+    },
+    {
+      "record": "main-startup-notice-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "omni-tools-reference.json",
+      "changes": [
+        {
+          "path": "Scripts/generate_project.py",
+          "previousSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a",
+          "reviewedSHA256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3"
+        }
+      ]
+    },
+    {
+      "record": "permission-settings-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "perplexity-client-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "phone-context-bootstrap-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "phone-context-reader-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "search-progress-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "source-page-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "speech-enhancement-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "support-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "tool-write-consent-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    },
+    {
+      "record": "voice-wake-reference.json",
+      "changes": [
+        {
+          "path": "Tanosi.xcodeproj/project.pbxproj",
+          "previousSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+          "reviewedSHA256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+        }
+      ]
+    }
+  ],
+  "productSwiftUnchangedFromPreviousCheckpoint": true,
+  "privacyResourceIncludedInBothAppTargets": true,
+  "configurationTests": "release-preparation-checks.json",
+  "appleBuildRun": false,
+  "note": "Prior full reference documents retained. No historical Android digest, test count, or native verification flag changed."
+}

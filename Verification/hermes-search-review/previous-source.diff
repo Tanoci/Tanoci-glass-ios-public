@@ -1,0 +1,200 @@
+--- previous/App/Services/PhoneMainPublicSearch.swift
+
++++ current/App/Services/PhoneMainPublicSearch.swift
+
+@@ -8,6 +8,7 @@
+
+     private let location: PhoneSearchLocation
+     private let transport: (NavigationConsentGate, NavigationConsentGate) -> any KakaoEvidenceTransport
+     private let research: Provider, corpus: Provider?, specialist: Provider?
++    private let personalization: HermesConversationSession?
+     private var job: Task<String, Error>?, epoch = UUID()
+     private(set) var sources: [MainSearchSource] = []
+     private(set) var places: [RegisteredPlaceEvidence] = []
+@@ -17,20 +18,26 @@
+
+     }
+ 
+     init(location: PhoneSearchLocation, research: @escaping Provider, corpus: Provider? = nil,
+-         specialist: Provider? = nil,
++         specialist: Provider? = nil, personalization: HermesConversationSession? = nil,
+          transport: @escaping (NavigationConsentGate, NavigationConsentGate) -> any KakaoEvidenceTransport = {
+              PhoneKakaoEvidenceTransport(searchConsent:$0,coordinateConsent:$1)
+          }) {
+-        self.location = location; self.research = research; self.corpus = corpus
++        self.location = location; self.research = research; self.personalization = personalization
++        if let corpus {
++            self.corpus = { query in
++                if let prepared = await personalization?.preparedEvidence(query) { return prepared }
++                return try await corpus(query)
++            }
++        } else { self.corpus = nil }
+         self.specialist = specialist; self.transport = transport
+     }
+ 
+-    static func live(configuration: VoiceConfiguration = .read(), installationID: String) throws -> PhoneMainPublicSearch {
++    static func live(configuration: VoiceConfiguration = .read(), installationID: String, personalization: HermesConversationSession? = nil) throws -> PhoneMainPublicSearch {
+         let native = PhonePublicResearch(configuration:configuration)
+         let corpus = try CorpusSearchClient(transport:PhoneCorpusSearchTransport())
+         let github = try MainPublicGithubSearch(transport:PhoneGithubPublicTransport())
+         return .init(location:PhoneSearchLocation(),research:{ try await native.search($0,installationID:installationID).json() },
+-                     corpus:{ try await corpus.search($0) },specialist:{ try await github.search($0) })
++                     corpus:{ try await corpus.search($0) },specialist:{ try await github.search($0) },personalization:personalization)
+     }
+ 
+     func search(_ request: MainPublicSearchRequest, current: @escaping @MainActor () -> Bool) async throws -> String {
+@@ -46,7 +53,10 @@
+
+         let run = PhonePublicSearchRun(request:request,location:location,
+             transport:transport(queryGrant,coordinateGrant),research:research,corpus:corpus,specialist:specialist)
+         sources = []; places = []; completedSessionID = nil; completedTurnID = nil
+-        let task = Task { try await run.search() }; job = task
++        let task = Task {
++            if let personalization { return try await personalization.withSearchContext { try await run.search() } }
++            return try await run.search()
++        }; job = task
+         defer { queryGrant.revoke(); coordinateGrant.revoke(); job = nil }
+         return try await withTaskCancellationHandler {
+             let raw = try await task.value
+--- previous/App/TanosiApp.swift
+
++++ current/App/TanosiApp.swift
+
+@@ -65,7 +65,9 @@
+
+         let weather = PhoneWeatherService()
+         let weatherConversation = WeatherConversationContext()
+         let searchConversation = MainPublicSearchConversation()
+-        let publicSearch = try? PhoneMainPublicSearch.live(installationID:LiveVoiceConversation.installationID())
++        let personalization = HermesConversationSession(service:workspace.personalization.service,events:workspace.personalization.events,
++            available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation })
++        let publicSearch = try? PhoneMainPublicSearch.live(installationID:LiveVoiceConversation.installationID(),personalization:personalization)
+         if let search = publicSearch,
+            let searchTools = try? MainPublicSearchTools(conversation:searchConversation,
+             available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation },
+@@ -161,8 +163,6 @@
+
+         let tools: (any ConversationToolExecuting)?
+         if let baseTools, let communicationTools { tools = MainCommunicationRouter(base:baseTools,communication:communicationTools) }
+         else { tools = baseTools }
+-        let personalization = HermesConversationSession(service:workspace.personalization.service,events:workspace.personalization.events,
+-            available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation })
+         _voice = StateObject(wrappedValue: LiveVoiceConversation(activities: workspace.activities,
+             walkingAudio: workspace.walkingAudio, tools: tools, featureTools: featureTools, deviceConfirmation:deviceConfirmation,
+             communicationActions:communicationActions,communicationUI:communicationUI,
+--- previous/Sources/TanosiCore/HermesConversationSession.swift
+
++++ current/Sources/TanosiCore/HermesConversationSession.swift
+
+@@ -5,14 +5,49 @@
+
+ @MainActor public final class HermesConversationSession {
+     private let service: HermesPersonalization, available: @MainActor () -> Bool, readinessNanoseconds: UInt64
+     private let events: HermesFeatureEvents
++    private let searchContextNanoseconds: UInt64
+     private var lease: HermesConsentSnapshot?, observer: UUID?, generation = UUID()
+     private var preparation: Task<MainPersonalizationTools?, Error>?, tools: MainPersonalizationTools?
+     private var readiness: HermesReadinessRace?
++    private var searchContexts: [UUID:HermesSearchContextRace] = [:]
+     public var onInvalidated: (@MainActor () -> Void)?
+-    public init(service: HermesPersonalization, events: HermesFeatureEvents? = nil, readinessNanoseconds: UInt64 = 6_500_000_000,
++    public init(service: HermesPersonalization, events: HermesFeatureEvents? = nil, readinessNanoseconds: UInt64 = 6_500_000_000, searchContextNanoseconds: UInt64 = 1_500_000_000,
+                 available: @escaping @MainActor () -> Bool) {
+         self.service = service; self.available = available; self.readinessNanoseconds = min(readinessNanoseconds,6_500_000_000)
+         self.events = events ?? HermesFeatureEvents(service:service)
++        self.searchContextNanoseconds = min(searchContextNanoseconds,1_500_000_000)
++    }
++    public func preparedEvidence(_ query: String) -> String? {
++        guard available(), let lease, service.isConsentSessionCurrent(lease) else { return nil }
++        return service.preparedEvidence(query)
++    }
++    /// The public providers run concurrently with a separate bounded metadata
++    /// read. Only an actual original-worker receipt can be attached as context.
++    public func withSearchContext(_ search: @MainActor () async throws -> String) async throws -> String {
++        try Task.checkCancellation()
++        guard available(), let captured = lease, service.isConsentSessionCurrent(captured) else { return try await search() }
++        let ticket = generation, race = HermesSearchContextRace()
++        let contextID = UUID(); searchContexts[contextID] = race
++        let context = Task { @MainActor [self] in
++            await race.run(timeout:searchContextNanoseconds) {
++                try await self.service.foregroundWork {
++                    try self.ensure(ticket)
++                    guard self.service.isConsentSessionCurrent(captured), let fresh = self.service.snapshot() else { throw CancellationError() }
++                    return try await self.service.execute("read_profile",snapshot:fresh)
++                }
++            }
++        }
++        defer { context.cancel(); race.cancel(); searchContexts.removeValue(forKey:contextID) }
++        return try await withTaskCancellationHandler {
++            let raw = try await search()
++            let personal = await context.value
++            try ensure(ticket); guard service.isConsentSessionCurrent(captured) else { throw CancellationError() }
++            guard let personal, let receipt = SearchJSON.parse(personal), SearchJSON.boolean(receipt["ok"]) == true,
++                  let runtime = receipt["runtime"] as? [String:Any], SearchJSON.boolean(runtime["result_verified"]) == true,
++                  var result = SearchJSON.parse(raw) else { return raw }
++            result["personalization_context"] = receipt
++            return MainToolOutputBudget.fitSearch(try OmniProtocol.json(result))
++        } onCancel: { context.cancel() }
+     }
+     public func tracking(_ executor: any ConversationToolExecuting) throws -> HermesTrackingTools {
+         guard let lease, service.isConsentSessionCurrent(lease) else { throw CancellationError() }
+@@ -63,11 +98,42 @@
+
+     }
+     public func cancel() {
+         generation = UUID(); preparation?.cancel(); preparation = nil; readiness?.cancel(); readiness = nil
++        for race in searchContexts.values { race.cancel() }; searchContexts.removeAll()
+         tools?.reset(); tools = nil; lease = nil
+         if let observer { service.removeObserver(observer) }; observer = nil
+     }
+     private func ensure(_ ticket: UUID) throws {
+         try Task.checkCancellation(); guard generation == ticket, available() else { throw CancellationError() }
++    }
++}
++
++/// A deadline retires the logical read, while the service retains its physical
++/// transport owner until completion. Cancellation never targets unrelated work.
++@MainActor private final class HermesSearchContextRace {
++    private var reply: CheckedContinuation<String?,Never>?, operation: Task<Void,Never>?, timer: Task<Void,Never>?
++    private var finished = false
++    func run(timeout: UInt64, read: @escaping @MainActor () async throws -> String) async -> String? {
++        await withTaskCancellationHandler {
++            guard !Task.isCancelled else { cancel(); return nil }
++            return await withCheckedContinuation { reply in
++                guard !finished else { reply.resume(returning:nil); return }
++                self.reply = reply
++                operation = Task { @MainActor [self] in
++                    do { let result = try await read(); finish(Task.isCancelled ? nil : result) }
++                    catch { finish(nil) }
++                    operation = nil
++                }
++                timer = Task { @MainActor [self] in
++                    do { try await Task.sleep(nanoseconds:timeout) } catch { return }
++                    cancel()
++                }
++            }
++        } onCancel: { Task { @MainActor [self] in cancel() } }
++    }
++    func cancel() { operation?.cancel(); finish(nil) }
++    private func finish(_ result: String?) {
++        guard !finished else { return }; finished = true; timer?.cancel(); timer = nil
++        let callback = reply; reply = nil; callback?.resume(returning:result)
+     }
+ }
+ 
+--- previous/Sources/TanosiCore/HermesPersonalization.swift
+
++++ current/Sources/TanosiCore/HermesPersonalization.swift
+
+@@ -125,6 +125,10 @@
+
+     public func isCurrent(_ lease: HermesConsentSnapshot) -> Bool { snapshot() == lease }
+     public func isConsentSessionCurrent(_ lease: HermesConsentSnapshot) -> Bool { snapshot().map { lease.sameConsentLease(as:$0) } ?? false }
+     public func localContext() -> String { guard snapshot() != nil, let record else { return "" }; return HermesProtocol.localContext(record.profile(sources:[])) }
++    public func preparedEvidence(_ query: String) -> String? {
++        guard let captured = snapshot(), let result = HermesPreparedEvidence.evidence(query,sources:state.preparedSources,nowMS:now()), isCurrent(captured) else { return nil }
++        return result
++    }
+     public func cancelCurrentOperation() { cancelOwner?() }
+ 
+     /// Invoke only after the explicit app consent button, never during rendering.

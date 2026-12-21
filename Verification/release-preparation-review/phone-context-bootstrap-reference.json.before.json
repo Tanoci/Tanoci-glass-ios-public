@@ -1,0 +1,56 @@
+{
+  "recordedAtUTC": "2026-10-09T18:57:24.697740+00:00",
+  "adapterTests": 17,
+  "failures": 0,
+  "physicalOwnerRetainedUntilReturn": true,
+  "deadlineSeconds": 45,
+  "productionCryptoFactoryConfigured": true,
+  "productionCryptoVerified": false,
+  "customerSettingsConnected": false,
+  "conversationConnected": false,
+  "nativeRuntimeVerified": false,
+  "nativeBuildVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneContextBootstrapController.swift",
+      "sha256": "99d05bdc65257c073c46f01fd01a3b37ed3d49b4449cf74dc933c401c22018c0"
+    },
+    {
+      "path": "App/Services/PhoneContextCrypto.swift",
+      "sha256": "13589b61ccf084111651352a6a9124ad03d1a4cea54f8153d3dafabc0dca2839"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7"
+    },
+    {
+      "path": "Verification/phone-context-bootstrap-review/previous-source.diff",
+      "sha256": "d01c0b83b0bb6acb4cb4f2f8f9e5eb2bb4c60cbdd2c5ad564f820a648a6d4c10"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextBootstrapController.kt",
+      "sha256": "f3941d801bf851fb82d4a36a6065f9ef1b636d4f458d8eb8be4a70e85e9e9c20"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextBootstrapper.kt",
+      "sha256": "b128ccec4ecf3253617a987c5620c12f5595dc0ba6fca472a004e3d7bda78ca4"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\security\\SilentGraphCrypto.kt",
+      "sha256": "32fac796cec8ab410333fc5580d7eca8ac3001a4a66715e9fb35664c88b7e84b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "sha256": "226fdd1a3e4d0bac47abfe8b404ca772532ab84942b61c822a0c151d2830c5d1"
+    }
+  ],
+  "review": [
+    "App controller serializes count-only refresh, optional foreground permissions, read, pure derivation, graph write and own-subset delete.45-second logical deadline never releases physical ownership until the underlying worker/permission/disk call returns. Duplicate operations cannot overlap; cancelled stale reads never commit and late commits never publish a stale success.",
+    "Successful commit followed by failed count preserves written-summary receipt and marks count unknown. A failed write/readback uses uncertain-storage wording instead of claiming nothing was saved. Deleted count becomes zero only after successful deletion receipt. Source-specific denied permissions are skipped, with limited-contact flag and scan/write summary.",
+    "Native factory configures separate AES-GCM key account phone-bootstrap-aes-v1 and authenticated data TANOCI-PHONE-BOOTSTRAP-V1, kSecAttrSynchronizable=false and WhenUnlockedThisDeviceOnly, separate Tanosi/PhoneContext directory. Missing key for an existing file fails without generating a replacement. Apple APIs remain unexecuted.",
+    "Actual controller+reader+Core derivation/store harness17 passed, including noncooperative read/commit gates, timeout, duplicate calls, foreground loss, post-commit count error and optional-permission order. Permission preparers and native crypto are explicit mocks; live factory test uses identity test codec and is NOT encryption evidence. Frontend4 covers146App+2Shared. Core2527 and reader22 unchanged from prior checkpoints.",
+    "No customer settings or conversation wiring yet. One app-level controller/store owner must be retained when wiring; creating independent controllers against the same root would not provide a shared cross-instance actor lock. Do not expose Android local-answer-use text before the answer integration exists."
+  ]
+}

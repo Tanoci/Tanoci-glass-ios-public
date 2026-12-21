@@ -1,0 +1,5 @@
+{
+  "reason": "The intended resource set now contains both Assets.xcassets and PrivacyInfo.xcprivacy. Keep exact resource-list validation for both targets; no Android reference expectation changed.",
+  "beforeSHA256": "9eaa13c31ea03d63ccabc8e9c9b222d1f3a31945ba40dbfc9e5fdde84fa1cfe4",
+  "afterSHA256": "5cf2e5365d8f61db6e04ad1f3a1685a7cc9f5c7b0e88fc633e4d9453f1af3c62"
+}

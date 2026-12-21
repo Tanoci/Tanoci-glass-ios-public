@@ -1,0 +1,505 @@
+[0/1] Planning build
+Building for debugging...
+[0/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/14] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/33] Compiling TanosiCore CalendarEventRequest.swift
+[4/33] Compiling TanosiCore ConversationReadAccess.swift
+[5/33] Compiling TanosiCore ConversationTextInput.swift
+[6/33] Compiling TanosiCore DeviceActionConfirmation.swift
+[7/33] Compiling TanosiCore GlassesSpeechLoudness.swift
+[8/33] Compiling TanosiCore GlassesVoiceWake.swift
+[9/33] Compiling TanosiCore LiveTranslationSession.swift
+[10/33] Compiling TanosiCore MainConversationCapture.swift
+[11/33] Compiling TanosiCore MainMarketSourceDirectory.swift
+[12/33] Compiling TanosiCore MainMemoTools.swift
+[13/33] Compiling TanosiCore MainNewsDigestPolicy.swift
+[14/33] Compiling TanosiCore MainParallelSearch.swift
+[15/33] Compiling TanosiCore MainSearchClaimEvidence.swift
+[16/33] Compiling TanosiCore MainSearchCoordinator.swift
+[17/33] Compiling TanosiCore MainSearchEvidence.swift
+[18/33] Compiling TanosiCore MainSearchFollowupMerge.swift
+[19/33] Compiling TanosiCore MainSearchFollowupRun.swift
+[20/33] Compiling TanosiCore MainSearchGoalPlan.swift
+[21/33] Compiling TanosiCore MainSearchObservation.swift
+[22/33] Compiling TanosiCore MainSearchPageReader.swift
+[23/33] Compiling TanosiCore MainSearchPolicy.swift
+[24/33] Emitting module TanosiCore
+[25/59] Compiling TanosiCore CorpusSearchContract.swift
+[26/59] Compiling TanosiCore KakaoWebEvidence.swift
+[27/59] Compiling TanosiCore MainAppScreenTools.swift
+[28/59] Compiling TanosiCore MainCalendarTools.swift
+[29/59] Compiling TanosiCore MainClockTools.swift
+[30/59] Compiling TanosiCore MainCommunicationActions.swift
+[31/65] Compiling TanosiCore MainContactTools.swift
+[32/65] Compiling TanosiCore MainGlassesTools.swift
+[33/65] Compiling TanosiCore MainRegionalSearch.swift
+[34/65] Compiling TanosiCore MainSearchContext.swift
+[35/65] Compiling TanosiCore MainSearchWorkflow.swift
+[36/65] Compiling TanosiCore WeatherSearchFallback.swift
+[37/65] Compiling TanosiCore MainSearchPricingGoal.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[38/65] Compiling TanosiCore MainSearchProgressPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[39/65] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[40/65] Compiling TanosiCore MainStockTickerPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[41/65] Compiling TanosiCore MainToolOutputBudget.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[42/65] Compiling TanosiCore MainToolWriteConsent.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[43/65] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[44/65] Compiling TanosiCore PerplexityQueryPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[45/65] Compiling TanosiCore PerplexitySearchClient.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[46/65] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[47/65] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[48/65] Compiling TanosiCore PublicSearchCoverage.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[49/65] Compiling TanosiCore PublicSearchPolicy.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[50/65] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[51/65] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[52/65] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[53/65] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[54/65] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[55/65] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[56/65] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[57/96] Compiling TanosiCore ConversationMemory.swift
+[58/96] Compiling TanosiCore ConversationToolRouter.swift
+[59/96] Compiling TanosiCore CorpusSearchClient.swift
+[60/96] Compiling TanosiCore HermesConversationSession.swift
+[61/96] Compiling TanosiCore HermesProtocol.swift
+[62/96] Compiling TanosiCore LiveTranslateProtocol.swift
+[63/96] Compiling TanosiCore LiveTranslationRun.swift
+[64/96] Compiling TanosiCore MainCommunicationRouter.swift
+[65/96] Compiling TanosiCore MainContextTools.swift
+[66/96] Compiling TanosiCore MainCurrentLocation.swift
+[67/96] Compiling TanosiCore MainDeviceClarificationTools.swift
+[68/96] Compiling TanosiCore MainFeatureTools.swift
+[69/96] Compiling TanosiCore MainInspectViewTools.swift
+[70/96] Compiling TanosiCore MainLocationState.swift
+[71/96] Compiling TanosiCore MainNavigatePlaceTools.swift
+[72/96] Compiling TanosiCore MainNavigationTools.swift
+[73/96] Compiling TanosiCore MainPersonalizationTools.swift
+[74/96] Compiling TanosiCore MainPublicGithubSearch.swift
+[75/96] Compiling TanosiCore MainPublicSearchTools.swift
+[76/96] Compiling TanosiCore MainToolFailureMessage.swift
+[77/96] Compiling TanosiCore MainWeatherTools.swift
+[78/96] Compiling TanosiCore MeetingJournal.swift
+[79/96] Compiling TanosiCore MeetingProtocol.swift
+[80/96] Compiling TanosiCore OmniToolBatchRunner.swift
+[81/96] Compiling TanosiCore OmniToolExchange.swift
+[82/96] Compiling TanosiCore PublicResearchProtocol.swift
+[83/96] Compiling TanosiCore PublicSearchEvidence.swift
+[84/96] Compiling TanosiCore ServiceContract.swift
+[85/96] Compiling TanosiCore VisualAnalysisProtocol.swift
+[86/96] Compiling TanosiCore Weather.swift
+[87/96] Compiling TanosiCore WeatherConversationContext.swift
+[88/97] Wrapping AST for TanosiCore for debugging
+[90/100] Emitting module ClockHarness
+[91/100] Compiling ClockHarness PhoneAlarmKitPort.swift
+[92/100] Compiling ClockHarness PhoneClockScheduler.swift
+[93/101] Compiling ClockHarness TanosiAlarmMetadata.swift
+[95/103] Compiling ClockTests Tests.swift
+[96/103] Emitting module ClockTests
+[97/99] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\.build\x86_64-unknown-windows-msvc\debug\ClockCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o: locally defined symbol imported: $s7SwiftUI23LocalizedStringResourceVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SwiftUI.build\\SwiftUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC63testBackgroundAfterCommitCannotAnnounceSuccessToOldConversationyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC63testBackgroundAfterCommitCannotAnnounceSuccessToOldConversationyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC47testBackgroundDuringPermissionDiscardsLateGrantyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC47testBackgroundDuringPermissionDiscardsLateGrantyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC58testCallerCancellationRetiresPhysicalCommitBeforeNextOwneryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC58testCallerCancellationRetiresPhysicalCommitBeforeNextOwneryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC55testChangedAlarmTimeRecurrenceOrCountdownRejectsReceiptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC55testChangedAlarmTimeRecurrenceOrCountdownRejectsReceiptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC47testDeniedAndUndecidedAuthorizationCannotCommityyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC47testDeniedAndUndecidedAuthorizationCannotCommityyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC38testDeniedPermissionResultNeverCommitsyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC38testDeniedPermissionResultNeverCommitsyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC62testDifferentTimerLengthPostAlertOrAddedScheduleRejectsReceiptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC62testDifferentTimerLengthPostAlertOrAddedScheduleRejectsReceiptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC67testManagedCancellationTargetsOnlySelectedCurrentIDAndChecksAbsenceyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC67testManagedCancellationTargetsOnlySelectedCurrentIDAndChecksAbsenceyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC68testManagedListReturnsActualOwnedReservationsWithoutPermissionPromptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC68testManagedListReturnsActualOwnedReservationsWithoutPermissionPromptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC63testManagedPendingRemovalOrDeniedPermissionDoesNotClaimDeletionyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC63testManagedPendingRemovalOrDeniedPermissionDoesNotClaimDeletionyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC50testManagedReadErrorDoesNotMasqueradeAsAnEmptyListyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC50testManagedReadErrorDoesNotMasqueradeAsAnEmptyListyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC47testManagedStaleIDNeverSendsAnotherCancellationyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC47testManagedStaleIDNeverSendsAnotherCancellationyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC62testNativeAdapterRechecksForegroundAndAuthorizationBeforeWriteyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC62testNativeAdapterRechecksForegroundAndAuthorizationBeforeWriteyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC60testNativeAlarmUsesOnceOnlyRelativeLocalTimeWithoutCountdownyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC60testNativeAlarmUsesOnceOnlyRelativeLocalTimeWithoutCountdownyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC52testNativeTimerUsesDurationAndCountdownPresentationsyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC52testNativeTimerUsesDurationAndCountdownPresentationsyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC43testOSCommitErrorBecomesUnknownWithoutRetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC43testOSCommitErrorBecomesUnknownWithoutRetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC51testOneSecondTimerAlreadyAlertingCanStillBeAcceptedyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC51testOneSecondTimerAlreadyAlertingCanStillBeAcceptedyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC48testPausedReadbackAndRevokedPermissionAreUnknownyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC48testPausedReadbackAndRevokedPermissionAreUnknownyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC45testPermissionPromptGrantsBeforeAnySchedulingyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC45testPermissionPromptGrantsBeforeAnySchedulingyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC53testResetKeepsPendingCommitOwnedAndRejectsLateReceiptyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC53testResetKeepsPendingCommitOwnedAndRejectsLateReceiptyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC46testWrongReturnedIdentifierNeverBecomesSuccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAAC46testWrongReturnedIdentifierNeverBecomesSuccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\ClockTests.swift.o: locally defined symbol imported: $s10ClockTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s32ClockCheckPackageDiscoveredTests05__alldE0Say6XCTest0G4CaseCm04testH5Class_SaySS_yAEKctG0fE0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC20requestAuthorizationAC0E5StateOyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC20requestAuthorizationAC0E5StateOyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s7SwiftUI23LocalizedStringResourceV13stringLiteralACSS_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SwiftUI.build\\SwiftUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s7SwiftUI5ColorV5whiteACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SwiftUI.build\\SwiftUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A6ButtonV4text0D5Color15systemImageNameAC7SwiftUI23LocalizedStringResourceV_AG0E0VSStcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A12PresentationV5AlertV5title10stopButtonAE7SwiftUI23LocalizedStringResourceV_AA0aG0VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s10TanosiCore12ClockRequestV7secondsSiSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A0V17CountdownDurationV8preAlert04postF0AESdSg_AHtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A12PresentationV9CountdownV5title11pauseButtonAE7SwiftUI23LocalizedStringResourceV_AA0aG0VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A12PresentationV6PausedV5title12resumeButtonAE7SwiftUI23LocalizedStringResourceV_AA0aG0VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A12PresentationV5alert9countdown6pausedA2C5AlertV_AC9CountdownVSgAC6PausedVSgtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s10TanosiCore12ClockRequestV4hourSiSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s10TanosiCore12ClockRequestV6minuteSiSgvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A0V8ScheduleO8RelativeV4TimeV4hour6minuteAISi_SitcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A0V8ScheduleO8RelativeV4time7repeatsA2G4TimeV_AG10RecurrenceOtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A10AttributesV12presentation8metadata9tintColorACyxGAA0A12PresentationV_xSg7SwiftUI0G0VtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC0A13ConfigurationV17countdownDuration8schedule10attributesAEy_xGAA0A0V09CountdownF0VSg_AK8ScheduleOSgAA0A10AttributesVyxGtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC8schedule2id13configurationAA0A0V20FoundationEssentials4UUIDV_AC0A13ConfigurationVy_xGtYaKAA0A8MetadataRzlFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC8schedule2id13configurationAA0A0V20FoundationEssentials4UUIDV_AC0A13ConfigurationVy_xGtYaKAA0A8MetadataRzlF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC6alarmsSayAA0A0VGvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC6cancel2idy20FoundationEssentials4UUIDV_tKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o: locally defined symbol imported: $s8AlarmKit0A0VMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureOs5ErrorAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o: locally defined symbol imported: $s10TanosiCore20ClockScheduleOutcomeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o: locally defined symbol imported: $s10TanosiCore12ClockRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\TanosiAlarmMetadata.swift.o: locally defined symbol imported: $s7SwiftUI5ColorV3red5green4blueACSd_S2dtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\SwiftUI.build\\SwiftUI.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\TanosiAlarmMetadata.swift.o: locally defined symbol imported: $s8AlarmKit0A8MetadataMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ClockRequestV4kind5value5labelACSgSS_S2StcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC5resetyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC6sharedACvau (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness17PhoneAlarmKitPortCACycfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC4port9availableAcA0cA4Port_p_SbyScMYcctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness17PhoneAlarmKitPortCAA0caF0AAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s5UIKit13UIApplicationC5StateO21__derived_enum_equalsySbAE_AEtFZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\UIKit.build\\UIKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC13prepareAccessyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC13prepareAccessyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC8scheduley10TanosiCore0A15ScheduleOutcomeOAE0A7RequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC8scheduley10TanosiCore0A15ScheduleOutcomeOAE0A7RequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20ClockScheduleOutcomeON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore20ClockScheduleOutcomeOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC18AuthorizationStateON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureON (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureOSQAAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness17PhoneAlarmKitPortC8schedule2id7requestAA0cA7ReceiptV20FoundationEssentials4UUIDV_10TanosiCore0A7RequestVtYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness17PhoneAlarmKitPortC8schedule2id7requestAA0cA7ReceiptV20FoundationEssentials4UUIDV_10TanosiCore0A7RequestVtYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A0V17CountdownDurationV8preAlert04postF0AESdSg_AHtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A0V8ScheduleO8RelativeV4TimeV4hour6minuteAISi_SitcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A0V8ScheduleO8RelativeV4time7repeatsA2G4TimeV_AG10RecurrenceOtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC6cancelyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A0VN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerC6isBusySbvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness17PhoneAlarmKitPortC7entriesSayAA0cA5EntryVGyKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA5EntryVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness17PhoneAlarmKitPortC11cancelOwned2idSb20FoundationEssentials4UUIDV_tKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerC18AuthorizationStateOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore12ClockFailureOMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\MainClockTools.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A7ManagerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s8AlarmKit0A0VMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\AlarmKit.build\\AlarmKit.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA9SchedulerCMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneClockScheduler.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockTests.build\\Tests.swift.o: locally defined symbol imported: $s12ClockHarness05PhoneA5EntryVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\clock-check\\.build\\x86_64-unknown-windows-msvc\\debug\\ClockHarness.build\\PhoneAlarmKitPort.swift.o) [LNK4217]
+[98/99] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\clock-check\.build\x86_64-unknown-windows-msvc\debug\ClockCheckPackageTests.xctest
+Build complete! (65.25s)
+Test Suite 'All tests' started at 2026-10-09 20:35:25.705
+Test Suite 'debug.xctest' started at 2026-10-09 20:35:25.707
+Test Suite 'ClockTests' started at 2026-10-09 20:35:25.707
+Test Case 'ClockTests.testBackgroundAfterCommitCannotAnnounceSuccessToOldConversation' started at 2026-10-09 20:35:25.707
+Test Case 'ClockTests.testBackgroundAfterCommitCannotAnnounceSuccessToOldConversation' passed (0.004 seconds)
+Test Case 'ClockTests.testBackgroundDuringPermissionDiscardsLateGrant' started at 2026-10-09 20:35:25.712
+Test Case 'ClockTests.testBackgroundDuringPermissionDiscardsLateGrant' passed (0.0 seconds)
+Test Case 'ClockTests.testCallerCancellationRetiresPhysicalCommitBeforeNextOwner' started at 2026-10-09 20:35:25.712
+Test Case 'ClockTests.testCallerCancellationRetiresPhysicalCommitBeforeNextOwner' passed (0.0 seconds)
+Test Case 'ClockTests.testChangedAlarmTimeRecurrenceOrCountdownRejectsReceipt' started at 2026-10-09 20:35:25.712
+Test Case 'ClockTests.testChangedAlarmTimeRecurrenceOrCountdownRejectsReceipt' passed (0.0 seconds)
+Test Case 'ClockTests.testDeniedAndUndecidedAuthorizationCannotCommit' started at 2026-10-09 20:35:25.713
+Test Case 'ClockTests.testDeniedAndUndecidedAuthorizationCannotCommit' passed (0.0 seconds)
+Test Case 'ClockTests.testDeniedPermissionResultNeverCommits' started at 2026-10-09 20:35:25.713
+Test Case 'ClockTests.testDeniedPermissionResultNeverCommits' passed (0.0 seconds)
+Test Case 'ClockTests.testDifferentTimerLengthPostAlertOrAddedScheduleRejectsReceipt' started at 2026-10-09 20:35:25.713
+Test Case 'ClockTests.testDifferentTimerLengthPostAlertOrAddedScheduleRejectsReceipt' passed (0.0 seconds)
+Test Case 'ClockTests.testManagedCancellationTargetsOnlySelectedCurrentIDAndChecksAbsence' started at 2026-10-09 20:35:25.714
+Test Case 'ClockTests.testManagedCancellationTargetsOnlySelectedCurrentIDAndChecksAbsence' passed (0.0 seconds)
+Test Case 'ClockTests.testManagedListReturnsActualOwnedReservationsWithoutPermissionPrompt' started at 2026-10-09 20:35:25.714
+Test Case 'ClockTests.testManagedListReturnsActualOwnedReservationsWithoutPermissionPrompt' passed (0.0 seconds)
+Test Case 'ClockTests.testManagedPendingRemovalOrDeniedPermissionDoesNotClaimDeletion' started at 2026-10-09 20:35:25.714
+Test Case 'ClockTests.testManagedPendingRemovalOrDeniedPermissionDoesNotClaimDeletion' passed (0.0 seconds)
+Test Case 'ClockTests.testManagedReadErrorDoesNotMasqueradeAsAnEmptyList' started at 2026-10-09 20:35:25.715
+Test Case 'ClockTests.testManagedReadErrorDoesNotMasqueradeAsAnEmptyList' passed (0.0 seconds)
+Test Case 'ClockTests.testManagedStaleIDNeverSendsAnotherCancellation' started at 2026-10-09 20:35:25.715
+Test Case 'ClockTests.testManagedStaleIDNeverSendsAnotherCancellation' passed (0.0 seconds)
+Test Case 'ClockTests.testNativeAdapterRechecksForegroundAndAuthorizationBeforeWrite' started at 2026-10-09 20:35:25.715
+Test Case 'ClockTests.testNativeAdapterRechecksForegroundAndAuthorizationBeforeWrite' passed (0.0 seconds)
+Test Case 'ClockTests.testNativeAlarmUsesOnceOnlyRelativeLocalTimeWithoutCountdown' started at 2026-10-09 20:35:25.715
+Test Case 'ClockTests.testNativeAlarmUsesOnceOnlyRelativeLocalTimeWithoutCountdown' passed (0.0 seconds)
+Test Case 'ClockTests.testNativeTimerUsesDurationAndCountdownPresentations' started at 2026-10-09 20:35:25.715
+Test Case 'ClockTests.testNativeTimerUsesDurationAndCountdownPresentations' passed (0.0 seconds)
+Test Case 'ClockTests.testOSCommitErrorBecomesUnknownWithoutRetry' started at 2026-10-09 20:35:25.715
+Test Case 'ClockTests.testOSCommitErrorBecomesUnknownWithoutRetry' passed (0.0 seconds)
+Test Case 'ClockTests.testOneSecondTimerAlreadyAlertingCanStillBeAccepted' started at 2026-10-09 20:35:25.716
+Test Case 'ClockTests.testOneSecondTimerAlreadyAlertingCanStillBeAccepted' passed (0.0 seconds)
+Test Case 'ClockTests.testPausedReadbackAndRevokedPermissionAreUnknown' started at 2026-10-09 20:35:25.716
+Test Case 'ClockTests.testPausedReadbackAndRevokedPermissionAreUnknown' passed (0.0 seconds)
+Test Case 'ClockTests.testPermissionPromptGrantsBeforeAnyScheduling' started at 2026-10-09 20:35:25.716
+Test Case 'ClockTests.testPermissionPromptGrantsBeforeAnyScheduling' passed (0.0 seconds)
+Test Case 'ClockTests.testResetKeepsPendingCommitOwnedAndRejectsLateReceipt' started at 2026-10-09 20:35:25.716
+Test Case 'ClockTests.testResetKeepsPendingCommitOwnedAndRejectsLateReceipt' passed (0.0 seconds)
+Test Case 'ClockTests.testWrongReturnedIdentifierNeverBecomesSuccess' started at 2026-10-09 20:35:25.717
+Test Case 'ClockTests.testWrongReturnedIdentifierNeverBecomesSuccess' passed (0.0 seconds)
+Test Suite 'ClockTests' passed at 2026-10-09 20:35:25.717
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:35:25.717
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:35:25.717
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

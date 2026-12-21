@@ -1,0 +1,290 @@
+[0/1] Planning build
+Building for debugging...
+[0/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\.build\x86_64-unknown-windows-msvc\debug\TanosiCore.build\sources
+[1/11] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[3/24] Compiling TanosiCore ConversationReadAccess.swift
+[4/24] Compiling TanosiCore GlassesSpeechLoudness.swift
+[5/24] Compiling TanosiCore GlassesVoiceWake.swift
+[6/24] Compiling TanosiCore LiveTranslationSession.swift
+[7/24] Compiling TanosiCore MainMarketSourceDirectory.swift
+[8/24] Compiling TanosiCore MainParallelSearch.swift
+[9/24] Compiling TanosiCore MainSearchCoordinator.swift
+[10/24] Compiling TanosiCore MainSearchEvidence.swift
+[11/24] Compiling TanosiCore MainSearchFollowupMerge.swift
+[12/24] Compiling TanosiCore MainSearchFollowupRun.swift
+[13/24] Compiling TanosiCore MainSearchPageReader.swift
+[14/24] Compiling TanosiCore MainSearchProgressPolicy.swift
+[15/24] Emitting module TanosiCore
+[16/35] Compiling TanosiCore MainSearchSourceContext.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[17/35] Compiling TanosiCore OmniProtocol.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[18/35] Compiling TanosiCore PhoneContextDerivation.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[19/35] Compiling TanosiCore PhoneContextStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[20/35] Compiling TanosiCore PublicSourceHTTPResponse.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[21/35] Compiling TanosiCore PublicSourcePageRequest.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[22/35] Compiling TanosiCore SupportDiagnostics.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[23/35] Compiling TanosiCore SupportReportStore.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[24/35] Compiling TanosiCore TranslationRouter.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[25/35] Compiling TanosiCore TranslationSourceAdmission.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[26/35] Compiling TanosiCore TranslationSourceWarnings.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\Sources\TanosiCore\OmniProtocol.swift:143:35: warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+141 |         // The runner must not execute a different tool once the original request
+
+142 |         // is known, even though that batch was emitted before the requirement.
+
+143 |         if needsToolEvidence, let requiredTool,
+
+    |                                   `- warning: immutable value 'requiredTool' was never used; consider replacing with '_' or removing it
+144 |            pendingToolNames.count != 1 || !pendingToolNames.values.allSatisfy(satisfiesRequiredTool) { return nil }
+
+145 |         return OmniToolInput(itemID: id, transcript: text)
+
+[27/70] Compiling TanosiCore MainLocationState.swift
+[28/70] Compiling TanosiCore MainMemoTools.swift
+[29/70] Compiling TanosiCore MainNavigatePlaceTools.swift
+[30/70] Compiling TanosiCore MainNavigationTools.swift
+[31/70] Compiling TanosiCore MainPersonalizationTools.swift
+[32/70] Compiling TanosiCore MainPublicSearchTools.swift
+[33/70] Compiling TanosiCore MainToolFailureMessage.swift
+[34/70] Compiling TanosiCore MainWeatherTools.swift
+[35/70] Compiling TanosiCore MeetingJournal.swift
+[36/70] Compiling TanosiCore MeetingProtocol.swift
+[37/70] Compiling TanosiCore OmniToolBatchRunner.swift
+[38/70] Compiling TanosiCore OmniToolExchange.swift
+[39/70] Compiling TanosiCore PublicResearchProtocol.swift
+[40/70] Compiling TanosiCore PublicSearchEvidence.swift
+[41/70] Compiling TanosiCore VisualAnalysisProtocol.swift
+[42/70] Compiling TanosiCore Weather.swift
+[43/70] Compiling TanosiCore WeatherConversationContext.swift
+[44/70] Compiling TanosiCore CalendarEventRequest.swift
+[45/70] Compiling TanosiCore ConversationMemory.swift
+[46/70] Compiling TanosiCore ConversationToolRouter.swift
+[47/70] Compiling TanosiCore DeviceActionConfirmation.swift
+[48/70] Compiling TanosiCore HermesConversationSession.swift
+[49/70] Compiling TanosiCore HermesProtocol.swift
+[50/70] Compiling TanosiCore LiveTranslateProtocol.swift
+[51/70] Compiling TanosiCore LiveTranslationRun.swift
+[52/70] Compiling TanosiCore MainAppScreenTools.swift
+[53/70] Compiling TanosiCore MainCalendarTools.swift
+[54/70] Compiling TanosiCore MainCommunicationRouter.swift
+[55/70] Compiling TanosiCore MainContactTools.swift
+[56/70] Compiling TanosiCore MainContextTools.swift
+[57/70] Compiling TanosiCore MainCurrentLocation.swift
+[58/70] Compiling TanosiCore MainDeviceClarificationTools.swift
+[59/70] Compiling TanosiCore MainFeatureTools.swift
+[60/70] Compiling TanosiCore MainGlassesTools.swift
+[61/70] Compiling TanosiCore MainInspectViewTools.swift
+[62/71] Wrapping AST for TanosiCore for debugging
+[64/73] Compiling PerplexityHTTPHarness PhonePerplexitySearchTransport.swift
+[65/73] Emitting module PerplexityHTTPHarness
+[67/75] Compiling PerplexityHTTPTests Tests.swift
+[68/75] Emitting module PerplexityHTTPTests
+[69/71] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\.build\x86_64-unknown-windows-msvc\debug\PerplexityHTTPCheckPackageTests.product\Objects.LinkFileList
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC49testAbsoluteDeadlineTerminatesBlockedPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC49testAbsoluteDeadlineTerminatesBlockedPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC52testAccessRequestFixedURLHeadersEmptyBodyAndNoBeareryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC52testAccessRequestFixedURLHeadersEmptyBodyAndNoBeareryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC51testCancellationBeforeAttachPreventsPhysicalRequestyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC51testCancellationBeforeAttachPreventsPhysicalRequestyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC45testCancellationTerminatesBlockedPhysicalLoadyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC45testCancellationTerminatesBlockedPhysicalLoadyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC49testDeclaredAndStreamedByteLimitsForBothEndpointsyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC49testDeclaredAndStreamedByteLimitsForBothEndpointsyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC57testExactClientAndHTTPAdapterNeverRetryUnauthorizedSearchyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC57testExactClientAndHTTPAdapterNeverRetryUnauthorizedSearchyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC056testExactClientAndHTTPAdapterPerformGrantSearchAdmissionF10ReuseLeaseyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC056testExactClientAndHTTPAdapterPerformGrantSearchAdmissionF10ReuseLeaseyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC53testFailureStatusesReadBoundedReceiptBodyWithoutRetryyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC53testFailureStatusesReadBoundedReceiptBodyWithoutRetryyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC55testInvalidMIMEAndDeclaredLengthReturnStatusWithoutBodyyyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC55testInvalidMIMEAndDeclaredLengthReturnStatusWithoutBodyyyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC38testNetworkErrorsDoNotExposeRawMessageyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC38testNetworkErrorsDoNotExposeRawMessageyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC52testRedirectDelegateNeverForwardsCredentialToNewHostyyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC49testSearchRequestOnlyHasPublicBodyAndScopedBeareryyYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC49testSearchRequestOnlyHasPublicBodyAndScopedBeareryyYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC46testWrongMIMEURLOrMissingResponseCannotSucceedyyYaFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAAC46testWrongMIMEURLOrMissingResponseCannotSucceedyyYaF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\PerplexityHTTPTests.swift.o: locally defined symbol imported: $s19PerplexityHTTPTestsAACMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageTests.build\\runner.swift.o: locally defined symbol imported: $s41PerplexityHTTPCheckPackageDiscoveredTests05__alldE0Say6XCTest0G4CaseCm04testH5Class_SaySS_yAEKctG0fE0tGyF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPCheckPackageDiscoveredTests.build\\all-discovered-tests.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore22PerplexityHTTPResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore21PerplexityHTTPRequestV3url20FoundationEssentials3URLVvg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore21PerplexityHTTPRequestV20maximumResponseBytesSivg (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore22PerplexityHTTPResponseV6status4bodyACSi_20FoundationEssentials4DataVtcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore22PerplexityHTTPResponseVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o: locally defined symbol imported: $s10TanosiCore25PerplexitySearchTransportMp (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21PerplexityHTTPRequestV8endpoint4body6bearerA2C8EndpointO_20FoundationEssentials4DataVSSSgtKcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness05PhoneA15SearchTransportV13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness05PhoneA15SearchTransportV4posty10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness05PhoneA15SearchTransportV4posty10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21PerplexityHTTPRequestV7baseURL20FoundationEssentials0F0VvgZ (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness0A9HTTPQueryC13configurationAC20FoundationNetworking23URLSessionConfigurationCyYbc_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness0A9HTTPQueryC10urlSession_4task26willPerformHTTPRedirection10newRequest17completionHandlery20FoundationNetworking10URLSessionC_AI0P4TaskCAI15HTTPURLResponseCAI10URLRequestVyAQSgctF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22PerplexityHTTPResponseVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness0A9HTTPQueryC6finishyys6ResultOy10TanosiCore0A12HTTPResponseVs5Error_pGF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness0A9HTTPQueryC3runy10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKFTu (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness0A9HTTPQueryC3runy10TanosiCore0A12HTTPResponseVAE0A11HTTPRequestVYaKF (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore23PerplexitySearchConsentC6choiceA2C6ChoiceO_tcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness05PhoneA15SearchTransportVN (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore22PerplexitySearchClientC7consent9transport3nowAcA0cD7ConsentC_AA0cD9Transport_ps5Int64VyYbctcfC (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s21PerplexityHTTPHarness05PhoneA15SearchTransportV10TanosiCore0adE0AAMc (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPHarness.build\\PhonePerplexitySearchTransport.swift.o) [LNK4217]
+lld-link: warning: C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\PerplexityHTTPTests.build\\Tests.swift.o: locally defined symbol imported: $s10TanosiCore21PerplexityHTTPRequestVMn (defined in C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\perplexity-http-check\\.build\\x86_64-unknown-windows-msvc\\debug\\TanosiCore.build\\PerplexitySearchClient.swift.o) [LNK4217]
+[70/71] Linking C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\perplexity-http-check\.build\x86_64-unknown-windows-msvc\debug\PerplexityHTTPCheckPackageTests.xctest
+Build complete! (62.90s)
+Test Suite 'All tests' started at 2026-10-09 20:55:21.040
+Test Suite 'debug.xctest' started at 2026-10-09 20:55:21.043
+Test Suite 'PerplexityHTTPTests' started at 2026-10-09 20:55:21.043
+Test Case 'PerplexityHTTPTests.testAbsoluteDeadlineTerminatesBlockedPhysicalLoad' started at 2026-10-09 20:55:21.043
+Test Case 'PerplexityHTTPTests.testAbsoluteDeadlineTerminatesBlockedPhysicalLoad' passed (13.018 seconds)
+Test Case 'PerplexityHTTPTests.testAccessRequestFixedURLHeadersEmptyBodyAndNoBearer' started at 2026-10-09 20:55:34.061
+Test Case 'PerplexityHTTPTests.testAccessRequestFixedURLHeadersEmptyBodyAndNoBearer' passed (0.002 seconds)
+Test Case 'PerplexityHTTPTests.testCancellationBeforeAttachPreventsPhysicalRequest' started at 2026-10-09 20:55:34.063
+Test Case 'PerplexityHTTPTests.testCancellationBeforeAttachPreventsPhysicalRequest' passed (0.0 seconds)
+Test Case 'PerplexityHTTPTests.testCancellationTerminatesBlockedPhysicalLoad' started at 2026-10-09 20:55:34.063
+Test Case 'PerplexityHTTPTests.testCancellationTerminatesBlockedPhysicalLoad' passed (0.012 seconds)
+Test Case 'PerplexityHTTPTests.testDeclaredAndStreamedByteLimitsForBothEndpoints' started at 2026-10-09 20:55:34.075
+Test Case 'PerplexityHTTPTests.testDeclaredAndStreamedByteLimitsForBothEndpoints' passed (0.008 seconds)
+Test Case 'PerplexityHTTPTests.testExactClientAndHTTPAdapterNeverRetryUnauthorizedSearch' started at 2026-10-09 20:55:34.083
+Test Case 'PerplexityHTTPTests.testExactClientAndHTTPAdapterNeverRetryUnauthorizedSearch' passed (0.008 seconds)
+Test Case 'PerplexityHTTPTests.testExactClientAndHTTPAdapterPerformGrantSearchAdmissionAndReuseLease' started at 2026-10-09 20:55:34.092
+Test Case 'PerplexityHTTPTests.testExactClientAndHTTPAdapterPerformGrantSearchAdmissionAndReuseLease' passed (0.018 seconds)
+Test Case 'PerplexityHTTPTests.testFailureStatusesReadBoundedReceiptBodyWithoutRetry' started at 2026-10-09 20:55:34.110
+Test Case 'PerplexityHTTPTests.testFailureStatusesReadBoundedReceiptBodyWithoutRetry' passed (0.002 seconds)
+Test Case 'PerplexityHTTPTests.testInvalidMIMEAndDeclaredLengthReturnStatusWithoutBody' started at 2026-10-09 20:55:34.112
+Test Case 'PerplexityHTTPTests.testInvalidMIMEAndDeclaredLengthReturnStatusWithoutBody' passed (0.001 seconds)
+Test Case 'PerplexityHTTPTests.testNetworkErrorsDoNotExposeRawMessage' started at 2026-10-09 20:55:34.113
+Test Case 'PerplexityHTTPTests.testNetworkErrorsDoNotExposeRawMessage' passed (0.001 seconds)
+Test Case 'PerplexityHTTPTests.testRedirectDelegateNeverForwardsCredentialToNewHost' started at 2026-10-09 20:55:34.114
+Test Case 'PerplexityHTTPTests.testRedirectDelegateNeverForwardsCredentialToNewHost' passed (0.001 seconds)
+Test Case 'PerplexityHTTPTests.testSearchRequestOnlyHasPublicBodyAndScopedBearer' started at 2026-10-09 20:55:34.115
+Test Case 'PerplexityHTTPTests.testSearchRequestOnlyHasPublicBodyAndScopedBearer' passed (0.003 seconds)
+Test Case 'PerplexityHTTPTests.testWrongMIMEURLOrMissingResponseCannotSucceed' started at 2026-10-09 20:55:34.117
+Test Case 'PerplexityHTTPTests.testWrongMIMEURLOrMissingResponseCannotSucceed' passed (0.001 seconds)
+Test Suite 'PerplexityHTTPTests' passed at 2026-10-09 20:55:34.119
+	 Executed 13 tests, with 0 failures (0 unexpected) in 13.076 (13.076) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:55:34.119
+	 Executed 13 tests, with 0 failures (0 unexpected) in 13.076 (13.076) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:55:34.119
+	 Executed 13 tests, with 0 failures (0 unexpected) in 13.076 (13.076) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

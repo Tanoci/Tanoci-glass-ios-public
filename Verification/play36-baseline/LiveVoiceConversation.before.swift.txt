@@ -1,0 +1,1001 @@
+import Foundation
+import Combine
+import TanosiCore
+
+struct VoiceLine: Identifiable {
+    let id: String
+    let user: Bool
+    var text: String
+}
+enum LiveVoicePhase { case idle, preparing, active, reconnecting, failed }
+
+@MainActor final class LiveVoiceConversation: ObservableObject {
+    @Published private(set) var phase: LiveVoicePhase = .idle {
+        didSet {
+            guard oldValue != phase else {return}
+            let codes:[LiveVoicePhase] = [.idle,.preparing,.active,.reconnecting,.failed]
+            SupportRing.shared.record(.conversation,"event=3 code=\((codes.firstIndex(of:phase) ?? 0)+1) ok=\(phase != .failed)")
+        }
+    }
+    @Published private(set) var lines: [VoiceLine] = []
+    @Published private(set) var searchSources: [MainSearchSource] = []
+    @Published private(set) var nearbyLocationState: MainLocationState?
+    @Published private(set) var preparingNearbyLocation = false
+    @Published private(set) var message = "대화 시작을 누르면 연결된 안경이나 휴대폰으로 대화합니다."
+    @Published private(set) var choosingOutput = false
+    @Published private(set) var outputCandidate: ConversationOutputCandidate?
+    @Published private(set) var canChoosePhoneOutput = false
+    @Published private(set) var textInput = false
+    @Published private(set) var speakTextReplies = false
+    @Published private(set) var textPending = false
+    @Published private(set) var backgroundVoiceOwner: UUID?
+    @Published private(set) var backgroundControlsUnavailable = false
+    var onBackgroundOwnerChange: (@MainActor (UUID?) -> Void)?
+    private var inBackground = false, backgroundVoiceEligible = false
+    var maintainsBackgroundVoice: Bool {
+        backgroundVoiceOwner == generation && (phase == .active || phase == .reconnecting) && !textInput && !choosingOutput
+    }
+    var textReady: Bool { textInput && phase == .active && machine.ready }
+    @Published private(set) var audioRouteLabel = "폰 마이크 · 폰 스피커"
+    var isRunning: Bool { phase == .preparing || phase == .active || phase == .reconnecting }
+    private let audio: ConversationAudioRouter
+    private lazy var searchProgress=ConversationSearchProgress(audio:audio,gate:{[weak self] ownPlayback in
+        guard let self else{return .init(owner:.init(session:"",turn:""),active:false)}
+        return .init(owner:self.searchProgressOwner,active:self.phase == .active && !self.personalizationPreview(),
+            voiceEnabled:!self.textInput || self.speakTextReplies,
+            audioBusy:self.navigationHeld || self.walkingAudio.busy || self.choosingOutput || self.receiptPlayback != nil,
+            answerPlaying:self.audio.isPlaying && !ownPlayback)
+    })
+    private var searchProgressOwner:MainSearchProgressPolicy.Owner {.init(session:generation.uuidString,turn:machine.currentTurnItemID ?? "")}
+    private var captureWork: Task<Void,Never>?
+    private var captureRecheckAfter: Int64 = 0
+    private var glassesInputAfter: Double = 0
+    private let nearbyLocation = PhoneCurrentLocation()
+    private var nearbyPermissionWork: Task<Void,Never>?
+    private let broker: AIAccessBroker
+    private let activities: ActivityCoordinator
+    private let walkingAudio: WalkingAudioGate
+    private let baseToolExecutor: (any ConversationToolExecuting)?
+    private var toolExecutor: (any ConversationToolExecuting)?
+    private let personalization: HermesConversationSession?
+    private let personalizationPreview: @MainActor () -> Bool
+    private let personalizedTools: (@MainActor (MainPersonalizationTools) throws -> any ConversationToolExecuting)?
+    private let featureTools: MainFeatureTools?
+    private let communicationActions: MainCommunicationActions?
+    private let communicationPending: @MainActor () -> Bool
+    private let weatherConversation: WeatherConversationContext?
+    private let searchConversation: MainPublicSearchConversation?
+    private let conversationMemory: ConversationMemory?
+    let communicationUI: PhoneCommunicationUI
+    let deviceConfirmation: DeviceConfirmationModel
+    private var toolWork: Task<Void, Never>?
+    private var screenWork: Task<Void, Never>?
+    private var receiptPlayback: Task<Void, Never>?
+    private var navigationHeld = false
+    private var cleanup: Task<Void, Never>?
+    private var quietWindow = ConversationCueQuietWindow(startedAt: 0)
+    private var lease: ActivityLease?
+    private var machine = OmniProtocol()
+    private var outbound = VoiceSendQueue()
+    private var generation = UUID()
+    private var transport = UUID()
+    private var buttonOwner: UUID?
+    private var buttonPrepared = false, buttonSending = false
+    private var buttonUpload: ConversationButtonUpload?
+    private var buttonWork: Task<Void,Never>?, buttonRetirement: Task<Void,Never>?
+    private var announceStartup = false
+    private var awaitingRecoveredSpeech = false
+    private var transportHasSentAudio = false
+    private var transportAudioInFlight = false
+    private var liveness = ConversationLiveness()
+    private var inputWatch: ConversationInputWatchdog?
+    private var supervisor: Task<Void, Never>?
+    private var heartbeat: WebSocketHeartbeat?
+    private var startup: Task<Void, Never>?
+    private var reader: Task<Void, Never>?
+    private var writer: Task<Void, Never>?
+    private var deadline: Task<Void, Never>?
+    private var connectionDeadline: Int64?
+    private var socket: URLSessionWebSocketTask?
+    private var session: URLSession?
+
+    init(activities: ActivityCoordinator, walkingAudio: WalkingAudioGate, configuration: VoiceConfiguration = .read(), tools: (any ConversationToolExecuting)? = nil, featureTools: MainFeatureTools? = nil, deviceConfirmation: DeviceConfirmationModel? = nil,
+         communicationActions: MainCommunicationActions? = nil, communicationUI: PhoneCommunicationUI? = nil,
+         communicationPending: @escaping @MainActor () -> Bool = { false }, weatherConversation: WeatherConversationContext? = nil,
+         searchConversation: MainPublicSearchConversation? = nil, personalization: HermesConversationSession? = nil, conversationMemory: ConversationMemory? = nil,
+         personalizationPreview: @escaping @MainActor () -> Bool = { false },
+         audioLink: @escaping @MainActor () -> MainConversationInputLink = { .phone },
+         makeGlassesInput: (@MainActor () -> MainConversationGlassesInput)? = nil,
+         canResumeGlassesInput: @escaping @MainActor () -> Bool = { true },
+         personalizedTools: (@MainActor (MainPersonalizationTools) throws -> any ConversationToolExecuting)? = nil) {
+        self.activities = activities; self.walkingAudio = walkingAudio
+        audio = ConversationAudioRouter(link:audioLink,makeInput:makeGlassesInput,canResume:canResumeGlassesInput)
+        broker = AIAccessBroker(configuration: configuration)
+        baseToolExecutor = tools; toolExecutor = nil; machine = OmniProtocol()
+        self.personalization = personalization; self.personalizationPreview = personalizationPreview; self.personalizedTools = personalizedTools
+        self.featureTools = featureTools
+        self.deviceConfirmation = deviceConfirmation ?? DeviceConfirmationModel()
+        self.communicationActions = communicationActions
+        self.communicationPending = communicationPending
+        self.weatherConversation = weatherConversation
+        self.searchConversation = searchConversation
+        self.conversationMemory = conversationMemory
+        self.communicationUI = communicationUI ?? PhoneCommunicationUI()
+        self.communicationUI.onMessageResult = { [weak self] result in
+            guard let self, !self.isRunning else { return }; self.message = result.message
+        }
+        audio.onChange = { [weak self] in
+            guard let self else { return }
+            self.choosingOutput = self.audio.choosingOutput
+            self.outputCandidate = self.audio.candidate
+            self.canChoosePhoneOutput = self.audio.canChoosePhoneOutput
+            self.audioRouteLabel = self.textInput ? "텍스트 채팅" : self.audio.routeLabel
+            if self.inBackground, self.backgroundVoiceOwner != nil, self.choosingOutput {
+                self.terminate(failure: .audioUnavailable); return
+            }
+            if self.choosingOutput { self.message = "안경으로 소리를 보낼 기기를 선택해 주세요." }
+        }
+        personalization?.onInvalidated = { [weak self] in self?.stopForPersonalizationChange() }
+    }
+    func start() { start(buttonOwner:nil) }
+    func startTextChat(speakReplies: Bool = false) { start(buttonOwner:nil,typed:true,speakReplies:speakReplies) }
+    func switchInputMode(typed: Bool,speakReplies: Bool = false) async {
+        let restart = isRunning
+        terminate(failure:nil); let ticket = generation
+        await cleanup?.value; await buttonRetirement?.value
+        while navigationHeld, generation == ticket, !Task.isCancelled {
+            do { try await Task.sleep(nanoseconds:20_000_000) } catch { return }
+        }
+        await cleanup?.value
+        guard restart, generation == ticket, !Task.isCancelled else { return }
+        start(buttonOwner:nil,typed:typed,speakReplies:speakReplies)
+    }
+    @discardableResult func setTextReplyAudio(_ enabled: Bool) -> Bool {
+        guard textInput, isRunning, !textPending, !machine.turnInProgress, !audio.isPlaying,
+              !navigationHeld, !walkingAudio.busy, cleanup == nil else { return false }
+        if enabled == speakTextReplies { return true }
+        if enabled {
+            do { lease = try activities.acquire(.conversation,resources:[.speaker]) } catch { return false }
+        } else {
+            guard audio.stop() else { terminate(failure:.audioUnavailable); return false }
+            releaseAudioLease()
+        }
+        speakTextReplies = enabled
+        return true
+    }
+    @discardableResult func submitText(_ value: String) -> Bool {
+        guard textReady, !textPending, !machine.turnInProgress, !audio.isPlaying, receiptPlayback == nil,
+              !navigationHeld, !walkingAudio.busy, checkPersonalizationConsent(), let socket else { return false }
+        guard ConversationTextInput.normalize(value) != nil else { return false }
+        do {
+            machine.communicationPending = communicationPending()
+            machine.searchPriorUserTurns = searchConversation?.guardPriorUserTurns ?? []
+            let actions = try machine.submitText(value,itemID:"typed-"+UUID().uuidString.lowercased())
+            let messages = actions.compactMap { if case .send(let value) = $0 { return value }; return nil }
+            try outbound.appendBatch(messages)
+            searchProgress.reset()
+            featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession()
+            textPending = true; searchSources = []
+            for action in actions {
+                liveness.observe(action,now:WalkingClock.milliseconds)
+                if case .inputText(let id,let text) = action { updateLine(id:transport.uuidString+"-user-"+id,user:true,text:text) }
+            }
+            weatherConversation?.receive(actions,from:machine,playbackBusy:false)
+            searchConversation?.receive(from:machine)
+            conversationMemory?.receive(actions,from:machine,playbackBusy:false,communicationPending:communicationPending())
+            message = "답변 준비 중이에요."
+            startWriter(socket:socket,ticket:generation)
+            return true
+        } catch { terminate(failure:.network); return false }
+    }
+    private func start(buttonOwner: UUID?,typed: Bool = false,speakReplies: Bool = false) {
+        guard !inBackground else { return }
+        guard !isRunning else { return }
+        guard !preparingNearbyLocation else { message = "위치 확인이 끝나면 대화를 시작해 주세요."; return }
+        guard !communicationUI.busy else { message = "전화·문자 화면의 처리가 끝나면 다시 시작해 주세요."; return }
+        guard !navigationHeld, cleanup == nil, buttonRetirement == nil else {
+            message = "이전 음성이 끝나면 다시 시작해 주세요."; return
+        }
+        guard let version = broker.configuration.approvedBrokerVersion, version >= 2_026_100_212 else {
+            terminate(failure: .configuration); return
+        }
+        terminate(failure: nil)
+        searchSources = []
+        guard cleanup == nil else { return }
+        do { if !typed || speakReplies { lease = try activities.acquire(.conversation, resources: typed ? [.speaker] : [.microphone, .speaker]) } }
+        catch { terminate(failure: .busy); return }
+        // Freeze preview once, before any permission/restore suspension. Android
+        // previews never declare tools or read persistent conversation/profile.
+        let preview = !typed && buttonOwner == nil && personalizationPreview()
+        backgroundVoiceEligible = !typed && !preview && buttonOwner == nil
+        textInput = typed; speakTextReplies = typed && speakReplies; textPending = false
+        if typed { audioRouteLabel = "텍스트 채팅" }
+        self.buttonOwner = buttonOwner; buttonPrepared = false
+        announceStartup = !typed && !preview && buttonOwner == nil
+        if buttonOwner != nil { awaitingRecoveredSpeech = true }
+        let ticket = generation
+        quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+        liveness = ConversationLiveness()
+        phase = .preparing; message = "대화를 준비하고 있어요."; lines = []
+        startup = Task { [weak self] in
+            guard let self else { return }
+            do {
+                if !typed { try await self.audio.prepare() }
+                guard self.generation == ticket, !Task.isCancelled else { return }
+                self.buttonPrepared = true
+                self.message = "대화를 준비하고 있어요."
+                if self.announceStartup {
+                    await self.audio.playStartupNotice { try ConversationNoticeAssets.load(.preparing) }
+                    guard self.generation == ticket, !Task.isCancelled else { return }
+                }
+                let restored = try await self.conversationMemory?.begin(preview:preview)
+                guard self.generation == ticket, !Task.isCancelled else { return }
+                self.lines = (restored?.recent ?? []).enumerated().map { .init(id:"restored-\($0.offset)",user:$0.element.user,text:$0.element.text) }
+                let personal = try await self.personalization?.prepare(preview:preview)
+                guard self.generation == ticket, !Task.isCancelled else { return }
+                if !preview, let personal {
+                    guard let factory = self.personalizedTools else { throw VoiceFailure.invalidProtocol }
+                    self.toolExecutor = try factory(personal)
+                } else { self.toolExecutor = preview ? nil : self.baseToolExecutor }
+                guard self.checkPersonalizationConsent() else { return }
+                self.machine = OmniProtocol(tools:self.toolExecutor?.configuration,pastConversation:self.conversationMemory?.reference ?? "",textInput:typed)
+            } catch {
+                if self.generation == ticket { self.terminate(failure:error as? VoiceFailure ?? .interrupted) }; return
+            }
+            await self.openTransport(ticket: ticket, transportID: self.transport, recovering: false)
+        }
+    }
+    /// Internal handoff for a separately proven SDK button owner. The SDK
+    /// adapter is responsible for collecting a complete, generation-owned turn.
+    /// Restart explicitly interrupts the previous answer and awaits retirement.
+    @discardableResult func beginButtonTurn(owner: UUID) async -> Bool {
+        terminate(failure:nil)
+        let ticket = generation
+        await cleanup?.value; await buttonRetirement?.value
+        while navigationHeld, generation == ticket, !Task.isCancelled {
+            do { try await Task.sleep(nanoseconds:20_000_000) } catch { return false }
+        }
+        // Releasing a borrowed cue may only now have begun native retirement.
+        await cleanup?.value
+        guard generation == ticket, !Task.isCancelled else { return false }
+        start(buttonOwner:owner)
+        return self.buttonOwner == owner && isRunning
+    }
+    @discardableResult func submitButtonAudio(_ pcm16: Data, owner: UUID) -> Bool {
+        guard buttonOwner == owner, isRunning, buttonWork == nil, buttonUpload == nil else { return false }
+        guard !pcm16.isEmpty, pcm16.count.isMultiple(of:2), pcm16.count <= 1_440_000 else {
+            terminate(failure:.audioUnavailable); message = "말씀을 다시 해 주세요."; return false
+        }
+        let ticket = generation, transportID = transport
+        let current: @MainActor () -> Bool = { [weak self] in
+            guard let self else { return false }
+            return self.generation == ticket && self.transport == transportID && self.buttonOwner == owner &&
+                self.isRunning && self.checkPersonalizationConsent()
+        }
+        let upload = ConversationButtonUpload(ready:{[weak self] in self?.machine.ready == true && self?.socket != nil},
+            current:current,preparingNotice:{[weak self] in
+                guard let self else { throw CancellationError() }
+                let deadline = ProcessInfo.processInfo.systemUptime + 28
+                while !self.buttonPrepared {
+                    try Task.checkCancellation()
+                    guard current() else { throw CancellationError() }
+                    guard ProcessInfo.processInfo.systemUptime < deadline else { throw VoiceFailure.timeout }
+                    try await Task.sleep(nanoseconds:20_000_000)
+                }
+                guard current() else { throw CancellationError() }
+                await self.audio.playStartupNotice { try ConversationNoticeAssets.load(.preparing) }
+            },send:{[weak self] pcm in
+                guard let self else { throw CancellationError() }
+                try await self.sendButtonPCM(pcm,ticket:ticket,transportID:transportID)
+            })
+        buttonUpload = upload
+        buttonWork = Task { [weak self] in
+            guard let self else { return }
+            do {
+                try await upload.submit(pcm16:pcm16)
+                guard current(), !Task.isCancelled else { return }
+                // The first utterance plus trailing silence is fully sent.
+                // Start the frozen capture lane only after that handoff.
+                self.inputWatch = ConversationInputWatchdog(now:WalkingClock.milliseconds)
+                try await self.startCapture(ticket:ticket)
+                guard current(), !Task.isCancelled else { return }
+                self.buttonOwner = nil; self.buttonWork = nil; self.buttonUpload = nil
+                self.attachWalkingAudio(ticket:ticket)
+                if !self.machine.turnInProgress { self.message = "편하게 말씀해 주세요." }
+            } catch {
+                if self.generation == ticket, self.transport == transportID {
+                    self.terminate(failure:error as? VoiceFailure ?? .network)
+                    self.message = "버튼 음성을 전송하지 못했어요. 다시 말씀해 주세요."
+                }
+            }
+        }
+        return true
+    }
+    private func sendButtonPCM(_ pcm: Data,ticket: UUID,transportID: UUID) async throws {
+        // Control and retained PCM share one native send at a time. Waiting on
+        // the existing writer preserves session/tool ordering without enqueue
+        // acceptance being confused with actual successful PCM transmission.
+        while let pending = writer {
+            await pending.value
+            try Task.checkCancellation()
+            guard generation == ticket, transport == transportID else { throw CancellationError() }
+        }
+        try Task.checkCancellation()
+        guard generation == ticket, transport == transportID, buttonOwner != nil,
+              !buttonSending, machine.ready, let socket, checkPersonalizationConsent() else { throw CancellationError() }
+        buttonSending = true; transportAudioInFlight = true
+        defer {
+            if generation == ticket, transport == transportID {
+                buttonSending = false; transportAudioInFlight = false
+                startWriter(socket:socket,ticket:ticket)
+            }
+        }
+        try await socket.send(.string(OmniProtocol.appendAudio(pcm)))
+        try Task.checkCancellation()
+        guard generation == ticket, transport == transportID, checkPersonalizationConsent() else { throw CancellationError() }
+        transportHasSentAudio = true
+    }
+    func stop() { terminate(failure: nil) }
+    func setBackground(_ value: Bool) {
+        inBackground = value
+        guard value else { return }
+        deviceConfirmation.controller.cancelSession()
+        deviceConfirmation.publicSearchConsent.dismiss()
+        featureTools?.cancelPending()
+        nearbyPermissionWork?.cancel(); nearbyPermissionWork = nil
+        nearbyLocation.cancel(); preparingNearbyLocation = false
+        if !maintainsBackgroundVoice { stop() }
+    }
+    func stopFromBackgroundControl(_ owner: UUID) {
+        guard backgroundVoiceOwner == owner, generation == owner else { return }
+        stop()
+    }
+    func backgroundControlUnavailable(_ owner: UUID) {
+        guard backgroundVoiceOwner == owner, generation == owner else { return }
+        backgroundControlsUnavailable = true
+    }
+    /// Keep the BLE transport alive until its owned SDK stop and audio release
+    /// have completed. A new foreground start is checked by the caller afterward.
+    func awaitStoppedAudio() async {
+        guard !isRunning else { return }
+        await buttonRetirement?.value
+        while navigationHeld, !isRunning {
+            do { try await Task.sleep(nanoseconds: 20_000_000) } catch { return }
+        }
+        await cleanup?.value
+    }
+    func confirmOutput(_ candidate: UUID) { audio.confirmOutput(candidate) }
+    func refreshOutput() { audio.refreshOutput() }
+    func choosePhoneOutput() { audio.choosePhoneOutput() }
+    private func openTransport(ticket: UUID, transportID: UUID, recovering: Bool) async {
+        guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+        connectionDeadline = WalkingClock.milliseconds + 28_000
+        deadline = Task { [weak self] in
+            do { try await Task.sleep(nanoseconds: 28_000_000_000) } catch { return }
+            guard let self, self.generation == ticket, self.transport == transportID,
+                  self.phase == .preparing || self.phase == .reconnecting else { return }
+            _ = self.checkConnectionDeadline()
+        }
+        do {
+            let credentials = try await broker.access(installationID: Self.installationID())
+            guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+            guard checkConnectionDeadline() else { return }
+            var request = URLRequest(url: credentials.webSocketURL)
+            request.timeoutInterval = 12
+            request.setValue(try credentials.authorization(for: credentials.webSocketURL,
+                now: .init(Int64(Date().timeIntervalSince1970))), forHTTPHeaderField: "Authorization")
+            let config = URLSessionConfiguration.ephemeral
+            config.httpShouldSetCookies = false; config.urlCache = nil; config.urlCredentialStorage = nil
+            let nextSession = URLSession(configuration: config, delegate: NoRedirectSessionDelegate(), delegateQueue: nil)
+            let nextSocket = nextSession.webSocketTask(with: request)
+            nextSocket.maximumMessageSize = 262_144
+            session = nextSession; socket = nextSocket
+            nextSocket.resume()
+            startSupervisor(socket: nextSocket, ticket: ticket, transportID: transportID)
+            reader = Task { [weak self] in
+                await self?.receiveLoop(socket: nextSocket, ticket: ticket, transportID: transportID)
+            }
+        } catch {
+            if generation == ticket, transport == transportID {
+                terminate(failure: error as? VoiceFailure ?? .network)
+            }
+        }
+    }
+    private func receiveLoop(socket: URLSessionWebSocketTask, ticket: UUID, transportID: UUID) async {
+        do {
+            while generation == ticket, transport == transportID, !Task.isCancelled {
+                let packet = try await socket.receive()
+                guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                guard checkConnectionDeadline(), checkResponseDeadline() else { return }
+                let data: Data
+                switch packet {
+                case .string(let text): data = Data(text.utf8)
+                case .data(let bytes): data = bytes
+                @unknown default: throw VoiceFailure.invalidProtocol
+                }
+                guard try await admitRecoveredEvent(data,ticket:ticket,transportID:transportID) else { continue }
+                guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                let actions: [OmniAction]
+                machine.communicationPending = communicationPending()
+                machine.searchPriorUserTurns = searchConversation?.guardPriorUserTurns ?? []
+                do { actions = try machine.receive(data) } catch { throw VoiceFailure.invalidProtocol }
+                weatherConversation?.receive(actions, from: machine, playbackBusy: audio.isPlaying || receiptPlayback != nil)
+                searchConversation?.receive(from: machine)
+                conversationMemory?.receive(actions,from:machine,playbackBusy:audio.isPlaying || receiptPlayback != nil,communicationPending:communicationPending())
+                // A late server VAD/response can race the local quiet window.
+                // Never play or retain that response over an already spoken cue.
+                if navigationHeld && machine.turnInProgress { throw VoiceFailure.interrupted }
+                for action in actions {
+                    guard generation == ticket, transport == transportID else { return }
+                    liveness.observe(action, now: WalkingClock.milliseconds)
+                    _ = glassesInputAllowed()
+                    switch action {
+                    case .send(let text): try enqueue(text, ticket: ticket)
+                    case .ready:
+                        if textInput {
+                            deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                            phase = .active; message = "메시지를 입력해 주세요."
+                            continue
+                        }
+                        if phase == .reconnecting {
+                            guard let lease, activities.owns(lease), !walkingAudio.busy,
+                                  let captureID = inputWatch?.captureID else { throw VoiceFailure.busy }
+                            liveness.recovered(); phase = .active
+                            inputWatch = ConversationInputWatchdog(now: WalkingClock.milliseconds, captureID: captureID)
+                            quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+                            audio.suppressMicrophone(false)
+                            message = "연결을 복구했어요. 편하게 말씀해 주세요."
+                            deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                            continue
+                        }
+                        if buttonOwner != nil {
+                            deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                            phase = .active; message = "안경 버튼으로 말씀하신 내용을 준비하고 있어요."
+                            continue
+                        }
+                        // Connection is ready. Greeting retirement has its own
+                        // bounded playback; do not charge it to broker startup.
+                        deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                        if announceStartup {
+                            announceStartup = false
+                            await audio.playStartupNotice { try ConversationNoticeAssets.load(.greeting) }
+                            guard generation == ticket, transport == transportID, !Task.isCancelled,
+                                  checkPersonalizationConsent() else { return }
+                        }
+                        inputWatch = ConversationInputWatchdog(now: WalkingClock.milliseconds)
+                        try await startCapture(ticket: ticket)
+                        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                        phase = .active; message = "편하게 말씀해 주세요."
+                        if backgroundVoiceEligible {
+                            backgroundVoiceOwner = generation
+                            onBackgroundOwnerChange?(generation)
+                            guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                        }
+                        attachWalkingAudio(ticket: ticket)
+                        deadline?.cancel(); deadline = nil; connectionDeadline = nil
+                    case .audio(_, let pcm):
+                        await searchProgress.finish()
+                        guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
+                        guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                        if !textInput || speakTextReplies { try audio.play(pcm) }
+                    case .interruptOutput:
+                        await searchProgress.pauseAndDrain()
+                        guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
+                        receiptPlayback?.cancel(); receiptPlayback=nil; audio.interruptOutput()
+                    case .responseProgress: break
+                    case .verifiedReceiptAudio(_, let packets):
+                        await searchProgress.finish()
+                        guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
+                        guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                        if !textInput || speakTextReplies { beginReceiptPlayback(packets,ticket:ticket,transportID:transportID) }
+                    case .receiptRejected(let text): featureTools?.cancelPending();message=text
+                    case .inputText(let id, let text): updateLine(id: transportID.uuidString + "-user-" + id, user: true, text: text)
+                    case .outputText(let id, let text): updateLine(id: transportID.uuidString + "-assistant-" + id, user: false, text: text)
+                    case .responseEnded:
+                        if !actions.contains(where:{if case .toolCalls = $0 {return true};return false}) {
+                            await searchProgress.finish()
+                            guard generation == ticket,transport == transportID,!Task.isCancelled else{return}
+                        }
+                        if audio.requiresEchoSuppression { glassesInputAfter = WalkingClock.seconds + 0.2 }
+                        message = receiptPlayback == nil ? (audio.inputSuspended ? "안경 작업이 끝나면 다시 들을게요." : "편하게 말씀해 주세요.") : "기능 결과를 안내하고 있어요."
+                        if !machine.turnInProgress, receiptPlayback == nil { featureTools?.answerEnded(input: machine.completedTurnInput, now: WalkingClock.seconds) }
+                    case .speechStarted: searchProgress.reset();searchSources = []; toolWork?.cancel(); toolWork = nil; featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession(); message = "말씀을 듣고 있어요."
+                    case .responseStarted:
+                        let continueProgress=searchProgress.preparingAnswer
+                        await searchProgress.pauseAndDrain()
+                        await buttonWork?.value
+                        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                        guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                        await captureWork?.value
+                        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                        if textInput {
+                            if speakTextReplies {
+                                try await audio.beginTextResponse { [weak self] failure in
+                                    guard let self, self.generation == ticket, self.transport == transportID else { return }
+                                    self.terminate(failure:failure)
+                                }
+                            }
+                        } else { try await audio.beginResponse() }
+                        guard generation == ticket, transport == transportID, !Task.isCancelled, checkPersonalizationConsent() else { return }
+                        if continueProgress {searchProgress.prepareAnswer()}
+                        message = "답변 준비 중이에요."
+                    case .speechStopped: message = "답변 준비 중이에요."
+                    case .toolCalls(let responseID, let calls):
+                        try beginTools(responseID: responseID, calls: calls, ticket: ticket, transportID: transportID)
+                    case .idleConnectionExpired:
+                        guard beginIdleRecovery(ticket: ticket) else { throw VoiceFailure.network }
+                        return
+                    }
+                }
+                conversationMemory?.poll(playbackBusy:audio.isPlaying || receiptPlayback != nil)
+                refreshTextPending()
+            }
+        } catch {
+            if generation == ticket, transport == transportID { terminate(failure: error as? VoiceFailure ?? .network) }
+        }
+    }
+    /// Reconnected prompt/history cannot create a new turn by itself. Android
+    /// waits for fresh VAD only after this exact transport has actually sent PCM.
+    /// A server VAD may beat the completion of a real in-flight send by 100 ms;
+    /// queued/captured audio and session/tool control messages are not proof.
+    private func admitRecoveredEvent(_ data: Data,ticket: UUID,transportID: UUID) async throws -> Bool {
+        guard awaitingRecoveredSpeech else { return true }
+        guard data.count <= 262_144,
+              let event = (try? JSONSerialization.jsonObject(with:data)) as? [String:Any],
+              let type = event["type"] as? String else { throw VoiceFailure.invalidProtocol }
+        if ["session.created","session.updated","error"].contains(type) { return true }
+        guard type == "input_audio_buffer.speech_started", phase == .active, machine.ready else { return false }
+        if !transportHasSentAudio, transportAudioInFlight {
+            let deadline = ProcessInfo.processInfo.systemUptime + 0.1
+            while generation == ticket, transport == transportID, !transportHasSentAudio, transportAudioInFlight,
+                  ProcessInfo.processInfo.systemUptime < deadline {
+                try await Task.sleep(nanoseconds:1_000_000)
+            }
+        }
+        try Task.checkCancellation()
+        guard generation == ticket, transport == transportID, phase == .active, transportHasSentAudio else { return false }
+        awaitingRecoveredSpeech = false
+        return true
+    }
+    private func enqueue(_ text: String, ticket: UUID, captureID: UUID? = nil) throws {
+        guard generation == ticket, isRunning, checkPersonalizationConsent(), let socket else { return }
+        try outbound.append(text, captureID: captureID)
+        startWriter(socket: socket, ticket: ticket)
+    }
+    private func startWriter(socket: URLSessionWebSocketTask, ticket: UUID) {
+        guard writer == nil, !buttonSending else { return }
+        let transportID = transport
+        writer = Task { [weak self] in
+            guard let self else { return }
+            do {
+                while self.generation == ticket, self.transport == transportID, let next = self.outbound.first {
+                    guard self.checkPersonalizationConsent() else { return }
+                    let captureID = self.outbound.firstCaptureID
+                    if captureID != nil { self.transportAudioInFlight = true }
+                    do { try await socket.send(.string(next)) }
+                    catch {
+                        if self.generation == ticket, self.transport == transportID { self.transportAudioInFlight = false }
+                        throw error
+                    }
+                    guard self.generation == ticket, self.transport == transportID, !Task.isCancelled, self.checkPersonalizationConsent() else { return }
+                    if captureID != nil { self.transportAudioInFlight = false; self.transportHasSentAudio = true }
+                    self.outbound.removeFirst()
+                    if let captureID, self.inputWatch?.sentFrame(captureID: captureID) == true,
+                       self.inputWatch?.retrying == true, !self.machine.turnInProgress,
+                       self.phase == .active {
+                        self.message = "마이크 연결을 복구했어요. 편하게 말씀해 주세요."
+                    }
+                }
+                if self.generation == ticket, self.transport == transportID { self.writer = nil }
+            } catch {
+                if self.generation == ticket, self.transport == transportID { self.terminate(failure: .network) }
+            }
+        }
+    }
+    private func beginTools(responseID: String, calls: [OmniToolCall], ticket: UUID, transportID: UUID) throws {
+        guard let toolExecutor, toolWork == nil else { throw VoiceFailure.invalidProtocol }
+        audio.interruptOutput(); message = "요청한 기능을 확인하고 있어요."
+        toolWork = Task { [weak self] in
+            guard let self else { return }
+            do {
+                try await self.audio.suspendForTools(calls)
+                guard self.generation==ticket,self.transport==transportID,!Task.isCancelled,self.machine.toolResponseIsCurrent(responseID) else{throw CancellationError()}
+                let progressEligible=calls.contains{["public_search","current_weather","navigate_place"].contains($0.name)}
+                if progressEligible,let input=self.machine.confirmedToolInput(responseID:responseID) {
+                    self.searchProgress.begin(owner:self.searchProgressOwner,question:input.transcript,
+                        localOrWeather:calls.contains{$0.name=="current_weather" || $0.name=="navigate_place"} || MainSearchPolicy.route(input.transcript) == .local)
+                }
+                let outputs = try await OmniToolBatchRunner.run(calls: calls, executor: toolExecutor,
+                    current: { [weak self] in
+                        guard let self else { return false }
+                        return self.checkPersonalizationConsent() && self.generation == ticket && self.transport == transportID &&
+                            self.phase == .active && self.machine.toolResponseIsCurrent(responseID)
+                    }, input: { [weak self] in self?.machine.confirmedToolInput(responseID: responseID) })
+                guard self.generation == ticket, self.transport == transportID, !Task.isCancelled, self.checkPersonalizationConsent(),
+                      let socket = self.socket else { return }
+                if progressEligible {await self.searchProgress.pauseAndDrain()}
+                guard self.generation==ticket,self.transport==transportID,!Task.isCancelled,self.machine.toolResponseIsCurrent(responseID) else{return}
+                if let request = self.communicationActions?.takeConfirmed() {
+                    self.completeCommunicationHandoff(request)
+                    return
+                }
+                let messages = try self.machine.submitToolOutputs(responseID: responseID, outputs: outputs)
+                self.conversationMemory?.observeTools(calls:calls,outputs:outputs)
+                self.searchSources = MainSearchEvidence.mergeSources(outputs.flatMap { output -> [MainSearchSource] in
+                    guard let result = try? JSONSerialization.jsonObject(with:Data(output.json.utf8)) as? [String:Any] else { return [] }
+                    return MainSearchEvidence.sources(result)
+                })
+                try self.outbound.appendBatch(messages)
+                self.startWriter(socket: socket, ticket: ticket)
+                self.toolWork = nil; self.message = "답변 준비 중이에요."
+                if progressEligible,outputs.contains(where:{output in
+                    guard let result=try? JSONSerialization.jsonObject(with:Data(output.json.utf8)) as? [String:Any] else{return false}
+                    return result["ok"] as? Bool==true && !(result["evidence"] as? String ?? "").isEmpty && !MainSearchEvidence.sources(result).isEmpty
+                }) {self.searchProgress.prepareAnswer()}
+            } catch is CancellationError {
+                // A new utterance/stop retires this task. Never clear its replacement.
+                if self.generation == ticket, self.transport == transportID,
+                   self.machine.toolResponseIsCurrent(responseID) { self.terminate(failure: .invalidProtocol) }
+            } catch {
+                if self.generation == ticket, self.transport == transportID { self.terminate(failure: .invalidProtocol) }
+            }
+        }
+    }
+    func observeSearchProgress(request:MainPublicSearchRequest,progress:MainSearchCoordinator.Progress) {
+        guard phase == .active,searchConversation?.sessionID==request.sessionID,machine.currentTurnItemID==request.input.itemID else{return}
+        searchProgress.observe(owner:searchProgressOwner,progress:progress)
+    }
+    private func startCapture(ticket: UUID) async throws {
+        guard generation == ticket, let lease, activities.owns(lease),
+              let captureID = inputWatch?.captureID, !navigationHeld, !walkingAudio.busy,
+              !audio.isPlaying else { throw VoiceFailure.busy }
+        do { try await audio.start(onPCM: { [weak self] pcm in
+            guard let self, self.generation == ticket,
+                  self.phase == .active || (self.audio.fromGlasses && self.phase == .preparing && self.machine.ready),
+                  self.inputWatch?.captureID == captureID else { return }
+            guard self.buttonOwner == nil, !self.navigationHeld, !self.walkingAudio.busy else { return }
+            guard self.glassesInputAllowed() else { return }
+            self.quietWindow.observe(pcm, at: WalkingClock.seconds)
+            do { try self.enqueue(OmniProtocol.appendAudio(pcm), ticket: ticket, captureID: captureID) }
+            catch { self.terminate(failure: error as? VoiceFailure ?? .invalidProtocol) }
+        }, onFailure: { [weak self] failure in
+            guard let self, self.generation == ticket, self.inputWatch?.captureID == captureID else { return }
+            self.terminate(failure: failure)
+        }) } catch { throw error as? VoiceFailure ?? VoiceFailure.audioUnavailable }
+    }
+    private func beginReceiptPlayback(_ packets:[Data],ticket:UUID,transportID:UUID) {
+        receiptPlayback = Task { [weak self] in
+            guard let self else { return }
+            do {
+                try await DeviceReceiptPlayback.play(packets,
+                    current:{ [weak self] in self?.checkPersonalizationConsent() == true && self?.generation == ticket && self?.transport == transportID && self?.phase == .active },
+                    capacity:{ [weak self] in self?.audio.availablePlaybackBytes ?? 0 },
+                    playing:{ [weak self] in self?.audio.isPlaying ?? false },
+                    append:{ [weak self] pcm in guard let self else { throw CancellationError() };try self.audio.play(pcm) })
+                guard self.generation == ticket,self.transport == transportID,!Task.isCancelled else { return }
+                self.receiptPlayback=nil
+                self.conversationMemory?.poll(playbackBusy:self.audio.isPlaying)
+                self.featureTools?.answerEnded(input:self.machine.completedTurnInput,now:WalkingClock.seconds)
+                self.message = self.audio.inputSuspended ? "안경 작업이 끝나면 다시 들을게요." : "편하게 말씀해 주세요."
+            } catch is CancellationError { }
+            catch {
+                if self.generation == ticket,self.transport == transportID,!Task.isCancelled {
+                    self.terminate(failure:.audioUnavailable)
+                    self.message="기능 결과 음성을 재생하지 못했어요. 같은 작업을 다시 요청하기 전에 결과를 확인해 주세요."
+                }
+            }
+        }
+    }
+    private func completeCommunicationHandoff(_ request: ConfirmedCommunication) {
+        // The phone confirmation authorizes this handoff; no generated voice
+        // success sentence is needed. Never let the OS and AI own audio together.
+        guard phase == .active, !navigationHeld, !walkingAudio.busy else {
+            terminate(failure: nil); message = "다른 음성이 사용 중이어서 전화·문자를 실행하지 않았어요."; return
+        }
+        terminate(failure: nil)
+        let ticket = generation, retirement = cleanup
+        message = "AI 대화를 종료하고 전화·문자 화면을 준비하고 있어요."
+        screenWork = Task { [weak self] in
+            await retirement?.value
+            guard let self, self.generation == ticket, !Task.isCancelled, self.phase == .idle,
+                  self.cleanup == nil, self.lease == nil, !self.navigationHeld, !self.walkingAudio.busy else { return }
+            defer { if self.generation == ticket { self.screenWork = nil } }
+            do {
+                let valid = try await PhoneContactSearch.revalidate(request.contact)
+                guard self.generation == ticket, !Task.isCancelled else { return }
+                guard valid else { self.message = "연락처가 바뀌었거나 접근할 수 없어 실행하지 않았어요. 다시 요청해 주세요."; return }
+                self.communicationUI.open(request, allowed: { [weak self] in
+                    guard let self else { return false }
+                    return self.generation == ticket && self.phase == .idle && self.cleanup == nil && self.lease == nil && !self.navigationHeld && !self.walkingAudio.busy
+                }) { [weak self] result in
+                    // Opening the Phone app can background TANOCI and end the
+                    // old voice generation. Preserve the OS receipt for return;
+                    // the UI adapter correlates callbacks and blocks new starts
+                    // until this native request actually retires.
+                    guard let self, !self.isRunning else { return }
+                    self.message = result.message
+                }
+            } catch {
+                guard self.generation == ticket, !Task.isCancelled else { return }
+                self.message = "연락처나 권한을 확인하지 못해 전화·문자를 실행하지 않았어요."
+            }
+        }
+    }
+    private func completeScreenHandoff() {
+        guard phase == .active, receiptPlayback == nil, !navigationHeld, !walkingAudio.busy,
+              let feature = featureTools?.takeReady(input: machine.completedTurnInput,
+                  now: WalkingClock.seconds, playing: audio.isPlaying, turnBusy: machine.turnInProgress) else { return }
+        // Stop microphone/socket first, then wait for actual AVAudioSession
+        // retirement before a destination view can acquire camera/audio resources.
+        terminate(failure: nil)
+        let ticket = generation, retirement = cleanup
+        screenWork = Task { [weak self] in
+            await retirement?.value
+            guard let self, self.generation == ticket, !Task.isCancelled, self.phase == .idle else { return }
+            _ = self.featureTools?.openPrepared(feature)
+            if self.generation == ticket { self.screenWork = nil }
+        }
+    }
+    // The SDK stream has no verified acoustic echo cancellation. Match Android's
+    // admission policy: discard during the response and until physical output
+    // drains plus its 200 ms tail. Phone voiceChat retains its existing VAD path.
+    private func glassesInputAllowed() -> Bool {
+        guard audio.requiresEchoSuppression else { return true }
+        let now = WalkingClock.seconds
+        if !liveness.expectsMicrophoneFrames || audio.isPlaying || receiptPlayback != nil || toolWork != nil {
+            glassesInputAfter = now + 0.2; return false
+        }
+        return now >= max(glassesInputAfter,audio.inputEchoTailUntil)
+    }
+    private func scheduleCapture(ticket: UUID, resumed: Bool) {
+        guard captureWork == nil else { return }
+        if resumed { inputWatch = ConversationInputWatchdog(now:WalkingClock.milliseconds) }
+        captureWork = Task { [weak self] in
+            guard let self else { return }
+            do {
+                try await self.startCapture(ticket:ticket)
+                guard self.generation == ticket, !Task.isCancelled else { return }
+                self.captureWork = nil
+                if resumed { self.message = "편하게 말씀해 주세요." }
+                self.captureRecheckAfter = WalkingClock.milliseconds + 8_000
+                self.quietWindow = ConversationCueQuietWindow(startedAt:WalkingClock.seconds)
+            } catch {
+                if self.generation == ticket { self.terminate(failure:error as? VoiceFailure ?? .audioUnavailable) }
+            }
+        }
+    }
+    private func resumeInputAfterTools(ticket: UUID) {
+        guard !textInput else { return }
+        guard buttonOwner == nil else { return }
+        guard phase == .active, audio.needsResume, captureWork == nil, toolWork == nil,
+              receiptPlayback == nil, !machine.turnInProgress, writer == nil, outbound.first == nil,
+              !navigationHeld, !walkingAudio.busy, !audio.isPlaying, glassesInputAllowed() else { return }
+        scheduleCapture(ticket:ticket,resumed:true)
+    }
+    private func checkMicrophoneInput(ticket: UUID) -> Bool {
+        guard !textInput else { return true }
+        guard buttonOwner == nil else { return true }
+        // A native SDK restart can take seconds. Keep heartbeat supervision alive
+        // without consuming/resetting the watchdog's one permitted capture retry.
+        guard captureWork == nil, WalkingClock.milliseconds >= captureRecheckAfter else { return true }
+        let enabled = phase == .active && audio.inputReady && liveness.expectsMicrophoneFrames &&
+            !navigationHeld && !walkingAudio.busy && !audio.isPlaying && receiptPlayback == nil && glassesInputAllowed()
+        guard let action = inputWatch?.poll(now: WalkingClock.milliseconds, enabled: enabled) else { return true }
+        switch action {
+        case .restartCapture:
+            message = "마이크 연결을 다시 확인하고 있어요."
+            scheduleCapture(ticket:ticket,resumed:false); return true
+        case .microphoneMissing:
+            terminate(failure: .audioUnavailable)
+            message = "AI 서버는 연결됐지만 마이크 소리가 들어오지 않아요. 연결과 마이크를 확인한 뒤 다시 시작해 주세요."
+            return false
+        }
+    }
+    private func beginIdleRecovery(ticket: UUID) -> Bool {
+        guard !textInput else { return false }
+        guard buttonOwner == nil, buttonWork == nil, phase == .active, audio.inputReady, captureWork == nil, receiptPlayback == nil, let lease,
+              liveness.beginIdleRecovery(now: WalkingClock.milliseconds,
+                  quiet: quietWindow.allowsCue(at: WalkingClock.seconds,
+                      turnInProgress: machine.turnInProgress, playing: audio.isPlaying),
+                  playing: audio.isPlaying, cueBusy: navigationHeld || walkingAudio.busy,
+                  ownsResources: activities.owns(lease)), checkPersonalizationConsent() else { return false }
+        toolWork?.cancel(); toolWork = nil; toolExecutor?.reset()
+        conversationMemory?.poll(playbackBusy:false)
+        weatherConversation?.reset()
+        searchConversation?.reset()
+        searchSources = []
+        featureTools?.cancelPending()
+        deviceConfirmation.controller.cancelSession()
+        phase = .reconnecting; message = "AI 음성 연결을 다시 확인하고 있어요."
+        audio.suppressMicrophone(true)
+        transport = UUID(); let nextTransport = transport
+        awaitingRecoveredSpeech = true; transportHasSentAudio = false; transportAudioInFlight = false
+        reader?.cancel(); reader = nil; writer?.cancel(); writer = nil
+        supervisor?.cancel(); supervisor = nil; heartbeat?.close(); heartbeat = nil
+        deadline?.cancel(); deadline = nil; connectionDeadline = nil; startup?.cancel()
+        socket?.cancel(with: .goingAway, reason: nil); socket = nil
+        session?.invalidateAndCancel(); session = nil
+        machine = OmniProtocol(tools: toolExecutor?.configuration,pastConversation:conversationMemory?.reference ?? ""); outbound = VoiceSendQueue()
+        // Same capture/lease and fresh broker authorization. Completed history
+        // is reference text only; no audio/tool replay or response.create.
+        startup = Task { [weak self] in
+            await self?.openTransport(ticket: ticket, transportID: nextTransport, recovering: true)
+        }
+        return true
+    }
+    private func checkResponseDeadline() -> Bool {
+        guard let failure = liveness.poll(now: WalkingClock.milliseconds) else { return true }
+        terminate(failure: .timeout); message = failure.message; return false
+    }
+    private func checkConnectionDeadline() -> Bool {
+        guard let connectionDeadline, WalkingClock.milliseconds >= connectionDeadline else { return true }
+        let recovering = phase == .reconnecting
+        terminate(failure: .timeout)
+        if recovering { message = "대화 연결 복구가 지연됐어요. 다시 시작해 주세요." }
+        return false
+    }
+    private func startSupervisor(socket: URLSessionWebSocketTask, ticket: UUID, transportID: UUID) {
+        heartbeat = WebSocketHeartbeat(nowMilliseconds: WalkingClock.milliseconds)
+        supervisor = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(nanoseconds: 250_000_000) } catch { return }
+                guard let self, self.generation == ticket, self.transport == transportID,
+                      self.checkPersonalizationConsent(),
+                      self.checkConnectionDeadline(), self.checkResponseDeadline(), self.checkMicrophoneInput(ticket: ticket) else { return }
+                self.handleHeartbeat(self.heartbeat?.poll(nowMilliseconds: WalkingClock.milliseconds),
+                    socket: socket, ticket: ticket, transportID: transportID)
+                if self.generation == ticket, self.transport == transportID {
+                    self.conversationMemory?.poll(playbackBusy:self.audio.isPlaying || self.receiptPlayback != nil)
+                    self.refreshTextPending()
+                    _ = self.glassesInputAllowed()
+                    self.completeScreenHandoff()
+                    if self.generation == ticket { self.resumeInputAfterTools(ticket:ticket) }
+                }
+            }
+        }
+    }
+    private func handleHeartbeat(_ action: WebSocketHeartbeatAction?, socket: URLSessionWebSocketTask,
+                                 ticket: UUID, transportID: UUID) {
+        guard generation == ticket, transport == transportID, let action else { return }
+        switch action {
+        case .timeout, .connectionFailure: terminate(failure: .network)
+        case .ping(let id):
+            socket.sendPing { [weak self] error in
+                let succeeded = error == nil
+                Task { @MainActor [weak self] in
+                    guard let self, self.generation == ticket, self.transport == transportID else { return }
+                    let result = self.heartbeat?.pong(id: id, succeeded: succeeded, nowMilliseconds: WalkingClock.milliseconds)
+                    self.handleHeartbeat(result, socket: socket, ticket: ticket, transportID: transportID)
+                }
+            }
+        }
+    }
+    private func updateLine(id: String, user: Bool, text: String) {
+        guard !text.isEmpty else { if !user { lines.removeAll { $0.id == id } }; return }
+        if let index = lines.firstIndex(where: { $0.id == id }) { lines[index].text = text }
+        else { lines.append(VoiceLine(id: id, user: user, text: text)); if lines.count > 50 { lines.removeFirst() } }
+    }
+    private func refreshTextPending() {
+        guard textInput else { return }
+        textPending = machine.turnInProgress || toolWork != nil || receiptPlayback != nil || audio.isPlaying ||
+            (speakTextReplies && WalkingClock.seconds < audio.inputEchoTailUntil)
+        if !textPending, phase == .active { message = "메시지를 입력해 주세요." }
+    }
+    private func terminate(failure: VoiceFailure?) {
+        backgroundVoiceEligible = false; backgroundControlsUnavailable = false
+        if backgroundVoiceOwner != nil {
+            backgroundVoiceOwner = nil; onBackgroundOwnerChange?(nil)
+        }
+        searchProgress.reset()
+        let usedGlasses = audio.fromGlasses
+        buttonUpload?.cancel(); buttonUpload = nil
+        if let pending = buttonWork {
+            pending.cancel(); buttonWork = nil
+            if buttonRetirement == nil {
+                buttonRetirement = Task { [self] in await pending.value; buttonRetirement = nil }
+            }
+        }
+        buttonOwner = nil; buttonPrepared = false; buttonSending = false
+        conversationMemory?.stop()
+        personalization?.cancel()
+        nearbyPermissionWork?.cancel(); nearbyPermissionWork = nil; nearbyLocation.cancel(); preparingNearbyLocation = false
+        weatherConversation?.reset()
+        searchConversation?.reset()
+        receiptPlayback?.cancel();receiptPlayback=nil
+        deviceConfirmation.controller.cancelSession()
+        screenWork?.cancel(); screenWork = nil
+        toolWork?.cancel(); toolWork = nil; toolExecutor?.reset()
+        toolExecutor = nil
+        featureTools?.cancelPending()
+        walkingAudio.detach(owner: generation)
+        generation = UUID(); transport = UUID(); liveness.close()
+        announceStartup = false
+        textInput = false; speakTextReplies = false; textPending = false
+        awaitingRecoveredSpeech = false; transportHasSentAudio = false; transportAudioInFlight = false
+        inputWatch?.close(); inputWatch = nil
+        captureWork?.cancel(); captureWork = nil; captureRecheckAfter = 0; glassesInputAfter = 0
+        supervisor?.cancel(); supervisor = nil; heartbeat?.close(); heartbeat = nil
+        startup?.cancel(); startup = nil; reader?.cancel(); reader = nil; writer?.cancel(); writer = nil
+        deadline?.cancel(); deadline = nil; connectionDeadline = nil
+        socket?.cancel(with: .goingAway, reason: nil); socket = nil
+        session?.invalidateAndCancel(); session = nil
+        audio.suppressMicrophone(true)
+        machine = OmniProtocol(tools: toolExecutor?.configuration); outbound = VoiceSendQueue()
+        // Borrowed TTS uses our AVAudioSession. Keep it and the resource lease
+        // alive until WalkingSpeech acknowledges physical idle + the echo tail.
+        if navigationHeld { audio.stopDevicesKeepingSession() } else { retireAudio() }
+        phase = failure == nil ? .idle : .failed
+        message = usedGlasses && failure == .audioUnavailable ? "안경 마이크와 오디오 연결을 준비하지 못했어요. 연결을 확인한 뒤 다시 시작해 주세요." : (failure?.message ?? "대화를 종료했어요.")
+    }
+    private func checkPersonalizationConsent() -> Bool {
+        guard personalization?.consentIsCurrent != false else { stopForPersonalizationChange(); return false }; return true
+    }
+    private func stopForPersonalizationChange() {
+        guard isRunning else { return }
+        terminate(failure:nil)
+        message = "개인화 동의 또는 서버 상태가 바뀌어 대화를 종료했어요. 설정을 확인한 뒤 다시 시작해 주세요."
+    }
+    private func attachWalkingAudio(ticket: UUID) {
+        guard let lease else { return }
+        walkingAudio.attach(owner: ticket, lease: lease, reserve: { [weak self] in
+            guard let self, self.generation == ticket, self.phase == .active,
+                  !self.navigationHeld, self.cleanup == nil, self.receiptPlayback == nil,
+                  self.audio.allowsBorrowedOutput, self.captureWork == nil,
+                  self.writer == nil, self.outbound.first == nil,
+                  self.quietWindow.allowsCue(at: WalkingClock.seconds,
+                      turnInProgress: self.machine.turnInProgress, playing: self.audio.isPlaying) else { return false }
+            self.navigationHeld = true; self.audio.suppressMicrophone(true)
+            return true
+        }, release: { [weak self] in
+            guard let self, self.navigationHeld else { return }
+            self.navigationHeld = false
+            if self.generation == ticket, self.phase == .active {
+                self.audio.suppressMicrophone(false)
+            } else { self.retireAudio() }
+        })
+    }
+    private func retireAudio() {
+        guard cleanup == nil else { return }
+        if audio.stop(), buttonRetirement == nil { releaseAudioLease(); return }
+        // A failed AVAudioSession deactivation is not physical retirement.
+        // Preserve ownership and reject new starts while retrying cleanup.
+        cleanup = Task { [self] in
+            while true {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+                if audio.stop(), buttonRetirement == nil { break }
+            }
+            releaseAudioLease(); cleanup = nil
+        }
+    }
+    private func releaseAudioLease() {
+        if let lease { activities.release(lease); self.lease = nil }
+    }
+    static func installationID() -> String {
+        let key = "tanosi.ai-installation.v1"
+        if let saved = UserDefaults.standard.string(forKey: key), let id = UUID(uuidString: saved), id.uuidString.lowercased() == saved { return saved }
+        let id = UUID().uuidString.lowercased(); UserDefaults.standard.set(id, forKey: key); return id
+    }
+    func refreshNearbyLocationState() async {
+        let ticket = generation
+        guard let state = try? await PhoneLocationState.read(sessionReady:{false}), generation == ticket, !Task.isCancelled else { return }
+        nearbyLocationState = state
+    }
+    func prepareNearbyLocation() {
+        guard !isRunning, nearbyPermissionWork == nil else { return }
+        preparingNearbyLocation = true; message = "주변 검색을 위한 위치를 확인하고 있어요."
+        let ticket = generation
+        nearbyPermissionWork = Task { [weak self] in
+            guard let self else { return }
+            defer { if generation == ticket { nearbyPermissionWork = nil; preparingNearbyLocation = false } }
+            do {
+                let result = try await nearbyLocation.read()
+                guard generation == ticket, !Task.isCancelled else { return }
+                nearbyLocationState = result.state
+                if result.state.accessIssue == nil {
+                    message = result.region == nil ? "위치 권한은 허용됐지만 현재 지역은 확인하지 못했어요. 대화에서 동네나 역 이름을 말씀해 주세요." : "주변 검색을 위한 위치를 확인했어요. 대화를 시작해 주세요."
+                } else { message = "위치 권한과 iPhone 위치 서비스 설정을 확인해 주세요." }
+            } catch is CancellationError { }
+            catch { if generation == ticket { message = "위치 상태를 확인하지 못했어요. 다시 시도해 주세요." } }
+        }
+    }
+}

@@ -1,0 +1,389 @@
+--- 20261008/App/Services/ConversationButtonUpload.swift
+
++++ 20261009/App/Services/ConversationButtonUpload.swift
+
+@@ -11,7 +11,7 @@
+
+ @MainActor final class ConversationButtonUpload {
+     private let ready: @MainActor () -> Bool
+     private let current: @MainActor () -> Bool
+-    private let preparingNotice: @MainActor () async -> Void
++    private let preparingNotice: @MainActor () async throws -> Void
+     private let send: @MainActor (Data) async throws -> Void
+     private let now: @MainActor () -> Double
+     private let sleep: @MainActor (UInt64) async throws -> Void
+@@ -23,7 +23,7 @@
+
+ 
+     init(ready: @escaping @MainActor () -> Bool,
+          current: @escaping @MainActor () -> Bool,
+-         preparingNotice: @escaping @MainActor () async -> Void,
++         preparingNotice: @escaping @MainActor () async throws -> Void,
+          send: @escaping @MainActor (Data) async throws -> Void,
+          now: @escaping @MainActor () -> Double = { ProcessInfo.processInfo.systemUptime },
+          sleep: @escaping @MainActor (UInt64) async throws -> Void = { try await Task.sleep(nanoseconds:$0) }) {
+@@ -62,7 +62,7 @@
+
+             }
+             try requireCurrent()
+             // The utterance is already complete. This cannot mask its recording.
+-            await preparingNotice(); try requireCurrent()
++            try await preparingNotice(); try requireCurrent()
+             let deadline = now()+28
+             while true {
+                 try requireCurrent()
+--- 20261008/App/Services/LiveVoiceConversation.swift
+
++++ 20261009/App/Services/LiveVoiceConversation.swift
+
+@@ -54,6 +54,10 @@
+
+     private var outbound = VoiceSendQueue()
+     private var generation = UUID()
+     private var transport = UUID()
++    private var buttonOwner: UUID?
++    private var buttonPrepared = false, buttonSending = false
++    private var buttonUpload: ConversationButtonUpload?
++    private var buttonWork: Task<Void,Never>?, buttonRetirement: Task<Void,Never>?
+     private var announceStartup = false
+     private var awaitingRecoveredSpeech = false
+     private var transportHasSentAudio = false
+@@ -105,11 +109,12 @@
+
+         }
+         personalization?.onInvalidated = { [weak self] in self?.stopForPersonalizationChange() }
+     }
+-    func start() {
++    func start() { start(buttonOwner:nil) }
++    private func start(buttonOwner: UUID?) {
+         guard !isRunning else { return }
+         guard !preparingNearbyLocation else { message = "위치 확인이 끝나면 대화를 시작해 주세요."; return }
+         guard !communicationUI.busy else { message = "전화·문자 화면의 처리가 끝나면 다시 시작해 주세요."; return }
+-        guard !navigationHeld, cleanup == nil else {
++        guard !navigationHeld, cleanup == nil, buttonRetirement == nil else {
+             message = "이전 음성이 끝나면 다시 시작해 주세요."; return
+         }
+         guard let version = broker.configuration.approvedBrokerVersion, version >= 2_026_100_212 else {
+@@ -122,8 +127,10 @@
+
+         catch { terminate(failure: .busy); return }
+         // Freeze preview once, before any permission/restore suspension. Android
+         // previews never declare tools or read persistent conversation/profile.
+-        let preview = personalizationPreview()
+-        announceStartup = !preview
++        let preview = buttonOwner == nil && personalizationPreview()
++        self.buttonOwner = buttonOwner; buttonPrepared = false
++        announceStartup = !preview && buttonOwner == nil
++        if buttonOwner != nil { awaitingRecoveredSpeech = true }
+         let ticket = generation
+         quietWindow = ConversationCueQuietWindow(startedAt: WalkingClock.seconds)
+         liveness = ConversationLiveness()
+@@ -133,6 +140,7 @@
+
+             do {
+                 try await self.audio.prepare()
+                 guard self.generation == ticket, !Task.isCancelled else { return }
++                self.buttonPrepared = true
+                 self.message = "대화를 준비하고 있어요."
+                 if self.announceStartup {
+                     await self.audio.playStartupNotice { try ConversationNoticeAssets.load(.preparing) }
+@@ -154,6 +162,96 @@
+
+             }
+             await self.openTransport(ticket: ticket, transportID: self.transport, recovering: false)
+         }
++    }
++    /// Internal handoff for a separately proven SDK button owner. The SDK
++    /// adapter is responsible for collecting a complete, generation-owned turn.
++    /// Restart explicitly interrupts the previous answer and awaits retirement.
++    @discardableResult func beginButtonTurn(owner: UUID) async -> Bool {
++        terminate(failure:nil)
++        let ticket = generation
++        await cleanup?.value; await buttonRetirement?.value
++        while navigationHeld, generation == ticket, !Task.isCancelled {
++            do { try await Task.sleep(nanoseconds:20_000_000) } catch { return false }
++        }
++        // Releasing a borrowed cue may only now have begun native retirement.
++        await cleanup?.value
++        guard generation == ticket, !Task.isCancelled else { return false }
++        start(buttonOwner:owner)
++        return self.buttonOwner == owner && isRunning
++    }
++    @discardableResult func submitButtonAudio(_ pcm16: Data, owner: UUID) -> Bool {
++        guard buttonOwner == owner, isRunning, buttonWork == nil, buttonUpload == nil else { return false }
++        guard !pcm16.isEmpty, pcm16.count.isMultiple(of:2), pcm16.count <= 1_440_000 else {
++            terminate(failure:.audioUnavailable); message = "말씀을 다시 해 주세요."; return false
++        }
++        let ticket = generation, transportID = transport
++        let current: @MainActor () -> Bool = { [weak self] in
++            guard let self else { return false }
++            return self.generation == ticket && self.transport == transportID && self.buttonOwner == owner &&
++                self.isRunning && self.checkPersonalizationConsent()
++        }
++        let upload = ConversationButtonUpload(ready:{[weak self] in self?.machine.ready == true && self?.socket != nil},
++            current:current,preparingNotice:{[weak self] in
++                guard let self else { throw CancellationError() }
++                let deadline = ProcessInfo.processInfo.systemUptime + 28
++                while !self.buttonPrepared {
++                    try Task.checkCancellation()
++                    guard current() else { throw CancellationError() }
++                    guard ProcessInfo.processInfo.systemUptime < deadline else { throw VoiceFailure.timeout }
++                    try await Task.sleep(nanoseconds:20_000_000)
++                }
++                guard current() else { throw CancellationError() }
++                await self.audio.playStartupNotice { try ConversationNoticeAssets.load(.preparing) }
++            },send:{[weak self] pcm in
++                guard let self else { throw CancellationError() }
++                try await self.sendButtonPCM(pcm,ticket:ticket,transportID:transportID)
++            })
++        buttonUpload = upload
++        buttonWork = Task { [weak self] in
++            guard let self else { return }
++            do {
++                try await upload.submit(pcm16:pcm16)
++                guard current(), !Task.isCancelled else { return }
++                // The first utterance plus trailing silence is fully sent.
++                // Start the frozen capture lane only after that handoff.
++                self.inputWatch = ConversationInputWatchdog(now:WalkingClock.milliseconds)
++                try await self.startCapture(ticket:ticket)
++                guard current(), !Task.isCancelled else { return }
++                self.buttonOwner = nil; self.buttonWork = nil; self.buttonUpload = nil
++                self.attachWalkingAudio(ticket:ticket)
++                if !self.machine.turnInProgress { self.message = "편하게 말씀해 주세요." }
++            } catch {
++                if self.generation == ticket, self.transport == transportID {
++                    self.terminate(failure:error as? VoiceFailure ?? .network)
++                    self.message = "버튼 음성을 전송하지 못했어요. 다시 말씀해 주세요."
++                }
++            }
++        }
++        return true
++    }
++    private func sendButtonPCM(_ pcm: Data,ticket: UUID,transportID: UUID) async throws {
++        // Control and retained PCM share one native send at a time. Waiting on
++        // the existing writer preserves session/tool ordering without enqueue
++        // acceptance being confused with actual successful PCM transmission.
++        while let pending = writer {
++            await pending.value
++            try Task.checkCancellation()
++            guard generation == ticket, transport == transportID else { throw CancellationError() }
++        }
++        try Task.checkCancellation()
++        guard generation == ticket, transport == transportID, buttonOwner != nil,
++              !buttonSending, machine.ready, let socket, checkPersonalizationConsent() else { throw CancellationError() }
++        buttonSending = true; transportAudioInFlight = true
++        defer {
++            if generation == ticket, transport == transportID {
++                buttonSending = false; transportAudioInFlight = false
++                startWriter(socket:socket,ticket:ticket)
++            }
++        }
++        try await socket.send(.string(OmniProtocol.appendAudio(pcm)))
++        try Task.checkCancellation()
++        guard generation == ticket, transport == transportID, checkPersonalizationConsent() else { throw CancellationError() }
++        transportHasSentAudio = true
+     }
+     func stop() { terminate(failure: nil) }
+     func confirmOutput(_ candidate: UUID) { audio.confirmOutput(candidate) }
+@@ -233,6 +331,11 @@
+
+                             audio.suppressMicrophone(false)
+                             message = "연결을 복구했어요. 편하게 말씀해 주세요."
+                             deadline?.cancel(); deadline = nil; connectionDeadline = nil
++                            continue
++                        }
++                        if buttonOwner != nil {
++                            deadline?.cancel(); deadline = nil; connectionDeadline = nil
++                            phase = .active; message = "안경 버튼으로 말씀하신 내용을 준비하고 있어요."
+                             continue
+                         }
+                         // Connection is ready. Greeting retirement has its own
+@@ -267,6 +370,8 @@
+
+                         if !machine.turnInProgress, receiptPlayback == nil { featureTools?.answerEnded(input: machine.completedTurnInput, now: WalkingClock.seconds) }
+                     case .speechStarted: searchSources = []; toolWork?.cancel(); toolWork = nil; featureTools?.cancelPending(); deviceConfirmation.controller.cancelSession(); message = "말씀을 듣고 있어요."
+                     case .responseStarted:
++                        await buttonWork?.value
++                        guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+                         guard receiptPlayback == nil else { throw VoiceFailure.invalidProtocol }
+                         await captureWork?.value
+                         guard generation == ticket, transport == transportID, !Task.isCancelled else { return }
+@@ -316,7 +421,7 @@
+
+         startWriter(socket: socket, ticket: ticket)
+     }
+     private func startWriter(socket: URLSessionWebSocketTask, ticket: UUID) {
+-        guard writer == nil else { return }
++        guard writer == nil, !buttonSending else { return }
+         let transportID = transport
+         writer = Task { [weak self] in
+             guard let self else { return }
+@@ -390,7 +495,7 @@
+
+             guard let self, self.generation == ticket,
+                   self.phase == .active || (self.audio.fromGlasses && self.phase == .preparing && self.machine.ready),
+                   self.inputWatch?.captureID == captureID else { return }
+-            guard !self.navigationHeld, !self.walkingAudio.busy else { return }
++            guard self.buttonOwner == nil, !self.navigationHeld, !self.walkingAudio.busy else { return }
+             guard self.glassesInputAllowed() else { return }
+             self.quietWindow.observe(pcm, at: WalkingClock.seconds)
+             do { try self.enqueue(OmniProtocol.appendAudio(pcm), ticket: ticket, captureID: captureID) }
+@@ -502,12 +607,14 @@
+
+         }
+     }
+     private func resumeInputAfterTools(ticket: UUID) {
++        guard buttonOwner == nil else { return }
+         guard phase == .active, audio.needsResume, captureWork == nil, toolWork == nil,
+               receiptPlayback == nil, !machine.turnInProgress, writer == nil, outbound.first == nil,
+               !navigationHeld, !walkingAudio.busy, !audio.isPlaying, glassesInputAllowed() else { return }
+         scheduleCapture(ticket:ticket,resumed:true)
+     }
+     private func checkMicrophoneInput(ticket: UUID) -> Bool {
++        guard buttonOwner == nil else { return true }
+         // A native SDK restart can take seconds. Keep heartbeat supervision alive
+         // without consuming/resetting the watchdog's one permitted capture retry.
+         guard captureWork == nil, WalkingClock.milliseconds >= captureRecheckAfter else { return true }
+@@ -525,7 +632,7 @@
+
+         }
+     }
+     private func beginIdleRecovery(ticket: UUID) -> Bool {
+-        guard phase == .active, audio.inputReady, captureWork == nil, receiptPlayback == nil, let lease,
++        guard buttonOwner == nil, buttonWork == nil, phase == .active, audio.inputReady, captureWork == nil, receiptPlayback == nil, let lease,
+               liveness.beginIdleRecovery(now: WalkingClock.milliseconds,
+                   quiet: quietWindow.allowsCue(at: WalkingClock.seconds,
+                       turnInProgress: machine.turnInProgress, playing: audio.isPlaying),
+@@ -608,6 +715,14 @@
+
+     }
+     private func terminate(failure: VoiceFailure?) {
+         let usedGlasses = audio.fromGlasses
++        buttonUpload?.cancel(); buttonUpload = nil
++        if let pending = buttonWork {
++            pending.cancel(); buttonWork = nil
++            if buttonRetirement == nil {
++                buttonRetirement = Task { [self] in await pending.value; buttonRetirement = nil }
++            }
++        }
++        buttonOwner = nil; buttonPrepared = false; buttonSending = false
+         conversationMemory?.stop()
+         personalization?.cancel()
+         nearbyPermissionWork?.cancel(); nearbyPermissionWork = nil; nearbyLocation.cancel(); preparingNearbyLocation = false
+@@ -667,13 +782,13 @@
+
+     }
+     private func retireAudio() {
+         guard cleanup == nil else { return }
+-        if audio.stop() { releaseAudioLease(); return }
++        if audio.stop(), buttonRetirement == nil { releaseAudioLease(); return }
+         // A failed AVAudioSession deactivation is not physical retirement.
+         // Preserve ownership and reject new starts while retrying cleanup.
+         cleanup = Task { [self] in
+             while true {
+                 try? await Task.sleep(nanoseconds: 100_000_000)
+-                if audio.stop() { break }
++                if audio.stop(), buttonRetirement == nil { break }
+             }
+             releaseAudioLease(); cleanup = nil
+         }
+--- 20261008/Verification/hermes-voice-harness/Tests.swift
+
++++ 20261009/Verification/hermes-voice-harness/Tests.swift
+
+@@ -870,3 +870,94 @@
+
+         XCTAssertEqual(ConversationNoticeAssets.loads,[.preparing,.greeting]);XCTAssertEqual(rig.captures.count,1);await stop(voice,rig)
+     }
+ }
++
++extension MainVoiceAudioTests {
++    private func buttonReady(_ voice:LiveVoiceConversation,owner:UUID,glasses:Bool=false) async throws -> HermesVoiceHarness.URLSessionWebSocketTask {
++        let accepted=await voice.beginButtonTurn(owner:owner);XCTAssertTrue(accepted)
++        if glasses {await wait{voice.outputCandidate != nil};voice.confirmOutput(try XCTUnwrap(voice.outputCandidate).id)}
++        await wait{!HermesVoiceHarness.URLSession.sockets.isEmpty};let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{voice.phase == .active};return socket
++    }
++    func testButtonReadyHoldsOrdinaryCaptureAndWatchdogUntilCompletedInputUploads() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();let socket=try await buttonReady(voice,owner:owner)
++        XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertTrue(ConversationNoticeAssets.loads.isEmpty)
++        VoiceProbe.offset+=9;await wait{socket.waiter != nil};try await Task.sleep(nanoseconds:300_000_000)
++        XCTAssertEqual(voice.phase,.active);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        XCTAssertTrue(voice.submitButtonAudio(Data([7,0]),owner:owner));await wait{VoiceProbe.phoneStarts==1}
++        XCTAssertEqual(socket.audioPackets,11);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty)
++        let packets=try socket.sent.filter{$0.contains("input_audio_buffer.append")}.map{try XCTUnwrap(try JSONSerialization.jsonObject(with:Data($0.utf8)) as? [String:Any])}
++        XCTAssertEqual(Data(base64Encoded:try XCTUnwrap(packets.first?["audio"] as? String)),Data([7,0]))
++        for row in packets.dropFirst(){XCTAssertEqual(Data(base64Encoded:try XCTUnwrap(row["audio"] as? String)),Data(repeating:0,count:3200))}
++        VoiceProbe.phonePCM?(Data([9,0]));await wait{socket.audioPackets==12};await stop(voice,rig)
++    }
++    func testButtonSubmissionBeforePermissionAndSocketRetainsQuestionWithoutOpeningMic() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();var permission:CheckedContinuation<Bool,Never>?
++        VoiceProbe.permission={await withCheckedContinuation{permission=$0}}
++        let accepted=await voice.beginButtonTurn(owner:owner);XCTAssertTrue(accepted);await wait{permission != nil}
++        XCTAssertTrue(voice.submitButtonAudio(Data([5,0]),owner:owner));XCTAssertEqual(VoiceProbe.brokerCalls,0)
++        permission?.resume(returning:true);permission=nil;await wait{!HermesVoiceHarness.URLSession.sockets.isEmpty}
++        let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{VoiceProbe.phoneStarts==1}
++        XCTAssertEqual(socket.audioPackets,11);await stop(voice,rig)
++    }
++    func testButtonRejectsWrongOwnerAndDuplicateCompletedQuestion() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();let socket=try await buttonReady(voice,owner:owner)
++        XCTAssertFalse(voice.submitButtonAudio(Data([1,0]),owner:UUID()));XCTAssertTrue(voice.submitButtonAudio(Data([2,0]),owner:owner))
++        XCTAssertFalse(voice.submitButtonAudio(Data([3,0]),owner:owner));await wait{VoiceProbe.phoneStarts==1}
++        XCTAssertFalse(voice.submitButtonAudio(Data([4,0]),owner:owner));XCTAssertEqual(socket.audioPackets,11);await stop(voice,rig)
++    }
++    func testButtonStopDuringLateNativeSendRetainsLeaseAndDelaysNextOwner() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();let old=try await buttonReady(voice,owner:owner)
++        old.holdAudioSend=true;old.permitLateSendAfterClose=true;XCTAssertTrue(voice.submitButtonAudio(Data([1,0]),owner:owner));await wait{old.sendWaiter != nil}
++        voice.stop();XCTAssertFalse(rig.allReleased());voice.start();XCTAssertEqual(voice.phase,.idle)
++        let nextOwner=UUID();var returned=false;let next=Task{let result=await voice.beginButtonTurn(owner:nextOwner);returned=true;return result}
++        await ticks();XCTAssertFalse(returned);XCTAssertEqual(HermesVoiceHarness.URLSession.sockets.count,1)
++        old.completeSend();let accepted=await next.value;XCTAssertTrue(accepted);await wait{HermesVoiceHarness.URLSession.sockets.count==2}
++        XCTAssertEqual(old.audioPackets,1);XCTAssertFalse(voice.submitButtonAudio(Data([1,0]),owner:owner));XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        await stop(voice,rig)
++    }
++    func testButtonAudioWaitsForActualSessionControlSendCompletion() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();let accepted=await voice.beginButtonTurn(owner:owner);XCTAssertTrue(accepted)
++        await wait{!HermesVoiceHarness.URLSession.sockets.isEmpty};let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last);socket.holdControlSend=true
++        try socket.emit("session.created");await wait{socket.sendWaiter != nil};try socket.emit("session.updated");await wait{voice.phase == .active}
++        XCTAssertTrue(voice.submitButtonAudio(Data([1,0]),owner:owner));try await Task.sleep(nanoseconds:30_000_000)
++        XCTAssertEqual(socket.audioPackets,0);XCTAssertEqual(socket.sendStarts.count,1)
++        socket.holdControlSend=false;socket.completeSend();await wait{VoiceProbe.phoneStarts==1};XCTAssertEqual(socket.audioPackets,11);await stop(voice,rig)
++    }
++    func testButtonEarlyResponseWaitsForUploadAndRegularCaptureHandoff() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();let socket=try await buttonReady(voice,owner:owner)
++        XCTAssertTrue(voice.submitButtonAudio(Data([1,0]),owner:owner));await wait{socket.audioPackets==1}
++        try speech(socket);try response(socket);try await Task.sleep(nanoseconds:30_000_000)
++        XCTAssertEqual(VoiceProbe.phoneStarts,0);XCTAssertTrue(VoiceProbe.phonePlayed.isEmpty)
++        await wait{VoiceProbe.phonePlayed.count==1};XCTAssertEqual(VoiceProbe.phoneStarts,1);XCTAssertEqual(socket.audioPackets,11);await stop(voice,rig)
++    }
++    func testButtonGlassesPlaysPreparationOnlyAfterCompletedInputAndSkipsGreeting() async throws {
++        setup();let rig=MainAudioRig(),voice=rig.voice(),owner=UUID();let socket=try await buttonReady(voice,owner:owner,glasses:true)
++        XCTAssertTrue(rig.captures.isEmpty);XCTAssertTrue(ConversationNoticeAssets.loads.isEmpty)
++        XCTAssertTrue(voice.submitButtonAudio(Data([1,0]),owner:owner));await wait{ConversationNoticeAssets.loads == [.preparing]}
++        XCTAssertTrue(rig.captures.isEmpty);XCTAssertEqual(socket.audioPackets,0)
++        await drainNotices{rig.captures.count==1};await wait{socket.audioPackets==11}
++        XCTAssertEqual(ConversationNoticeAssets.loads,[.preparing]);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++        rig.captures[0].receive?(Data([3,0]));await wait{socket.audioPackets==12};await stop(voice,rig)
++    }
++    func testButtonStopDuringPendingPermissionDiscardsCompletedAudioAndLateReadiness() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();var permission:CheckedContinuation<Bool,Never>?
++        VoiceProbe.permission={await withCheckedContinuation{permission=$0}}
++        let accepted=await voice.beginButtonTurn(owner:owner);XCTAssertTrue(accepted);await wait{permission != nil}
++        XCTAssertTrue(voice.submitButtonAudio(Data([1,0]),owner:owner));voice.stop();permission?.resume(returning:true);permission=nil
++        await wait{rig.allReleased()};XCTAssertEqual(voice.phase,.idle);XCTAssertTrue(HermesVoiceHarness.URLSession.sockets.isEmpty);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++    }
++    func testButtonInvalidCompletedAudioStopsWithoutSendingOrStartingCapture() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice(),owner=UUID();let socket=try await buttonReady(voice,owner:owner)
++        XCTAssertFalse(voice.submitButtonAudio(Data([1]),owner:owner));await wait{rig.allReleased()}
++        XCTAssertEqual(voice.phase,.failed);XCTAssertEqual(socket.audioPackets,0);XCTAssertEqual(VoiceProbe.phoneStarts,0)
++    }
++    func testButtonExplicitRestartClosesPreviousResponseSocketBeforeNewTurn() async throws {
++        setup();let rig=MainAudioRig(glasses:false),voice=rig.voice();let old=try await opened(voice,glasses:false)
++        try response(old);await wait{VoiceProbe.phonePlayed.count==1};let owner=UUID();let accepted=await voice.beginButtonTurn(owner:owner);XCTAssertTrue(accepted)
++        XCTAssertTrue(old.closed);await wait{HermesVoiceHarness.URLSession.sockets.count==2};let socket=try XCTUnwrap(HermesVoiceHarness.URLSession.sockets.last)
++        try socket.emit("session.created");try socket.emit("session.updated");await wait{voice.phase == .active}
++        XCTAssertEqual(VoiceProbe.phoneStarts,1);XCTAssertTrue(voice.submitButtonAudio(Data([2,0]),owner:owner));await wait{VoiceProbe.phoneStarts==2}
++        XCTAssertEqual(socket.audioPackets,11);await stop(voice,rig)
++    }
++}

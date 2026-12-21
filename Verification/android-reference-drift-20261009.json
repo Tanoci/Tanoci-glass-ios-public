@@ -1,0 +1,362 @@
+{
+  "recordedAtUTC": "2026-10-09T13:13:30.158819+00:00",
+  "referenceFileCount": 27,
+  "allReviewed": false,
+  "allPorted": false,
+  "staticPassed": 175,
+  "staticFailed": 21,
+  "failedCheckNames": [
+    "Android UI references match reviewed source snapshot",
+    "Android translation references match reviewed source snapshot",
+    "Android navigation references match reviewed source snapshot",
+    "Gemma image, warm-up and memo runtime exact sources pass 31 isolated mock lifecycle tests with pinned upstream evidence",
+    "Omni protocol and 20 base tools retain prior regression evidence; persistent conversation source connected",
+    "Personalization wire/intent contract: 20 Core cases with exact Android source references",
+    "Personalization settings use existing Android theme and per-device non-syncing Keychain source",
+    "Personalization voice preserves Android references and distinguishes unfinished event/onboarding/live scope",
+    "Event composition wraps phone-flow routing and uses shared app metadata owner; native/onboarding/source-use still unverified",
+    "Prepared search: 18 Core cases, 12 actual App search mocks and current source/reference hashes",
+    "Conversation memory: 23 Core and 3 new voice App cases; exact current source and Android reference hashes",
+    "Weather search fallback: 23 new Core and 4 App cases; source and Android reference hashes current",
+    "Rolling conversation state: 22 Core and 7 new runtime mocks; current sources and Android reference hashes",
+    "Preview review and unchanged Core are current; no native/WSS success claim",
+    "Main glasses input: 23 Core cases, exact SDK factory and Android reference source hashes",
+    "Main voice customer source wiring: SDK factory, output selection and current reviewed source/reference hashes",
+    "Independent initial routing review remains covered by current 56 App and 30 phone adapter mocks",
+    "Response-boundary output promotion: actual App56/phone30, unchanged Core and current review/reference hashes",
+    "Recovered speech: App67 exact-source tests, unchanged Core2164 and reviewed source/reference hashes",
+    "Main startup notice assets exactly match Android originals and reviewed App79/phone31 source hashes",
+    "Completed button upload exact source passes14 mocked clock/send tests with reviewed project/source hashes"
+  ],
+  "files": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "recordedSHA256": "2018258fe4993201f4abd77859cb0dc0dc6d9f5515f3eee8af43a33bcbefc0f8",
+      "currentSHA256": "226fdd1a3e4d0bac47abfe8b404ca772532ab84942b61c822a0c151d2830c5d1",
+      "records": [
+        "android-design-reference-20261006.json",
+        "android-design-reference.json",
+        "gemma-runtime-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "recordedSHA256": "18bf7b13cb00dcc4389328ea7845efe33f4671877813f0429a4ea8a922d5243e",
+      "currentSHA256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2",
+      "records": [
+        "android-design-reference-20261006.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\ui\\TranslationSetupScreen.kt",
+      "recordedSHA256": "ddbda36cedca0255cbb46bf9b22c086b6afc05f1520f2d8fdf540e403ecfe3a3",
+      "currentSHA256": "d158a6ba1043f02d00086653bf4fd51a826b6504bd4e0d1de0d1a908d276d90e",
+      "records": [
+        "android-design-reference-20261006.json",
+        "android-design-reference.json",
+        "android-translation-reference-20261007.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "recordedSHA256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d",
+      "currentSHA256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2",
+      "records": [
+        "android-design-reference.json",
+        "android-navigation-reference-20261007.json",
+        "clock-reference.json",
+        "conversation-memory-reference.json",
+        "hermes-events-reference.json",
+        "hermes-search-reference.json",
+        "hermes-voice-reference.json",
+        "inspect-view-reference.json",
+        "main-audio-integration-reference.json",
+        "main-audio-ports-reference.json",
+        "main-independent-output-reference.json",
+        "main-response-output-reference.json",
+        "main-startup-notice-reference.json",
+        "omni-tools-reference.json",
+        "public-research-reference.json",
+        "public-search-tool-reference.json",
+        "rolling-conversation-state-reference.json",
+        "search-playback-reference.json",
+        "visual-analysis-protocol-reference.json",
+        "voice-preview-reference.json",
+        "weather-search-fallback-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\ChinaOmniRealtimeClient.kt",
+      "recordedSHA256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94",
+      "currentSHA256": "07bdfedea00bfecec243d203c34f37852f780e45abccbc7bc81f2085c42ba18c",
+      "records": [
+        "android-meeting-reference-20261007.json",
+        "android-navigation-reference-20261007.json",
+        "omni-tools-reference.json",
+        "public-research-reference.json",
+        "visual-analysis-protocol-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "recordedSHA256": "9ac540fa39dfd77cb1f7ab915ab0f47b12c8f9dce4c7867cb43fd6147362d472",
+      "currentSHA256": "184576812c7e999619609517117cfdb1bd8e2382acef6d67fd15932313d96b4b",
+      "records": [
+        "android-navigation-reference-20261007.json",
+        "button-upload-reference.json",
+        "clock-reference.json",
+        "conversation-navigation-reference.json",
+        "inspect-view-reference.json",
+        "main-audio-integration-reference.json",
+        "main-audio-ports-reference.json",
+        "main-independent-output-reference.json",
+        "main-response-output-reference.json",
+        "main-startup-notice-reference.json",
+        "omni-tools-reference.json",
+        "public-search-tool-reference.json",
+        "recovered-speech-reference.json",
+        "search-playback-reference.json",
+        "weather-search-fallback-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeLiveTranslation.kt",
+      "recordedSHA256": "8564d5f9564a772ed5cc52f4b766398ca0099f14e8c558fddbe5f31600b7b565",
+      "currentSHA256": "ea7862fa5a011d7cc76e84e2e290d568cba01b35b2a3fe7285ef3cab119566ba",
+      "records": [
+        "android-translation-reference-20261007.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeSourceAdmission.kt",
+      "recordedSHA256": "67a2b749c46990975db5d440f9243dd4e1520a2504e9384d2e96b45a5cc398cd",
+      "currentSHA256": "dc9fa44f6e4d186a47e3e61c1c85b344a1c8270f9d84caaa48789cc7684b3815",
+      "records": [
+        "android-translation-reference-20261007.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeWearerEpoch.kt",
+      "recordedSHA256": "4546dc093667b5e5efc164cf1f20eaaf4058a45cecca8fb0dd944772a0462080",
+      "currentSHA256": "97c229711e86d9634a4be3e2cbd94b501a906465cdb7f50c1f56137a149cbf35",
+      "records": [
+        "android-translation-reference-20261007.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\translation\\NativeTranslationRuntime.kt",
+      "recordedSHA256": "b71c5e692b742a0851d8bcb85a8dfd6ecb98d9ff1ef7e44ca71a792d3b4b3ddf",
+      "currentSHA256": "07b88ee6abdaa2ba51833a75ef0e6bda1bb5efc5e6f556586c95274748a93290",
+      "records": [
+        "android-translation-reference-20261007.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniTools.kt",
+      "recordedSHA256": "4344f53da1596d0314f78704d21d6396ec4bf650c622932f59c9251a39d281b4",
+      "currentSHA256": "85720a3f4d5712e0ecdb5f83dfe8a14789eac02f5326dfb04467537f2a7b050a",
+      "records": [
+        "conversation-navigation-reference.json",
+        "inspect-view-reference.json",
+        "omni-tools-reference.json",
+        "public-research-reference.json",
+        "public-search-tool-reference.json",
+        "weather-search-fallback-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\CorpusSearchClient.kt",
+      "recordedSHA256": "1794cc7faff57e3b28e44a27885866d98d8c7d19127cd5f52ffe5f618c9205f0",
+      "currentSHA256": "9d76df84c2b4a40940bc65ee4855d61ddf03e12050a65060cc81f3bbd1b6fe58",
+      "records": [
+        "corpus-client-reference.json",
+        "corpus-contract-reference.json",
+        "omni-tools-reference.json",
+        "search-evidence-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\hermes\\HermesProtocol.kt",
+      "recordedSHA256": "64f4a4cc5cef2c4bd1bffddacd37638b7340b0bb9c5385580ac26a11fcba6d07",
+      "currentSHA256": "d9829949324aa4f3ebf6b7f365c6141f0be1b91f78811082077a5c36276bfdee",
+      "records": [
+        "corpus-client-reference.json",
+        "corpus-contract-reference.json",
+        "hermes-client-reference.json",
+        "hermes-contract-reference.json",
+        "hermes-search-reference.json",
+        "omni-tools-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\CorpusSearchClientTest.kt",
+      "recordedSHA256": "2383e4990fc4d9f6fffa6f58775ff4f7c2c3b47c6ed5ec6ee3c579f913acb4a6",
+      "currentSHA256": "2e1439eafaf46ac3e89f4ec0f33cc15cfb8d7b348c7bf7cd0780467bb761498a",
+      "records": [
+        "corpus-client-reference.json",
+        "corpus-contract-reference.json",
+        "omni-tools-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainVoiceNotice.kt",
+      "recordedSHA256": "dfcaf1c5672cc47dfd4c4e152996c6f2d19310d0094e07c742d78a7a635382f1",
+      "currentSHA256": "9be0162f5dda5fbba986364aa70a3802a58ef95f2f6064397ee4e18d431e660b",
+      "records": [
+        "main-startup-notice-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolOutputBudget.kt",
+      "recordedSHA256": "82da7d9f360f7879741eafbc9112ab108316520ab6cdc992dda4b7ef4380c6e7",
+      "currentSHA256": "919b3d79e95169a9d82d644ff333303b2dcbd2da018419ff75b514acf32155df",
+      "records": [
+        "omni-tools-reference.json",
+        "search-evidence-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainCommunicationTools.kt",
+      "recordedSHA256": "37dce26e7e48842689c4ee305c72872dc9651bafd4b0b360ef0cdac19e12b5af",
+      "currentSHA256": "fd4c0787f75914f7a82b294e492b8170b5d55de152a47bcc4b4fa3d7ea2ad922",
+      "records": [
+        "omni-tools-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\actions\\data\\AndroidPersonalDataRepository.kt",
+      "recordedSHA256": "162d360512986a7ab6fb54268561ebe395fb3702b23bff6b6f16dbd59e0a470e",
+      "currentSHA256": "37128dcb67b7080ff6e449d504d37e193bc0f81a8e43bc981490be4aedaee041",
+      "records": [
+        "omni-tools-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchPolicy.kt",
+      "recordedSHA256": "dc022c1396d9720c6f647970d4ddde993d07459e439a5ed52bdb15038e7a9612",
+      "currentSHA256": "7d515117fded306bff0a6296eb22dce6703f8432afe7e81ad70f441111e42631",
+      "records": [
+        "omni-tools-reference.json",
+        "public-research-reference.json",
+        "public-search-policy-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchEvidence.kt",
+      "recordedSHA256": "9810ff88ff12a6716a71aa2fbd53efee976149c95c519c7aaddcd9785693cbc2",
+      "currentSHA256": "74063d88094d1cf989dfe2b109f14190fa14fbf39e44a09d19ce24f4fbbe2ef9",
+      "records": [
+        "omni-tools-reference.json",
+        "public-research-reference.json",
+        "search-evidence-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "recordedSHA256": "6d8dc30b9791d0283a138f9b92fb739526d9c528474a3d7352a9f100f0bf13e9",
+      "currentSHA256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f",
+      "records": [
+        "omni-tools-reference.json",
+        "public-research-reference.json",
+        "public-search-policy-reference.json",
+        "regional-search-reference.json",
+        "search-coordinator-reference.json",
+        "search-evidence-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchRequirement.kt",
+      "recordedSHA256": "2fd30a6218cfacfb380565da8a61800b7efe5f0719f1c3ad18da93476499bb12",
+      "currentSHA256": "997d9e13b0c466cf121c7ff199e3bb5718b224b7dac120ba9c2b672aa4e6b160",
+      "records": [
+        "omni-tools-reference.json",
+        "public-search-policy-reference.json",
+        "search-playback-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainMarketNewsSearch.kt",
+      "recordedSHA256": "f40ffa36efa0b8880c782ecde544a16dbd616a2cf6311412eed45327a5fc4f0f",
+      "currentSHA256": "c0f9606965bd0e14cbfe4031436bd92ac191de90de9bac6f0aa48a8f023aa496",
+      "records": [
+        "omni-tools-reference.json",
+        "public-search-policy-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchReview.kt",
+      "recordedSHA256": "0142aec675dffe7a06787477e96f18203721cd5e6756c88c009f63a0d30189c5",
+      "currentSHA256": "50f35942b22433931a001f5a6593dd98f2b82652596704d6ffa697ecd3a8a09a",
+      "records": [
+        "omni-tools-reference.json",
+        "public-search-policy-reference.json",
+        "search-evidence-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchEvidenceTest.kt",
+      "recordedSHA256": "6509f103873b53aef37b62f348b2462c1edd492050f676d8323586669352327b",
+      "currentSHA256": "dc16009ab2193c52e74a4ae4efd62d8abe2ad3939717517e2481861421646123",
+      "records": [
+        "omni-tools-reference.json",
+        "search-evidence-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchWorkflow.kt",
+      "recordedSHA256": "d3d28f7bec8d30a583aeb9c120ef8a33ecc7329d2742f42203dd36a80682a317",
+      "currentSHA256": "cd049905ae56dd4f82048a317f249dafb5c91a880adae84da03b308c4149523a",
+      "records": [
+        "omni-tools-reference.json",
+        "search-coordinator-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\test\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinatorTest.kt",
+      "recordedSHA256": "fad7dea7cff14f238ca6e94171e27d25450e558f069359959c088087c05eae20",
+      "currentSHA256": "72d9aa02fd65e4bee51b186c6056145002e4b1cad442a27a2c273e0084d437d1",
+      "records": [
+        "omni-tools-reference.json",
+        "search-coordinator-reference.json"
+      ],
+      "lineEndingOnly": false
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainToolEvidence.kt",
+      "recordedSHA256": "a6de803061b496fdb4473d16ddbac9fdee1b3f0079571117b581f566efef5d2e",
+      "currentSHA256": "766eb49f9f43118e3c52ae3ddc929bf0a97fd72d8846e0639a673b308c1a0006",
+      "records": [
+        "omni-tools-reference.json",
+        "search-playback-reference.json"
+      ],
+      "lineEndingOnly": false
+    }
+  ],
+  "scope": "Current external Android references differ from earlier recorded SHA256. Old hashes and failed checks deliberately preserved. Button upload algorithm was reread; broad UI/search/translation delta remains pending. Current copies saved in work/android-reference-20261009 for stable follow-up."
+}

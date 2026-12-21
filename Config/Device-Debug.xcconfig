@@ -1,0 +1,12 @@
+#include? "../Pods/Target Support Files/Pods-TanosiDevice/Pods-TanosiDevice.debug.xcconfig"
+#include "Base.xcconfig"
+PRODUCT_NAME = TanosiDevice
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+CODE_SIGN_ENTITLEMENTS = App/TanosiDevice.entitlements
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG TANOSI_VENDOR_SDK
+// The vendor-architecture phase rewrites the embedded framework Mach-O before final signing.
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+FRAMEWORK_SEARCH_PATHS = $(inherited) "$(PROJECT_DIR)/Vendor/Frameworks"
+// #366: CRPSmartGlasses calls NSData/NSMutableData mpa_* categories it does not contain (MZPayAuth time sync after a glasses reset).
+// Link only those two category objects from MZEncryptSDK; linking the whole archive duplicates the SDK classes (#60).
+OTHER_LDFLAGS = $(inherited) -ObjC -lc++ -lz -force_load "$(PROJECT_DIR)/Vendor/Frameworks/MZDataCategories/libMZDataCategories.a"

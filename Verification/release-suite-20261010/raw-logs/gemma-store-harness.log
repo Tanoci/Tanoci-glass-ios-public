@@ -1,0 +1,84 @@
+[0/1] Planning build
+Building for debugging...
+[0/6] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-store-check\.build\x86_64-unknown-windows-msvc\debug\GemmaStoreTests.build\sources
+[1/6] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-store-check\.build\x86_64-unknown-windows-msvc\debug\GemmaStoreHarness.build\sources
+[2/6] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-store-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+[4/9] Compiling GemmaStoreHarness FileVerifier.swift
+[5/9] Compiling GemmaStoreHarness GemmaModelCatalog.swift
+[6/9] Emitting module GemmaStoreHarness
+[7/11] Compiling GemmaStoreHarness GemmaModelHTTPTransport.swift
+[8/11] Compiling GemmaStoreHarness GemmaModelStore.swift
+[10/14] Compiling GemmaStoreTests Tests.swift
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-store-check\Tests\GemmaStoreTests\Tests.swift:35:60: warning: converting non-sendable function value to '@Sendable (GemmaModelKind) -> GemmaModelArtifact' may introduce data races
+ 33 |         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+ 34 |         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+ 35 |         return (root, GemmaModelStore(root: root, catalog: artifact, verify: verify))
+    |                                                            `- warning: converting non-sendable function value to '@Sendable (GemmaModelKind) -> GemmaModelArtifact' may introduce data races
+ 36 |     }
+ 37 |     private func seedPartial(_ root: URL, _ data: Data) throws {
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-store-check\Tests\GemmaStoreTests\Tests.swift:35:78: warning: converting non-sendable function value to '@Sendable (GemmaModelArtifact, URL) throws -> Void' may introduce data races
+ 33 |         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+ 34 |         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+ 35 |         return (root, GemmaModelStore(root: root, catalog: artifact, verify: verify))
+    |                                                                              `- warning: converting non-sendable function value to '@Sendable (GemmaModelArtifact, URL) throws -> Void' may introduce data races
+ 36 |     }
+ 37 |     private func seedPartial(_ root: URL, _ data: Data) throws {
+
+C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\gemma-store-check\Tests\GemmaStoreTests\Tests.swift:163:58: warning: converting non-sendable function value to '@Sendable (GemmaModelKind) -> GemmaModelArtifact' may introduce data races
+161 |         let root = FileManager.default.temporaryDirectory.appendingPathComponent("gemma-cancel-\(UUID())")
+162 |         defer { try? FileManager.default.removeItem(at: root) }
+163 |         let store = GemmaModelStore(root: root, catalog: artifact, verify: { _, _ in throw CancellationError() })
+    |                                                          `- warning: converting non-sendable function value to '@Sendable (GemmaModelKind) -> GemmaModelArtifact' may introduce data races
+164 |         do { _ = try await store.download(.e4b, using: Fetch { _, response, chunk in try response(ok()); try chunk(modelBytes) }); XCTFail() }
+165 |         catch { XCTAssertTrue(error is CancellationError) }
+[11/14] Emitting module GemmaStoreTests
+Build complete! (6.07s)
+Test Suite 'All tests' started at 2026-10-09 20:41:28.236
+Test Suite 'debug.xctest' started at 2026-10-09 20:41:28.238
+Test Suite 'GemmaStoreTests' started at 2026-10-09 20:41:28.238
+Test Case 'GemmaStoreTests.testBadStatusLengthEncodingAndRangeRejected' started at 2026-10-09 20:41:28.238
+Test Case 'GemmaStoreTests.testBadStatusLengthEncodingAndRangeRejected' passed (0.003 seconds)
+Test Case 'GemmaStoreTests.testCancelAtVerificationLeavesCompletePartialUnpublished' started at 2026-10-09 20:41:28.241
+Test Case 'GemmaStoreTests.testCancelAtVerificationLeavesCompletePartialUnpublished' passed (0.019 seconds)
+Test Case 'GemmaStoreTests.testCancelledHeldDownloadKeepsOwnerUntilTransportReallyReturns' started at 2026-10-09 20:41:28.260
+Test Case 'GemmaStoreTests.testCancelledHeldDownloadKeepsOwnerUntilTransportReallyReturns' passed (0.254 seconds)
+Test Case 'GemmaStoreTests.testCompletePartialVerifiesWithoutNetwork' started at 2026-10-09 20:41:28.514
+Test Case 'GemmaStoreTests.testCompletePartialVerifiesWithoutNetwork' passed (0.01 seconds)
+Test Case 'GemmaStoreTests.testCorruptCompleteDownloadIsDiscardedAndNotInstalled' started at 2026-10-09 20:41:28.524
+Test Case 'GemmaStoreTests.testCorruptCompleteDownloadIsDiscardedAndNotInstalled' passed (0.01 seconds)
+Test Case 'GemmaStoreTests.testDirectoryCannotBeTreatedAsPartialOrDeleted' started at 2026-10-09 20:41:28.534
+Test Case 'GemmaStoreTests.testDirectoryCannotBeTreatedAsPartialOrDeleted' passed (0.004 seconds)
+Test Case 'GemmaStoreTests.testExistingInvalidModelIsPreservedUntilExplicitDelete' started at 2026-10-09 20:41:28.539
+Test Case 'GemmaStoreTests.testExistingInvalidModelIsPreservedUntilExplicitDelete' passed (0.007 seconds)
+Test Case 'GemmaStoreTests.testExistingValidModelDoesNotFetchAgain' started at 2026-10-09 20:41:28.545
+Test Case 'GemmaStoreTests.testExistingValidModelDoesNotFetchAgain' passed (0.005 seconds)
+Test Case 'GemmaStoreTests.testIgnoredRangeRestartsInsteadOfAppending' started at 2026-10-09 20:41:28.550
+Test Case 'GemmaStoreTests.testIgnoredRangeRestartsInsteadOfAppending' passed (0.012 seconds)
+Test Case 'GemmaStoreTests.testImportCopiesAndPreservesUserFile' started at 2026-10-09 20:41:28.562
+Test Case 'GemmaStoreTests.testImportCopiesAndPreservesUserFile' passed (0.013 seconds)
+Test Case 'GemmaStoreTests.testImportWrongSizeDoesNotErasePartial' started at 2026-10-09 20:41:28.575
+Test Case 'GemmaStoreTests.testImportWrongSizeDoesNotErasePartial' passed (0.007 seconds)
+Test Case 'GemmaStoreTests.testInitialDownloadPublishesVerifiedFile' started at 2026-10-09 20:41:28.582
+Test Case 'GemmaStoreTests.testInitialDownloadPublishesVerifiedFile' passed (0.011 seconds)
+Test Case 'GemmaStoreTests.testMissingOrDuplicateResponseCannotPublish' started at 2026-10-09 20:41:28.593
+Test Case 'GemmaStoreTests.testMissingOrDuplicateResponseCannotPublish' passed (0.01 seconds)
+Test Case 'GemmaStoreTests.testOversizedChunkIsRejectedBeforeWriting' started at 2026-10-09 20:41:28.603
+Test Case 'GemmaStoreTests.testOversizedChunkIsRejectedBeforeWriting' passed (0.007 seconds)
+Test Case 'GemmaStoreTests.testOversizedPartialRestartsAtZero' started at 2026-10-09 20:41:28.611
+Test Case 'GemmaStoreTests.testOversizedPartialRestartsAtZero' passed (0.016 seconds)
+Test Case 'GemmaStoreTests.testResumeRequiresExactResponseRange' started at 2026-10-09 20:41:28.627
+Test Case 'GemmaStoreTests.testResumeRequiresExactResponseRange' passed (0.011 seconds)
+Test Case 'GemmaStoreTests.testShortEOFLeavesResumablePartial' started at 2026-10-09 20:41:28.638
+Test Case 'GemmaStoreTests.testShortEOFLeavesResumablePartial' passed (0.008 seconds)
+Test Case 'GemmaStoreTests.testWrongRangePreservesOriginalPartial' started at 2026-10-09 20:41:28.646
+Test Case 'GemmaStoreTests.testWrongRangePreservesOriginalPartial' passed (0.007 seconds)
+Test Suite 'GemmaStoreTests' passed at 2026-10-09 20:41:28.653
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.415 (0.415) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:41:28.653
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.415 (0.415) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:41:28.653
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.415 (0.415) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

@@ -1,0 +1,23 @@
+{
+  "recordedAtUTC": "2026-10-07T03:57:36.029965+00:00",
+  "coreTests": 17,
+  "appMockTests": 10,
+  "appleRuntimeVerified": false,
+  "customerLiveModelConnected": true,
+  "radioCoexistencePreflightImplemented": true,
+  "scope": "M08E unique HFP selection, first actual PCM and capture lifetime source. Apple routes and PCM not executed.",
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\M08BluetoothHfpPcmProducer.kt",
+      "sha256": "ba47356755690e8b3885809fabef19cd9f0019d4312939c661ed4e3ac1f03508"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\streaming\\LiveStreamController.kt",
+      "sha256": "2da9d51631ac9a5855709ebc3985f07bfb46e3449b6a6bb496f65b4a023c8200"
+    }
+  ],
+  "customerWiringNote": "Source wired through LiveBroadcastModel; 40 mock orchestration tests including initial and later RTMPS recovery plus HFP recovery. Native runtime not verified.",
+  "automaticRetrySeconds": 1.5,
+  "automaticRecoverySourceImplemented": true,
+  "automaticRecoveryRuntimeVerified": false
+}

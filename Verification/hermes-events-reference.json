@@ -1,0 +1,114 @@
+{
+  "recordedAtUTC": "2026-10-07T18:19:06.918192+00:00",
+  "coreTests": 18,
+  "fullCoreTests": 2021,
+  "failures": 0,
+  "appMockTests": 9,
+  "httpFixtureTests": 13,
+  "featureEventsConnected": true,
+  "searchDomainEventsConnected": true,
+  "voiceNeverWaitsForEventWrite": true,
+  "eventsSurviveAcceptedAudioHandoff": true,
+  "rawQuestionsUploaded": false,
+  "argumentsUploaded": false,
+  "searchDomainsRequireSeparateConsent": true,
+  "maximumPendingEvents": 64,
+  "foregroundToolsWaitForPhysicalEventRetirement": true,
+  "foregroundToolsUseFreshDataEpoch": true,
+  "foregroundToolsPrecedeQueuedEvents": true,
+  "onboardingConsentConnected": false,
+  "preparedSourcesUsedBySearch": false,
+  "nativeRuntimeVerified": false,
+  "liveServerVerified": false,
+  "liveServerRequests": 0,
+  "UIRendered": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneHermesPersonalization.swift",
+      "sha256": "acb60ccbe37fda68476b628ead411fa96a0ce2f848a844b3efecb7234bf929bf"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "697f810a3bb6561bdc530e3c5619db851a02d71df4d5bc5fc94c06b825035582",
+        "bfb184001185caa5b968a675767ae7c52fe45955b824a053a42f51cfd5212f08",
+        "d79c2b89e232ed1458d7cf706afae63f080c820e1078b3174ec5baaf222aa454",
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Sources/TanosiCore/HermesConversationSession.swift",
+      "sha256": "1b530f91bba2542b259899241b5ce929a07cc354ecbabffbf130547ef9c96646"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesFeatureEvents.swift",
+      "sha256": "e99ee3c66df5051ae0e34a6678f885cf3ec2f13ef44b10f29bee79a4632b0606"
+    },
+    {
+      "path": "Sources/TanosiCore/HermesPersonalization.swift",
+      "sha256": "1deedae7d58c04baf01f8933aa7d259f9524181d7268c326f5bf5bc9ed66119e"
+    },
+    {
+      "path": "Sources/TanosiCore/MainPersonalizationTools.swift",
+      "sha256": "06695b65248abe6332e22517b8b8f687295447699eb82c0f14a59cb402ddc543"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/HermesFeatureEventsTests.swift",
+      "sha256": "98cad5353e842fb9ce61050a4006b7f04257a51a7f52c7b66d9be91cf8530cbc"
+    },
+    {
+      "path": "Verification/hermes-events-review/previous-source.diff",
+      "sha256": "766aef06db9c8b38b9719c1041e70b2f9edfa95595015f9dd34a2a056f0a2ef2"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "a9cef0df046a9972a5e432e3aeec9e32cbe98d033239d42307faa42dfa5e791d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchInterestSignal.kt",
+      "sha256": "6e6b2985763044d7e4166ea43e12894ee2db0669db6165a9359aa51226fc5143"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\assistant\\hermes\\HermesPersonalization.kt",
+      "sha256": "d119886ff832cc0afb45c3888b6488c3d77c7b7d32ab3d3658822c67fb6aafdd"
+    }
+  ],
+  "review": [
+    "Android MainOmniPanel mapping: lookup/inspect/weather/location/navigation, accepted phone, photo/recording camera actions, alarm/timer, translation/camera opening. Non-search failures do not count. Accepted search failures count except the seven Android input/intent/phone-flow rejections.",
+    "One feature per confirmed input item; duplicate camera actions count once. Different features and subsequent turns remain distinct. Final communication router is inside the tracking wrapper, so phone-flow rejected search never creates a search signal.",
+    "Local domain classifier uses the public-query and direct-action boundaries, rejects quoted/private/third-party/ownership/ambiguous signals, and classifies GitHub music software as github_search. Server receives enum metadata with UUID/context only, never original utterance/arguments/receipt/provider text.",
+    "App-owned queue keeps at most 64 pending events and never delays a returned native result. Accepted events survive voice/audio handoff but invalid consent drops queued requests and cancels active request without freeing its physical owner early. No automatic retry or durable queue is claimed.",
+    "Settings operation retirement wakes queued events. Requested personalization tools hold foreground priority, wait for the active event to physically retire and then read the fresh data epoch; later background metadata cannot jump ahead. Cancellation cannot cancel an unrelated active event or emit a late interest write.",
+    "Session tracking captures its session generation. A retained old wrapper cannot run tools after session.cancel even when the underlying consent remains valid. Previously accepted metadata remains independent of that voice session.",
+    "Current full Core 2021, exact HTTP 13 and exact voice App 9 mock cases, four App frontend configurations. App composition and PhoneHermesPersonalization shared queue are source/parse verified, not native SwiftUI typechecked or exercised over real WSS."
+  ],
+  "remaining": [
+    "First-use personalization consent and prepared-source usage in search remain. Native Apple/Keychain/audio/WSS, service acceptance, screenshots and broader Android gaps remain."
+  ],
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "hermesSearchFollowupReference": "hermes-search-reference.json",
+  "hermesSearchFollowupReview": "Four source changes reviewed against the previous archive; diff retained. Prepared corpus supplement and 1.5-second worker context added to the existing public search, sharing its voice consent session. Existing root composition otherwise byte-preserved. Core 2057, public search 12, HTTP 13 and voice/onboarding 11 mocks current. Older counts/false prepared-search flags retain their historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "weatherSearchFallbackFollowupReference": "weather-search-fallback-reference.json",
+  "weatherSearchFallbackFollowupReview": "Four existing source changes reviewed against previous archive; diff retained. Regional weather evidence fallback, scoped exact-message exception and Android 50-second tool budget connected. Core 2103 and search App 16 plus affected mocks current. Historical per-stage counts remain scoped to their original runs.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "parallelSearchFollowupReference": "parallel-search-reference.json",
+  "parallelSearchFollowupReview": "Historical suite scope/count retained. Changed shared source reviewed in saved diff and exact Core2292/searchApp24/voiceApp110/HTTP13 runs. This does not claim every historical harness was rerun; prior hash retained on changed rows. Original Android hashes unchanged.",
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained."
+}

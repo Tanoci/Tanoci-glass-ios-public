@@ -1,0 +1,101 @@
+{
+  "recordedAtUTC": "2026-10-07T02:40:46.503948+00:00",
+  "coreTests": 18,
+  "localOCRSourceConnected": true,
+  "imageModelImplemented": false,
+  "automaticSpeechConnected": true,
+  "perAnalysisHistoryParity": false,
+  "calendarSourceConnected": true,
+  "appleRuntimeVerified": false,
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\camera\\ui\\CameraScreen.kt",
+      "sha256": "355c9e70186a25a7ba64ea7188f9291df452576044955a9bfe28af5d1035908d",
+      "readScope": "manual/automatic analysis: OCR, ready image provider, local text fallback, save callback, speech and result cards"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\KeiOneApp.kt",
+      "sha256": "c32c6395e3e70a0a35a7ee42d4307cc67bf72a68f499bcf39921e8a3072b3e58",
+      "readScope": "CameraScreen provider wiring E4B/E2B/local manager and record/calendar callbacks; local-only manager initialization"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\OnDevicePhotoQuestionPolicy.kt",
+      "sha256": "ad7a8540eeb816d25b29eb2b9b234419e0c5ff71b6c08245612ed0c3321859eb",
+      "readScope": "full deterministic OCR-only response and today-calendar rules"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\MockAIProvider.kt",
+      "sha256": "4a9ec369c78f4df884ef1cf4ef3ffe2669e8a57915d8eb4e0c38c98373e2b17d",
+      "readScope": "PhotoText routing through deterministic photo policy"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\LocalModelProvider.kt",
+      "sha256": "ed777455f5374f1f84f029f95f908496943dd50a125adf291db35c84d9bc05a7",
+      "readScope": "PhotoText policy precedes local text model"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\SilentContextAIProvider.kt",
+      "sha256": "c013356aa70a04987d1cfd586408d907424db05fe154c88bc87378a8aa7d5149",
+      "readScope": "generateOnDevice local model failure falls back to deterministic provider"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaOnDeviceRouter.kt",
+      "sha256": "81d9f45e0fac471bc60864586e58571d1a621c328526551bbb4c1ef3f1f6daae",
+      "readScope": "E4B then E2B photo routing, no network fallback"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\data\\RecordsRepository.kt",
+      "sha256": "fd3231f2518ff077f402f367efd31657a80eac9ea1b5e2887a23870d6fb81407",
+      "readScope": "savePhotoRecord copies source and inserts independent per-analysis record"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\ui\\RecordsScreen.kt",
+      "sha256": "9307625714232b24f7ec9bb7330b7a88451234df25a8496c9341828dce9d9ead",
+      "readScope": "customer-visible record filter/count cards/list/detail order and deletion message; photo has no image preview in this detail"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\records\\data\\RecordEntities.kt",
+      "sha256": "7ef2a17db8eca75adafbb308a37d9192de8488f961a84708ae21c51cf1e7c566",
+      "readScope": "record kinds/display names and independent photo record model"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\DesignSystem.kt",
+      "sha256": "bc5b0d6c048e13f1e8b6b39bf6a604f6f39eb2fc4d3d81167b368d8681a2e0cf",
+      "readScope": "KeiCard padding20/corner24 and default surface"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\theme\\Color.kt",
+      "sha256": "0a7fbe741fcce86b560aa14f5804ca484fcce64ce4a5e72838ec8a963974469f",
+      "readScope": "photo category tint/background aliases KeiAccent/KeiAccentSoft"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\SoftSurface.kt",
+      "sha256": "c3b14c4841be6b8bf1d7c1509c3d9f7490fd589b0ba057c26a10396e09eeae3a",
+      "readScope": "keiRaised round24/blur20/offset8 with separate lower-right dark and upper-left light shadows"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\camera\\PhotoResultSpeaker.kt",
+      "sha256": "51a15a1fe417068cd15fbc2e02be8e78258b45f67519c42cc876d1cc66b017c1",
+      "readScope": "full Korean system TTS initialization/pending latest text/QUEUE_FLUSH/stop/close/error handling"
+    }
+  ],
+  "appleSources": [
+    "https://developer.apple.com/documentation/EventKit/accessing-the-event-store",
+    "https://developer.apple.com/documentation/EventKit/accessing-calendar-using-eventkit-and-eventkitui"
+  ],
+  "independentPhotoRecordSourceImplemented": true,
+  "photoRecordTests": 10,
+  "localLibraryTests": 11,
+  "localLibraryWindowsFileIOVerified": true,
+  "productionCryptoKitVerified": false,
+  "legacyLatestAnalysisMigrated": true,
+  "recordFilterSourceConnected": true,
+  "raisedCardSurfaceSourceImplemented": true,
+  "raisedCardSurfaceRendered": false,
+  "speechCoreTests": 13,
+  "speechAdapterMockTests": 10,
+  "speechAppleRuntimeVerified": false,
+  "libraryRecoveryTests": 16,
+  "libraryWindowsProcessKillCases": 4,
+  "libraryAppleTerminationVerified": false
+}

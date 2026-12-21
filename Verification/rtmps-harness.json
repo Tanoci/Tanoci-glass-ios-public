@@ -1,0 +1,68 @@
+{
+  "recordedAtUTC": "2026-10-09T21:05:16.698592+00:00",
+  "testsExecuted": 28,
+  "failures": 0,
+  "scope": "Exact App LiveRTMPSPublisher compiled and executed against mock HaishinKit/RTMPHaishinKit, AVFoundation, CoreMedia, CoreVideo, CoreGraphics, Logboard and pixel materialization. Tests handshake deadline, cancellation/retirement, ACK, PCM/timestamps, black frame selection, pressure/errors. No Apple SDK typecheck, real network, encoder, pixels, or server delivery verified.",
+  "sourceFiles": [
+    {
+      "path": "App/Platform/LiveRTMPSPublisher.swift",
+      "sha256": "b2c4774278e1843a1d7482d6b088c84a143194bfd4c822619935554cb5bd063b"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveHFPAudio.swift",
+      "sha256": "463da60233d6c7107d85fa46d7c230569d604b98fe64551683366d1f8d8edb75"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveFacePrivacy.swift",
+      "sha256": "8cae6d39c15a73b02ad8e8f8505a49c71f3c8706b4526bc86a18fa69521bd5e3"
+    },
+    {
+      "path": "Sources/TanosiCore/LiveStreamTarget.swift",
+      "sha256": "1d491c2a7384cbf347ca2062d32160aa71fe8325d015eac4b74703f12a51a493"
+    },
+    {
+      "path": "Sources/TanosiCore/AppFeatures.swift",
+      "sha256": "39b5cf5242fe69f2b562247f72d4382958f5e044d10f06e9683937a7aa32308f"
+    },
+    {
+      "path": "Verification/rtmps-harness/CoreGraphics.swift",
+      "sha256": "24c3f320920e1f46282894ee5d9ef39b4da94a07837338e0c9964e5b2326316c"
+    },
+    {
+      "path": "Verification/rtmps-harness/CoreVideo.swift",
+      "sha256": "8de8102413dbde5b1baffea7f91d081f47be5c1736e6aabffc26fea0b42a43fc"
+    },
+    {
+      "path": "Verification/rtmps-harness/CoreMedia.swift",
+      "sha256": "b984a02799b7b5d49f4c77db780b36cb8b9087b0ba3732b831ab0e41414c2ff2"
+    },
+    {
+      "path": "Verification/rtmps-harness/VideoToolbox.swift",
+      "sha256": "1ad03c3ac20f58bb59963d3ce719ffe1495107fe1f12c0406f95f7ca7c31d9b8"
+    },
+    {
+      "path": "Verification/rtmps-harness/AVFoundation.swift",
+      "sha256": "bcd16c0f7efbedf6cca707844edee00fd54b095b8cbf6a2086ba76955512f1eb"
+    },
+    {
+      "path": "Verification/rtmps-harness/Logboard.swift",
+      "sha256": "0a75fe451f8b704bc15b7f760004ab726429a797d78d6634a109e36437d4de81"
+    },
+    {
+      "path": "Verification/rtmps-harness/HaishinKit.swift",
+      "sha256": "c0c2c76e629f1924603136b856ec9597bb594261580c8c642657075284274ceb"
+    },
+    {
+      "path": "Verification/rtmps-harness/RTMPHaishinKit.swift",
+      "sha256": "fe826941809b35b84a9ba63cc46bb63d3113adfe560fc86a4acc426a0d06ad33"
+    },
+    {
+      "path": "Verification/rtmps-harness/AppFixtures.swift",
+      "sha256": "5f43374c04a5c84fba03bb80587dc9993a168c8ee9901072487edd0d286e2db2"
+    },
+    {
+      "path": "Verification/rtmps-harness/Tests.swift",
+      "sha256": "47fdc5def2da6ea2433c64c9437d7b6578a199842a7c67a87afc29615c5ad79c"
+    }
+  ]
+}

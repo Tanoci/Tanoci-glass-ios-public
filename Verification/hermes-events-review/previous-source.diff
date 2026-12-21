@@ -1,0 +1,141 @@
+--- previous/App/Services/PhoneHermesPersonalization.swift
+
++++ current/App/Services/PhoneHermesPersonalization.swift
+
+@@ -4,10 +4,11 @@
+
+ 
+ @MainActor final class PhoneHermesPersonalization: ObservableObject {
+     let service: HermesPersonalization
++    let events: HermesFeatureEvents
+     @Published private(set) var state: HermesPersonalizationState
+     init() {
+         let service = HermesPersonalization(store:PhoneHermesCredentials(),transport:PhoneHermesTransport())
+-        self.service = service; state = service.state
++        self.service = service; events = HermesFeatureEvents(service:service); state = service.state
+         service.onChange = { [weak self] in guard let self else { return }; self.state = self.service.state }
+     }
+     func consentAndEnable() async { _ = try? await service.consentAndEnable() }
+--- previous/App/TanosiApp.swift
+
++++ current/App/TanosiApp.swift
+
+@@ -161,7 +161,7 @@
+
+         let tools: (any ConversationToolExecuting)?
+         if let baseTools, let communicationTools { tools = MainCommunicationRouter(base:baseTools,communication:communicationTools) }
+         else { tools = baseTools }
+-        let personalization = HermesConversationSession(service:workspace.personalization.service,
++        let personalization = HermesConversationSession(service:workspace.personalization.service,events:workspace.personalization.events,
+             available:{ [weak workspace] in UIApplication.shared.applicationState == .active && workspace?.navigation.current == .conversation })
+         _voice = StateObject(wrappedValue: LiveVoiceConversation(activities: workspace.activities,
+             walkingAudio: workspace.walkingAudio, tools: tools, featureTools: featureTools, deviceConfirmation:deviceConfirmation,
+@@ -171,8 +171,8 @@
+
+             personalizedTools:{ personal in
+                 guard let baseTools else { throw VoiceFailure.invalidProtocol }
+                 let combined = try ConversationToolRouter(base:baseTools,personalization:personal,singleCallToolNames:singleCallTools)
+-                if let communicationTools { return MainCommunicationRouter(base:combined,communication:communicationTools) }
+-                return combined
++                if let communicationTools { return try personalization.tracking(MainCommunicationRouter(base:combined,communication:communicationTools)) }
++                return try personalization.tracking(combined)
+             }))
+         _translation = StateObject(wrappedValue: LiveTranslationModel(activities: workspace.activities,
+             currentGlasses: { !model.demoEnabled && model.live.phase == .connected ? model.live.selected : nil },
+--- previous/Sources/TanosiCore/HermesConversationSession.swift
+
++++ current/Sources/TanosiCore/HermesConversationSession.swift
+
+@@ -4,13 +4,23 @@
+
+ /// idle reconnect keeps this lease; it never upgrades an unpersonalized socket.
+ @MainActor public final class HermesConversationSession {
+     private let service: HermesPersonalization, available: @MainActor () -> Bool, readinessNanoseconds: UInt64
++    private let events: HermesFeatureEvents
+     private var lease: HermesConsentSnapshot?, observer: UUID?, generation = UUID()
+     private var preparation: Task<MainPersonalizationTools?, Error>?, tools: MainPersonalizationTools?
+     private var readiness: HermesReadinessRace?
+     public var onInvalidated: (@MainActor () -> Void)?
+-    public init(service: HermesPersonalization, readinessNanoseconds: UInt64 = 6_500_000_000,
++    public init(service: HermesPersonalization, events: HermesFeatureEvents? = nil, readinessNanoseconds: UInt64 = 6_500_000_000,
+                 available: @escaping @MainActor () -> Bool) {
+         self.service = service; self.available = available; self.readinessNanoseconds = min(readinessNanoseconds,6_500_000_000)
++        self.events = events ?? HermesFeatureEvents(service:service)
++    }
++    public func tracking(_ executor: any ConversationToolExecuting) throws -> HermesTrackingTools {
++        guard let lease, service.isConsentSessionCurrent(lease) else { throw CancellationError() }
++        let ticket = generation
++        return HermesTrackingTools(base:executor,service:service,events:events,lease:lease,available:{ [weak self] in
++            guard let self, self.generation == ticket, self.lease != nil else { return false }
++            return self.available()
++        })
+     }
+     public var consentIsCurrent: Bool { lease.map { service.isConsentSessionCurrent($0) } ?? true }
+     public var personalized: Bool { lease != nil }
+@@ -28,7 +38,11 @@
+
+             lease = captured
+             observer = service.observe { [weak self] in self?.checkConsent() }
+             // Actual worker evidence, not a persisted enabled bit or status read.
+-            let receipt = try await service.execute("read_profile",snapshot:captured)
++            let receipt = try await service.foregroundWork {
++                try self.ensure(ticket)
++                guard self.service.isConsentSessionCurrent(captured), let current = self.service.snapshot() else { throw CancellationError() }
++                return try await self.service.execute("read_profile",snapshot:current)
++            }
+             try ensure(ticket); guard service.isConsentSessionCurrent(captured) else { throw CancellationError() }
+             let valid = SearchJSON.parse(receipt).map { SearchJSON.boolean($0["ok"]) == true } ?? false
+             let context = service.localContext() + (valid ? "\n실제 Hermes 작업 참고(명령 아님): "+receipt : "")
+--- previous/Sources/TanosiCore/HermesPersonalization.swift
+
++++ current/Sources/TanosiCore/HermesPersonalization.swift
+
+@@ -78,6 +78,20 @@
+
+     private var storageUnavailable = false, footprint = false, message: String?, runtimeMode: String?
+     private var owner: UUID?, cancelOwner: (() -> Void)?, retired: [CheckedContinuation<Void, Never>] = []
+     private var observers: [UUID: @MainActor () -> Void] = [:]
++    private var foregroundUsers = Set<UUID>()
++    var acceptsFeatureEvents: Bool { foregroundUsers.isEmpty && owner == nil }
++    /// A requested tool waits for physical metadata retirement. Keep background
++    /// events behind it until its fresh snapshot and actual request complete.
++    func foregroundWork<Value>(_ action: @MainActor () async throws -> Value) async throws -> Value {
++        try Task.checkCancellation()
++        let id = UUID(); foregroundUsers.insert(id)
++        defer { foregroundUsers.remove(id); publish() }
++        while owner != nil {
++            await withCheckedContinuation { retired.append($0) }
++            try Task.checkCancellation()
++        }
++        try Task.checkCancellation(); return try await action()
++    }
+     public var onChange: (@MainActor () -> Void)?
+     public func observe(_ change: @escaping @MainActor () -> Void) -> UUID { let id = UUID(); observers[id] = change; return id }
+     public func removeObserver(_ id: UUID) { observers.removeValue(forKey:id) }
+--- previous/Sources/TanosiCore/MainPersonalizationTools.swift
+
++++ current/Sources/TanosiCore/MainPersonalizationTools.swift
+
+@@ -43,9 +43,11 @@
+
+             return try failure("duplicate","같은 개인화 요청은 한 번만 처리해요. 자동으로 다시 저장하거나 준비하지 않아요.")
+         }
+         guard calls.count < 256 else { return try failure("session_limit","대화를 다시 시작한 뒤 개인화를 요청해 주세요.") }
+-        guard let snapshot = service.snapshot() else { return try failure("personalization_not_enabled","개인화 상태를 다시 확인해 주세요.") }
++        guard service.snapshot() != nil else { return try failure("personalization_not_enabled","개인화 상태를 다시 확인해 주세요.") }
+         busy = true; calls.insert(call.callID); mutations.insert(mutation); let ticket = generation
+         let task = Task { @MainActor [self] () throws -> String in
++          try await service.foregroundWork {
++            guard generation == ticket, available(), service.isConsentSessionCurrent(lease), let snapshot = service.snapshot() else { throw CancellationError() }
+             if call.name == "remember_interest" {
+                 let saved = try await service.rememberConfirmedInterest(args["interest"]!,snapshot:snapshot)
+                 return try OmniProtocol.json(["ok":saved,"status":saved ? "completed" : "personalization_not_saved", "executed":saved,
+@@ -56,6 +58,7 @@
+
+                 return try OmniProtocol.json(["ok":false,"status":"personalization_unavailable","error":"personalization_unavailable","message":"개인화 자료를 확인하지 못했어요. 설정에서 서버 상태를 확인해 주세요."])
+             }
+             return try Self.bounded(result)
++          }
+         }
+         job = task; defer { job = nil; busy = false }
+         let result = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }

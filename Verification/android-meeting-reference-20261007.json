@@ -1,0 +1,42 @@
+{
+  "checkedAtUTC": "2026-10-06T21:40:22.639901+00:00",
+  "sourceRoot": "E:\\project\\workspace\\app\\src",
+  "scope": "Read-only reviewed Android meeting sources; hashes at review, not proof of pre-development whole-repository preservation.",
+  "sourceFiles": [
+    {
+      "path": "main/java/com/keione/smartglasses/records/OmniMeetingRecorder.kt",
+      "sha256": "db60ab69a3db9ae079fd1134e74433996890a7d3ce55f0b52f8e7b53074b8737"
+    },
+    {
+      "path": "main/java/com/keione/smartglasses/records/MeetingJournal.kt",
+      "sha256": "e4f5ad558b818f6a27e903f021e3b717ffefeb2d99cfea49704cf3f2966d44e0"
+    },
+    {
+      "path": "main/java/com/keione/smartglasses/records/MeetingRecordPolicy.kt",
+      "sha256": "6b2184836e1adeac8c4eed43f81361e1a553decea7540754967602e926b81018"
+    },
+    {
+      "path": "main/java/com/keione/smartglasses/records/RecordsController.kt",
+      "sha256": "7a65e13153a8b1114fc2472ab0f09be08dc0d5833cfcf03efec4acfded1d475a"
+    },
+    {
+      "path": "main/java/com/keione/smartglasses/records/data/RecordsRepository.kt",
+      "sha256": "fd3231f2518ff077f402f367efd31657a80eac9ea1b5e2887a23870d6fb81407"
+    },
+    {
+      "path": "main/java/com/keione/smartglasses/records/ui/RecordsScreen.kt",
+      "sha256": "9307625714232b24f7ec9bb7330b7a88451234df25a8496c9341828dce9d9ead"
+    },
+    {
+      "path": "main/java/com/keione/smartglasses/ai/remote/ChinaOmniRealtimeClient.kt",
+      "sha256": "a583f187e6449ce7fa0f25584e4bf255e54d368a499650a80c6cf1fc503adb94"
+    },
+    {
+      "path": "test/java/com/keione/smartglasses/records/MeetingRecordPolicyTest.kt",
+      "sha256": "c22b2836f9e3cf71e8b8b265f4cd242225be1d714b98d6688d29733f01986fd9"
+    }
+  ],
+  "iosRuntimeVerified": false,
+  "androidGoldenCasesPorted": true,
+  "details": "Docs/MEETING-INTEGRATION.md"
+}

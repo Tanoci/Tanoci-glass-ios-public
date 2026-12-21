@@ -1,0 +1,95 @@
+{
+  "recordedAtUTC": "2026-10-09T20:57:53.750533+00:00",
+  "scope": "Deployment tooling regression only; no Apple build",
+  "checks": [
+    {
+      "name": "Current placeholder, absent team and icon rejected",
+      "passed": true
+    },
+    {
+      "name": "First-party privacy plist parses with expected reasons",
+      "passed": true
+    },
+    {
+      "name": "iPad orientations declared without changing iPhone orientations",
+      "passed": true
+    },
+    {
+      "name": "Local configuration overrides loaded",
+      "passed": true
+    },
+    {
+      "name": "Missing binaries and icon still rejected with valid settings",
+      "passed": true
+    },
+    {
+      "name": "Missing iPad orientations rejected",
+      "passed": true
+    },
+    {
+      "name": "All iPad orientations accepted",
+      "passed": true
+    },
+    {
+      "name": "Mislabelled small image rejected",
+      "passed": true
+    },
+    {
+      "name": "Real PNG dimensions recognized in disposable fixture",
+      "passed": true
+    },
+    {
+      "name": "Catalog filename traversal rejected",
+      "passed": true
+    },
+    {
+      "name": "Empty required-reasons declaration rejected",
+      "passed": true
+    },
+    {
+      "name": "Tanosi bundles own privacy resource once",
+      "passed": true
+    },
+    {
+      "name": "TanosiDevice bundles own privacy resource once",
+      "passed": true
+    },
+    {
+      "name": "Archive shell syntax",
+      "passed": true
+    },
+    {
+      "name": "Windows archive fails closed before creating build output",
+      "passed": true
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "sourceFiles": [
+    {
+      "path": "Scripts/release_preflight.py",
+      "sha256": "d805649c321b82cbb0a716b93ad875a3370d9995e044f64128778765063bd72b"
+    },
+    {
+      "path": "Scripts/archive-testflight-macos.sh",
+      "sha256": "632318f3edb2cb3ed6aa46954ef356b61b3fc7a16659701b559a1bcc6470ebf8"
+    },
+    {
+      "path": "Scripts/generate_project.py",
+      "sha256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3"
+    },
+    {
+      "path": "App/PrivacyInfo.xcprivacy",
+      "sha256": "e321bbcbac170bf4b90d6a24ecd88a9f1579f27c1172b5025d8f76a87d0fa6f1"
+    },
+    {
+      "path": "App/Info.plist",
+      "sha256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354"
+    }
+  ],
+  "archiveGuardOutput": "A Mac with Xcode is required. No archive was created."
+}

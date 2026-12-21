@@ -1,0 +1,44 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\contact-perm-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.25s)
+Test Suite 'All tests' started at 2026-10-09 20:35:30.464
+Test Suite 'debug.xctest' started at 2026-10-09 20:35:30.466
+Test Suite 'ContactPermissionTests' started at 2026-10-09 20:35:30.466
+Test Case 'ContactPermissionTests.testAlreadyDecidedDoesNotPromptAgain' started at 2026-10-09 20:35:30.466
+Test Case 'ContactPermissionTests.testAlreadyDecidedDoesNotPromptAgain' passed (0.002 seconds)
+Test Case 'ContactPermissionTests.testBackgroundCannotStartOrPublishPermission' started at 2026-10-09 20:35:30.469
+Test Case 'ContactPermissionTests.testBackgroundCannotStartOrPublishPermission' passed (0.248 seconds)
+Test Case 'ContactPermissionTests.testBoolTrueCannotOverrideDeniedOSState' started at 2026-10-09 20:35:30.717
+Test Case 'ContactPermissionTests.testBoolTrueCannotOverrideDeniedOSState' passed (0.002 seconds)
+Test Case 'ContactPermissionTests.testCallbackOnWorkerQueueMarshalsToMainActor' started at 2026-10-09 20:35:30.718
+Test Case 'ContactPermissionTests.testCallbackOnWorkerQueueMarshalsToMainActor' passed (0.0 seconds)
+Test Case 'ContactPermissionTests.testCancelledOldCallbackCannotFinishNewRequest' started at 2026-10-09 20:35:30.718
+Test Case 'ContactPermissionTests.testCancelledOldCallbackCannotFinishNewRequest' passed (0.032 seconds)
+Test Case 'ContactPermissionTests.testDoubleTapAndRefreshCannotReplacePendingOwner' started at 2026-10-09 20:35:30.751
+Test Case 'ContactPermissionTests.testDoubleTapAndRefreshCannotReplacePendingOwner' passed (0.0 seconds)
+Test Case 'ContactPermissionTests.testErrorDisplaysFailureWithoutGuessingGrant' started at 2026-10-09 20:35:30.751
+Test Case 'ContactPermissionTests.testErrorDisplaysFailureWithoutGuessingGrant' passed (0.015 seconds)
+Test Case 'ContactPermissionTests.testInactiveCannotStartPermissionRequest' started at 2026-10-09 20:35:30.766
+Test Case 'ContactPermissionTests.testInactiveCannotStartPermissionRequest' passed (0.0 seconds)
+Test Case 'ContactPermissionTests.testLimitedResultRemainsLimited' started at 2026-10-09 20:35:30.766
+Test Case 'ContactPermissionTests.testLimitedResultRemainsLimited' passed (0.015 seconds)
+Test Case 'ContactPermissionTests.testOnlyExplicitUndecidedRequestPrompts' started at 2026-10-09 20:35:30.781
+Test Case 'ContactPermissionTests.testOnlyExplicitUndecidedRequestPrompts' passed (0.0 seconds)
+Test Case 'ContactPermissionTests.testPermissionPromptInactiveStillAcceptsActualGrant' started at 2026-10-09 20:35:30.781
+Test Case 'ContactPermissionTests.testPermissionPromptInactiveStillAcceptsActualGrant' passed (0.016 seconds)
+Test Case 'ContactPermissionTests.testRefreshMapsAllStatesWithoutInstantiatingStoreOrPrompting' started at 2026-10-09 20:35:30.797
+Test Case 'ContactPermissionTests.testRefreshMapsAllStatesWithoutInstantiatingStoreOrPrompting' passed (0.0 seconds)
+Test Case 'ContactPermissionTests.testReturningFromSettingsReadsRevocation' started at 2026-10-09 20:35:30.797
+Test Case 'ContactPermissionTests.testReturningFromSettingsReadsRevocation' passed (0.0 seconds)
+Test Case 'ContactPermissionTests.testUnansweredRequestTimesOutAndLateCallbackIsIgnored' started at 2026-10-09 20:35:30.797
+Test Case 'ContactPermissionTests.testUnansweredRequestTimesOutAndLateCallbackIsIgnored' passed (0.094 seconds)
+Test Suite 'ContactPermissionTests' passed at 2026-10-09 20:35:30.892
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.425 (0.425) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:35:30.892
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.425 (0.425) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:35:30.892
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.425 (0.425) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.

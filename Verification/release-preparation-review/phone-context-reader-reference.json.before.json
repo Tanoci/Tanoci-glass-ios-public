@@ -1,0 +1,66 @@
+{
+  "recordedAtUTC": "2026-10-09T18:46:32.775232+00:00",
+  "adapterTests": 22,
+  "failures": 0,
+  "pastDays": 56,
+  "futureDays": 14,
+  "maximumEvents": 1000,
+  "maximumContacts": 500,
+  "maximumEventScans": 20000,
+  "maximumContactScans": 10000,
+  "existingPermissionsOnly": true,
+  "backgroundReadAllowed": false,
+  "phoneNumbersRead": false,
+  "eventBodiesRead": false,
+  "starredContactsImported": false,
+  "customerSettingsConnected": false,
+  "productionCryptoConnected": false,
+  "conversationConnected": false,
+  "nativeRuntimeVerified": false,
+  "nativeBuildVerified": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneContextDataReader.swift",
+      "sha256": "643c5f7cf717fc24207ed0ffd028451a1dc429a2910c53adb0ec161333f7ee99"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "previousCheckpointSHA256": [
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ]
+    },
+    {
+      "path": "Verification/phone-context-reader-review/previous-source.diff",
+      "sha256": "2aade7301ab879a56af73159368cde8fc832a217974142de0a51a6a92e145762"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\AndroidPhoneDataReader.kt",
+      "sha256": "dcc4dd99c74a02112c2aa8be9e963f3bd585c4c8472cd18dea46fa169f066bc6"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextBootstrapper.kt",
+      "sha256": "b128ccec4ecf3253617a987c5620c12f5595dc0ba6fca472a004e3d7bda78ca4"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\context\\ingestion\\PhoneContextIngestionModels.kt",
+      "sha256": "b5e536cc508b8e8310b8265418414c74ed7f241ab3166f650dbdeefb0cc10f05"
+    }
+  ],
+  "appleDocumentation": [
+    "https://developer.apple.com/documentation/eventkit/ekeventstore/enumerateevents(matching:using:)",
+    "https://developer.apple.com/documentation/eventkit/retrieving-events-and-reminders",
+    "https://developer.apple.com/documentation/contacts/accessing-the-contact-store"
+  ],
+  "review": [
+    "Exact App reader runs Foundation/Contacts/EventKit access on a worker and returns Sendable samples. Reads existing permissions only and never requests access, saves data or contacts a service. Explicit foreground and cancellation checks fence entry and return.",
+    "Calendar window mirrors Android56 past/14 future days. EventKit enumeration is not guaranteed chronological: bounded stable insertion selects earliest1000. Contacts stop at500 accepted formatted names; only formatter-required name descriptor is requested. No phone numbers, event notes, URLs or IDs retained.",
+    "Permission states are re-read before/after work. Calendar/contact change and background notifications invalidate a lock-protected read lease. Mid-enumeration cancellation and final app-state check are tested with worker gates. Per-source non-cancellation failures are summarized without raw errors; no partial failed-source samples survive.",
+    "iOS reader does not infer Android STARRED; imported contacts have starred=false and family/role derivation only. Name-only enumeration does not reproduce Android HAS_PHONE_NUMBER filtering. Additional20k/10k scan limits and field-size guards bound processing; oversize/blank/canceled/out-of-window inputs excluded. These are explicit platform differences, not full Android parity.",
+    "Adapter22 tests and frontend4 (144 App+2 shared) passed. Core unchanged from2527-test foundation run. No bootstrap settings/controller/crypto/conversation hookup, native API typecheck, real device data, rendered UI or final app success."
+  ],
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained."
+}

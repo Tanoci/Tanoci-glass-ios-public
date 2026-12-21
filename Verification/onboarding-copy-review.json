@@ -1,0 +1,20 @@
+{
+  "recordedAtUTC": "2026-10-07T07:19:08.194204+00:00",
+  "scope": "Two media/settings onboarding descriptions now equal Android reference; existing layout and other steps unchanged. Source comparison only.",
+  "android": {
+    "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\onboarding\\FirstUseGuide.kt",
+    "sha256": "c70778837b9d23202e216ab5f60b2a307b440b45d4cdcfed004341536b801d2f"
+  },
+  "ios": {
+    "path": "App/Features/Onboarding/FirstUseGuideView.swift",
+    "sha256": "3879767a792c45becb3e7a639b2e779253fa382f3361cee6838028069af71865"
+  },
+  "matchedDescriptions": [
+    "홈의 최근 영상·이미지 또는 갤러리에서 확인하세요. 파일 전송이 끝나야 폰에서 볼 수 있어요.",
+    "설정 → 영상·이미지 설정에서 지원되는 녹화 시간과 프레임을 조절하세요. 회의 내용은 홈 → 회의 기록에서 시작해요."
+  ],
+  "iOSRendered": false,
+  "nativeRuntimeVerified": false,
+  "typographyFollowupReference": "guide-typography-reference.json",
+  "typographyFollowupReview": "All original text and gate state preserved; typography/flow spacing source review recorded separately. Historical copy-only scope above remains unchanged."
+}

@@ -1,0 +1,148 @@
+{
+  "recordedAtUTC": "2026-10-09T15:54:24.304626+00:00",
+  "coreTests": 33,
+  "fullCoreTests": 2361,
+  "searchAppTests": 33,
+  "additionalAppTests": 6,
+  "transportMockTests": 19,
+  "failures": 0,
+  "customerPageReaderConnected": true,
+  "historicalReadConnected": true,
+  "numericIPPinningImplemented": true,
+  "dnsAndSocketCancellationMocked": true,
+  "referenceReadsDoNotCountAsSearch": true,
+  "healthyHistoricalWaitBounded": true,
+  "originalSourceTTLNotExtended": true,
+  "nativeRuntimeVerified": false,
+  "liveHTTPVerified": false,
+  "appleIANACharsetVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Services/PhoneMainPublicSearch.swift",
+      "sha256": "717afc9f236f2d33942c4c1a1503701159d1f0f8928ef185198b014587e52aa8",
+      "previousCheckpointSHA256": [
+        "142222ff478ffd3849b8c83de10f9e0f2a4b34a2f09325b12ec8bb66ddb4550b",
+        "391ad5553f72bbeb64b6084f08529eb92633c80ca42a6ec7f5e510fa49263ce4",
+        "3a1cf6347125f1c201924647280358c3def18e46535432e40cdef2532be151d7"
+      ]
+    },
+    {
+      "path": "App/Services/PhonePublicSourcePageTransport.swift",
+      "sha256": "394531df42fceb5c15e5d21c22c70faa980d1929eefe28211257dc13479c91f2"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchFollowupRun.swift",
+      "sha256": "5d0aeafc94531a934f29f7cae2eab86a63ffc7dadc03e565e357b0a9b0aef636"
+    },
+    {
+      "path": "Sources/TanosiCore/MainSearchPageReader.swift",
+      "sha256": "3f68a135a24c8e5f03ea04e923a130b87ef85156f390db7463c1bc9559e366d5"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSourceHTTPResponse.swift",
+      "sha256": "627dc8db7388e54bf1ba7f3fb1267f0d2642eeedeaaae5ca962620e191a5d952"
+    },
+    {
+      "path": "Sources/TanosiCore/PublicSourcePageRequest.swift",
+      "sha256": "09d83f59bbb81b4a2add7bffd1f363b7f08299b1f12dcc8547630c8dbc2bce70"
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7",
+      "previousCheckpointSHA256": [
+        "32b55ec915912df106ff80a7d6003ac1547dab6ac2dedc145c76e0c5ea1f7dce",
+        "b438be6c4c11cc5904171bc8a4f2a5534b1798b0a00a93c50d8a8f57954bb253",
+        "08e39bf4ec7a019b3487f7c57b53dfd31807be3cd3108d677734af5dc5bb75f2",
+        "3abdd0a9a8990d92ad1be1250d23c91b62c6492139633a1ca40c94a166c7b654",
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ]
+    },
+    {
+      "path": "Tests/TanosiCoreTests/MainSearchFollowupRunTests.swift",
+      "sha256": "d661fadf2877d1fa6112780d4d0e628cf897778b826548c9110ad46140947b4f"
+    },
+    {
+      "path": "Tests/TanosiCoreTests/PublicSourcePageTests.swift",
+      "sha256": "3a4fb0bf476223ada0131cbe98dcdb7526c37d4a241044edbabdf220c142d433"
+    },
+    {
+      "path": "Verification/main-public-search-harness/NativeResearchStub.swift",
+      "sha256": "e1e3c3a0d67e72aed306e57956022dba86a1e35b840a74fe8c2fdedd7df9a8df"
+    },
+    {
+      "path": "Verification/main-public-search-harness/Tests.swift",
+      "sha256": "dccc7799d53cc134a8e59c4889e9bc110b69b22dd5b611a6f564af9f832b66bd",
+      "previousCheckpointSHA256": [
+        "02e9c123bf0b95535696497e8422f371a0661c32651f39dae57ade85f5560173",
+        "cc818720b25caa8af6c94fad155814ab0a6e894f2d6b9894d6bee5c707814e58",
+        "31f6ca7c14fff15f752c7fa334eb3e844121ddf1b55e6f3fd65338929672b99e"
+      ]
+    },
+    {
+      "path": "Verification/source-page-http-harness/Tests.swift",
+      "sha256": "69991ea7abf40b21d2311cd300dd9c277a5dcd2c8bc8bed7ee9f2dd91220c0a6"
+    },
+    {
+      "path": "Verification/source-page-review/previous-source.diff",
+      "sha256": "2d9b6daf5c86e4931c59dd7cd556c428eea52ef0c0e90ca4a9d4ae219ad7e27e"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchPageReader.kt",
+      "sha256": "0efe96f476de8da590317e10c06b9f0a0450748e904ea47284b24cbc8cf27751"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchFollowupMerge.kt",
+      "sha256": "d7ce1156ad9e86598ca4547f2784f9e1dac32189fcbcc73c9d36af51aa2adfcc"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchSourceContext.kt",
+      "sha256": "1ebd8b88edac0891b1c1edcd2d0466615300108a8d78ae9d8c63da59b70fe6cc"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainSearchCoordinator.kt",
+      "sha256": "ddfda0ca5c27587da0cdab7e114ceb919218f4825c34ea36601fc20bb38c053f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniPanel.kt",
+      "sha256": "76966160e25dc5e49d2273661177fe10e6e0303ae5fbaf029bbd6220732ae9a2"
+    }
+  ],
+  "review": [
+    "Core adds33 cases:25 page request/address/HTTP/excerpt/read tests and8 historical concurrent wait/cancel/merge tests. Actual App adds6 cases: current comparison read, historical reuse, session and stop isolation,500ms grace and cancellation. Portable App transport adds19 DNS/socket fixture cases; none execute Apple Network/Security/dnssd.",
+    "HTTPS443 only and at most2 returned source URLs; publisher excerpt-only hosts excluded. The native DNSServiceGetAddrInfo factory admits the initial delivered address batch, cancels DNS, pins one numeric IPv4/IPv6 NWEndpoint and sets the original TLS server name without overriding trust validation. Later DNS answers cannot change that endpoint. This is implemented and reviewed, not native certificate or network verification.",
+    "One2.5-second physical operation deadline includes DNS, TLS, request and body. No redirect following, cookies, authentication, cache, JS or compressed response. HTTP/1.1 body131072 bytes, header16384 bytes and wire163840 bytes; fixed-length/chunked/EOF framing, MIME and byte limits validated. All pending completion/cancellation/error paths cancel DNS/socket and ignore late callbacks.",
+    "Apple CoreFoundation IANA mapping implements declared charset decoding, including EUC-KR. Windows has no public CF module; portable test branch covers UTF8/ASCII/Latin1 and rejects unsupported EUC-KR. Successful Apple EUC-KR conversion remains unexecuted. Decoded text is bounded by UTF16 characters, avoiding rejection merely because Korean text expands when represented as UTF8.",
+    "Known pages are read concurrently only for same-session static followups within10minutes. At most3seconds for the old-source read; healthy current result allows500ms further wait then cancels and drains it. Old evidence is historical metadata, not current search success/count/evidence or a source TTL refresh. Current failed or unknown provider receipts remain failed/unknown.",
+    "Current Core2361, App33, transport19 and frontend4 configurations rerun. Historical other App/audio/HTTP suite counts retained with explicit reviewed source diff and prior hashes; they were not all rerun. Original21 Android reference drift failures retained. No native build/render, hardware, live service or complete Android parity claim."
+  ],
+  "appleAPIReferences": [
+    "https://developer.apple.com/documentation/dnssd/dnsservicegetaddrinfo(_:_:_:_:_:_:_:)",
+    "https://developer.apple.com/documentation/dnssd/dnsservicesetdispatchqueue(_:_:)",
+    "https://developer.apple.com/documentation/security/sec_protocol_options_set_tls_server_name(_:_:)",
+    "https://developer.apple.com/documentation/corefoundation/cfstringconvertianacharsetnametoencoding(_:)"
+  ],
+  "searchProgressFollowupReference": "search-progress-reference.json",
+  "searchProgressFollowupReview": "Historical suite scope/count retained; saved source diff reviewed with current Core2380/voice122/searchApp35/frontend4. Other historical harnesses not all rerun; prior hashes retained. Original Android references unchanged.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained."
+}

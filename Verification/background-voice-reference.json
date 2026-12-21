@@ -1,0 +1,150 @@
+{
+  "recordedAtUTC": "2026-10-09T16:59:38.462978+00:00",
+  "fullCoreTests": 2412,
+  "voiceTests": 132,
+  "additionalVoiceTests": 10,
+  "notificationTests": 14,
+  "bridgeTests": 1,
+  "failures": 0,
+  "nativeBuildVerified": false,
+  "physicalBackgroundVerified": false,
+  "allAndroidChangesPorted": false,
+  "sourceFiles": [
+    {
+      "path": "App/Info.plist",
+      "sha256": "fe1ac9bb8e1e0f6d7caf230923feea0e0ac6f68cb8014cbcbc3a360da9e62e2d",
+      "previousCheckpointSHA256": [
+        "c4f3b79efd67aede122686ffb4a379619e664b0e0071d75554152b36b4f0d289",
+        "1f2b519bb6659b018d45c6560ff05ccbe16738fa9919e468b0939f7ca1724791"
+      ],
+      "preReleaseIPadSHA256": "0333606e6874913d4250a42dfe83f391e56cbf440df07b442482b80e72196741"
+    },
+    {
+      "path": "App/Platform/ConversationBackgroundNotifications.swift",
+      "sha256": "f55ed1de89872259649813b1e303df2ffc4d2ac6af9c2b768598e6617b2d85d9"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "1f9e017143426606a53d7d1c0455ef76f9bd8b73d88be3e0b4cf9330dc326afd",
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/LiveVoiceConversation.swift",
+      "sha256": "8dc21fbc8a84129339241e8931367968eb06ac01d8acd30df5bb544269508f3c",
+      "previousCheckpointSHA256": [
+        "57d975fa08a4535c6f21e3579a46fbbeb30ea9b51e3ec1d2aa5790ea43b5c884",
+        "87d38cacf1b231589df375b4db1f0cb80f3d3514915404e83122434bafe7473a"
+      ]
+    },
+    {
+      "path": "App/Services/WalkingNotifications.swift",
+      "sha256": "8bae5d8932a3f3cd74332318c831cfe65ba834f2bd4e0354b7c382f33d28f99d"
+    },
+    {
+      "path": "App/TanosiApp.swift",
+      "sha256": "cf1325c70f64168eea77fcda328dc8542a0fa34a46fb9cbf1e1e5c1a90fff5a6",
+      "previousCheckpointSHA256": [
+        "1eeb0ec4c7445cfc64d32563de029be59f0f8fd3d7b714f665c9616b3e2498f0",
+        "2bbd66328308a1a007dc4205992e63db7d4e549e19d20dae4e0aa5b1f763945d"
+      ]
+    },
+    {
+      "path": "Tanosi.xcodeproj/project.pbxproj",
+      "sha256": "090ce2eaced73d4c1b54e7553ed704ebc97e84ebe1b7e322e1eeb1f53e62e354",
+      "previousCheckpointSHA256": [
+        "08e39bf4ec7a019b3487f7c57b53dfd31807be3cd3108d677734af5dc5bb75f2",
+        "3abdd0a9a8990d92ad1be1250d23c91b62c6492139633a1ca40c94a166c7b654",
+        "c29ee4ebbe371931b6555d91d64261fa6ae6718c681ccd07b66bf27cb1e2bd4a",
+        "8986cf466bfa4defc547e9f3bfc078efaca1eb7c7ba6c977c9aa4156fe5e4627",
+        "72cb85572077fbc8b9cfcc400aea1afe0b7e329b9fec5e5a8ef94ac980baa478",
+        "3f6bedadffb3cac8fb2722d28a2ccb9656e28c0ebc3542c4791835942f517455"
+      ],
+      "preReleasePreparationSHA256": "19bbef3fd8db4c41f885464bd925a3500dd260e5ee32024fb568bc6129082eb7"
+    },
+    {
+      "path": "Verification/background-notification-bridge/Stubs.swift",
+      "sha256": "38dc47209a0544c568abaf53e03113979354c0e5e3719e2a18131ecfaff0654c"
+    },
+    {
+      "path": "Verification/background-notification-bridge/TanosiCore.swift",
+      "sha256": "80133e9c9d5a27202bfcc42cfb60867718b8b9856d09640ead7c31665a1f0539"
+    },
+    {
+      "path": "Verification/background-notification-bridge/Tests.swift",
+      "sha256": "42028204cea124957afe03f29fb702553045a9eb2511e466d77c15a1016d8ee9"
+    },
+    {
+      "path": "Verification/background-notification-bridge/UIKit.swift",
+      "sha256": "05f022932d906e51bacf93136acce733955515afe37072a00907e124c1abd062"
+    },
+    {
+      "path": "Verification/background-notification-bridge/UserNotifications.swift",
+      "sha256": "0cb6c5a36d927f00cc72d3c3d704e85c6fe3b3d89dfe4fa4261e0aed5cadc8cf"
+    },
+    {
+      "path": "Verification/background-notification-harness/Tests.swift",
+      "sha256": "eed40c20793956dfc16f8e89c947d674f353672d8d157b4dcb376bd7ac466bd5"
+    },
+    {
+      "path": "Verification/background-voice-review/previous-source.diff",
+      "sha256": "21880d72f92f34a511119291c0a6a599788b8759ffb450ffd15a513f522aab4d"
+    },
+    {
+      "path": "Verification/hermes-voice-harness/Tests.swift",
+      "sha256": "997b36965e6b59167b9119cfb680c8bdd662a45baf2822193590e5c5f7e2443c",
+      "previousCheckpointSHA256": [
+        "549dccf77b6f6e5935d50386c6b58c2e9e6dd9a91454a3b93d404fdf25168feb",
+        "4c646856f224a86bca15e76151d2abe380d6ca2c23caa399dfac67e3645c8bed",
+        "d6af24b6f7dfa7436805bbd6d38233e7e21180eb4ae6af590414c77c3b549bc2"
+      ]
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "sha256": "226fdd1a3e4d0bac47abfe8b404ca772532ab84942b61c822a0c151d2830c5d1"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\remote\\MainOmniSession.kt",
+      "sha256": "184576812c7e999619609517117cfdb1bd8e2382acef6d67fd15932313d96b4b"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\ui\\KeiOneApp.kt",
+      "sha256": "c32c6395e3e70a0a35a7ee42d4307cc67bf72a68f499bcf39921e8a3072b3e58"
+    }
+  ],
+  "review": [
+    "Only an established ordinary voice session keeps capture, reconnect and BLE ownership while locked. Text, preview, pending permission/output and completed-button sessions retire; no new background start.",
+    "Local notification controls use the live generation and unique publication ID. Permission/post failure exposes the app stop fallback; late OS completions/actions cannot delete or stop a new owner. Generic content contains no transcript. The existing walking delegate registers and routes both namespaces independently.",
+    "Foreground-required tools remain guarded by UIApplication active/conversation checks; background entry dismisses pending confirmations. SDK stop/audio retirement completes before application disconnect.",
+    "Full voice132 and notification14 rerun. One integration case compiles the actual conditional native notification factory and walking delegate with synthetic Apple modules and walking types; this is not Apple SDK typecheck/runtime validation. Core2412 unchanged hashes. Four frontend parse configurations pass. Other historical suites not all rerun, prior hashes retained. No physical locking, native build, live backend or full parity claim.",
+    "Windows Swift driver failed on long generated paths; the bridge used a shorter isolated build directory and passed. This workaround changes no product code."
+  ],
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "phoneContextReaderFollowupReference": "phone-context-reader-reference.json",
+  "phoneContextReaderFollowupReview": "Only generated project membership changed in historical source snapshots. Reader22 and frontend4 executed; prior execution hashes and scopes preserved. Core2527 unchanged.",
+  "phoneContextBootstrapFollowupReference": "phone-context-bootstrap-reference.json",
+  "phoneContextBootstrapFollowupReview": "Historical snapshot change only generated project membership. Bootstrap17 and frontend4 executed; prior execution hashes and scopes retained.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review.",
+  "releaseIPadReview": "release-ipad-review/review.json",
+  "releaseIPadCaveat": "Only the iPad-specific four-orientation array was added. All existing Info.plist values and product Swift sources unchanged. Plist configuration checked; native layout/build unverified. Prior full record preserved."
+}

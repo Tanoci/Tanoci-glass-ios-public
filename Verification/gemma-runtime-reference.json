@@ -1,0 +1,228 @@
+{
+  "recordedAtUTC": "2026-10-07T07:02:49.715742+00:00",
+  "sdkVersion": "0.18.0",
+  "upstreamCommit": "b2f686e2ed4718fb84ec398a61dd59ca0f0aff27",
+  "documentationURL": "https://developers.google.com/edge/litert-lm/swift",
+  "repositoryURL": "https://github.com/google-ai-edge/LiteRT-LM/tree/v0.18.0",
+  "binary": {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/releases/download/v0.18.0/CLiteRTLM.xcframework.zip",
+    "bytes": 124129650,
+    "sha256": "d765b99592d4ec3d0c9e2bd69469454af06c834861340672da1891c0c121c347",
+    "slices": [
+      "ios-arm64",
+      "ios-arm64-simulator"
+    ],
+    "minimumOS": "15.0",
+    "buildSDK": "26.4",
+    "checksumMatchesOfficialPackage": true
+  },
+  "nativeRuntimeVerified": false,
+  "modelWeightsDownloaded": false,
+  "installerControllerPending": false,
+  "customerUIUnchanged": true,
+  "scope": "Source adapter and isolated mock lifecycle tests only. Real CryptoKit model verifier, official Swift/C package typecheck/link, model inference, Metal/CPU performance and cancellation remain unverified.",
+  "sourceFiles": [
+    {
+      "path": "App/Features/FeatureWorkspace.swift",
+      "sha256": "8143f2ea7ab70117df1386c5bfdf4178a28a4dad50bdbc1468a52f8121e322c2"
+    },
+    {
+      "path": "App/Features/Settings/GemmaModelSettingsCard.swift",
+      "sha256": "28abb37c5907ba1ffc7673d317e294c5f4e969ec64667a70c64da1b0aff1d811"
+    },
+    {
+      "path": "App/Platform/GemmaModelFileVerifier.swift",
+      "sha256": "9092de0e077fcef30312af6bf05fde7ab39665464c5b29e7e87f3c608990c1b9"
+    },
+    {
+      "path": "App/Platform/GemmaModelHTTPTransport.swift",
+      "sha256": "70566ae08f006e9a490a48e057da2cac81d0cb9b471d18b8633fd028b297cbcb"
+    },
+    {
+      "path": "App/Platform/GemmaPhotoRuntime.swift",
+      "sha256": "cf1a9aca40bc361c7ae0017710998b62b2fa27982d4f03949e8f9755f4772236"
+    },
+    {
+      "path": "App/RootView.swift",
+      "sha256": "d042af9f1eacf301d46122e45549049d2a6e648b58ac5f2ee1d4392f27620821",
+      "previousCheckpointSHA256": [
+        "429f16b8dc068c87050ba1a6d6be327700b9e1e00c77d8687fa981f40496a714",
+        "1f9e017143426606a53d7d1c0455ef76f9bd8b73d88be3e0b4cf9330dc326afd",
+        "74f48e2cd49db0fd55e541695e2c5468532213e2fec5dfbddde3cc44000ccb3c",
+        "f55e2625426d50eb2d15977e46f9e576dfb0b9450574ccb0006685a18015e737",
+        "0fe555887a90647d7bf7461c4db8d6d73f5f82eb0d6a8a7bc4de66398391ac20",
+        "54ac5b8d77352b2a6e16babae0623c373f2a67d6cf5f5809b311dfe11ce908ef",
+        "6294f791f4bbf7ba8b2ffa4437184555db761311f3d2f5da498eacb6d08f2286"
+      ]
+    },
+    {
+      "path": "App/Services/GemmaModelCatalog.swift",
+      "sha256": "b979de36b51564c6ceb305996329a44d9cfdad5409ead7949338c40b0e3d4f96"
+    },
+    {
+      "path": "App/Services/GemmaModelController.swift",
+      "sha256": "f958c9000a555cfc019b76c4a2b2e89c51cb434a490e8f0f2715a9da593b2aac"
+    },
+    {
+      "path": "App/Services/GemmaModelManaging.swift",
+      "sha256": "2ff38b84d31553005e92ca84ac0a7be51135c07f4b6a848bd1810238b56194f7"
+    },
+    {
+      "path": "App/Services/GemmaModelStore.swift",
+      "sha256": "8c63de1585d61f7cedc8976004cabace26a5383899e69d12544787cfbdcb0246"
+    },
+    {
+      "path": "App/Services/VoiceMemoRecorderModel.swift",
+      "sha256": "272116801b34907faf24c30c1872c86ddfe7290fd46169c897b47733a3c15abe"
+    },
+    {
+      "path": "Scripts/generate_project.py",
+      "sha256": "52336aa37788cc24b7cbd95b4203d344ffde982894fa650b067ff8b3b15c43b3",
+      "preReleasePreparationSHA256": "ea1a57291753642440faf36c594a002e24327b6e6bf9b04508fa23789c0db67a"
+    },
+    {
+      "path": "Scripts/verify-macos.sh",
+      "sha256": "61799da7b242431498dd0b7ab893cfacce9695dd8769ca12651db8e966dbbb00"
+    },
+    {
+      "path": "Sources/TanosiCore/VoiceMemoStore.swift",
+      "sha256": "2acb703bb81877554a897550436880e92b4a37c00b63820293dfdf78e4ed74a3"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\assets\\gemma-model-manifest.json",
+      "sha256": "0c8e20092bbfd910f159210f51511e156fc89253660f5c235bfecc5d06905713"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaLiteRtProvider.kt",
+      "sha256": "b5994dee973fb7d29e8453509e74773135a96c8d2c55a27d1f013b49dab3023f"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaOnDeviceRouter.kt",
+      "sha256": "81d9f45e0fac471bc60864586e58571d1a621c328526551bbb4c1ef3f1f6daae"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\ai\\runtime\\GemmaModelStore.kt",
+      "sha256": "e1f1453c17a17f4fb737ca4dd38529e31543fb6602fbe60f01abcfabac877bba"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\GemmaModelController.kt",
+      "sha256": "92a0e6369ee59f0727a153e69f252edff5b7b3e4d26f1e57596bdc983e406729"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\settings\\ui\\SettingsScreen.kt",
+      "sha256": "2018258fe4993201f4abd77859cb0dc0dc6d9f5515f3eee8af43a33bcbefc0f8"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\core\\navigation\\CustomerExperiencePolicy.kt",
+      "sha256": "75a9191524d6367ccba9e16acdbeffaef23b7aab82deadea4b871002ac4c00ab"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\camera\\ui\\CameraScreen.kt",
+      "sha256": "355c9e70186a25a7ba64ea7188f9291df452576044955a9bfe28af5d1035908d"
+    },
+    {
+      "path": "E:\\project\\workspace\\app\\src\\main\\java\\com\\keione\\smartglasses\\voice\\SpokenPersona.kt",
+      "sha256": "c8fa462d514f6f157544c81e23c8c4723e9e8745c9736d231e961fe020101572"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\Package.swift",
+      "sha256": "8cbe84487bef50020fbcab70b6bbca37389a3c09c31af46065c11ea5cd7ce973"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\swift\\Engine.swift",
+      "sha256": "adaf174f54d34a11d9373ff76a75b5d922eaab9d07e3070a9a1459ef87a621e4"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\swift\\Conversation.swift",
+      "sha256": "1d142593bd190fb2dd94035bdb34324b14cf69871f01a9dd9bea3d5a02a343b5"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\swift\\Message.swift",
+      "sha256": "8564f90fbaa62b295473a26569cce1afef7e16a66365b53429d5a98578a36b19"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\swift\\Config.swift",
+      "sha256": "6e886554115fc26118e7b4695dbde844bacda8628f3409be4d91c7fb3405a742"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\commit.json",
+      "sha256": "2729d0a8d0a8981b5cb1a4c07c19b670cbd27abf0af1129c3976c46fcc0dd62d"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\release.json",
+      "sha256": "ec3c733a89950b8ac817b50345d1102bed4a30b961ce3cb0647b6a5a412ddca9"
+    },
+    {
+      "path": "C:\\Users\\alsgu\\Documents\\Codex\\2026-10-06\\eo\\work\\litertlm-0.18.0\\xcframework-info.json",
+      "sha256": "0732dbb3a124baaac8d7147b005d22cfbb6ac113871ceb207e26db1ae27b7a87"
+    }
+  ],
+  "installerSourceImplemented": true,
+  "installerMockFileTests": 18,
+  "httpDelegateRuntimeVerified": false,
+  "installerControllerSourceImplemented": true,
+  "controllerMockTests": 19,
+  "runtimeMockTests": 31,
+  "developerUIOptIn": "DEBUG && TANOSI_DEVELOPER_TOOLS",
+  "developerUIRendered": false,
+  "modelInferenceVerified": false,
+  "automaticDownload": false,
+  "remaining": "Apple build/typecheck/link, actual model download/hash/import permissions/inference, device capability recommendation, UI rendering and process/lifecycle/memory verification.",
+  "voiceMemoSummarySourceImplemented": true,
+  "voiceMemoInferenceVerified": false,
+  "navigationToolCompositionReview": "Only shared workspace navigation tool state/stop methods and TanosiApp tool injection added. Existing memo/Gemma/live adapter code unchanged; App syntax parsing refreshed, native runtime still unverified.",
+  "contextToolCompositionReview": "TanosiApp adds read-only context tools and router; RootView discloses meeting summary transfer for meeting questions. Existing Gemma/live adapter code unchanged. App syntax refreshed; native runtime unverified.",
+  "deviceConfirmationCompositionReview": "RootView adds the device confirmation overlay; TanosiApp injects confirmation and open_app_screen adapter. Gemma settings and live broadcast ownership code unchanged. App syntax refreshed; actual SwiftUI rendering and native runtime remain unverified.",
+  "calendarCompositionReview": "RootView discloses confirmed calendar title/time transfer; TanosiApp adds the read_today_schedule adapter and shared single-device-call gate. Gemma and live broadcast runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "memoCompositionReview": "RootView discloses encrypted local memo storage and confirmed recent-note transfer. TanosiApp composes one PersonalMemoStore actor and save_note/read_recent_notes with the existing confirmation/single-call/receipt gates. Gemma and live broadcast runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "contactSearchCompositionReview": "TanosiApp composes contact search with shared confirmation/receipt gates; RootView discloses name/type transfer and session-only numbers. Parsed Info.plist adds only NSContactsUsageDescription. Gemma/live/Photos/voice-memo runtime paths unchanged. App syntax refreshed; native build remains unverified.",
+  "communicationCompositionReview": "RootView adds an invisible window-bound native presenter and explicitly discloses candidate last-four-digit transfer. TanosiApp composes phone_action and communication routing/confirmation. Info.plist adds only tel to LSApplicationQueriesSchemes and revises contact disclosure; all other keys unchanged. Gemma/live/Photos/voice-memo runtime paths unchanged; App syntax refreshed, native build remains unverified.",
+  "searchPlaybackFollowupReference": "search-playback-reference.json",
+  "searchCompositionReview": "Conversation-only source cards/permission UI and public-search injection added; SettingsView suffix and TanosiApp live lifecycle body equal prior verified package. Four App syntax configurations passed. Native runtime unverified.",
+  "conversationNavigationFollowupReference": "conversation-navigation-reference.json",
+  "navigationCompositionReview": "Navigation-only workspace methods and App registration changed. Non-navigation workspace implementation and App live lifecycle body compared exactly with prior verified ZIP. Four syntax configurations passed; native execution not verified.",
+  "inspectViewFollowupReference": "inspect-view-reference.json",
+  "inspectViewFollowupReview": "Updated source hashes after current full Core/driver/dependent adapter runs and four syntax configurations. RootView changes were limited to two explicit-photo disclosures; existing AppModel methods and App lifecycle remained byte-equivalent after line-ending normalization. This is not a native or UI execution claim.",
+  "clockFollowupReference": "clock-reference.json",
+  "clockFollowupReview": "Current full Core, actual clock-source mock tests, dependent harnesses and syntax configurations passed. RootView differs only by a settings management button/state/sheet, live App lifecycle is unchanged, and old Info.plist fields are identical. Existing app dependencies and vendor frameworks are retained; the additional target is only the clock widget. Native build/UI/system actions remain unverified.",
+  "hermesClientFollowupReference": "hermes-client-reference.json",
+  "hermesClientFollowupReview": "Compared previous ZIP: FeatureWorkspace adds only one personalization model property; RootView adds dependency injection and replaces the personalization placeholder/disclosure. Other prior Swift sources byte-identical. New controller full Core tests and actual HTTP fixture source pass; settings/keychain remain native-unverified.",
+  "personalizationOnboardingFollowupReference": "personalization-onboarding-reference.json",
+  "personalizationOnboardingFollowupReview": "Four existing Swift changes: root consent gate, workspace personal service injection, testable phone service injection and read-only persisted-OFF proof. Previous-source diff retained; full Core 2039, HTTP 13 and App 11 mocks current. Older counts/false onboarding flags retain their original historical scope.",
+  "conversationMemoryFollowupReference": "conversation-memory-reference.json",
+  "conversationMemoryFollowupReview": "Seven existing source changes reviewed against the previous archive; diff retained. Shared conversation records, current projection, completed/drained pair persistence, startup/reconnect reference and hidden customer-history policy connected. Core 2080, voice App 14 and affected exact-source mocks current. Older per-stage counts/false flags retain their historical scope except explicitly updated current tool-coverage fields.",
+  "rollingConversationStateFollowupReference": "rolling-conversation-state-reference.json",
+  "rollingConversationStateFollowupReview": "Three existing source changes reviewed against previous archive; diff retained. Accepted-turn quiet summary, versioned TTL state and E2B-only scoped native generation connected. Core2141, Gemma App38 and affected mocks current. Main online prompt remains unchanged; local voice consumer/native inference pending. Historical stage counts and flags retain original scope.",
+  "mainAudioIntegrationFollowupReference": "main-audio-integration-reference.json",
+  "mainAudioIntegrationFollowupReview": "Current source hashes reviewed against the saved previous ZIP diff. Customer main conversation now uses injected SDK/phone audio routing, exact A2DP selection, async readiness/restart, echo tail and tool handoff. Exact App40/output13/SDKdriver32 mocks and parser4 pass. Original stage counts and native/live flags retain their historical scope; see this follow-up for current source-connected status.",
+  "independentOutputFollowupReference": "main-independent-output-reference.json",
+  "independentOutputFollowupReview": "Current App source hashes reviewed against previous packaged ZIP diff. Initial phone capture plus independently attributed A2DP output is connected, with async exact-route settlement, native retirement and echo gating. Actual App48 and exact phone adapter21 mocks plus parser4 pass. Historical stage counts/flags retain their prior scope; later response-boundary promotion remains pending and native/live execution is unverified.",
+  "textChatFollowupReference": "text-chat-reference.json",
+  "textChatFollowupReview": "Historical scope/count retained. Shared source digests follow reviewed text-chat diff and final2176 Core/103 main tests; output16/phone31 cover exact adapters. Default voice path retained. No native build or all-Android parity claim.",
+  "toolWriteConsentFollowupReference": "tool-write-consent-reference.json",
+  "toolWriteConsentFollowupReview": "Historical count/scope retained; shared-source digest changes reviewed in saved diff, with full2200 Core and106 App regressions. This is follow-up evidence, not a rerun of each historical adapter suite. Original Android reference hashes retained.",
+  "publicSearchClientFollowupReference": "perplexity-client-reference.json",
+  "publicSearchClientFollowupReview": "Historical scope/count retained, shared-source changes reviewed in saved diff with Core2255/App110/HTTP13 at current sources. Not an assertion that all historical suites were rerun. Original Android reference hashes retained.",
+  "backgroundFollowupReference": "background-voice-reference.json",
+  "backgroundFollowupReview": "Saved source diff reviewed with voice132, notification14, bridge1 and frontend4. Historical scope/counts retained; remaining suites not all rerun. Core2412 unchanged. Prior hashes and original Android references retained.",
+  "speechEnhancementFollowupReference": "speech-enhancement-reference.json",
+  "speechEnhancementFollowupReview": "Saved source diff with Core2422,voice132,output18,phone33,translationAudio10,player6,frontend4. Other historical suites not all rerun; original scope/counts and prior hashes retained.",
+  "voiceWakeFollowupReference": "voice-wake-reference.json",
+  "voiceWakeFollowupReview": "Saved diff with Core2438, actualSDKdriver41 and frontend4. Other historical suites not all rerun, old scope/counts and prior hashes retained; no native hardware or SDK callback completion claim.",
+  "backgroundSearchFollowupReference": "background-search-reference.json",
+  "backgroundSearchFollowupReview": "Current snapshot reviewed against saved diff. Only Core2446/location16/weather36/search41 and frontend4 rerun in this stage. Historical execution counts/scopes and original hashes retained; these updated snapshot hashes do not constitute a new execution of that historical suite.",
+  "supportFollowupReference": "support-reference.json",
+  "supportFollowupReview": "Current source snapshot reviewed against saved diff; only Core2471, voice133, search42, diagnostics7 and frontend4 rerun in this stage. Updated source snapshot hashes are not re-execution evidence for other historical suites; prior hashes and execution scopes retained.",
+  "permissionSettingsFollowupReference": "permission-settings-reference.json",
+  "permissionSettingsFollowupReview": "Snapshot reviewed against saved source diff. Only new location20/contact14 and frontend4 executed in this stage; prior executed hashes retained. Core unchanged.",
+  "play36FollowupReference": "play36-alignment-reference.json",
+  "play36FollowupReview": "Saved3-file source diff reviewed with current Core2534/App134/frontend4. Historical counts/scopes preserved; other platform harnesses not rerun. Prior execution digests and original Android references retained.",
+  "releasePreparationReview": "release-preparation-review/review.json",
+  "releasePreparationCaveat": "Only generator/project resource registration changed: first-party PrivacyInfo.xcprivacy in both app targets. Product Swift sources unchanged. Current project structure and resource inclusion checked; no Apple build or native execution claimed. Historical tests/counts and all original Android reference hashes preserved. Original full record saved in release-preparation-review."
+}

@@ -1,0 +1,50 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write auxiliary file C:\Users\alsgu\Documents\Codex\2026-10-06\eo\work\context-bootstrap-check\.build\x86_64-unknown-windows-msvc\debug\swift-version-5A4E267A65D86185.txt
+Build complete! (0.29s)
+Test Suite 'All tests' started at 2026-10-09 20:58:10.975
+Test Suite 'debug.xctest' started at 2026-10-09 20:58:10.977
+Test Suite 'PhoneContextBootstrapTests' started at 2026-10-09 20:58:10.977
+Test Case 'PhoneContextBootstrapTests.testBuildOrdersPermissionsReadDerivationSaveAndReceipt' started at 2026-10-09 20:58:10.977
+Test Case 'PhoneContextBootstrapTests.testBuildOrdersPermissionsReadDerivationSaveAndReceipt' passed (0.256 seconds)
+Test Case 'PhoneContextBootstrapTests.testCancelDuringCommitSuppressesStaleSuccessButRefreshFindsActualData' started at 2026-10-09 20:58:11.233
+Test Case 'PhoneContextBootstrapTests.testCancelDuringCommitSuppressesStaleSuccessButRefreshFindsActualData' passed (0.046 seconds)
+Test Case 'PhoneContextBootstrapTests.testCancelledReaderRetainsPhysicalOwnerAndRejectsLateData' started at 2026-10-09 20:58:11.279
+Test Case 'PhoneContextBootstrapTests.testCancelledReaderRetainsPhysicalOwnerAndRejectsLateData' passed (0.032 seconds)
+Test Case 'PhoneContextBootstrapTests.testDeleteFailureNeverDisplaysZeroAsSuccess' started at 2026-10-09 20:58:11.311
+Test Case 'PhoneContextBootstrapTests.testDeleteFailureNeverDisplaysZeroAsSuccess' passed (0.031 seconds)
+Test Case 'PhoneContextBootstrapTests.testDuplicateBuildRefreshAndDeleteCannotOverlap' started at 2026-10-09 20:58:11.341
+Test Case 'PhoneContextBootstrapTests.testDuplicateBuildRefreshAndDeleteCannotOverlap' passed (0.031 seconds)
+Test Case 'PhoneContextBootstrapTests.testForegroundLossAfterReadPreventsSave' started at 2026-10-09 20:58:11.372
+Test Case 'PhoneContextBootstrapTests.testForegroundLossAfterReadPreventsSave' passed (0.015 seconds)
+Test Case 'PhoneContextBootstrapTests.testLiveFactoryAttemptsOptionalPermissionsInOrderAndSkipsDeniedSources' started at 2026-10-09 20:58:11.387
+Test Case 'PhoneContextBootstrapTests.testLiveFactoryAttemptsOptionalPermissionsInOrderAndSkipsDeniedSources' passed (0.006 seconds)
+Test Case 'PhoneContextBootstrapTests.testLivePermissionCancellationCannotProceedToContactsOrRead' started at 2026-10-09 20:58:11.393
+Test Case 'PhoneContextBootstrapTests.testLivePermissionCancellationCannotProceedToContactsOrRead' passed (0.009 seconds)
+Test Case 'PhoneContextBootstrapTests.testPartialPermissionSummaryAndLimitedAccessAreRetained' started at 2026-10-09 20:58:11.402
+Test Case 'PhoneContextBootstrapTests.testPartialPermissionSummaryAndLimitedAccessAreRetained' passed (0.016 seconds)
+Test Case 'PhoneContextBootstrapTests.testPermissionPreparationFailureDoesNotReadOrSave' started at 2026-10-09 20:58:11.418
+Test Case 'PhoneContextBootstrapTests.testPermissionPreparationFailureDoesNotReadOrSave' passed (0.016 seconds)
+Test Case 'PhoneContextBootstrapTests.testPostCommitCountFailurePreservesWrittenSummary' started at 2026-10-09 20:58:11.434
+Test Case 'PhoneContextBootstrapTests.testPostCommitCountFailurePreservesWrittenSummary' passed (0.016 seconds)
+Test Case 'PhoneContextBootstrapTests.testReaderFailureDoesNotSavePartialData' started at 2026-10-09 20:58:11.450
+Test Case 'PhoneContextBootstrapTests.testReaderFailureDoesNotSavePartialData' passed (0.016 seconds)
+Test Case 'PhoneContextBootstrapTests.testRefreshOnlyReadsStoredCount' started at 2026-10-09 20:58:11.466
+Test Case 'PhoneContextBootstrapTests.testRefreshOnlyReadsStoredCount' passed (0.015 seconds)
+Test Case 'PhoneContextBootstrapTests.testSaveFailureUsesUncertainReceiptWording' started at 2026-10-09 20:58:11.482
+Test Case 'PhoneContextBootstrapTests.testSaveFailureUsesUncertainReceiptWording' passed (0.015 seconds)
+Test Case 'PhoneContextBootstrapTests.testSuccessfulDeleteClearsCountAndOldSummary' started at 2026-10-09 20:58:11.497
+Test Case 'PhoneContextBootstrapTests.testSuccessfulDeleteClearsCountAndOldSummary' passed (0.032 seconds)
+Test Case 'PhoneContextBootstrapTests.testTimeoutRetainsPhysicalOwnerUntilPermissionReturns' started at 2026-10-09 20:58:11.529
+Test Case 'PhoneContextBootstrapTests.testTimeoutRetainsPhysicalOwnerUntilPermissionReturns' passed (0.078 seconds)
+Test Case 'PhoneContextBootstrapTests.testUnavailableScreenCannotStartAnyWork' started at 2026-10-09 20:58:11.608
+Test Case 'PhoneContextBootstrapTests.testUnavailableScreenCannotStartAnyWork' passed (0.0 seconds)
+Test Suite 'PhoneContextBootstrapTests' passed at 2026-10-09 20:58:11.608
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.631 (0.631) seconds
+Test Suite 'debug.xctest' passed at 2026-10-09 20:58:11.608
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.631 (0.631) seconds
+Test Suite 'All tests' passed at 2026-10-09 20:58:11.608
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.631 (0.631) seconds
+◊ Test run started.
+→ Testing Library Version: 6.0.2 (cd448bbe5cc989d)
+√ Test run with 0 tests passed after 0.001 seconds.
